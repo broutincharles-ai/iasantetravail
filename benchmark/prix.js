@@ -27,7 +27,10 @@
     [-8.5, -11.5, 'end'], [-8.5, 20.5, 'end'], [0, -13.5, 'middle'], [0, 22.5, 'middle'],
     [24.5, -20, 'start'], [24.5, 28, 'start'], [-24.5, -20, 'end'], [-24.5, 28, 'end'],
     [0, -30, 'middle'], [0, 40, 'middle'], [40.5, -36, 'start'], [-40.5, -36, 'end'],
-    [40.5, 46, 'start'], [-40.5, 46, 'end'], [0, -48, 'middle'], [0, 58, 'middle']
+    [40.5, 46, 'start'], [-40.5, 46, 'end'], [0, -48, 'middle'], [0, 58, 'middle'],
+    // places de secours, plus loin sous le point : elles servent quand plusieurs modèles se serrent sur un écran étroit
+    [-40.5, 64, 'end'], [40.5, 64, 'start'], [0, 76, 'middle'], [-40.5, 82, 'end'], [40.5, 82, 'start'],
+    [0, 94, 'middle'], [-40.5, 100, 'end'], [40.5, 100, 'start'], [0, 112, 'middle'], [-40.5, 118, 'end'], [0, 130, 'middle']
   ];
   const cross = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 
