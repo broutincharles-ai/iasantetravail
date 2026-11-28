@@ -34,10 +34,10 @@
 @media screen and (max-width: 740px) and (min-height: 641px),
        screen and (max-width: 539px) {
   .bmt-results :is(#dossiers, #domaines) .carte-cadre {
-    --colonnes: 2.4em repeat(6, minmax(0, 1fr));
+    --colonnes: 2.4em repeat(9, minmax(0, 1fr));
     font: 500 12px/1.15 var(--bmt-sans);
   }
-  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.15em, 25%) repeat(6, minmax(0, 1fr)); }
+  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.15em, 25%) repeat(9, minmax(0, 1fr)); }
   .carte-cadre table, .carte-cadre thead, .carte-cadre tbody { display: block; }
   .carte-cadre tr { display: grid; grid-template-columns: var(--colonnes); }
   #dossiers .carte-cadre tbody tr { grid-auto-flow: column; grid-template-rows: repeat(2, auto); }
@@ -76,6 +76,14 @@
   .carte-ordre, .carte-abrege, .carte-cle { display: inline; }
   .carte-notes div.carte-cle { display: block; }
   .carte-abrege::before { content: attr(data-nom); }
+  /* Neuf colonnes : les noms abrégés se lisent de bas en haut pour tenir sans césure. */
+  .bmt-results .carte-cadre thead tr:first-child th:not(:first-child) { align-content: end; padding: 4px 0; }
+  .bmt-results .carte-cadre thead tr:first-child th:not(:first-child) .carte-abrege {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    font-size: 12px;
+  }
   .bmt-results #dossiers .bmt-scale { flex-wrap: wrap; gap: 2px 6px; }
   .bmt-results #dossiers .bmt-scale i { width: 60px; }
 }
