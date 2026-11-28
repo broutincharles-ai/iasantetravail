@@ -14,6 +14,11 @@
   text-align: start;
 }
 .bmt-results .carte-cadre thead th { overflow-wrap: anywhere; }
+/* Onze modèles, deux colonnes chacun : le titre du dossier cède de la place et les sous-titres tiennent sur une ligne. */
+.bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 27%; }
+.bmt-results .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 1px; font-size: 12.5px; }
+.bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { padding-inline: 0; font-size: 11px; overflow-wrap: normal; white-space: nowrap; }
+.bmt-results #dossiers .carte-cadre td { padding-inline: 1px; }
 .bmt-results .carte-cadre tbody th { padding-inline: 7px; }
 .bmt-results .carte-notes { margin-top: 8px; border-top: 1px solid var(--bmt-rule); }
 .bmt-results .carte-notes summary {
@@ -34,10 +39,10 @@
 @media screen and (max-width: 740px) and (min-height: 641px),
        screen and (max-width: 539px) {
   .bmt-results :is(#dossiers, #domaines) .carte-cadre {
-    --colonnes: 2.4em repeat(9, minmax(0, 1fr));
+    --colonnes: 2.4em repeat(11, minmax(0, 1fr));
     font: 500 12px/1.15 var(--bmt-sans);
   }
-  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.15em, 25%) repeat(9, minmax(0, 1fr)); }
+  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.15em, 22%) repeat(11, minmax(0, 1fr)); }
   .carte-cadre table, .carte-cadre thead, .carte-cadre tbody { display: block; }
   .carte-cadre tr { display: grid; grid-template-columns: var(--colonnes); }
   #dossiers .carte-cadre tbody tr { grid-auto-flow: column; grid-template-rows: repeat(2, auto); }
@@ -54,6 +59,7 @@
   .bmt-results .carte-cadre th:first-child { border-left-width: 1px; }
   .bmt-results .carte-cadre thead tr:first-child th { border-top-width: 1px; min-height: 24px; }
   .bmt-results .carte-cadre thead tr:first-child th:first-child { width: auto; text-align: center; }
+  .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: auto; }
   .bmt-results .carte-cadre thead th {
     padding: 2px 0;
     font-size: clamp(10px, 2.9vw, 12px);
@@ -64,7 +70,7 @@
     font-size: 11.5px;
     text-align: start;
   }
-  .bmt-results #domaines .carte-cadre tbody td { min-height: 28px; }
+  .bmt-results #domaines .carte-cadre tbody td { min-height: 28px; font-size: 11px; }
   .bmt-results .carte-cadre .carte-libelle, #dossiers .carte-cadre thead tr:nth-child(2) {
     position: absolute;
     width: 1px;
@@ -114,8 +120,27 @@
   .bmt-results .carte-notes summary { padding: 2px 0; font-size: 12px; }
 }
 @media screen and (min-width: 741px) and (min-height: 641px) and (max-height: 800px) {
-  .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 42%; }
+  .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 30%; }
   .bmt-results #dossiers .carte-cadre :is(th, td) { padding-block: 3px; }
+}
+/* Largeurs intermédiaires : les noms abrégés remplacent les noms complets en tête des colonnes des dossiers. */
+@media screen and (min-width: 741px) and (max-width: 1139px) and (min-height: 641px) {
+  .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 25%; }
+  .bmt-results #dossiers .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: 11.5px; }
+  .bmt-results #dossiers .carte-cadre thead th:not(:first-child) .carte-libelle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #dossiers thead th:not(:first-child) .carte-abrege { display: inline; }
+  #dossiers thead th:not(:first-child) .carte-abrege::before { content: attr(data-nom); }
+}
+@media screen and (min-width: 741px) and (max-width: 919px) and (min-height: 641px) {
+  .bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { font-size: 9.5px; }
+  .bmt-results #dossiers .carte-cadre td { padding-inline: 0; font-size: 12px; }
 }
 @media screen and (max-width: 420px) and (max-height: 700px) {
   .bmt-results #dossiers .carte-cadre td { padding-block: 0; line-height: 1.02; }
