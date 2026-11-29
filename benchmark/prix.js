@@ -21,7 +21,7 @@
   const sans = getComputedStyle(nuage).getPropertyValue('--bmt-sans').trim() || 'Arial, sans-serif';
   const priceTicks = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
   const decimal = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 4 });
-  const tickY = [0, 20, 40, 60, 80, 100];
+  const tickY = [0, 20, 40, 50, 60, 70, 80, 90, 100];
   const places = [
     [13.5, 4, 'start'], [-13.5, 4, 'end'], [8.5, -11.5, 'start'], [8.5, 20.5, 'start'],
     [-8.5, -11.5, 'end'], [-8.5, 20.5, 'end'], [0, -13.5, 'middle'], [0, 22.5, 'middle'],
@@ -164,7 +164,8 @@
   function draw(chart, width, height) {
     const { svg, models } = chart;
     const narrow = width < 560;
-    const floor = narrow ? 40 : 0;
+    // L'axe des scores part de 40 %, comme le graphique en barres : aucun score ni intervalle ne descend plus bas.
+    const floor = 40;
     const top = narrow ? (height < 300 ? 44 : 66) : 26, bottom = height - 30, left = Math.ceil(pixelWidth('100', '400 11.5px')) + 12, right = width - 16;
     const lower = Math.log(Math.min(...models.map(m => m.price)) / (narrow ? 1.45 : 1.8));
     const upper = Math.log(Math.max(...models.map(m => m.price)) * (narrow ? 1.4 : 1.7));
@@ -187,7 +188,7 @@
     element(drawing, 'title', {}, chart.title);
     const grid = element(drawing, 'g', { class: 'prix-grid' });
     const ticks = element(drawing, 'g', { class: 'prix-tick' });
-    for (const value of tickY.filter(v => v >= floor)) {
+    for (const value of tickY.filter(v => v >= floor && (!narrow || v % 20 === 0))) {
       const position = Math.round(y(value)) + .5;
       element(grid, 'line', { x1: left, x2: right, y1: position, y2: position });
       element(ticks, 'text', { 'text-anchor': 'end', x: left - 8, y: y(value) + 4 }, value);
