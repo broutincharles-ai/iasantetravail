@@ -8,7 +8,7 @@
 
   const L = 1200, MARGE = 44, ECHELLE = 2;
   const ENCRE = '#171a18', GRIS = '#545b54', GRILLE = '#e5e1d7', FILET = '#d9d5c9', FORET = '#1f3730', FERME = '#285546', OUVERT = '#a2442e', QCM = '#666d70';
-  const SANS = 'Arial, Helvetica, sans-serif', SERIF = 'Georgia, Times, serif';
+  const SANS = 'Arial, Helvetica, sans-serif', CONTEXTE = '"Source Sans 3", Arial, sans-serif', SERIF = 'Georgia, Times, serif';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const propre = t => String(t || '').replace(/​/g, '').replace(/\s+/g, ' ').trim();
   const texte = (x, y, contenu, style = '', extra = '') => `<text x="${x}" y="${y}" style="${style}" ${extra}>${esc(contenu)}</text>`;
@@ -23,16 +23,19 @@
     return trouve ? trouve[0].replace(/^D/, 'd') : '';
   }
 
+  let phrase = null;   // phrase de contexte de l'image en cours
+
   function entete(figure, sousTitre) {
     const contexte = propre(figure.querySelector('.bmt-contexte')?.textContent);
     const titre = propre(figure.querySelector('h3')?.textContent);
     let y = MARGE + 8, h = '';
     // La phrase de contexte ouvre l'image, en gras, sur une seule ligne qui occupe toute la largeur.
     const toile = document.createElement('canvas').getContext('2d');
-    toile.font = `700 100px ${SANS}`;
+    toile.font = `700 100px ${CONTEXTE}`;
     const corps = Math.min(24, Math.floor((L - 2 * MARGE) / toile.measureText(contexte).width * 1000) / 10);
     y += corps - 17;
-    h += texte(MARGE, y, contexte, `font: 700 ${corps}px ${SANS}; fill: ${FORET}`); y += 40;
+    // Elle est écrite sur le canevas, après le tracé : une image SVG ne peut pas employer la police du site.
+    phrase = { texte: contexte, corps, x: MARGE, y }; y += 40;
     h += texte(MARGE, y, titre, `font: 500 29px ${SERIF}; fill: ${ENCRE}`); y += 14;
     if (sousTitre) { y += 16; h += texte(MARGE, y, sousTitre, `font: 400 14px ${SANS}; fill: ${GRIS}`); y += 6; }
     return { h, y: y + 18 };
@@ -190,6 +193,10 @@
       const dessin = canevas.getContext('2d');
       dessin.fillStyle = '#fff'; dessin.fillRect(0, 0, canevas.width, canevas.height);
       dessin.drawImage(image, 0, 0, canevas.width, canevas.height);
+      if (phrase) {
+        dessin.font = `700 ${phrase.corps * ECHELLE}px ${CONTEXTE}`; dessin.fillStyle = FORET;
+        dessin.fillText(phrase.texte, phrase.x * ECHELLE, phrase.y * ECHELLE);
+      }
       canevas.toBlob(blob => {
         if (!blob) { etat('Export impossible'); return; }
         const lien = document.createElement('a');
@@ -216,7 +223,9 @@
     bouton.setAttribute('aria-label', 'Exporter ce graphique en image PNG');
     bouton.addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation();          // le bouton est dans le résumé : ne pas déplier le commentaire
-      try { telecharger(dessiner(figure), bouton); } catch (erreur) { console.error(erreur); bouton.textContent = 'Export impossible'; }
+      const exporter = () => { try { telecharger(dessiner(figure), bouton); } catch (erreur) { console.error(erreur); bouton.textContent = 'Export impossible'; } };
+      // La police de la phrase de contexte doit être chargée avant de mesurer et d'écrire cette phrase.
+      (document.fonts ? document.fonts.load(`700 20px ${CONTEXTE}`, 'Évaluation').catch(() => {}) : Promise.resolve()).then(exporter);
     });
     bouton.addEventListener('keydown', e => e.stopPropagation());
     bouton.addEventListener('keyup', e => e.stopPropagation());

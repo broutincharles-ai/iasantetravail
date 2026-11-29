@@ -83,6 +83,7 @@
   window.addEventListener('resize', scheduleFit);
   window.visualViewport?.addEventListener('resize', scheduleFit);
   document.fonts?.ready.then(scheduleFit);
+  document.fonts?.addEventListener?.('loadingdone', scheduleFit);
 
   // Les polices, le menu fixe et les tracés peuvent se stabiliser après le saut natif au fragment.
   const initialHash = location.hash;
