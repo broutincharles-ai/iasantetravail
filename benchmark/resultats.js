@@ -44,7 +44,7 @@
     const priceHeight = Math.floor(remainingSpace(pricePanel) + svg.getBoundingClientRect().height);
     const rowHeight = Math.floor(rows[0].getBoundingClientRect().height + remainingSpace(comparisonPanel) / rows.length);
     // Sur un téléphone tenu droit, onze modèles ne tiennent pas dans la hauteur restante : garder un tracé lisible, quitte à défiler.
-    const minimum = priceChart.clientWidth < 560 && window.innerHeight > window.innerWidth ? 320 : 150;
+    const minimum = priceChart.clientWidth < 560 && window.innerHeight > window.innerWidth ? 360 : 150;
     priceChart.style.setProperty('--bmt-plot-height', Math.max(minimum, Math.min(580, priceHeight)) + 'px');
     comparisonChart.style.setProperty('--bmt-row-height', rowHeight + 'px');
   }

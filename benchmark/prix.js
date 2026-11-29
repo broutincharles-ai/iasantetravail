@@ -158,7 +158,7 @@
     const { svg, models } = chart;
     const narrow = width < 560;
     const floor = narrow ? 40 : 0;
-    const top = narrow ? 48 : 26, bottom = height - 30, left = Math.ceil(pixelWidth('100', '400 11.5px')) + 12, right = width - 16;
+    const top = narrow ? (height < 300 ? 44 : 66) : 26, bottom = height - 30, left = Math.ceil(pixelWidth('100', '400 11.5px')) + 12, right = width - 16;
     const lower = Math.log(Math.min(...models.map(m => m.price)) / (narrow ? 1.45 : 1.8));
     const upper = Math.log(Math.max(...models.map(m => m.price)) * (narrow ? 1.4 : 1.7));
     const x = price => left + (right - left) * (Math.log(price) - lower) / (upper - lower);
