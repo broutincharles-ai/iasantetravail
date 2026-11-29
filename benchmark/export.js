@@ -188,7 +188,10 @@
       canevas.toBlob(blob => {
         if (!blob) { etat('Export impossible'); return; }
         const lien = document.createElement('a');
-        lien.href = URL.createObjectURL(blob); lien.download = `benchmedtrav-${nom}.png`;
+        // L'heure dans le nom évite qu'un nouvel export se range derrière un ancien fichier du même nom.
+        const d = new Date(), deux = n => String(n).padStart(2, '0');
+        const horodatage = `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}-${deux(d.getHours())}h${deux(d.getMinutes())}m${deux(d.getSeconds())}`;
+        lien.href = URL.createObjectURL(blob); lien.download = `benchmedtrav-${nom}-${horodatage}.png`;
         document.body.appendChild(lien); lien.click(); lien.remove();
         setTimeout(() => URL.revokeObjectURL(lien.href), 60000);
         etat('Image téléchargée');
