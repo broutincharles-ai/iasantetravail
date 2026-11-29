@@ -7,7 +7,7 @@
   if (!racine) return;
 
   const L = 1200, MARGE = 44, ECHELLE = 2;
-  const ENCRE = '#171a18', GRIS = '#545b54', GRILLE = '#e5e1d7', FILET = '#d9d5c9', FERME = '#285546', OUVERT = '#a2442e', QCM = '#666d70';
+  const ENCRE = '#171a18', GRIS = '#545b54', GRILLE = '#e5e1d7', FILET = '#d9d5c9', FORET = '#1f3730', FERME = '#285546', OUVERT = '#a2442e', QCM = '#666d70';
   const SANS = 'Arial, Helvetica, sans-serif', SERIF = 'Georgia, Times, serif';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const propre = t => String(t || '').replace(/​/g, '').replace(/\s+/g, ' ').trim();
@@ -26,8 +26,16 @@
   function entete(figure, sousTitre) {
     const contexte = propre(figure.querySelector('.bmt-contexte')?.textContent);
     const titre = propre(figure.querySelector('h3')?.textContent);
-    let y = MARGE + 6, h = '';
-    h += texte(MARGE, y, contexte, `font: 400 14px ${SANS}; fill: ${GRIS}`); y += 36;
+    let y = MARGE + 8, h = '';
+    // La phrase de contexte ouvre l'image, en gras ; trop longue pour une ligne, elle se partage en deux lignes égales.
+    const mots = contexte.split(' '), lignes = [contexte];
+    if (contexte.length * 17 * .54 > L - 2 * MARGE) {
+      let coupe = 0, longueur = 0;
+      while (coupe < mots.length && longueur + mots[coupe].length < contexte.length / 2) longueur += mots[coupe++].length + 1;
+      lignes.splice(0, 1, mots.slice(0, coupe).join(' '), mots.slice(coupe).join(' '));
+    }
+    for (const ligne of lignes) { h += texte(MARGE, y, ligne, `font: 700 17px ${SANS}; fill: ${FORET}`); y += 23; }
+    y += 15;
     h += texte(MARGE, y, titre, `font: 500 29px ${SERIF}; fill: ${ENCRE}`); y += 14;
     if (sousTitre) { y += 16; h += texte(MARGE, y, sousTitre, `font: 400 14px ${SANS}; fill: ${GRIS}`); y += 6; }
     return { h, y: y + 18 };
