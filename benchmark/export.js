@@ -27,15 +27,12 @@
     const contexte = propre(figure.querySelector('.bmt-contexte')?.textContent);
     const titre = propre(figure.querySelector('h3')?.textContent);
     let y = MARGE + 8, h = '';
-    // La phrase de contexte ouvre l'image, en gras ; trop longue pour une ligne, elle se partage en deux lignes égales.
-    const mots = contexte.split(' '), lignes = [contexte];
-    if (contexte.length * 17 * .54 > L - 2 * MARGE) {
-      let coupe = 0, longueur = 0;
-      while (coupe < mots.length && longueur + mots[coupe].length < contexte.length / 2) longueur += mots[coupe++].length + 1;
-      lignes.splice(0, 1, mots.slice(0, coupe).join(' '), mots.slice(coupe).join(' '));
-    }
-    for (const ligne of lignes) { h += texte(MARGE, y, ligne, `font: 700 17px ${SANS}; fill: ${FORET}`); y += 23; }
-    y += 15;
+    // La phrase de contexte ouvre l'image, en gras, sur une seule ligne qui occupe toute la largeur.
+    const toile = document.createElement('canvas').getContext('2d');
+    toile.font = `700 100px ${SANS}`;
+    const corps = Math.min(24, Math.floor((L - 2 * MARGE) / toile.measureText(contexte).width * 1000) / 10);
+    y += corps - 17;
+    h += texte(MARGE, y, contexte, `font: 700 ${corps}px ${SANS}; fill: ${FORET}`); y += 40;
     h += texte(MARGE, y, titre, `font: 500 29px ${SERIF}; fill: ${ENCRE}`); y += 14;
     if (sousTitre) { y += 16; h += texte(MARGE, y, sousTitre, `font: 400 14px ${SANS}; fill: ${GRIS}`); y += 6; }
     return { h, y: y + 18 };

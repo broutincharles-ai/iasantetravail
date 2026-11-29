@@ -38,8 +38,22 @@
     return availableHeight(panel) - panel.getBoundingClientRect().height + expanded;
   }
 
+  // La phrase de contexte occupe toute la largeur de la figure dès qu'elle tient sur une ligne lisible.
+  const contextes = [...report.querySelectorAll('.bmt-contexte')];
+  const mesure = document.createElement('canvas').getContext('2d');
+  function fitContext() {
+    for (const el of contextes) {
+      el.style.fontSize = el.style.whiteSpace = '';
+      const style = getComputedStyle(el);
+      mesure.font = `${style.fontWeight} 100px ${style.fontFamily}`;
+      const corps = Math.min(21, Math.floor(el.clientWidth / mesure.measureText(el.textContent.trim()).width * 1000) / 10 - .1);
+      if (corps >= 14) { el.style.fontSize = corps + 'px'; el.style.whiteSpace = 'nowrap'; }
+    }
+  }
+
   function fitCharts() {
     resizeFrame = 0;
+    fitContext();
     const svg = priceChart.querySelector('[data-bmt-plot]:not([hidden]) svg');
     const priceHeight = Math.floor(remainingSpace(pricePanel) + svg.getBoundingClientRect().height);
     const rowHeight = Math.floor(rows[0].getBoundingClientRect().height + remainingSpace(comparisonPanel) / rows.length);

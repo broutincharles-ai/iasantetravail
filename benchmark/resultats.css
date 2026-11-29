@@ -80,7 +80,7 @@
   max-width: none;
   margin: 0 0 7px;
   color: var(--bmt-forest);
-  font: 700 clamp(14px, 1.25vw, 16px)/1.35 var(--bmt-sans);
+  font: 700 clamp(15px, 1.25vw, 16px)/1.35 var(--bmt-sans);
   text-wrap: balance;
 }
 .bmt-results .bmt-figure-head {
