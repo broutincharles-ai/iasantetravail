@@ -61,8 +61,10 @@
     const actif = figure.querySelector('.bmt-switch button[aria-pressed="true"]');
     const mesure = actif ? actif.dataset.mesure : 'global';
     const bloc = figure.querySelector(`[data-bmt-plot="${mesure}"]`);
-    const { h: tete, y } = entete(figure, propre(bloc?.querySelector('.bmt-axis')?.textContent));
-    const yLegende = y + 6, yTrace = yLegende + 26;
+    // Ordre de lecture : titre, légende, puis l'intitulé de l'axe des scores juste au-dessus du tracé.
+    const { h: tete, y } = entete(figure);
+    const axeY = propre(bloc?.querySelector('.bmt-axis')?.textContent);
+    const yLegende = y + 2, yAxeY = yLegende + 34, yTrace = yAxeY + 18;
     const lTrace = L - 2 * MARGE, hTrace = Math.round(lTrace * 580 / 1038);
     const styles = `
       .prix-grid { stroke: ${GRILLE}; stroke-width: 1; } .prix-base { stroke: #c9c5ba; stroke-width: 1; }
@@ -77,6 +79,7 @@
     const contenu = tete +
       legende(yLegende, [{ type: 'point', couleur: FERME, nom: 'Modèle fermé (API)' }, { type: 'point', couleur: OUVERT, nom: 'Modèle à poids ouverts' },
         { type: 'bande', l: 8, h: 14, nom: 'Intervalle à 95 %' }, { type: 'front', nom: 'Frontière d’efficience' }]) +
+      texte(MARGE, yAxeY, axeY, `font: 400 14px ${SANS}; fill: ${GRIS}`) +
       `<svg x="${MARGE}" y="${yTrace}" width="${lTrace}" height="${hTrace}" viewBox="0 0 1038 580" overflow="visible">${reference['nuage-' + mesure] || ''}</svg>` +
       texte(L / 2, yAxe, axeX, `font: 400 14px ${SANS}; fill: ${GRIS}`, 'text-anchor="middle"') + pied(yPied);
     return { svg: document_svg(yPied + 44, contenu, styles), hauteur: yPied + 44, nom: 'nuage-' + mesure };
