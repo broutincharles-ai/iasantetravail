@@ -37,8 +37,30 @@
 .bmt-results .bmt-highlights dd strong { color: var(--bmt-forest); font: 500 2.3rem/1.18 var(--bmt-serif); white-space: nowrap; }
 .bmt-results .bmt-highlights dd small { flex-basis: 100%; color: var(--bmt-muted); font-size: .875rem; }
 .bmt-results .bmt-figure { margin: 1.5rem 0; padding: clamp(17px, 2.8vw, 35px); border: 1px solid var(--bmt-rule); background: var(--bmt-card); min-width: 0; }
+/* Les quatre graphiques sont sur fond blanc, pour l'affichage comme pour l'export en image. */
+.bmt-results :is(#capacite-prix, #criteres, #dossiers, #domaines) { --bmt-card: #fff; }
+.bmt-results .carte-cadre th { background: #fff; }
+.bmt-results .bmt-export {
+  float: right;
+  margin: -1px 0 0 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--bmt-rule);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--bmt-forest);
+  font: 500 12.5px/1.3 var(--bmt-sans);
+  cursor: pointer;
+}
+.bmt-results .bmt-export:is(:hover, :focus-visible) { border-color: var(--bmt-forest); }
+.bmt-results .bmt-export:disabled { opacity: .65; cursor: default; }
+.bmt-results :is(.carte-notes, .bmt-lecture) > summary::after { content: ""; display: block; clear: both; }
+@media (max-width: 560px) {
+  .bmt-results .bmt-export { margin-left: 8px; padding: 3px 9px; }
+  .bmt-results .bmt-export-suite { display: none; }
+}
+@media print { .bmt-results .bmt-export { display: none; } }
 .bmt-results :is(#capacite-prix, #criteres) {
-  --bmt-card: #faf7f0;
+  --bmt-card: #fff;
   --bmt-grid: #e5e1d7;
   --bmt-rule: #c9c5ba;
   --bmt-muted: #545b54;
