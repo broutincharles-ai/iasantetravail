@@ -1,5 +1,5 @@
 /* Figures de la planche BenchMedTrav : nuage capacité / prix. */
-#capacite-prix { --fond: #faf7f0; --grille: #e5e1d7; background: var(--fond); }
+#capacite-prix { --fond: #fff; --grille: #e5e1d7; background: var(--fond); }
 #capacite-prix .prix-cle-front { fill: none; stroke: #171a18; stroke-opacity: .5; stroke-width: 1.5; }
 #capacite-prix .prix-svg {
   display: block;
