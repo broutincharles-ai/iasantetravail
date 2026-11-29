@@ -14,11 +14,11 @@
   text-align: start;
 }
 .bmt-results .carte-cadre thead th { overflow-wrap: anywhere; }
-/* Quinze modèles : le titre du dossier cède de la place, les sous-titres tiennent sur une ligne et les noms
+/* Dix-sept modèles : le titre du dossier cède de la place, les sous-titres tiennent sur une ligne et les noms
    abrégés coiffent les colonnes (le nom complet reste lu par les lecteurs d'écran et s'affiche au survol). */
-.bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 27%; }
+.bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 24%; }
 .bmt-results #domaines .carte-cadre thead tr:first-child th:first-child { width: 30%; }
-.bmt-results .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 1px; font-size: 12px; overflow-wrap: normal; }
+.bmt-results .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: 11px; overflow-wrap: normal; }
 .bmt-results .carte-cadre thead th:not(:first-child) .carte-libelle {
   position: absolute;
   width: 1px;
@@ -27,8 +27,8 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { padding-inline: 0; font-size: 10px; overflow-wrap: normal; white-space: nowrap; }
-.bmt-results #dossiers .carte-cadre td { padding-inline: 1px; }
+.bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { padding-inline: 0; font-size: 9px; overflow-wrap: normal; white-space: nowrap; }
+.bmt-results #dossiers .carte-cadre td { padding-inline: 0; font-size: 12px; letter-spacing: -.02em; }
 .bmt-results .carte-cadre tbody th { padding-inline: 7px; }
 .bmt-results .carte-notes { margin-top: 8px; border-top: 1px solid var(--bmt-rule); }
 .bmt-results .carte-notes summary {
@@ -48,13 +48,13 @@
 .carte-cadre thead th:not(:first-child) .carte-abrege { display: inline; }
 .carte-cadre thead th:not(:first-child) .carte-abrege::before { content: attr(data-nom); }
 
-@media screen and (max-width: 919px) and (min-height: 641px),
+@media screen and (max-width: 1139px) and (min-height: 641px),
        screen and (max-width: 539px) {
   .bmt-results :is(#dossiers, #domaines) .carte-cadre {
-    --colonnes: 2.4em repeat(15, minmax(0, 1fr));
+    --colonnes: 2.4em repeat(17, minmax(0, 1fr));
     font: 500 12px/1.15 var(--bmt-sans);
   }
-  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.3em, 20%) repeat(15, minmax(0, 1fr)); }
+  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.4em, 20%) repeat(17, minmax(0, 1fr)); }
   .carte-cadre table, .carte-cadre thead, .carte-cadre tbody { display: block; }
   .carte-cadre tr { display: grid; grid-template-columns: var(--colonnes); }
   #dossiers .carte-cadre tbody tr { grid-auto-flow: column; grid-template-rows: repeat(2, auto); }
@@ -82,8 +82,9 @@
     font-size: 11.5px;
     text-align: start;
   }
-  .bmt-results #domaines .carte-cadre tbody td { min-height: 28px; font-size: clamp(10px, 2.6vw, 12px); letter-spacing: -.02em; }
-  .bmt-results #dossiers .carte-cadre tbody td { font-size: clamp(10px, 2.75vw, 12px); letter-spacing: -.02em; }
+  .bmt-results #domaines .carte-cadre tbody td { min-height: 28px; font-size: clamp(8.5px, 2.2vw, 12px); letter-spacing: -.03em; }
+  .bmt-results #domaines .carte-cadre thead tr:first-child th:first-child { font-size: 11px; overflow-wrap: normal; }
+  .bmt-results #dossiers .carte-cadre tbody td { font-size: clamp(9px, 2.5vw, 12px); letter-spacing: -.03em; }
   .bmt-results .carte-cadre .carte-libelle, #dossiers .carte-cadre thead tr:nth-child(2) {
     position: absolute;
     width: 1px;
@@ -120,11 +121,11 @@
   }
   .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 8%; }
   .bmt-results #domaines .carte-cadre thead tr:first-child th:first-child { width: 16%; }
-  .bmt-results #domaines .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: clamp(8.5px, 1.2vw, 11px); }
+  .bmt-results #domaines .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: clamp(7.5px, 1.1vw, 11px); letter-spacing: -.02em; }
   .bmt-results #dossiers .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: 11px; overflow-wrap: normal; }
-  .bmt-results #dossiers .carte-cadre thead tr:first-child th:not(:first-child) { font-size: clamp(9.5px, 1.45vw, 11px); }
-  .bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { font-size: clamp(7.5px, 1.15vw, 9px); }
-  .bmt-results #dossiers .carte-cadre td { padding-inline: 0; font-size: clamp(9.5px, 1.55vw, 12px); letter-spacing: -.02em; }
+  .bmt-results #dossiers .carte-cadre thead tr:first-child th:not(:first-child) { font-size: clamp(8px, 1.2vw, 11px); }
+  .bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { font-size: clamp(6.5px, .95vw, 9px); }
+  .bmt-results #dossiers .carte-cadre td { padding-inline: 0; font-size: clamp(8.5px, 1.3vw, 12px); letter-spacing: -.03em; }
   .bmt-results .carte-cadre .carte-libelle {
     position: absolute;
     width: 1px;
@@ -139,17 +140,24 @@
   .bmt-results .carte-notes { margin-top: 2px; }
   .bmt-results .carte-notes summary { padding: 2px 0; font-size: 12px; }
 }
-@media screen and (min-width: 920px) and (min-height: 641px) and (max-height: 800px) {
+@media screen and (min-width: 1140px) and (min-height: 641px) and (max-height: 800px) {
   .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 30%; }
   .bmt-results #dossiers .carte-cadre :is(th, td) { padding-block: 3px; }
 }
-/* Entre 920 et 1139 px : vingt-huit colonnes de scores, donc des chiffres et des titres un peu plus petits. */
-@media screen and (min-width: 920px) and (max-width: 1139px) and (min-height: 641px) {
-  .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 24%; }
-  .bmt-results #domaines .carte-cadre thead tr:first-child th:first-child { width: 30%; }
-  .bmt-results .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: 11px; }
-  .bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { font-size: 9px; }
-  .bmt-results #dossiers .carte-cadre td { padding-inline: 0; font-size: 11.5px; letter-spacing: -.02em; }
+/* Entre 700 et 1139 px, la disposition empilée garde la place d'afficher le titre des dossiers. */
+@media screen and (min-width: 700px) and (max-width: 1139px) and (min-height: 641px) {
+  .bmt-results #dossiers .carte-cadre { --colonnes: minmax(13em, 30%) repeat(17, minmax(0, 1fr)); }
+  .bmt-results #dossiers .carte-cadre :is(thead, tbody) th:first-child { justify-content: start; padding-left: 7px; text-align: start; }
+  .bmt-results #dossiers .carte-cadre th:first-child .carte-libelle {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .bmt-results #dossiers .carte-cadre th:first-child .carte-abrege { display: none; }
+  .bmt-results #dossiers .carte-cadre tbody td { font-size: 12px; }
 }
 @media screen and (max-width: 420px) and (max-height: 700px) {
   .bmt-results #dossiers .carte-cadre td { padding-block: 0; line-height: 1.02; }
