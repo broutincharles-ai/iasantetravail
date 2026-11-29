@@ -16,10 +16,18 @@
   const comparisonChart = document.getElementById('intervalles');
   let resizeFrame = 0;
 
+  // Sur un écran tactile, la barre du navigateur se replie pendant le défilement : mesurer la hauteur
+  // qui ne varie pas (100svh), pour que les graphiques ne changent pas de taille sous le doigt.
+  const tactile = window.matchMedia('(pointer: coarse)').matches;
+  const stable = document.createElement('div');
+  stable.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+  if (tactile) document.body.appendChild(stable);
+
   function availableHeight(panel) {
     const top = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0;
     const viewport = window.visualViewport;
-    const height = viewport && viewport.scale === 1 ? viewport.height : document.documentElement.clientHeight;
+    const height = (tactile && stable.offsetHeight) ||
+      (viewport && viewport.scale === 1 ? viewport.height : document.documentElement.clientHeight);
     return height - top - 6;
   }
 
@@ -35,7 +43,9 @@
     const svg = priceChart.querySelector('[data-bmt-plot]:not([hidden]) svg');
     const priceHeight = Math.floor(remainingSpace(pricePanel) + svg.getBoundingClientRect().height);
     const rowHeight = Math.floor(rows[0].getBoundingClientRect().height + remainingSpace(comparisonPanel) / rows.length);
-    priceChart.style.setProperty('--bmt-plot-height', Math.max(150, Math.min(580, priceHeight)) + 'px');
+    // Sur un téléphone tenu droit, onze modèles ne tiennent pas dans la hauteur restante : garder un tracé lisible, quitte à défiler.
+    const minimum = priceChart.clientWidth < 560 && window.innerHeight > window.innerWidth ? 320 : 150;
+    priceChart.style.setProperty('--bmt-plot-height', Math.max(minimum, Math.min(580, priceHeight)) + 'px');
     comparisonChart.style.setProperty('--bmt-row-height', rowHeight + 'px');
   }
 

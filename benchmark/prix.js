@@ -71,57 +71,98 @@
     }
   }
 
-  // Placer d'abord le nom qui a le moins de places libres. Donner la priorité
-  // au cadre et aux autres noms, puis aux points, aux intervalles et à la frontière.
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  // Trait de rappel entre un point et le bord le plus proche de son nom.
+  const leaderLine = (p, box) => ({ x1: p.x, y1: p.y, x2: clamp(p.x, box.left + 2, box.right - 2), y2: clamp(p.y, box.top + 2, box.bottom - 2) });
+  const turn = (ax, ay, bx, by, cx, cy) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+  const linesCross = (a, b) =>
+    turn(a.x1, a.y1, a.x2, a.y2, b.x1, b.y1) !== turn(a.x1, a.y1, a.x2, a.y2, b.x2, b.y2) &&
+    turn(b.x1, b.y1, b.x2, b.y2, a.x1, a.y1) !== turn(b.x1, b.y1, b.x2, b.y2, a.x2, a.y2);
+  const lineCrossesBox = (line, box) => {
+    const inside = (x, y) => x > box.left && x < box.right && y > box.top && y < box.bottom;
+    if (inside(line.x1, line.y1) || inside(line.x2, line.y2)) return true;
+    const edges = [[box.left, box.top, box.right, box.top], [box.right, box.top, box.right, box.bottom],
+      [box.right, box.bottom, box.left, box.bottom], [box.left, box.bottom, box.left, box.top]];
+    return edges.some(([x1, y1, x2, y2]) => linesCross(line, { x1, y1, x2, y2 }));
+  };
+  const distanceToLine = (px, py, line) => {
+    const dx = line.x2 - line.x1, dy = line.y2 - line.y1, length = dx * dx + dy * dy;
+    const t = length ? clamp(((px - line.x1) * dx + (py - line.y1) * dy) / length, 0, 1) : 0;
+    return Math.hypot(px - line.x1 - t * dx, py - line.y1 - t * dy);
+  };
+
+  // Placer d'abord le nom qui a le moins de places libres, puis reprendre chaque nom une fois
+  // les autres posés. Donner la priorité au cadre et aux autres noms, puis aux points, aux
+  // traits de rappel (ni croisés ni posés sur un point), aux intervalles et à la frontière.
   function placeNames(points, bounds, frontier) {
-    const placed = [];
-    const remaining = new Set(points);
-    function candidate(p, place, i) {
+    const chosen = new Map();
+    function candidate(p, place, i, others) {
       const [dx, dy, anchor] = place;
       const x = p.x + dx, y = p.y + dy;
       const left = x - (anchor === 'start' ? 0 : anchor === 'end' ? p.width : p.width / 2);
       const box = { left: left - 2, right: left + p.width + 2, top: y - 11, bottom: y + 4 };
       const gutter = { left: box.left - 8, right: box.right + 8, top: box.top - 8, bottom: box.bottom + 8 };
-      let cost = i;
+      const leader = i >= 8 ? leaderLine(p, box) : null;
+      let cost = i + (leader ? Math.hypot(leader.x2 - p.x, leader.y2 - p.y) * 1.5 : 0);
       if (box.left < bounds.left + 1 || box.right > bounds.right || box.top < 1 || box.bottom > bounds.bottom - 2) cost += 1e6;
-      for (const previous of placed) {
-        if (cross(box, previous)) cost += 1e5;
-        if (cross(gutter, previous)) cost += 30;
+      for (const previous of others) {
+        if (cross(box, previous.box)) cost += 1e5;
+        if (cross(gutter, previous.box)) cost += 30;
+        if (previous.leader && lineCrossesBox(previous.leader, box)) cost += 900;
+        if (leader && lineCrossesBox(leader, previous.box)) cost += 900;
+        if (leader && previous.leader && linesCross(leader, previous.leader)) cost += 1500;
       }
       for (const other of points) {
         if (other !== p) {
           const dot = { left: other.x - radius, right: other.x + radius, top: other.y - radius, bottom: other.y + radius };
           if (cross(box, { left: dot.left - 2, right: dot.right + 2, top: dot.top - 2, bottom: dot.bottom + 2 })) cost += 1e4;
           if (cross(gutter, dot)) cost += 30;
+          if (leader && distanceToLine(other.x, other.y, leader) < radius + 3) cost += 3000;
         }
         if (other.high > other.low && cross(box, { left: other.x - 4, right: other.x + 4, top: other.highY, bottom: other.lowY })) cost += 250;
       }
       const side = (box.left + box.right) / 2 - p.x;
       if (p.side === 0 || (p.side < 0 && side > -4) || (p.side > 0 && side < 4)) cost += 2000;
       for (const segment of frontier) if (cross(box, segment)) cost += 8;
-      return { x, y, anchor, box, cost, leader: i >= 8 };
+      return { x, y, anchor, box, cost, leader, place: i };
     }
+    const options = p => {
+      const others = [];
+      for (const [point, position] of chosen) if (point !== p) others.push(position);
+      return places.map((place, i) => candidate(p, place, i, others)).sort((a, b) => a.cost - b.cost);
+    };
+    const remaining = new Set(points);
     while (remaining.size) {
       let best;
       for (const point of remaining) {
-        const options = places.map((place, i) => candidate(point, place, i)).sort((a, b) => a.cost - b.cost);
-        const free = options.filter(option => option.cost < 250).length;
-        if (!best || free < best.free) best = { point, free, position: options[0] };
+        const ranked = options(point);
+        const free = ranked.filter(option => option.cost < 250).length;
+        if (!best || free < best.free) best = { point, free, position: ranked[0] };
       }
-      best.point.position = best.position;
-      placed.push(best.position.box);
+      chosen.set(best.point, best.position);
       remaining.delete(best.point);
     }
+    for (let pass = 0; pass < 6; pass++) {
+      let moved = false;
+      for (const p of points) {
+        const best = options(p)[0];
+        if (best.place !== chosen.get(p).place) moved = true;
+        chosen.set(p, best);
+      }
+      if (!moved) break;
+    }
+    for (const p of points) p.position = chosen.get(p);
   }
 
   function draw(chart, width, height) {
     const { svg, models } = chart;
     const narrow = width < 560;
-    const top = 26, bottom = height - 30, left = Math.ceil(pixelWidth('100', '400 11.5px')) + 12, right = width - 16;
-    const lower = Math.log(Math.min(...models.map(m => m.price)) / 1.8);
-    const upper = Math.log(Math.max(...models.map(m => m.price)) * 1.7);
+    const floor = narrow ? 40 : 0;
+    const top = narrow ? 48 : 26, bottom = height - 30, left = Math.ceil(pixelWidth('100', '400 11.5px')) + 12, right = width - 16;
+    const lower = Math.log(Math.min(...models.map(m => m.price)) / (narrow ? 1.45 : 1.8));
+    const upper = Math.log(Math.max(...models.map(m => m.price)) * (narrow ? 1.4 : 1.7));
     const x = price => left + (right - left) * (Math.log(price) - lower) / (upper - lower);
-    const y = score => bottom - (bottom - top) * score / 100;
+    const y = score => bottom - (bottom - top) * (Math.max(floor, score) - floor) / (100 - floor);
     const points = models.map(m => {
       const label = narrow ? m.shortName : m.name;
       return { ...m, x: x(m.price), y: y(m.score), lowY: y(m.low), highY: y(m.high), front: false,
@@ -139,7 +180,7 @@
     element(drawing, 'title', {}, chart.title);
     const grid = element(drawing, 'g', { class: 'prix-grid' });
     const ticks = element(drawing, 'g', { class: 'prix-tick' });
-    for (const value of tickY) {
+    for (const value of tickY.filter(v => v >= floor)) {
       const position = Math.round(y(value)) + .5;
       element(grid, 'line', { x1: left, x2: right, y1: position, y2: position });
       element(ticks, 'text', { 'text-anchor': 'end', x: left - 8, y: y(value) + 4 }, value);
@@ -150,7 +191,7 @@
       element(ticks, 'text', { 'text-anchor': 'middle', x: x(value), y: bottom + 19 }, decimal.format(value) + ' $');
     }
     element(drawing, 'line', { class: 'prix-base', x1: left, x2: right, y1: bottom + .5, y2: bottom + .5 });
-    if (chart.measure === 'qcm') {
+    if (chart.measure === 'qcm' && floor < 20) {
       element(drawing, 'line', { class: 'prix-hasard', x1: left, x2: right, y1: y(20), y2: y(20) });
       element(ticks, 'text', { 'text-anchor': 'end', x: right - 4, y: y(20) - 6 }, 'hasard, 20 %');
     }
@@ -175,9 +216,7 @@
       if (p.high > p.low) element(drawing, 'rect', { class: 'prix-band ' + color, x: p.x - 3, width: 6, rx: 3, y: p.highY, height: p.lowY - p.highY });
       const pos = p.position;
       if (!pos.leader) continue;
-      const box = pos.box;
-      const dx = Math.max(box.left + 2, Math.min(box.right - 2, p.x)) - p.x;
-      const dy = Math.max(box.top + 2, Math.min(box.bottom - 2, p.y)) - p.y;
+      const dx = pos.leader.x2 - p.x, dy = pos.leader.y2 - p.y;
       const dist = Math.hypot(dx, dy);
       if (dist < radius + 9) continue;
       const ux = dx / dist, uy = dy / dist;

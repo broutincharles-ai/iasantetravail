@@ -85,7 +85,9 @@
   /* Neuf colonnes : les noms abrégés se lisent de bas en haut pour tenir sans césure. */
   .bmt-results .carte-cadre thead tr:first-child th:not(:first-child) { align-content: end; padding: 4px 0; }
   .bmt-results .carte-cadre thead tr:first-child th:not(:first-child) .carte-abrege {
+    display: inline-block;
     writing-mode: vertical-rl;
+    -webkit-writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;
     font-size: 12px;
@@ -105,6 +107,8 @@
   }
   .bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 8%; }
   .bmt-results #domaines .carte-cadre thead tr:first-child th:first-child { width: 20%; }
+  .bmt-results #dossiers .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: 11px; overflow-wrap: normal; }
+  .bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { font-size: 9.5px; }
   .bmt-results .carte-cadre .carte-libelle {
     position: absolute;
     width: 1px;
