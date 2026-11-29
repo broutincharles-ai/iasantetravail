@@ -78,9 +78,10 @@
 }
 .bmt-results .bmt-contexte {
   max-width: none;
-  margin: 0 0 4px;
+  margin: 0 0 7px;
   color: var(--bmt-forest);
-  font: 550 13px/1.3 var(--bmt-sans);
+  font: 700 clamp(16px, 1.4vw, 18px)/1.3 "Source Sans 3", Arial, sans-serif;
+  text-wrap: balance;
 }
 .bmt-results .bmt-figure-head {
   display: flex;
