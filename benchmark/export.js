@@ -7,7 +7,7 @@
   if (!racine) return;
 
   const L = 1200, MARGE = 44, ECHELLE = 2;
-  const ENCRE = '#171a18', GRIS = '#545b54', GRILLE = '#e5e1d7', FERME = '#285546', OUVERT = '#a2442e', QCM = '#666d70';
+  const ENCRE = '#171a18', GRIS = '#545b54', GRILLE = '#e5e1d7', FILET = '#d9d5c9', FERME = '#285546', OUVERT = '#a2442e', QCM = '#666d70';
   const SANS = 'Arial, Helvetica, sans-serif', SERIF = 'Georgia, Times, serif';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const propre = t => String(t || '').replace(/​/g, '').replace(/\s+/g, ' ').trim();
@@ -34,7 +34,7 @@
   }
 
   function legende(y, entrees) {
-    let x = MARGE, h = '';
+    let x = MARGE, h = `<line x1="${MARGE}" x2="${L - MARGE}" y1="${y - 25}" y2="${y - 25}" stroke="${FILET}"/><line x1="${MARGE}" x2="${L - MARGE}" y1="${y + 15}" y2="${y + 15}" stroke="${FILET}"/>`;
     for (const e of entrees) {
       if (e.type === 'point') h += `<circle cx="${x + 7}" cy="${y - 5}" r="${e.r || 6.5}" fill="${e.couleur}"/>`;
       if (e.type === 'bande') h += `<rect x="${x}" y="${y - 10}" width="${e.l || 8}" height="${e.h || 10}" rx="4" fill="${e.couleur || '#b8bab3'}"/>`;
@@ -64,7 +64,7 @@
     // Ordre de lecture : titre, légende, puis l'intitulé de l'axe des scores juste au-dessus du tracé.
     const { h: tete, y } = entete(figure);
     const axeY = propre(bloc?.querySelector('.bmt-axis')?.textContent);
-    const yLegende = y + 2, yAxeY = yLegende + 34, yTrace = yAxeY + 18;
+    const yLegende = y + 14, yAxeY = yLegende + 42, yTrace = yAxeY + 18;
     const lTrace = L - 2 * MARGE, hTrace = Math.round(lTrace * 580 / 1038);
     const styles = `
       .prix-grid { stroke: ${GRILLE}; stroke-width: 1; } .prix-base { stroke: #c9c5ba; stroke-width: 1; }
@@ -97,7 +97,7 @@
       };
     });
     const { h: tete, y } = entete(figure);
-    const yLegende = y - 2, y0 = yLegende + 30, pas = 44, x0 = 330, x1 = L - MARGE - 110;
+    const yLegende = y + 14, y0 = yLegende + 34, pas = 44, x0 = 330, x1 = L - MARGE - 110;
     const x = v => x0 + (x1 - x0) * (Math.max(40, v) - 40) / 60;
     const bas = y0 + lignes.length * pas;
     let h = tete + legende(yLegende, [{ type: 'point', couleur: QCM, r: 4, nom: 'QCM' }, { type: 'point', couleur: FERME, nom: 'Questions ouvertes · modèle fermé' },
