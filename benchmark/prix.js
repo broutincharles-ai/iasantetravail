@@ -47,8 +47,12 @@
     return textContext.measureText(text).width;
   }
 
-  function spacePoints(points) {
-    const touching = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 2 * radius + 2;
+  // Écarter les points qui se recouvrent, sans trahir leur position : seuls ceux dont les centres
+  // coïncident presque sont décalés, d'un pas qui ne dépasse jamais 12 % du prix, et toujours dans
+  // l'ordre des prix. `scale` est la largeur, en pixels, d'un facteur e sur l'axe des prix.
+  function spacePoints(points, scale) {
+    const step = Math.max(6, Math.min(2 * radius + 3, scale * Math.log(1.12)));
+    const touching = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < Math.min(9, step + 2);
     const neighboring = (a, b) => touching(a, b) ||
       (Math.abs(a.x - b.x) < 8 && a.top < b.bottom + 6 && b.top < a.bottom + 6);
     const remaining = new Set(points);
@@ -63,9 +67,9 @@
       if (group.length < 2) continue;
       const tight = group.some(a => group.some(b => a !== b && touching(a, b)));
       const center = group.reduce((sum, p) => sum + p.x, 0) / group.length;
-      group.sort((a, b) => Number(a.front) - Number(b.front) || a.x - b.x || b.score - a.score || a.name.localeCompare(b.name));
+      group.sort((a, b) => a.x - b.x || b.score - a.score || a.name.localeCompare(b.name));
       group.forEach((p, index) => {
-        p.x = center + (index - (group.length - 1) / 2) * (tight ? 2 * radius + 3 : 8);
+        p.x = center + (index - (group.length - 1) / 2) * (tight ? step : Math.min(8, step));
         if (tight) p.side = index === 0 ? -1 : index === group.length - 1 ? 1 : 0;
       });
     }
@@ -173,7 +177,7 @@
     for (const p of [...points].sort((a, b) => a.price - b.price || b.score - a.score)) {
       if (!front.length || p.score > front[front.length - 1].score) { p.front = true; front.push(p); }
     }
-    spacePoints(points);
+    spacePoints(points, (right - left) / (upper - lower));
 
     svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     const drawing = document.createDocumentFragment();
