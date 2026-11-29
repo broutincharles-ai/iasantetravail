@@ -89,6 +89,7 @@
       [box.right, box.bottom, box.left, box.bottom], [box.left, box.bottom, box.left, box.top]];
     return edges.some(([x1, y1, x2, y2]) => linesCross(line, { x1, y1, x2, y2 }));
   };
+  const distanceToBox = (px, py, box) => Math.hypot(px - clamp(px, box.left, box.right), py - clamp(py, box.top, box.bottom));
   const distanceToLine = (px, py, line) => {
     const dx = line.x2 - line.x1, dy = line.y2 - line.y1, length = dx * dx + dy * dy;
     const t = length ? clamp(((px - line.x1) * dx + (py - line.y1) * dy) / length, 0, 1) : 0;
@@ -122,6 +123,8 @@
           if (cross(box, { left: dot.left - 2, right: dot.right + 2, top: dot.top - 2, bottom: dot.bottom + 2 })) cost += 1e4;
           if (cross(gutter, dot)) cost += 30;
           if (leader && distanceToLine(other.x, other.y, leader) < radius + 3) cost += 3000;
+          // Un nom relié par un trait ne doit pas se trouver plus près d'un autre point que du sien.
+          if (leader && distanceToBox(other.x, other.y, box) < Math.hypot(leader.x2 - p.x, leader.y2 - p.y)) cost += 600;
         }
         if (other.high > other.low && cross(box, { left: other.x - 4, right: other.x + 4, top: other.highY, bottom: other.lowY })) cost += 250;
       }
