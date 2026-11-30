@@ -57,12 +57,13 @@ for (const file of await htmlFiles()) {
   else excludedCount += 1;
 }
 
-const entries = INDEXABLE_PAIRS.flatMap(({ fr, en, lastmod }) => {
+// A pair can carry frLastmod or enLastmod when only one language changed.
+const entries = INDEXABLE_PAIRS.flatMap(({ fr, en, lastmod, frLastmod, enLastmod }) => {
   const frUrl = publicUrl(fr);
   const enUrl = publicUrl(en);
   return [
-    `  <url>\n    <loc>${frUrl}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>\n  </url>`,
-    `  <url>\n    <loc>${enUrl}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>\n  </url>`
+    `  <url>\n    <loc>${frUrl}</loc>\n    <lastmod>${frLastmod || lastmod}</lastmod>\n    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>\n  </url>`,
+    `  <url>\n    <loc>${enUrl}</loc>\n    <lastmod>${enLastmod || lastmod}</lastmod>\n    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>\n  </url>`
   ];
 });
 

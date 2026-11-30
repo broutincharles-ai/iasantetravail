@@ -17,12 +17,12 @@ for (const { fr, en } of INDEXABLE_PAIRS) {
 }
 
 const blocks = [];
-for (const { fr, en, lastmod } of INDEXABLE_PAIRS) {
+for (const { fr, en, lastmod, frLastmod, enLastmod } of INDEXABLE_PAIRS) {
   const frUrl = publicUrl(fr);
   const enUrl = publicUrl(en);
-  for (const [loc, lang] of [[frUrl, "fr"], [enUrl, "en"]]) blocks.push(`  <url>
+  for (const [loc, lang, date] of [[frUrl, "fr", frLastmod || lastmod], [enUrl, "en", enLastmod || lastmod]]) blocks.push(`  <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${date}</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${frUrl}"/>
