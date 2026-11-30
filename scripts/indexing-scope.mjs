@@ -51,7 +51,7 @@ export const INDEXABLE_PAIRS = [
 
 export const INDEXABLE_SINGLETONS = [
   { file: "benchmark/index.html", lang: "fr", lastmod: "2026-11-29" },
-  { file: "outils/index.html", lang: "fr", lastmod: "2026-11-27" },
+  { file: "outils/index.html", lang: "fr", lastmod: "2026-11-30" },
   { file: "cse/courrier-medecin-du-travail/index.html", lang: "fr", lastmod: "2026-11-27" },
   { file: "risques-prevention/duerp/index.html", lang: "fr", lastmod: "2026-11-30" },
   { file: "outils/claude-skills/index.html", lang: "fr", lastmod: "2026-11-27" },
