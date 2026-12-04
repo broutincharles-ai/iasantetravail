@@ -17,6 +17,7 @@
 #capacite-prix .prix-leader { stroke: #545b54; stroke-opacity: .55; stroke-width: 1; }
 #capacite-prix .prix-band { fill: var(--point-color); fill-opacity: .24; }
 #capacite-prix .prix-point { fill: var(--point-color); stroke: var(--fond); stroke-width: 2; }
+#capacite-prix .bmt-variante .prix-point { fill: var(--fond); stroke: var(--point-color); stroke-width: 2.5; }
 #capacite-prix .prix-halo { fill: transparent; stroke: transparent; stroke-width: 2; }
 #capacite-prix .prix-model { cursor: pointer; outline: 0; }
 #capacite-prix .prix-model:is(:focus-visible,:hover) .prix-halo { stroke: var(--point-color); stroke-opacity: .8; }

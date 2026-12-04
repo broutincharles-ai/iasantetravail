@@ -51,10 +51,10 @@
 @media screen and (max-width: 1139px) and (min-height: 641px),
        screen and (max-width: 539px) {
   .bmt-results :is(#dossiers, #domaines) .carte-cadre {
-    --colonnes: 2.4em repeat(19, minmax(0, 1fr));
+    --colonnes: 2.4em repeat(20, minmax(0, 1fr));
     font: 500 12px/1.15 var(--bmt-sans);
   }
-  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.4em, 20%) repeat(19, minmax(0, 1fr)); }
+  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.4em, 20%) repeat(20, minmax(0, 1fr)); }
   .carte-cadre table, .carte-cadre thead, .carte-cadre tbody { display: block; }
   .carte-cadre tr { display: grid; grid-template-columns: var(--colonnes); }
   #dossiers .carte-cadre tbody tr { grid-auto-flow: column; grid-template-rows: repeat(2, auto); }
@@ -146,7 +146,7 @@
 }
 /* Entre 700 et 1139 px, la disposition empilée garde la place d'afficher le titre des dossiers. */
 @media screen and (min-width: 700px) and (max-width: 1139px) and (min-height: 641px) {
-  .bmt-results #dossiers .carte-cadre { --colonnes: minmax(13em, 30%) repeat(19, minmax(0, 1fr)); }
+  .bmt-results #dossiers .carte-cadre { --colonnes: minmax(13em, 30%) repeat(20, minmax(0, 1fr)); }
   .bmt-results #dossiers .carte-cadre :is(thead, tbody) th:first-child { justify-content: start; padding-left: 7px; text-align: start; }
   .bmt-results #dossiers .carte-cadre th:first-child .carte-libelle {
     position: static;

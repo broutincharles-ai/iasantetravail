@@ -9,7 +9,7 @@
     const models = Array.from(svg.querySelectorAll('[data-model]'), group => {
       const d = group.dataset;
       return {
-        id: d.model, name: d.name, shortName: d.short, open: group.classList.contains('bmt-open'),
+        id: d.model, name: d.name, shortName: d.short, open: group.classList.contains('bmt-open'), variant: group.classList.contains('bmt-variante'),
         price: Number(d.price), score: Number(d.score), low: Number(d.low), high: Number(d.high),
         description: document.getElementById(d.model).dataset.description
       };
@@ -177,8 +177,9 @@
         top: Math.min(y(m.high), y(m.score) - radius), bottom: Math.max(y(m.low), y(m.score) + radius),
         label, width: pixelWidth(label, '500 12.5px') };
     });
+    // Une variante du protocole (prompt système ajouté) est montrée, mais n'entre pas dans la frontière.
     const front = [];
-    for (const p of [...points].sort((a, b) => a.price - b.price || b.score - a.score)) {
+    for (const p of [...points].filter(p => !p.variant).sort((a, b) => a.price - b.price || b.score - a.score)) {
       if (!front.length || p.score > front[front.length - 1].score) { p.front = true; front.push(p); }
     }
     spacePoints(points, (right - left) / (upper - lower));
@@ -234,7 +235,7 @@
     for (const p of points) {
       const attrs = { 'data-model': p.id, 'data-name': p.name, 'data-short': p.shortName,
         'data-score': p.score, 'data-low': p.low, 'data-high': p.high, 'data-price': p.price,
-        class: 'prix-model ' + (p.open ? 'bmt-open' : 'bmt-closed'), tabindex: 0, role: 'button', 'aria-label': p.description };
+        class: 'prix-model ' + (p.open ? 'bmt-open' : 'bmt-closed') + (p.variant ? ' bmt-variante' : ''), tabindex: 0, role: 'button', 'aria-label': p.description };
       const group = element(drawing, 'g', attrs);
       element(group, 'circle', { class: 'prix-halo', cx: p.x, cy: p.y, r: 12 });
       element(group, 'circle', { class: 'prix-point', cx: p.x, cy: p.y, r: radius + 1 });

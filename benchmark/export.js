@@ -45,6 +45,7 @@
     let x = MARGE, h = `<line x1="${MARGE}" x2="${L - MARGE}" y1="${y - 25}" y2="${y - 25}" stroke="${FILET}"/><line x1="${MARGE}" x2="${L - MARGE}" y1="${y + 15}" y2="${y + 15}" stroke="${FILET}"/>`;
     for (const e of entrees) {
       if (e.type === 'point') h += `<circle cx="${x + 7}" cy="${y - 5}" r="${e.r || 6.5}" fill="${e.couleur}"/>`;
+      if (e.type === 'creux') h += `<circle cx="${x + 7}" cy="${y - 5}" r="5.5" fill="#fff" stroke="${e.couleur}" stroke-width="2.5"/>`;
       if (e.type === 'bande') h += `<rect x="${x}" y="${y - 10}" width="${e.l || 8}" height="${e.h || 10}" rx="4" fill="${e.couleur || '#b8bab3'}"/>`;
       if (e.type === 'front') h += `<path d="M${x} ${y - 1}h8v-6h8v-4h8" fill="none" stroke="${ENCRE}" stroke-opacity=".5" stroke-width="1.5"/>`;
       const decalage = e.type === 'front' ? 32 : e.type === 'bande' ? (e.l || 8) + 8 : 22;
@@ -81,12 +82,13 @@
       .prix-area { fill: ${ENCRE}; opacity: .035; } .prix-front { fill: none; stroke: ${ENCRE}; stroke-opacity: .42; stroke-width: 1.25; stroke-linejoin: round; }
       .prix-hasard { stroke: ${GRIS}; stroke-width: 1; stroke-dasharray: 4 4; } .prix-leader { stroke: ${GRIS}; stroke-opacity: .55; stroke-width: 1; }
       .prix-band { fill-opacity: .24; } .prix-band.bmt-closed, .bmt-closed .prix-point { fill: ${FERME}; } .prix-band.bmt-open, .bmt-open .prix-point { fill: ${OUVERT}; }
-      .prix-point { stroke: #fff; stroke-width: 2; } .prix-halo { fill: none; stroke: none; }`;
+      .prix-point { stroke: #fff; stroke-width: 2; } .prix-halo { fill: none; stroke: none; }
+      .bmt-variante .prix-point { fill: #fff; stroke: ${OUVERT}; stroke-width: 2.5; } .bmt-closed.bmt-variante .prix-point { stroke: ${FERME}; }`;
     const axeX = propre(figure.querySelector('.bmt-x')?.textContent);
     const yAxe = yTrace + hTrace + 26, yPied = yAxe + 22;
     const contenu = tete +
       legende(yLegende, [{ type: 'point', couleur: FERME, nom: 'Modèle fermé (API)' }, { type: 'point', couleur: OUVERT, nom: 'Modèle à poids ouverts' },
-        { type: 'bande', l: 8, h: 14, nom: 'Intervalle à 95 %' }, { type: 'front', nom: 'Frontière d’efficience' }]) +
+        { type: 'creux', couleur: OUVERT, nom: 'Avec prompt système' }, { type: 'bande', l: 8, h: 14, nom: 'Intervalle à 95 %' }, { type: 'front', nom: 'Frontière d’efficience' }]) +
       texte(MARGE, yAxeY, axeY, `font: 400 14px ${SANS}; fill: ${GRIS}`) +
       `<svg x="${MARGE}" y="${yTrace}" width="${lTrace}" height="${hTrace}" viewBox="0 0 1038 580" overflow="visible">${reference['nuage-' + mesure] || ''}</svg>` +
       texte(L / 2, yAxe, axeX, `font: 400 14px ${SANS}; fill: ${GRIS}`, 'text-anchor="middle"') + pied(yPied);
