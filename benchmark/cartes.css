@@ -14,9 +14,9 @@
   text-align: start;
 }
 .bmt-results .carte-cadre thead th { overflow-wrap: anywhere; }
-/* Dix-sept modèles : le titre du dossier cède de la place, les sous-titres tiennent sur une ligne et les noms
+/* Vingt et un modèles : le titre du dossier cède de la place, les sous-titres tiennent sur une ligne et les noms
    abrégés coiffent les colonnes (le nom complet reste lu par les lecteurs d'écran et s'affiche au survol). */
-.bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 24%; }
+.bmt-results #dossiers .carte-cadre thead tr:first-child th:first-child { width: 21%; }
 .bmt-results #domaines .carte-cadre thead tr:first-child th:first-child { width: 30%; }
 .bmt-results .carte-cadre thead tr:first-child th:not(:first-child) { padding-inline: 0; font-size: 11px; overflow-wrap: normal; }
 .bmt-results .carte-cadre thead th:not(:first-child) .carte-libelle {
@@ -28,7 +28,7 @@
   white-space: nowrap;
 }
 .bmt-results #dossiers .carte-cadre thead tr:nth-child(2) th { padding-inline: 0; font-size: 9px; overflow-wrap: normal; white-space: nowrap; }
-.bmt-results #dossiers .carte-cadre td { padding-inline: 0; font-size: 12px; letter-spacing: -.02em; }
+.bmt-results #dossiers .carte-cadre td { padding-inline: 0; font-size: 11.5px; letter-spacing: -.03em; }
 .bmt-results .carte-cadre tbody th { padding-inline: 7px; }
 .bmt-results .carte-notes { margin-top: 8px; border-top: 1px solid var(--bmt-rule); }
 .bmt-results .carte-notes summary {
@@ -51,10 +51,10 @@
 @media screen and (max-width: 1139px) and (min-height: 641px),
        screen and (max-width: 539px) {
   .bmt-results :is(#dossiers, #domaines) .carte-cadre {
-    --colonnes: 2.4em repeat(20, minmax(0, 1fr));
+    --colonnes: 2.4em repeat(21, minmax(0, 1fr));
     font: 500 12px/1.15 var(--bmt-sans);
   }
-  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.4em, 20%) repeat(20, minmax(0, 1fr)); }
+  .bmt-results #domaines .carte-cadre { --colonnes: minmax(5.4em, 20%) repeat(21, minmax(0, 1fr)); }
   .carte-cadre table, .carte-cadre thead, .carte-cadre tbody { display: block; }
   .carte-cadre tr { display: grid; grid-template-columns: var(--colonnes); }
   #dossiers .carte-cadre tbody tr { grid-auto-flow: column; grid-template-rows: repeat(2, auto); }
@@ -146,7 +146,7 @@
 }
 /* Entre 700 et 1139 px, la disposition empilée garde la place d'afficher le titre des dossiers. */
 @media screen and (min-width: 700px) and (max-width: 1139px) and (min-height: 641px) {
-  .bmt-results #dossiers .carte-cadre { --colonnes: minmax(13em, 30%) repeat(20, minmax(0, 1fr)); }
+  .bmt-results #dossiers .carte-cadre { --colonnes: minmax(13em, 30%) repeat(21, minmax(0, 1fr)); }
   .bmt-results #dossiers .carte-cadre :is(thead, tbody) th:first-child { justify-content: start; padding-left: 7px; text-align: start; }
   .bmt-results #dossiers .carte-cadre th:first-child .carte-libelle {
     position: static;
