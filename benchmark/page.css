@@ -9,6 +9,8 @@
   font: 600 .8rem/1.5 var(--sans);
   letter-spacing: .07em;
 }
+.bench-edition a { color: inherit; text-decoration: none; }
+.bench-edition a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
 .benchmark-page main .bench-masthead h1 { color: var(--paper); margin-block: 0; }
 .bench-authors { margin: 18px 0 0; font-size: .95rem; }
 .bench-editorial {
