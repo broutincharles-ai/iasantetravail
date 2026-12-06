@@ -1,0 +1,70 @@
+/* Lighter homepage layout (FR/EN), December 2026 redesign.
+   Builds on ai-safety-simulation.css; brand colours and fonts unchanged. */
+#contenu.home-light{--gutter:clamp(20px,6cqw,88px)}
+#contenu.home-light .hero-inner{max-width:980px;margin:0 auto;padding:clamp(56px,9cqw,110px) var(--gutter) 36px;text-align:center}
+#contenu.home-light .hero h1{font:400 clamp(38px,5.4cqw,68px)/1.06 Newsreader,Georgia,serif;letter-spacing:-.03em;max-width:14em;margin:0 auto 24px;text-align:center}
+#contenu.home-light .hero-lead{font-size:clamp(18px,1.9cqw,21px);line-height:1.6;max-width:34em;opacity:.92;margin:0 auto 34px}
+#contenu.home-light .intro-buttons{justify-content:center}
+#contenu.home-light .button-solid{background:var(--paper);color:var(--green)!important;border-color:var(--paper)}
+#contenu.home-light .hero .button-solid:hover{background:transparent;color:var(--paper)!important}
+#contenu.home-light .hero-signature{margin-top:56px;font-size:13px;opacity:.85;text-align:center}
+#contenu.home-light .section{padding:clamp(56px,8cqw,96px) var(--gutter);border-bottom:0}
+#contenu.home-light .block-head{max-width:1240px;margin-bottom:36px}
+#contenu.home-light .block-head h2{max-width:22em}
+#contenu.home-light .block-head .eyebrow{color:var(--terra);margin-bottom:14px;font-size:12px}
+#contenu.home-light .block-head h2{font:400 clamp(30px,3.6cqw,46px)/1.12 Newsreader,Georgia,serif;letter-spacing:-.025em}
+#contenu.home-light .block-lead{margin-top:16px;font-size:17px;color:var(--muted);max-width:38em}
+#contenu.home-light .audiences{background:var(--light)}
+#contenu.home-light .audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#contenu.home-light .audience-card{display:flex;flex-direction:column;gap:12px;padding:24px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--green);transition:transform .15s,box-shadow .15s}
+#contenu.home-light .audience-card:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 24px #1f373018}
+#contenu.home-light .audience-who{font-size:13px;color:var(--muted)}
+#contenu.home-light .audience-card strong{font:500 21px/1.25 Newsreader,Georgia,serif;flex:1}
+#contenu.home-light .audience-go{font-size:14px;font-weight:600;color:var(--terra)}
+#contenu.home-light .safety-map{background:var(--paper)}
+#contenu.home-light .prevention{background:var(--light)}
+#contenu.home-light .prevention .method{border-top:0;margin-top:0;padding-top:0}
+#contenu.home-light .phase ul{font-size:16px}
+#contenu.home-light .method>div>p:not(.eyebrow){font-size:15px}
+#contenu.home-light .further-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+#contenu.home-light .further-card{position:relative;display:block;padding:28px 56px 28px 0;border-bottom:1px solid var(--line)}
+#contenu.home-light .further-card:nth-child(odd){padding-right:72px;border-right:1px solid var(--line)}
+#contenu.home-light .further-card:nth-child(even){padding-left:40px}
+#contenu.home-light .further-card .eyebrow{color:var(--terra);margin-bottom:10px}
+#contenu.home-light .further-card h3{font:500 24px/1.25 Newsreader,Georgia,serif;margin-bottom:8px}
+#contenu.home-light .further-card p{font-size:16px;color:var(--muted);max-width:30em}
+#contenu.home-light .further-go{position:absolute;right:24px;top:30px;font-size:22px;color:var(--terra);transition:transform .15s}
+#contenu.home-light .further-card:hover{text-decoration:none}
+#contenu.home-light .further-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+#contenu.home-light .further-card:hover .further-go{transform:translateX(4px)}
+#contenu.home-light > section > *{max-width:1240px;margin-left:auto;margin-right:auto}
+#contenu.home-light .hero-inner{max-width:980px}
+#contenu.home-light :is(.audience-card,.further-card,.latest-card):focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+#contenu.home-light .phase-control{font-size:15px;padding:16px 14px;min-height:56px}
+#contenu.home-light .phase-control small{font-size:13px}
+#contenu.home-light .method-link{margin-top:24px;color:var(--terra);font-size:15px;font-weight:600}
+#contenu.home-light .eyebrow{font-size:12px}
+#contenu.home-light .block-head-row{max-width:1240px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+#contenu.home-light .block-head-row .text-link{color:var(--terra);font-weight:600;font-size:15px}
+#contenu.home-light .latest{background:var(--paper)}
+#contenu.home-light .latest-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+#contenu.home-light .latest-card{display:flex;flex-direction:column;gap:10px;padding:26px;background:var(--light);border:1px solid var(--line);transition:border-color .15s}
+#contenu.home-light .latest-card:hover{text-decoration:none;border-color:var(--green)}
+#contenu.home-light .latest-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+#contenu.home-light .latest-main{background:var(--green);color:var(--paper);border-color:var(--green)}
+#contenu.home-light .latest-main :is(h3,p,span,cite,time){color:var(--paper)}
+#contenu.home-light .latest-meta{font-size:13px;color:var(--muted)}
+#contenu.home-light .latest-main .latest-meta{opacity:.8}
+#contenu.home-light .latest-card h3{font:500 22px/1.25 Newsreader,Georgia,serif}
+#contenu.home-light .latest-main h3{font-size:clamp(24px,2.4cqw,30px)}
+#contenu.home-light .latest-card p{font-size:15px;color:var(--muted);flex:1}
+#contenu.home-light .latest-card.latest-main p{color:var(--paper);opacity:.88}
+#contenu.home-light .latest-go{font-size:15px;font-weight:600;margin-top:6px}
+@media(max-width:900px){#contenu.home-light .latest-grid{grid-template-columns:1fr}}
+@media(max-width:1000px){#contenu.home-light .audience-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+ #contenu.home-light .audience-grid,#contenu.home-light .further-grid{grid-template-columns:1fr}
+ #contenu.home-light .further-card,#contenu.home-light .further-card:nth-child(n){padding:22px 40px 22px 0;border-right:0}
+ #contenu.home-light .further-go{right:4px}
+ #contenu.home-light .intro-buttons .button{width:100%;justify-content:center}
+}
