@@ -1,0 +1,11 @@
+/* Page d'accueil Benchmark : les portes de l'Observatoire, sur deux colonnes. */
+.benchmark-hub #bancs { border-top: 0; padding-top: 44px; }
+.benchmark-hub .obs-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.benchmark-hub .insecable { white-space: nowrap; }
+.benchmark-hub .bench-hub-note { max-width: 840px; margin: 28px 0 0; font-size: 16px; line-height: 1.6; }
+@media (max-width: 1000px) {
+  .benchmark-hub .obs-doors { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .benchmark-hub #bancs { padding-top: 32px; }
+}

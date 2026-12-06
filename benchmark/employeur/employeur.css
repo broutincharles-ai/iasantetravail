@@ -1,0 +1,84 @@
+/* BenchMedTrav Employeur : compléments aux feuilles de /benchmark/ pour un taux unique par modèle
+   et des cartes à cinq modèles. Mêmes couleurs, mêmes filets et mêmes corps que la page BenchMedTrav. */
+.bmt-results :is(#situations, #formulation, #cas) {
+  --bmt-card: #fff;
+  padding: clamp(12px, 1.55vw, 22px);
+  scroll-margin-top: calc(var(--ux-anchor-offset, 116px) - 12px);
+}
+.bmt-results :is(#situations, #formulation, #cas) h3 {
+  margin: 0;
+  font: 450 clamp(22px, 2.4vw, 32px)/1.08 var(--bmt-serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.bmt-results :is(#situations, #formulation, #cas) .bmt-scale {
+  max-width: none;
+  margin: 6px 0 9px;
+  font: 400 13px/1.4 var(--bmt-sans);
+}
+.bmt-results .bmt-lecture ul { margin: .4em 0 1em; padding-left: 1.4em; }
+.bmt-results .bmt-more > p { color: var(--bmt-muted); font-size: .9rem; }
+
+/* Un seul taux par modèle : le tracé et la valeur occupent toute la hauteur de la ligne. */
+#criteres .score-modele > :is(.score-trace, .score-valeur) { grid-row: 1 / 3; }
+@container comparaison (max-width: 496px) {
+  #criteres .score-modele {
+    height: clamp(40px, var(--bmt-row-height, 52px), 52px);
+    grid-template-rows: minmax(14px, .9fr) minmax(16px, 1fr);
+  }
+  #criteres .score-modele > :is(.score-trace, .score-valeur) { grid-row: 2; }
+}
+
+/* Cartes : une ligne par situation, une colonne par modèle, puis la moyenne. */
+.bmt-results .emp-carte table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+}
+.bmt-results .emp-carte :is(th, td) {
+  min-width: 0;
+  padding: 6px 3px;
+  line-height: 1.2;
+}
+.bmt-results .emp-carte th { background: #fff; }
+.bmt-results .emp-carte thead th { overflow-wrap: anywhere; }
+.bmt-results .emp-carte thead th:first-child { width: 40%; text-align: start; padding-inline: 7px; }
+.bmt-results .emp-carte tbody th { max-width: none; padding-inline: 7px; font-weight: 500; }
+.bmt-results .emp-carte tbody th small { display: block; }
+.bmt-results .emp-carte .emp-groupe th {
+  padding-block: 7px;
+  background: #eeeade;
+  color: var(--bmt-forest);
+  font-weight: 600;
+}
+.bmt-results .emp-carte .emp-moyenne { border-left: 2px solid var(--bmt-rule); }
+.bmt-results .emp-carte .emp-id { margin-right: .35em; color: var(--bmt-muted); font-weight: 400; }
+.bmt-results #cas .emp-carte :is(th, td) { padding-block: 4px; }
+.emp-court { display: none; }
+
+@media (max-width: 720px) {
+  .emp-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .emp-court { display: inline; }
+  .bmt-results .emp-carte table { font-size: 12px; }
+  .bmt-results .emp-carte :is(th, td) { padding-inline: 1px; }
+  .bmt-results .emp-carte thead th:not(:first-child) { font-size: 11px; overflow-wrap: normal; }
+  .bmt-results .emp-carte thead th:first-child,
+  .bmt-results .emp-carte tbody th { padding-inline: 5px; }
+  .bmt-results .emp-carte td { font-size: 11.5px; letter-spacing: -.02em; }
+  .bmt-results .emp-carte .emp-id { display: block; font-size: 11px; }
+  .emp-unite { display: none; }
+}
+@media print {
+  .bmt-results .emp-carte { break-inside: auto; }
+  .bmt-results .emp-carte tr { break-inside: avoid; }
+}
+
+.bench-masthead .insecable { white-space: nowrap; }

@@ -674,9 +674,21 @@
   </url>
   <url>
     <loc>https://www.iasantetravail.com/benchmark/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/benchmark/medecin-du-travail/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/benchmark/employeur/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/employeur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/employeur/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/outils/</loc>
