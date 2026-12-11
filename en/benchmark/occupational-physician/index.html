@@ -40,7 +40,7 @@
   <script defer src="/assets/js/chart-png.js?v=1.0"></script>
 <script defer src="/benchmark/export.js?v=9"></script>
   <script defer src="/benchmark/prix.js?v=10"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/en/benchmark/occupational-physician/#webpage","url":"https://www.iasantetravail.com/en/benchmark/occupational-physician/","name":"BenchMedTrav | AI in French occupational medicine","inLanguage":"en-GB","datePublished":"2026-11-28","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","name":"BenchMedTrav","version":"V1","description":"Compare 20 AI models on ten fictional French occupational medicine cases. Explore multiple-choice and free-text scores, costs, methods and limits.","creator":[{"@type":"Person","name":"Maxime Duquesnoy"},{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"inLanguage":"en-GB","url":"https://www.iasantetravail.com/en/benchmark/occupational-physician/","distribution":{"@type":"DataDownload","contentUrl":"https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv","encodingFormat":"text/csv"}},"dateModified":"2026-12-11"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/en/benchmark/occupational-physician/#webpage","url":"https://www.iasantetravail.com/en/benchmark/occupational-physician/","name":"BenchMedTrav | AI in French occupational medicine","inLanguage":"en-GB","datePublished":"2026-11-28","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","name":"BenchMedTrav V1 – AI model scores on French occupational medicine cases","version":"V1","description":"This pilot evaluated 20 AI models on ten fictional occupational medicine cases in France. The file reports multiple-choice and free-text scores with 95% confidence intervals, overall scores and prices per million tokens for 21 model configurations.","creator":[{"@type":"Person","name":"Maxime Duquesnoy"},{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"inLanguage":"en-GB","url":"https://www.iasantetravail.com/en/benchmark/occupational-physician/","distribution":[{"@type":"DataDownload","name":"Scores and prices by configuration","contentUrl":"https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv","encodingFormat":"text/csv","inLanguage":"en"}],"@id":"https://www.iasantetravail.com/benchmark/medecin-du-travail/#dataset","alternateName":"BenchMedTrav","publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"temporalCoverage":"2026-11-28/2026-12-05","isAccessibleForFree":true,"measurementTechnique":"Three rounds of 40 multiple-choice questions in French and ten free-text questions graded by a panel of AI models using a scoring rubric.","variableMeasured":["Multiple-choice accuracy (%)","Free-text score (%)","Overall score (%)","Prices per million tokens (USD)"],"sameAs":"https://www.iasantetravail.com/benchmark/medecin-du-travail/"},"dateModified":"2026-12-11","description":"Compare 20 AI models on ten fictional French occupational medicine cases. Explore multiple-choice and free-text scores, costs, methods and limits."}</script>
   <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
   <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
@@ -81,8 +81,8 @@
     </header>
     <div class="bench-editorial">
       <div class="bench-opening">
-        <p>Occupational health professionals already use AI assistants. How well can the models apply their knowledge when the facts of a case change during a consultation?</p>
-        <p>BenchMedTrav tests both knowledge and clinical reasoning in the French occupational health system. All 20 models scored at least 90% on multiple-choice questions. Scores varied much more when models had to explain how they would proceed.</p>
+        <p>BenchMedTrav tested how 20 AI models reasoned through ten fictional occupational medicine cases in France. Each case introduced new information as the consultation progressed.</p>
+        <p>All 20 models answered at least 90% of the multiple-choice questions correctly. When asked to explain how they would proceed, their scores ranged from 50.8% to 96%.</p>
         <div class="bench-intro-links">
           <a class="bench-result-link" href="#resultats">View pilot results <span aria-hidden="true">↓</span></a>
           <a href="/en/understand/ai-benchmarks/">What is a benchmark?</a>
@@ -125,12 +125,13 @@
         </div>
       </details>
       <details class="bench-chapter" id="citation">
-        <summary><h2>Cite this study</h2></summary>
+        <summary><h2>Data and citation</h2></summary>
         <div class="bench-prose">
           <p>Duquesnoy M, Broutin C. <cite>BenchMedTrav V1.</cite> Pilot study. IA &amp; Santé au Travail, 2026.</p>
           <p>Data collected · 28 November – 5 December 2026.</p>
+          <p>The file contains 21 data rows for 20 models. DeepSeek V4.1 Flash 1017 appears twice, with and without an additional system prompt. Each row gives the two task scores with 95% confidence intervals, the overall score and prices per million tokens.</p>
           <div class="bench-intro-links">
-            <a href="/benchmark/medecin-du-travail/benchmedtrav-v1.csv" download>Model results (CSV)</a>
+            <a href="/benchmark/medecin-du-travail/benchmedtrav-v1.csv" type="text/csv" download>Scores and prices by configuration (CSV)</a>
             <a href="/benchmark/medecin-du-travail/benchmedtrav-v1.bib" download>Download citation (BibTeX)</a>
           </div>
         </div>

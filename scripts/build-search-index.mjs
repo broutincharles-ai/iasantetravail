@@ -1,3 +1,4 @@
+import { resourceDirectory } from "./resource-directory.mjs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { INDEXABLE_FILES } from "./indexing-scope.mjs";
@@ -81,4 +82,5 @@ await writeFile(path.join(root, "assets/js/search-index-en.js"), `window.SEARCH_
 await mkdir(path.join(root, "assets/data"), { recursive: true });
 await writeFile(path.join(root, "assets/data/search-fr.json"), JSON.stringify(french), "utf8");
 await writeFile(path.join(root, "assets/data/search-en.json"), JSON.stringify(english), "utf8");
+await writeFile(path.join(root, "llms.txt"), resourceDirectory(records), "utf8");
 console.log(`Search index: ${french.length} French pages, ${english.length} English pages.`);
