@@ -31,12 +31,12 @@ const ASSETS = {
   fontsCss: "/assets/css/fonts.css?v=1.0",
   uxCss: "/assets/css/ux-improvements.css?v=1.1",
   readabilityCss: "/assets/css/readability.css?v=1.0",
-  editorialCss: "/assets/css/editorial-consistency.css?v=1.0",
-  shellCss: "/assets/css/unified-navigation.css?v=8.2",
+  editorialCss: "/assets/css/editorial-consistency.css?v=1.1",
+  shellCss: "/assets/css/unified-navigation.css?v=9.0",
   nojsCss: "/assets/css/navigation-nojs.css?v=2.1",
   appShellCss: "/assets/css/preconisations-shell.css?v=1.2",
   navJs: `/assets/js/unified-navigation.js?v=${NAVIGATION_VERSION}`,
-  uxJs: "/assets/js/ux-improvements.js?v=1.3",
+  uxJs: "/assets/js/ux-improvements.js?v=1.4",
   consentJs: "/assets/js/consent.js?v=1.1",
   languageJs: "/assets/js/language-routing.js?v=2.2"
 };

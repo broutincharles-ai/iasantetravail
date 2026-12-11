@@ -2,17 +2,101 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.iasantetravail.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/en/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/benchmark/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/en/benchmark/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/benchmark/medecin-du-travail/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/occupational-physician/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/en/benchmark/occupational-physician/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/occupational-physician/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/benchmark/employeur/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/employeur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/employer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/employeur/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/en/benchmark/employer/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/employeur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/employer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/employeur/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/benchmark/workplacebench/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/workplacebench/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/workplacebench/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/workplacebench/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/en/benchmark/workplacebench/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/workplacebench/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/workplacebench/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/workplacebench/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/observatoire/etudes/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/etudes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/evidence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/etudes/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/en/observatory/evidence/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/etudes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/evidence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/etudes/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/initiative/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/initiative/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/initiative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/initiative/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/en/initiative/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/initiative/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/initiative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/initiative/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/securite-ia/</loc>
@@ -58,14 +142,14 @@
   </url>
   <url>
     <loc>https://www.iasantetravail.com/parcours/prevenir/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/parcours/prevenir/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/pathways/prevent/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/parcours/prevenir/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/en/pathways/prevent/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/parcours/prevenir/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/pathways/prevent/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/parcours/prevenir/"/>
@@ -156,14 +240,14 @@
   </url>
   <url>
     <loc>https://www.iasantetravail.com/evaluer/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/evaluer/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/evaluate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/evaluer/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/en/evaluate/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/evaluer/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/evaluate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/evaluer/"/>
@@ -632,63 +716,45 @@
   </url>
   <url>
     <loc>https://www.iasantetravail.com/observatoire/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/en/observatory/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/observatoire/capacites-modeles/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/capacites-modeles/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/model-capabilities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/capacites-modeles/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/en/observatory/model-capabilities/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/capacites-modeles/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/model-capabilities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/capacites-modeles/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/observatoire/metriques-macroeconomiques/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/metriques-macroeconomiques/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/macroeconomic-metrics/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/metriques-macroeconomiques/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/en/observatory/macroeconomic-metrics/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/metriques-macroeconomiques/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/observatory/macroeconomic-metrics/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/metriques-macroeconomiques/"/>
-  </url>
-  <url>
-    <loc>https://www.iasantetravail.com/benchmark/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/"/>
-  </url>
-  <url>
-    <loc>https://www.iasantetravail.com/benchmark/medecin-du-travail/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/medecin-du-travail/"/>
-  </url>
-  <url>
-    <loc>https://www.iasantetravail.com/benchmark/employeur/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/employeur/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/employeur/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/outils/</loc>

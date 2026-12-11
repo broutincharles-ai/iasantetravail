@@ -82,3 +82,17 @@
 }
 
 .bench-masthead .insecable { white-space: nowrap; }
+
+@media screen and (max-width: 440px) {
+  .bmt-results .emp-carte thead th:not(:first-child) {
+    vertical-align: bottom;
+    padding-block: 4px;
+  }
+  .emp-court {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,17 @@
+.obs-file-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  margin-top: 16px; font: 500 14px/1.4 var(--sans); color: var(--muted);
+}
+.obs-file-tools > span:first-child { margin-right: 5px; }
+.obs-file-tools button {
+  cursor: pointer; padding: 6px 12px; min-height: 36px;
+  font: 600 14px/1.4 var(--sans); color: var(--terra-interactive);
+  border: 1px solid var(--line-strong); background: var(--white);
+}
+.obs-file-tools button:hover { color: var(--white); background: var(--green); }
+.obs-file-tools [role=status]:empty { display: none; }
+.obs-file-tools [role=status] { width: 100%; color: var(--terra-interactive); }
+.obs-mapcol > .obs-file-tools { margin-top: -10px; }
+.obs-synth > .obs-file-tools { margin: -1px 0 0; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+.obs-synth .obs-synth-block:has(+ .obs-file-tools) { padding-bottom: 17px; border-bottom: 0; }
+@media print { .obs-file-tools { display: none; } }
