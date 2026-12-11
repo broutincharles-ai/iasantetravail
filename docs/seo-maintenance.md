@@ -29,6 +29,25 @@ Le dossier CSE regroupe `/cse/` (référentiel), `/cse/jurisprudence/` et sa tra
 
 Avant publication, vérifier les interactions dans les deux langues et les mises en page mobiles. La validation doit porter sur les fichiers de la version à publier, sans y inclure les brouillons locaux non suivis par Git.
 
+## Visibilité dans les moteurs et les assistants
+
+Le HTML présente les réponses, les auteurs, les sources et les limites sans dépendre de JavaScript. Les pages de chaque étude BenchMedTrav partagent un identifiant de jeu de données et les mêmes téléchargements CSV. Conserver un lien visible par fichier et mettre à jour les distributions JSON-LD en même temps que les données.
+
+La génération des index de recherche reconstruit aussi `llms.txt` à partir des titres et descriptions des pages publiques. Les ressources complémentaires sont déclarées dans `scripts/resource-directory.mjs`. Ce répertoire est facultatif. Google utilise son index de recherche et ignore ce fichier pour le classement.
+
+- [ChatGPT Search](https://developers.openai.com/api/docs/bots) et [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) utilisent respectivement `OAI-SearchBot` et `PerplexityBot`. Vérifier les règles de l’hébergeur en cas de réponse 403.
+- [Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) distingue Googlebot, le réglage de la recherche générative dans Search Console et Google-Extended. Ce dernier contrôle aussi certains usages d’entraînement. Les règles générales du site continuent de s’appliquer à Google-Extended.
+- L’acceptation d’une notification IndexNow ne confirme ni l’indexation ni une citation.
+
+### Mesure après publication
+
+Comparer deux périodes complètes de 28 jours, de même durée et avec les mêmes filtres de langue, de pays et d’appareil. Après la publication du 11 décembre 2026, comparer par exemple le 13 novembre au 10 décembre avec le 12 décembre au 8 janvier 2027, une fois les données disponibles. Tenir compte des congés de fin d’année et de la refonte de l’accueil.
+
+1. Dans Search Console, filtrer par page puis par requête. Relever les impressions, les clics, le taux de clic et la position. Suivre séparément la prévention, les risques psychosociaux, l’évaluation de projet, la stratégie et la formation en SPST, puis les requêtes anglaises sur la sécurité de l’IA et la santé au travail.
+2. Examiner séparément le rapport sur les fonctionnalités génératives de la recherche Google, s’il est disponible pour la propriété.
+3. Dans les données d’audience déjà recueillies avec consentement, comparer les pages d’entrée par source de session (`chatgpt.com`, `perplexity.ai`, `gemini.google.com`, sous-domaines compris). Un clic sans référent peut échapper à ce comptage. Le questionnaire sans mesure d’audience reste exclu.
+4. Pour mesurer les citations sans clic, répéter les mêmes questions non orientées en français et en anglais, avec la recherche web activée. Conserver la date, le service, la langue, la question, les URL citées et l’exactitude des chiffres repris. Distinguer une mention du nom d’un lien effectif. Un échantillon de réponses ne donne pas une part de marché.
+
 ## IndexNow (Bing, Yandex and the engines that read it)
 
 The verification file `771b506613ae4c649b15e86f9ea26044.txt` at the site root holds the IndexNow key. The key is public by design: search engines read that file to check that a submission comes from this site. After a publication, once GitHub Pages has deployed, send the canonical addresses that changed:

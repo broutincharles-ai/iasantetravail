@@ -1,3 +1,4 @@
+import { resourceDirectory } from "./resource-directory.mjs";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -282,6 +283,13 @@ for (const file of htmlFiles) {
   }
   if (metaContent(head, "twitter:image") !== socialImage) errors.push(`${relative}: Twitter image must match Open Graph image`);
   const canonical = linkHref(head, "canonical");
+  if (canonical !== publicUrl(relative)) errors.push(relative + ": canonical must be " + publicUrl(relative));
+  for (const tag of head.match(/<meta\b[^>]*>/gi) || []) {
+    if (!/\bname=["'](?:robots|bingbot|googlebot|oai-searchbot|perplexitybot)["']/i.test(tag)) continue;
+    if (/\b(?:noindex|nofollow|nosnippet|none)\b|max-snippet\s*:\s*0\b/i.test(tag)) {
+      errors.push(relative + ": search preview or indexing restricted by " + tag);
+    }
+  }
   if (canonical && !canonical.startsWith("https://www.iasantetravail.com/")) {
     errors.push(`${path.relative(root, file)}: canonical must use the absolute www HTTPS domain`);
   }
@@ -294,6 +302,28 @@ if (!/^Sitemap: https:\/\/www\.iasantetravail\.com\/sitemap\.xml$/m.test(robots)
   errors.push("robots.txt: canonical sitemap declaration missing");
 }
 if (/Disallow:\s*\/$/m.test(robots)) errors.push("robots.txt: site root must not be blocked");
+
+// This static site has a simple public policy. A path restriction should be
+// reviewed against the sitemap and the data links before introducing it.
+const publicAgents = new Set(["*", "googlebot", "google-extended", "bingbot", "oai-searchbot",
+  "chatgpt-user", "perplexitybot", "perplexity-user"]);
+let group = [];
+let hasRule = false;
+for (const line of robots.split(/\r?\n/)) {
+  const match = line.split("#")[0].trim().match(/^([a-z-]+)\s*:\s*(.*)$/i);
+  if (!match) continue;
+  const [, field, value] = match.map(part => part.toLowerCase());
+  if (field === "user-agent") {
+    if (hasRule) group = [];
+    group.push(value);
+    hasRule = false;
+  } else if (field === "allow" || field === "disallow") {
+    hasRule = true;
+    if (field === "disallow" && value && group.some(agent => publicAgents.has(agent))) {
+      errors.push("robots.txt: review access for " + group.join(", ") + " at " + value);
+    }
+  }
+}
 
 const agentResourceRelative = "agents/index.html";
 const agentResourceUrl = "https://www.iasantetravail.com/agents/";
@@ -388,17 +418,57 @@ for (const actual of actualSitemapUrls) {
 }
 if (actualSitemapUrls.size !== expectedSitemapUrls.size) errors.push(`sitemap.xml: expected exactly ${expectedSitemapUrls.size} URLs, found ${actualSitemapUrls.size}`);
 
+const directoryRecords = [];
 for (const [indexFile, languageFiles] of [
   ["assets/js/search-index.js", INDEXABLE_FR_FILES],
   ["assets/js/search-index-en.js", INDEXABLE_EN_FILES]
 ]) {
   const source = await readFile(path.join(root, indexFile), "utf8");
   const records = JSON.parse(source.replace(/^window\.SEARCH_INDEX\s*=\s*/, "").replace(/;\s*$/, ""));
+  const jsonFile = languageFiles === INDEXABLE_FR_FILES ? "assets/data/search-fr.json" : "assets/data/search-en.json";
+  if (JSON.stringify(records) !== (await readFile(path.join(root, jsonFile), "utf8")).trim()) {
+    errors.push(jsonFile + ": search results differ from " + indexFile);
+  }
+  directoryRecords.push(...records);
   const expectedUrls = new Set(languageFiles.map(relative => relative === "index.html" ? "" : relative.replace(/index\.html$/, "")));
   const actualUrls = new Set(records.map(record => record.url));
   if (records.length !== languageFiles.length) errors.push(`${indexFile}: expected exactly ${languageFiles.length} pages, found ${records.length}`);
   for (const expected of expectedUrls) if (!actualUrls.has(expected)) errors.push(`${indexFile}: missing ${expected || "/"}`);
   for (const actual of actualUrls) if (!expectedUrls.has(actual)) errors.push(`${indexFile}: unexpected ${actual}`);
+}
+
+if (llms !== resourceDirectory(directoryRecords)) {
+  errors.push("llms.txt: rebuild the bilingual directory with node scripts/build-search-index.mjs");
+}
+
+// The same measurements are published in both languages. Every CSV must have
+// a visible link, a matching Dataset distribution and a public local file.
+for (const fr of ["benchmark/employeur/index.html", "benchmark/medecin-du-travail/index.html"]) {
+  const sources = [];
+  for (const file of [fr, bilingualPages.get(fr)]) {
+    const html = await cachedHtml(path.join(root, file));
+    const nodes = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+      .flatMap(block => topLevelSchemaNodes(JSON.parse(block[1])));
+    const data = nodes.find(node => node.mainEntity?.["@type"] === "Dataset")?.mainEntity;
+    if (data?.["@id"] !== publicUrl(fr) + "#dataset" || !data?.name || !data?.description || !data?.distribution?.length) {
+      errors.push(file + ": missing or incomplete BenchMedTrav Dataset");
+      continue;
+    }
+    const downloads = data.distribution.map(item => item.contentUrl).sort();
+    const links = [...html.matchAll(/<a\b[^>]*\bhref=["'](\/benchmark\/[^"']+\.csv)["']/gi)]
+      .map(match => new URL(match[1], publicUrl(fr)).href);
+    if (JSON.stringify([...new Set(links)].sort()) !== JSON.stringify(downloads)) {
+      errors.push(file + ": CSV links differ from Dataset metadata");
+    }
+    for (const item of data.distribution) {
+      if (item["@type"] !== "DataDownload" || item.encodingFormat !== "text/csv" ||
+          !item.contentUrl.startsWith(publicUrl(fr)) || !llms.includes("(" + item.contentUrl + ")")) {
+        errors.push(file + ": check DataDownload metadata and directory link for " + item.contentUrl);
+      }
+    }
+    sources.push(downloads);
+  }
+  if (JSON.stringify(sources[0]) !== JSON.stringify(sources[1])) errors.push(fr + ": FR/EN distributions differ");
 }
 
 for (const [frPage, enPage] of bilingualPages) {

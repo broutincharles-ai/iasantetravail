@@ -156,6 +156,10 @@ dialog.home-dialog::backdrop{background:#0d221eb3;backdrop-filter:blur(3px)}
 #topics{margin-top:42px;padding-top:22px;border-top:1px solid var(--stroke);display:flex;align-items:baseline;gap:14px 28px;flex-wrap:wrap}
 #topics h3{font:600 1rem/1.45 var(--sans);letter-spacing:normal}
 #topics a{display:inline;line-height:1.55}
+.prevention p a,.connect p a,#topics h3 a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:currentColor}
+.prevention p a{color:var(--paper)}
+.connect p a,#topics h3 a{color:var(--red)}
+.prevention p a:hover,.connect p a:hover,#topics h3 a:hover{text-decoration-thickness:2px}
 #topics a::after{content:" ↗";font-weight:400}
 .program-icon {fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .reading a:hover,.program a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
