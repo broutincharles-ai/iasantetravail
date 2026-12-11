@@ -27,7 +27,7 @@
     if (!ready) return;
     const query = normalise(input.value).trim();
     const words = query.replace(/\brps\b/g, en ? 'psychosocial risks' : 'risques psychosociaux').split(/[^a-z0-9]+/).filter(word => word.length > 1 && !['de', 'des', 'du', 'la', 'le', 'les', 'un', 'une', 'et', 'of', 'the', 'and', 'in'].includes(word));
-    const defaults = en ? ['en/evaluate/', 'en/risks-prevention/', 'en/publications/'] : ['evaluer/', 'risques-prevention/psychosociaux/', 'publications/'];
+    const defaults = en ? ['en/benchmark/', 'en/observatory/evidence/', 'en/evaluate/', 'en/risks-prevention/', 'en/publications/'] : ['benchmark/', 'observatoire/etudes/', 'evaluer/', 'risques-prevention/psychosociaux/', 'publications/'];
     const matches = words.length ? index.map(item => {
       const title = normalise(item.title), description = normalise(item.description), keywords = normalise(item.keywords || '');
       const scores = words.map(word => (title.includes(word) ? 9 : 0) + (description.includes(word) ? 4 : 0) + (keywords.includes(word) ? 1 : 0));
@@ -51,7 +51,7 @@
     document.body.classList.add('ux-search-active');
     input.focus(); status.textContent = ready ? text.initial : text.loading;
     try {
-      indexPromise ||= fetch(`/assets/data/search-${en ? 'en' : 'fr'}.json?v=1.1`).then(response => {
+      indexPromise ||= fetch(`/assets/data/search-${en ? 'en' : 'fr'}.json?v=1.2`).then(response => {
         if (!response.ok) throw Error('Search index unavailable');
         return response.json();
       });

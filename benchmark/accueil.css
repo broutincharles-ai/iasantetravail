@@ -9,3 +9,6 @@
 @media (max-width: 680px) {
   .benchmark-hub #bancs { padding-top: 32px; }
 }
+
+.benchmark-hub .bench-protocol { grid-column: 1 / -1; }
+.benchmark-hub .bench-protocol .obs-door-text { max-width: 72ch; }

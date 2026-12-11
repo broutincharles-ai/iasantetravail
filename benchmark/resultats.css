@@ -40,25 +40,36 @@
 /* Les quatre graphiques sont sur fond blanc, pour l'affichage comme pour l'export en image. */
 .bmt-results :is(#capacite-prix, #criteres, #dossiers, #domaines) { --bmt-card: #fff; }
 .bmt-results .carte-cadre th { background: #fff; }
+.bmt-results .bmt-exports {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--bmt-muted);
+  font: 500 13px/1.35 var(--bmt-sans);
+}
+.bmt-results .bmt-exports > span:first-child { margin-right: 4px; }
+.bmt-results .bmt-exports [role="status"]:not(:empty) { flex-basis: 100%; text-align: end; }
 .bmt-results .bmt-export {
-  float: right;
-  margin: -1px 0 0 12px;
-  padding: 4px 10px;
+  padding: 6px 12px;
+  min-height: 34px;
   border: 1px solid var(--bmt-rule);
   border-radius: 3px;
   background: #fff;
   color: var(--bmt-forest);
-  font: 500 12.5px/1.3 var(--bmt-sans);
+  font: 600 13px/1.3 var(--bmt-sans);
   cursor: pointer;
 }
-.bmt-results .bmt-export:is(:hover, :focus-visible) { border-color: var(--bmt-forest); }
-.bmt-results .bmt-export:disabled { opacity: .65; cursor: default; }
-.bmt-results :is(.carte-notes, .bmt-lecture) > summary::after { content: ""; display: block; clear: both; }
-@media (max-width: 560px) {
-  .bmt-results .bmt-export { margin-left: 8px; padding: 3px 9px; }
-  .bmt-results .bmt-export-suite { display: none; }
+.bmt-results .bmt-export:is(:hover, :focus-visible) { background: var(--bmt-forest); color: #fff; }
+.bmt-results .bmt-export:disabled { opacity: .65; cursor: progress; }
+@media (max-width: 480px) {
+  .bmt-results .bmt-exports { justify-content: flex-start; }
+  .bmt-results .bmt-export { min-height: 40px; padding-inline: 9px; }
 }
-@media print { .bmt-results .bmt-export { display: none; } }
+@media print { .bmt-results .bmt-exports { display: none; } }
 .bmt-results :is(#capacite-prix, #criteres) {
   --bmt-card: #fff;
   --bmt-grid: #e5e1d7;

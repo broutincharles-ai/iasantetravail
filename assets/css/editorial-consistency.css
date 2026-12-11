@@ -1,6 +1,6 @@
 /* Shared editorial rhythm. Content-only selectors leave the site shell and tools alone.
    Keep the homepage sections, diagrams, questionnaires and scientific papers intact. */
-html body main h1,
+html body:not(.research-home) main h1,
 html body.page-headings main h1 {
   max-width: 1040px !important;
   margin-inline: auto !important;

@@ -4,11 +4,17 @@
   // One source of truth for the site shell (header, menus, footer).
   // Node uses it to write the static markup into every page (scripts/render-static-navigation.mjs);
   // the browser only re-renders a page whose static markup is older than this version.
-  const NAVIGATION_VERSION = "8.9";
+  const NAVIGATION_VERSION = "9.0";
 
   // French page -> English equivalent. Used by the language switch and the footer link.
   const PAIRS = {
     "/": "/en/",
+    "/benchmark/": "/en/benchmark/",
+    "/benchmark/medecin-du-travail/": "/en/benchmark/occupational-physician/",
+    "/benchmark/employeur/": "/en/benchmark/employer/",
+    "/benchmark/workplacebench/": "/en/benchmark/workplacebench/",
+    "/observatoire/etudes/": "/en/observatory/evidence/",
+    "/initiative/": "/en/initiative/",
     "/securite-ia/": "/en/ai-safety/",
     "/parcours/comprendre/": "/en/pathways/understand/",
     "/parcours/risques-collectifs/": "/en/pathways/collective-risks/",
@@ -70,14 +76,21 @@
       menu: "Menu",
       language: { code: "EN", lang: "en", label: "View this page in English", footer: "English version", homeLabel: "English homepage (this page is in French only)", homeFooter: "English homepage" },
       items: [
-        { key: "safety", label: "Sécurité de l’IA", href: "/securite-ia/" },
-        { key: "risks", label: "Risques collectifs", href: "/parcours/risques-collectifs/" },
-        { key: "prevent", label: "Prévenir", href: "/parcours/prevenir/" },
-        { key: "benchmark", label: "Benchmark", href: "/benchmark/", secondary: true, divider: true },
-        { key: "publications", label: "Recherche", href: "/publications/", secondary: true },
-        { key: "observatory", label: "Observatoire", href: "/observatoire/", secondary: true },
-        { key: "reading", label: "Lectures", href: "/lecture/", secondary: true },
-        { key: "about-group", label: "À propos", secondary: true, children: [
+        { key: "research-group", label: "Recherche", children: [
+          { key: "publications", label: "Publications scientifiques", href: "/publications/", desc: "Articles, études et prépublications" },
+          { key: "researcher", label: "Espace chercheurs", href: "/recommandations/chercheur/", desc: "Méthodes et niveaux de preuve" }
+        ] },
+        { key: "benchmark", label: "Benchmarks", href: "/benchmark/" },
+        { key: "observatory", label: "Observatoire", href: "/observatoire/" },
+        { key: "understand-group", label: "Comprendre", children: [
+          { key: "safety", label: "Sécurité de l’IA", href: "/securite-ia/", desc: "Quel rôle pour la santé au travail ?" },
+          { key: "risks", label: "Risques collectifs", href: "/parcours/risques-collectifs/", desc: "Santé, conditions de travail et autonomie" },
+          { key: "understand", label: "Les bases de l’IA", href: "/parcours/comprendre/", desc: "Modèles, agents et usages au travail" }
+        ] },
+        { key: "prevent", label: "Outils et prévention", href: "/parcours/prevenir/" },
+        { key: "reading", label: "Analyses", href: "/lecture/" },
+        { key: "about-group", label: "L’initiative", children: [
+          { key: "initiative", label: "Mission et méthode", href: "/initiative/", desc: "Indépendance et collaborations" },
           { key: "about", label: "Charles Broutin", href: "/a-propos/", desc: "Médecin du travail, auteur du site" },
           { key: "actions", label: "Interventions", href: "/actions/", desc: "Séminaires, journées et colloques" }
         ] }
@@ -86,14 +99,15 @@
         tagline: "Des repères indépendants, sourcés et datés pour comprendre comment l’IA transforme le travail réel et la santé.",
         groups: [
           { id: "systemFooterUnderstand", title: "Les parcours", links: [
-            ["Sécurité de l’IA", "/securite-ia/"], ["Risques collectifs", "/parcours/risques-collectifs/"], ["Prévenir", "/parcours/prevenir/"]
+            ["Sécurité de l’IA", "/securite-ia/"], ["Risques collectifs", "/parcours/risques-collectifs/"], ["Prévenir", "/parcours/prevenir/"],
+            ["Espace chercheurs", "/recommandations/chercheur/"], ["Études et situations de travail", "/observatoire/etudes/"]
           ] },
           { id: "systemFooterTools", title: "Pour agir", links: [
-            ["Comprendre l’IA", "/parcours/comprendre/"], ["Évaluer un projet", "/evaluer/"], ["Agir et gouverner", "/parcours/prevenir/#agir"],
+            ["Comprendre l’IA", "/parcours/comprendre/"], ["Évaluer un projet", "/evaluer/#outil"], ["Agir et gouverner", "/parcours/prevenir/#agir"],
             ["Suivre et ajuster", "/parcours/prevenir/#suivre"], ["Espace santé au travail", "/parcours/ia-sante-travail/"], ["Tous les outils", "/outils/"]
           ] },
           { id: "systemFooterSite", title: "Le site", links: [
-            ["Benchmark", "/benchmark/"], ["Recherche", "/publications/"], ["Observatoire", "/observatoire/"], ["Lectures", "/lecture/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
+            ["Benchmarks", "/benchmark/"], ["Recherche", "/publications/"], ["Observatoire", "/observatoire/"], ["Analyses", "/lecture/"], ["L’initiative", "/initiative/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -101,7 +115,7 @@
         legal: ["Mentions légales", "/mentions-legales/"],
         cookies: "Gérer les cookies",
         external: "ouvre dans un nouvel onglet",
-        copyright: "© 2026 IA & Santé au Travail — Initiative éditoriale indépendante."
+        copyright: "© 2026 IA & Santé au Travail — Initiative indépendante de recherche en sécurité de l’IA."
       }
     },
     en: {
@@ -113,14 +127,21 @@
       menu: "Menu",
       language: { code: "FR", lang: "fr", label: "Voir cette page en français", footer: "Version française", homeLabel: "Accueil en français (cette page n’existe qu’en anglais)", homeFooter: "Accueil en français" },
       items: [
-        { key: "safety", label: "AI safety", href: "/en/ai-safety/" },
-        { key: "risks", label: "Collective risks", href: "/en/pathways/collective-risks/" },
-        { key: "prevent", label: "Prevent", href: "/en/pathways/prevent/" },
-        { key: "benchmark", label: "Benchmark (FR)", href: "/benchmark/", hreflang: "fr", secondary: true, divider: true },
-        { key: "publications", label: "Research", href: "/en/publications/", secondary: true },
-        { key: "observatory", label: "Observatory", href: "/en/observatory/", secondary: true },
-        { key: "reading", label: "Reading", href: "/en/reading/", secondary: true },
-        { key: "about-group", label: "About", secondary: true, children: [
+        { key: "research-group", label: "Research", children: [
+          { key: "publications", label: "Scientific publications", href: "/en/publications/", desc: "Articles, studies and preprints" },
+          { key: "researcher", label: "For researchers", href: "/en/recommendations/researcher/", desc: "Methods and levels of evidence" }
+        ] },
+        { key: "benchmark", label: "Benchmarks", href: "/en/benchmark/" },
+        { key: "observatory", label: "Observatory", href: "/en/observatory/" },
+        { key: "understand-group", label: "Understand", children: [
+          { key: "safety", label: "AI safety", href: "/en/ai-safety/", desc: "What role can occupational health play?" },
+          { key: "risks", label: "Collective risks", href: "/en/pathways/collective-risks/", desc: "Health, working conditions and agency" },
+          { key: "understand", label: "AI fundamentals", href: "/en/pathways/understand/", desc: "Models, agents and workplace uses" }
+        ] },
+        { key: "prevent", label: "Prevention tools", href: "/en/pathways/prevent/" },
+        { key: "reading", label: "Insights", href: "/en/reading/" },
+        { key: "about-group", label: "About", children: [
+          { key: "initiative", label: "Our mission and methods", href: "/en/initiative/", desc: "Independence and collaboration" },
           { key: "about", label: "Charles Broutin", href: "/en/about/", desc: "Occupational physician, author of the site" },
           { key: "actions", label: "Talks", href: "/en/actions/", desc: "Seminars, study days and conferences" }
         ] }
@@ -129,14 +150,15 @@
         tagline: "Independent, sourced and dated perspectives for understanding how AI transforms real work and worker health.",
         groups: [
           { id: "systemFooterUnderstand", title: "The pathways", links: [
-            ["AI safety", "/en/ai-safety/"], ["Collective risks", "/en/pathways/collective-risks/"], ["Prevent", "/en/pathways/prevent/"]
+            ["AI safety", "/en/ai-safety/"], ["Collective risks", "/en/pathways/collective-risks/"], ["Prevent", "/en/pathways/prevent/"],
+            ["For researchers", "/en/recommendations/researcher/"], ["AI & Work Evidence Tracker", "/en/observatory/evidence/"]
           ] },
           { id: "systemFooterTools", title: "Take action", links: [
-            ["Understand AI", "/en/pathways/understand/"], ["Assess a project", "/en/evaluate/"], ["Act and govern", "/en/pathways/prevent/#agir"],
+            ["Understand AI", "/en/pathways/understand/"], ["Assess a project", "/en/evaluate/#outil"], ["Act and govern", "/en/pathways/prevent/#agir"],
             ["Monitor and adjust", "/en/pathways/prevent/#suivre"], ["Occupational health space", "/en/pathways/ai-in-occupational-health/"], ["Prevention fact sheets", "/en/tools/prevention-fact-sheets/"]
           ] },
           { id: "systemFooterSite", title: "The site", links: [
-            ["Benchmark (FR)", "/benchmark/"], ["Research", "/en/publications/"], ["Observatory", "/en/observatory/"], ["Reading", "/en/reading/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
+            ["Benchmarks", "/en/benchmark/"], ["Research", "/en/publications/"], ["Observatory", "/en/observatory/"], ["Insights", "/en/reading/"], ["The initiative", "/en/initiative/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -144,7 +166,7 @@
         legal: ["Legal notice", "/en/legal-notice/"],
         cookies: "Cookie settings",
         external: "opens in a new tab",
-        copyright: "© 2026 AI & Occupational Health — Independent editorial initiative."
+        copyright: "© 2026 AI & Occupational Health — Independent AI safety research initiative."
       }
     }
   };
@@ -161,9 +183,11 @@
 
   function activeKeyFor(path) {
     const rules = [
-      [/^\/benchmark\//, "benchmark"],
+      [/^\/(?:en\/)?benchmark\//, "benchmark"],
+      [/^\/(?:en\/)?initiative\//, "initiative"],
+      [/^\/(?:recommandations\/chercheur|en\/recommendations\/researcher)\//, "researcher"],
       [/^\/(?:securite-ia|en\/ai-safety)\//, "safety"],
-      [/^\/(?:parcours\/comprendre|en\/pathways\/understand|en\/understand|comprendre)\//, "prevent"],
+      [/^\/(?:parcours\/comprendre|en\/pathways\/understand|en\/understand|comprendre)\//, "understand"],
       [/^\/risques-prevention\/duerp\//, "prevent"],
       [/^\/(?:parcours\/risques-collectifs|en\/pathways\/collective-risks|en\/risks(?:-prevention)?|risques-prevention)\//, "risks"],
       [/^\/(?:parcours\/prevenir|en\/pathways\/prevent|en\/recommendations|recommandations|en\/evaluate|evaluer|en\/legal-governance|droit-gouvernance|(?:en\/)?cse)\//, "prevent"],
@@ -297,6 +321,11 @@
   }
   if (path === "/en/about/" && ["#publications", "#actions-menees", "#activities"].includes(window.location.hash)) {
     window.location.replace(window.location.hash === "#publications" ? "/en/publications/" : "/en/actions/");
+    return;
+  }
+  // Keep old deep links to the matrix and prevention walkthrough usable.
+  if ((path === "/" || path === "/en/") && ["#safety-map", "#prevenir", "#before", "#during", "#after"].includes(location.hash)) {
+    location.replace((path === "/" ? "/parcours/prevenir/" : "/en/pathways/prevent/") + location.hash);
     return;
   }
   // Sections of the former homepage (/#comprendre, /#legislation…) now have their own pages.

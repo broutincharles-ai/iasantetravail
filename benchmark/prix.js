@@ -20,7 +20,8 @@
   const textContext = document.createElement('canvas').getContext('2d');
   const sans = getComputedStyle(nuage).getPropertyValue('--bmt-sans').trim() || 'Arial, sans-serif';
   const priceTicks = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
-  const decimal = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 4 });
+  const english = document.documentElement.lang === 'en';
+  const decimal = new Intl.NumberFormat(english ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 4 });
   const tickY = [0, 20, 40, 50, 60, 70, 80, 90, 100];
   const places = [
     [13.5, 4, 'start'], [-13.5, 4, 'end'], [8.5, -11.5, 'start'], [8.5, 20.5, 'start'],
@@ -197,12 +198,12 @@
     for (const value of priceTicks.filter(v => Math.log(v) >= lower && Math.log(v) <= upper)) {
       const position = Math.round(x(value)) + .5;
       element(grid, 'line', { x1: position, x2: position, y1: top, y2: bottom });
-      element(ticks, 'text', { 'text-anchor': 'middle', x: x(value), y: bottom + 19 }, decimal.format(value) + ' $');
+      element(ticks, 'text', { 'text-anchor': 'middle', x: x(value), y: bottom + 19 }, english ? '$' + decimal.format(value) : decimal.format(value) + ' $');
     }
     element(drawing, 'line', { class: 'prix-base', x1: left, x2: right, y1: bottom + .5, y2: bottom + .5 });
     if (chart.measure === 'qcm' && floor < 20) {
       element(drawing, 'line', { class: 'prix-hasard', x1: left, x2: right, y1: y(20), y2: y(20) });
-      element(ticks, 'text', { 'text-anchor': 'end', x: right - 4, y: y(20) - 6 }, 'hasard, 20 %');
+      element(ticks, 'text', { 'text-anchor': 'end', x: right - 4, y: y(20) - 6 }, english ? 'chance, 20%' : 'hasard, 20 %');
     }
 
     let path = 'M' + front[0].x + ',' + front[0].y;

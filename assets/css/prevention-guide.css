@@ -1,0 +1,176 @@
+/* The map and three-stage guide sit inside the prevention pathway's reading column. */
+.prevention-guide {
+  container-type: inline-size;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.prevention-guide > section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(32px, 5cqw, 60px);
+}
+.prevention-guide .block-head { margin: 0 0 32px; }
+.prevention-guide h2 {
+  font-size: clamp(31px, 4.1cqw, 48px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.prevention-guide .eyebrow { margin-bottom: 14px; }
+.prevention-guide .block-lead,
+.prevention-guide .method h2 + p { max-width: 70ch; margin-top: 16px; color: var(--ink-soft); }
+
+.prevention-guide .ambition-map {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 12px;
+  margin: 0 auto;
+  max-width: 1050px;
+}
+.prevention-guide .map-y {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  gap: 6px;
+}
+.prevention-guide :is(.map-y, .map-x) strong { font-size: 19px; line-height: 1.2; }
+.prevention-guide :is(.map-y, .map-x) > span { display: block; font-size: 13px; color: var(--muted); }
+.prevention-guide .map-canvas {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1.85;
+  background: #eae3d6;
+  isolation: isolate;
+}
+.prevention-guide .map-fields { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.prevention-guide :is(.map-y-range, .map-x-range) {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+.prevention-guide .map-y-range {
+  position: absolute;
+  inset: 0 auto 0 -7px;
+  transform: translateX(-100%);
+  flex-direction: column;
+  align-items: end;
+}
+.prevention-guide .map-x { grid-column: 2; text-align: center; padding-top: 5px; }
+.prevention-guide .map-zone {
+  position: absolute;
+  display: grid;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  padding: 6px;
+  text-align: left;
+  min-height: 44px;
+  max-width: 26%;
+  cursor: help;
+  touch-action: manipulation;
+}
+.prevention-guide .zone-name { font: 600 clamp(16px, 2.1cqw, 24px)/1.15 var(--sans); }
+.prevention-guide .zone-short { font-size: 13px; line-height: 1.35; }
+.prevention-guide .zone-risk { left: 2%; top: 3%; color: var(--paper); max-width: 21%; }
+.prevention-guide .zone-late { left: 31%; top: 3%; }
+.prevention-guide .zone-safe { left: 72%; top: 3%; color: var(--paper); }
+.prevention-guide .zone-tempo { left: 71%; top: 42%; }
+.prevention-guide .zone-hidden { left: 42%; top: 81%; }
+.prevention-guide .zone-standstill { left: 71%; top: 73%; }
+.prevention-guide .map-zone:focus-visible { outline: 2px solid currentColor; }
+.prevention-guide .map-zone:is(:hover, :focus-visible, [data-tooltip-open]) .zone-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+/* The tooltip script moves each panel to the body for viewport positioning. */
+.ai-safety-pathway .map-tooltip {
+  position: fixed;
+  z-index: 2000;
+  width: min(360px, calc(100vw - 24px));
+  padding: 18px 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--terra-interactive);
+  box-shadow: 0 12px 32px rgb(23 26 24 / 18%);
+  font-size: 15px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ai-safety-pathway .map-tooltip-title {
+  color: var(--green);
+  font: 500 24px/1.2 var(--serif);
+  letter-spacing: -.02em;
+}
+.ai-safety-pathway .map-tooltip p { margin: 8px 0 0; }
+/* Without JavaScript each description still follows its button. */
+.prevention-guide .map-zone:is(:hover, :focus) + .map-tooltip[hidden] {
+  display: block !important;
+  position: absolute;
+  inset: 30% 0 auto;
+  width: 100%;
+  max-height: 68%;
+}
+.prevention-guide .map-systemic-risks {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 32px;
+}
+.prevention-guide .map-systemic-risks a { text-decoration: none; border-top: 1px solid var(--line); padding-top: 18px; }
+.prevention-guide .map-systemic-risks strong { color: var(--terra-interactive); font-weight: 600; }
+.prevention-guide .map-systemic-risks a:hover strong { text-decoration: underline; }
+.prevention-guide .map-systemic-risks span { display: block; color: var(--ink-soft); margin-top: 4px; font-size: 15px; }
+
+.prevention-guide .method { display: grid; grid-template-columns: 2fr 3fr; gap: 5cqw; }
+.prevention-guide .method h2 + p { max-width: 46ch; }
+.prevention-guide .method-link { display: inline-block; margin-top: 20px; color: var(--terra-interactive); font-weight: 600; }
+.prevention-guide .timeline { display: flex; border-bottom: 1px solid var(--line); }
+.prevention-guide .phase-control {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 16px 12px;
+  text-decoration: none;
+}
+.prevention-guide .phase-control small { display: block; font-size: 13px; font-weight: 400; margin-top: 4px; }
+.prevention-guide .phase-control[aria-selected="true"] { background: var(--green); color: var(--paper); }
+.prevention-guide .phase-control:hover { text-decoration: underline; }
+.prevention-guide .phase { padding-top: 25px; }
+.prevention-guide .phase h3 { font-size: 26px; line-height: 1.2; }
+.prevention-guide .phase ul { padding-left: 19px; margin: 18px 0 0; }
+.prevention-guide .phase li { padding: 0 0 9px 5px; }
+.prevention-guide .phase li::marker { color: var(--terra-interactive); }
+
+@container (max-width: 960px) {
+  .prevention-guide .zone-short { display: none; }
+  .prevention-guide .map-canvas { aspect-ratio: 1.55; }
+  .prevention-guide .zone-risk { max-width: 24%; }
+  .prevention-guide .method { grid-template-columns: 1fr; gap: 30px; }
+  .prevention-guide .method h2 + p { max-width: 70ch; }
+}
+@container (max-width: 660px) {
+  .prevention-guide .map-canvas { aspect-ratio: auto; height: clamp(340px, 95cqw, 550px); }
+  .prevention-guide .ambition-map { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; }
+  .prevention-guide :is(.map-y, .map-x) strong { font-size: 16px; }
+  .prevention-guide .map-y > span { font-size: 11px; }
+  .prevention-guide .map-y-range { left: -3px; font-size: 11px; }
+  .prevention-guide .map-zone { padding-inline: 1px; overflow-wrap: anywhere; max-width: 28%; }
+  .prevention-guide .zone-risk { max-width: 24%; }
+  .prevention-guide .zone-standstill { left: 70%; }
+  .prevention-guide .zone-name { font-size: clamp(12px, 3.2cqw, 17px); }
+  .prevention-guide .map-systemic-risks { grid-template-columns: 1fr; gap: 18px; }
+  .prevention-guide .phase-control { padding: 13px 6px; font-size: 14px; }
+  .prevention-guide .phase-control small { display: none; }
+}
+@media print {
+  .ai-safety-pathway .map-tooltip, .prevention-guide .timeline { display: none !important; }
+  .prevention-guide .map-canvas { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .prevention-guide .phase[hidden] { display: block !important; }
+}
