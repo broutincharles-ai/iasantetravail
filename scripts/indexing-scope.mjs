@@ -45,7 +45,7 @@ export const INDEXABLE_PAIRS = [
   { fr: "comprendre/agi/index.html", en: "en/understand/agi/index.html", lastmod: "2026-11-27" },
   { fr: "recommandations/medecin-du-travail/index.html", en: "en/recommendations/occupational-physician/index.html", lastmod: "2026-11-27" },
   { fr: "recommandations/employeur/index.html", en: "en/recommendations/employer/index.html", lastmod: "2026-11-27" },
-  { fr: "recommandations/preventeur/index.html", en: "en/recommendations/prevention-specialist/index.html", lastmod: "2026-12-11" },
+  { fr: "recommandations/preventeur/index.html", en: "en/recommendations/prevention-specialist/index.html", lastmod: "2026-12-12" },
   { fr: "recommandations/salarie/index.html", en: "en/recommendations/employee/index.html", lastmod: "2026-11-27" },
   { fr: "recommandations/chercheur/index.html", en: "en/recommendations/researcher/index.html", lastmod: "2026-11-27" },
   { fr: "recommandations/charte-ia/index.html", en: "en/recommendations/ai-charter/index.html", lastmod: "2026-11-27" },
@@ -56,9 +56,9 @@ export const INDEXABLE_PAIRS = [
 ];
 
 export const INDEXABLE_SINGLETONS = [
-  { file: "outils/index.html", lang: "fr", lastmod: "2026-11-30" },
+  { file: "outils/index.html", lang: "fr", lastmod: "2026-12-12" },
   { file: "cse/courrier-medecin-du-travail/index.html", lang: "fr", lastmod: "2026-11-27" },
-  { file: "risques-prevention/duerp/index.html", lang: "fr", lastmod: "2026-11-30" },
+  { file: "risques-prevention/duerp/index.html", lang: "fr", lastmod: "2026-12-12" },
   { file: "outils/claude-skills/index.html", lang: "fr", lastmod: "2026-11-27" },
   { file: "outils/preconisations/index.html", lang: "fr", lastmod: "2026-11-27" },
   { file: "observatoire/remontees-du-terrain/index.html", lang: "fr", lastmod: "2026-11-27" },
