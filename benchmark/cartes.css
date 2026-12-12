@@ -10,12 +10,12 @@
 .bmt-results .carte-cadre :is(table, thead, tbody) { display: block; }
 .bmt-results .carte-cadre table {
   width: 100%;
-  min-width: calc(var(--label-width) + 21 * 37px);
+  min-width: calc(var(--label-width) + 22 * 37px);
   font-size: 13px;
 }
 .bmt-results .carte-cadre tr {
   display: grid;
-  grid-template-columns: var(--label-width) repeat(21, minmax(0, 1fr));
+  grid-template-columns: var(--label-width) repeat(22, minmax(0, 1fr));
 }
 #dossiers .carte-cadre tbody tr { grid-auto-flow: column; grid-template-rows: repeat(2, 1fr); }
 #dossiers .carte-cadre tbody th { grid-row: span 2; }
@@ -85,7 +85,7 @@
 .carte-pan { display: none; }
 @media screen and (max-width: 1120px) {
   .carte-pan { display: inline; }
-  .bmt-results .carte-cadre table { min-width: calc(var(--label-width) + 21 * 44px); }
+  .bmt-results .carte-cadre table { min-width: calc(var(--label-width) + 22 * 44px); }
   .bmt-results .carte-cadre :is(th, td) { min-height: 26px; }
 }
 @media screen and (max-width: 540px) {
