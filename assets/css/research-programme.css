@@ -117,3 +117,4 @@
   .programme-page .safety-intro .programme-label, .programme-page .programme-highlight .programme-label { color: var(--ink); }
   .programme-steps li, .programme-questions li, .programme-page .safety-grid article { break-inside: avoid; }
 }
+@media (min-width: 851px) { .programme-page #programme .safety-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; } }

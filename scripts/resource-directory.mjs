@@ -23,7 +23,7 @@ const introduction = `# IA & Santé au Travail / AI & Occupational Health
 > Initiative indépendante de recherche du Dr Charles Broutin, médecin du travail. Études, guides et outils sur les effets de l’intelligence artificielle sur le travail, la santé et l’autonomie.
 > Independent research initiative led by Dr Charles Broutin, occupational physician. French and English resources on AI safety, work organisation and occupational health.
 
-BenchMedTrav uses fictional cases. Its pilot studies measure model responses. WorkplaceBench is a proposed protocol. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.`;
+BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.`;
 
 const supplements = `## Données publiques / Public data
 

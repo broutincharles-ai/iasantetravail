@@ -34,7 +34,7 @@ L’objectif n’est donc ni de promouvoir ni de rejeter l’IA par principe, ma
 Les deux accueils proposent un résultat de recherche interactif, les programmes, des publications, les outils de prévention par profession et une sélection d’analyses. Le bandeau d’introduction est uni. Les contenus et le graphique initial restent lisibles sans JavaScript.
 
 - **Recherche** donne accès aux publications et aux méthodes pour les chercheurs.
-- **Benchmarks** rassemble les deux pilotes de BenchMedTrav et le protocole proposé de WorkplaceBench. Les banques privées ne sont pas publiées.
+- **Benchmarks** rassemble les deux études pilotes de BenchMedTrav. Les banques privées ne sont pas publiées.
 - **Observatoire** réunit quatre rubriques décrites ci-dessous.
 - **Comprendre** regroupe sécurité de l’IA, risques collectifs et fonctionnement des modèles.
 - **Outils et prévention** accueille la matrice interactive et le parcours de prévention. Les anciens liens vers la matrice et les trois phases ont été conservés. Les ancres `#outil` et `#exemple` des pages d’évaluation ouvrent respectivement le questionnaire et le rapport fictif.
@@ -79,6 +79,7 @@ Après une modification, depuis la racine du dépôt :
 
 1. `node scripts/render-static-navigation.mjs` : réécrit l’en-tête, le pied de page et les ressources communes du `<head>` de chaque page à partir de `assets/js/unified-navigation.js` (menu, libellés, liens) ;
 2. `node scripts/build-home-latest.mjs` : conservé pour les anciens gabarits ; il laisse la sélection éditoriale des deux accueils inchangée. `node scripts/build-chapter-toc.mjs` : après l’ajout ou la réécriture d’un chapitre de Comprendre, met à jour son sommaire (titres et temps de lecture) ; `node scripts/build-network-figure.mjs` : après une modification du script de la figure « réseau de neurones » de Comprendre, régénère l’image statique affichée sans JavaScript ;
+   `python3 scripts/build-home-marks.py` : après une mise à jour des résultats de BenchMedTrav Employeur ou des chiffres de l’Observatoire, redessine les deux visuels de la section « Programmes de recherche » des accueils (grille des réponses par modèle et par situation ; carte en points ombrés selon l’usage de l’IA générative) ;
 3. `node scripts/create-redirects.mjs` : après le retrait ou le déplacement d’une page, écrit une page de redirection à l’ancienne adresse ;
 4. `node scripts/enforce-indexing-scope.mjs` puis `node scripts/build-search-index.mjs` : indexation, sitemap et index de recherche, à partir de `scripts/indexing-scope.mjs` ;
 5. `node scripts/validate-site.mjs` : contrôle des liens, métadonnées, hreflang et règles du site. Il doit se terminer sans erreur avant publication.
