@@ -12,6 +12,7 @@
     "/benchmark/": "/en/benchmark/",
     "/benchmark/medecin-du-travail/": "/en/benchmark/occupational-physician/",
     "/benchmark/employeur/": "/en/benchmark/employer/",
+    "/benchmark/droit-lean/": "/en/benchmark/law-lean/",
     "/observatoire/etudes/": "/en/observatory/evidence/",
     "/initiative/": "/en/initiative/",
     "/securite-ia/": "/en/ai-safety/",

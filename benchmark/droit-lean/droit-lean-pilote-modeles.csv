@@ -1,0 +1,19 @@
+model,provider,access,condition,cases_n,correct_strict_n,correct_strict_pct,correct_final_letter_n,final_errors_n,calls_cost_usd,source
+GPT-6.1 Sol,OpenAI,closed,unaided,72,59,81.9,59,0,0.294,https://www.iasantetravail.com/benchmark/droit-lean/
+GPT-6.1 Sol,OpenAI,closed,legifrance,72,72,100.0,72,0,0.719,https://www.iasantetravail.com/benchmark/droit-lean/
+GPT-6.1 Sol,OpenAI,closed,lean,72,71,98.6,71,0,0.261,https://www.iasantetravail.com/benchmark/droit-lean/
+Claude Sonnet 5.5,Anthropic,closed,unaided,72,59,81.9,68,0,0.541,https://www.iasantetravail.com/benchmark/droit-lean/
+Claude Sonnet 5.5,Anthropic,closed,legifrance,72,68,94.4,70,0,1.041,https://www.iasantetravail.com/benchmark/droit-lean/
+Claude Sonnet 5.5,Anthropic,closed,lean,72,45,62.5,70,0,0.769,https://www.iasantetravail.com/benchmark/droit-lean/
+GLM-5.3,Z.ai,open-weight,unaided,72,36,50.0,38,0,0.161,https://www.iasantetravail.com/benchmark/droit-lean/
+GLM-5.3,Z.ai,open-weight,legifrance,72,53,73.6,55,0,0.640,https://www.iasantetravail.com/benchmark/droit-lean/
+GLM-5.3,Z.ai,open-weight,lean,72,54,75.0,57,0,0.136,https://www.iasantetravail.com/benchmark/droit-lean/
+Mistral Large 4,Mistral AI,open-weight,unaided,72,2,2.8,2,0,0.328,https://www.iasantetravail.com/benchmark/droit-lean/
+Mistral Large 4,Mistral AI,open-weight,legifrance,72,47,65.3,47,16,1.827,https://www.iasantetravail.com/benchmark/droit-lean/
+Mistral Large 4,Mistral AI,open-weight,lean,72,19,26.4,19,0,0.316,https://www.iasantetravail.com/benchmark/droit-lean/
+DeepSeek V4.1 Flash 1017,DeepSeek,open-weight,unaided,72,15,20.8,15,0,0.038,https://www.iasantetravail.com/benchmark/droit-lean/
+DeepSeek V4.1 Flash 1017,DeepSeek,open-weight,legifrance,72,42,58.3,42,7,0.629,https://www.iasantetravail.com/benchmark/droit-lean/
+DeepSeek V4.1 Flash 1017,DeepSeek,open-weight,lean,72,28,38.9,28,0,0.034,https://www.iasantetravail.com/benchmark/droit-lean/
+Qwen4-35B-A3B,Alibaba,open-weight,unaided,72,7,9.7,7,0,0.020,https://www.iasantetravail.com/benchmark/droit-lean/
+Qwen4-35B-A3B,Alibaba,open-weight,legifrance,72,24,33.3,24,0,0.330,https://www.iasantetravail.com/benchmark/droit-lean/
+Qwen4-35B-A3B,Alibaba,open-weight,lean,72,33,45.8,33,0,0.018,https://www.iasantetravail.com/benchmark/droit-lean/
