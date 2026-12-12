@@ -1,5 +1,6 @@
 model,provider,access,mcq_pct,mcq_ci95_lower_pct,mcq_ci95_upper_pct,free_text_pct,free_text_ci95_lower_pct,free_text_ci95_upper_pct,overall_pct,input_usd_per_million_tokens,output_usd_per_million_tokens,blended_usd_per_million_tokens,source
 Claude Opus 5.5,Anthropic,closed,100.0,100,100,96.0,92,100,98.0,4,20,8.00,https://www.iasantetravail.com/benchmark/medecin-du-travail/
+GPT-6.3 Astra,OpenAI,closed,100.0,100,100,94.7,89,100,97.3,8,40,16.0,https://www.iasantetravail.com/benchmark/medecin-du-travail/
 Claude Sonnet 5.5,Anthropic,closed,100.0,100,100,93.6,88,98,96.8,2,10,4.00,https://www.iasantetravail.com/benchmark/medecin-du-travail/
 GPT-6.1 Terra,OpenAI,closed,100.0,100,100,92.1,87,97,96.1,1,5,2.00,https://www.iasantetravail.com/benchmark/medecin-du-travail/
 GPT-6.1 Sol,OpenAI,closed,100.0,100,100,90.7,84,97,95.4,2,10,4.00,https://www.iasantetravail.com/benchmark/medecin-du-travail/
