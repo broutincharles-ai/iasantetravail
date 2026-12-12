@@ -1,0 +1,275 @@
+{
+ "_source": "Chiffres repris de l'analyse du 12 décembre 2026 (Analyse-Droit-Sante-Travail.pdf, 6 pages), calculée sur Passations-Droit.json, export 3. Aucun chiffre n'est estimé : les pages n'en tirent que des longueurs de barres.",
+ "N_CAS": 72,
+ "N_MODELES": 6,
+ "N_PAR_MODE": 432,
+ "N_RESULTATS": 1296,
+ "MODES": [
+  "sans",
+  "legi",
+  "lean"
+ ],
+ "MODELES": [
+  {"id": "gpt", "nom": "GPT-6.1 Sol", "editeur": "OpenAI", "acces": "ferme", "strict": {"sans": 59, "legi": 72, "lean": 71}, "finale": {"sans": 59, "legi": 72, "lean": 71}, "erreurs": 0, "cout": {"sans": 0.294, "legi": 0.719, "lean": 0.261}, "reprises": 0.0, "total": 1.273, "prevu": 1.211},
+  {"id": "claude", "nom": "Claude Sonnet 5.5", "editeur": "Anthropic", "acces": "ferme", "strict": {"sans": 59, "legi": 68, "lean": 45}, "finale": {"sans": 68, "legi": 70, "lean": 70}, "erreurs": 0, "cout": {"sans": 0.541, "legi": 1.041, "lean": 0.769}, "reprises": 0.0, "total": 2.351, "prevu": 2.062},
+  {"id": "glm", "nom": "GLM-5.3", "editeur": "Z.ai", "acces": "ouvert", "strict": {"sans": 36, "legi": 53, "lean": 54}, "finale": {"sans": 38, "legi": 55, "lean": 57}, "erreurs": 0, "cout": {"sans": 0.161, "legi": 0.64, "lean": 0.136}, "reprises": 0.0, "total": 0.937, "prevu": 0.536},
+  {"id": "mistral", "nom": "Mistral Large 4", "editeur": "Mistral AI", "acces": "ouvert", "strict": {"sans": 2, "legi": 47, "lean": 19}, "finale": {"sans": 2, "legi": 47, "lean": 19}, "erreurs": 16, "cout": {"sans": 0.328, "legi": 1.827, "lean": 0.316}, "reprises": 0.582, "total": 2.47, "prevu": 0.801},
+  {"id": "deepseek", "nom": "DeepSeek V4.1 Flash 1017", "editeur": "DeepSeek", "acces": "ouvert", "strict": {"sans": 15, "legi": 42, "lean": 28}, "finale": {"sans": 15, "legi": 42, "lean": 28}, "erreurs": 7, "cout": {"sans": 0.038, "legi": 0.629, "lean": 0.034}, "reprises": 0.183, "total": 0.7, "prevu": 0.471},
+  {"id": "qwen", "nom": "Qwen4-35B-A3B", "editeur": "Alibaba", "acces": "ouvert", "strict": {"sans": 7, "legi": 24, "lean": 33}, "finale": {"sans": 7, "legi": 24, "lean": 33}, "erreurs": 0, "cout": {"sans": 0.02, "legi": 0.33, "lean": 0.018}, "reprises": 0.011, "total": 0.369, "prevu": 0.383}
+ ],
+ "TOTAUX_STRICT": {
+  "sans": 178,
+  "legi": 306,
+  "lean": 250
+ },
+ "TAUX_STRICT": {
+  "sans": 41.2,
+  "legi": 70.8,
+  "lean": 57.9
+ },
+ "TOTAUX_FINALE": {
+  "sans": 189,
+  "legi": 310,
+  "lean": 278
+ },
+ "ISSUES": {
+  "sans": {
+   "justes": 178,
+   "fausses": 33,
+   "hors_format": 11,
+   "vides": 210,
+   "dont_erreur": 0,
+   "valides": 211
+  },
+  "legi": {
+   "justes": 306,
+   "fausses": 9,
+   "hors_format": 7,
+   "vides": 110,
+   "dont_erreur": 23,
+   "valides": 315
+  },
+  "lean": {
+   "justes": 250,
+   "fausses": 12,
+   "hors_format": 28,
+   "vides": 142,
+   "dont_erreur": 0,
+   "valides": 262
+  }
+ },
+ "ZEROS": {
+  "total": 562,
+  "vides": 462,
+  "hors_format": 46,
+  "fausses": 54
+ },
+ "VIDES_2048": 352,
+ "PLAFOND_SORTIE": 2048,
+ "DECOMPOSITION": [
+  {"cle": "deux", "n": 213, "web": 208, "lean": 205, "net": 3},
+  {"cle": "legi_seul", "n": 102, "web": 98, "lean": 0, "net": 98},
+  {"cle": "lean_seul", "n": 49, "web": 0, "lean": 45, "net": -45},
+  {"cle": "aucune", "n": 68, "web": 0, "lean": 0, "net": 0}
+ ],
+ "DECOMPOSITION_TOTAL": {
+  "n": 432,
+  "web": 306,
+  "lean": 250,
+  "net": 56
+ },
+ "DEUX_VALIDES": {
+  "n": 213,
+  "gains_legi": 7,
+  "gains_lean": 4,
+  "ecart": 1.4,
+  "ic": [
+   -1.4,
+   3.8
+  ]
+ },
+ "SENSIBILITE": {
+  "n_lisibles": 245,
+  "legi": 237,
+  "lean": 237,
+  "avance_legi": 32
+ },
+ "GLM_VALIDES": {
+  "n": 54,
+  "lean": 47,
+  "sans": 32
+ },
+ "CLAUDE_REJETEES": 25,
+ "DOMAINES": [
+  {"id": "reprise", "sans": 18, "legi": 57, "lean": 39, "diff": 18},
+  {"id": "mp_tableau", "sans": 24, "legi": 43, "lean": 29, "diff": 14},
+  {"id": "mp_hors", "sans": 29, "legi": 45, "lean": 47, "diff": -2},
+  {"id": "salaire", "sans": 36, "legi": 51, "lean": 41, "diff": 10},
+  {"id": "preconisations", "sans": 39, "legi": 61, "lean": 52, "diff": 9},
+  {"id": "secret", "sans": 32, "legi": 49, "lean": 42, "diff": 7}
+ ],
+ "MP_HORS_PAIRES": {
+  "lean": 16,
+  "legi": 17
+ },
+ "PAIRES": [
+  {"cle": "modifier", "sur": 180, "sans": 54, "legi": 101, "lean": 78},
+  {"cle": "maintenir", "sur": 36, "sans": 12, "legi": 22, "lean": 19}
+ ],
+ "PAIRES_TOTAL": {
+  "sur": 216,
+  "sans": 66,
+  "legi": 123,
+  "lean": 97
+ },
+ "N_PAIRES": {
+  "total": 36,
+  "modifier": 30,
+  "maintenir": 6
+ },
+ "ECARTS": [
+  {"cle": "legi_sans", "gains": 144, "pertes": 16, "ecart": 29.6, "ic": [25.5, 33.8]},
+  {"cle": "lean_sans", "gains": 103, "pertes": 31, "ecart": 16.7, "ic": [12.7, 20.6]},
+  {"cle": "legi_lean", "gains": 105, "pertes": 49, "ecart": 13.0, "ic": [8.3, 17.4]}
+ ],
+ "LEAN_VS_SANS": {
+  "supplement": 72,
+  "une_lettre": 54,
+  "deux_valides_n": 178,
+  "deux_valides_net": 18,
+  "dont_glm": 15
+ },
+ "REECHANTILLONNAGES": 100000,
+ "GRAINE": 20261212,
+ "TRACES": [
+  {"cle": "cible", "cas": 138, "justes": 118, "fausses": 1, "invalides": 19, "erreur": 9},
+  {"cle": "autre_version", "cas": 21, "justes": 15, "fausses": 0, "invalides": 6, "erreur": 4},
+  {"cle": "extrait", "cas": 57, "justes": 47, "fausses": 1, "invalides": 9, "erreur": 5},
+  {"cle": "non_reperee", "cas": 37, "justes": 29, "fausses": 1, "invalides": 7, "erreur": 4},
+  {"cle": "inverifiable", "cas": 179, "justes": 97, "fausses": 6, "invalides": 76, "erreur": 1}
+ ],
+ "TRACES_TOTAL": {
+  "cas": 432,
+  "justes": 306,
+  "fausses": 9,
+  "invalides": 117,
+  "erreur": 23
+ },
+ "TRACES_EXACTES": {
+  "n": 138,
+  "verifiables": 253,
+  "pct": 54.5,
+  "console_n": 129,
+  "console_verifiables": 231
+ },
+ "CIBLE_ECHECS": {
+  "autres": 19,
+  "vides": 17,
+  "hors_format": 2
+ },
+ "COMPTEURS": [
+  {"cle": "une_deux", "cas": 118, "sans": 68, "legi": 104, "lean": 85, "erreurs": 0},
+  {"cle": "plus_deux", "cas": 98, "sans": 9, "legi": 74, "lean": 33, "erreurs": 23},
+  {"cle": "indisponible", "cas": 216, "sans": 101, "legi": 128, "lean": 132, "erreurs": 0}
+ ],
+ "DEPASSEMENTS": {
+  "n": 98,
+  "net": 41,
+  "sur_net": 56,
+  "mistral_succes": 47,
+  "mistral_max": 19,
+  "reste_legi": 232,
+  "reste_lean": 217,
+  "reste_n": 334,
+  "inconnus": 216,
+  "penalite_legi": 232,
+  "lean": 250
+ },
+ "GPT_RECHERCHE": {
+  "depassements": 8,
+  "compteurs_manquants": 15
+ },
+ "COUTS_TOTAL": {
+  "sans": 1.381,
+  "legi": 5.186,
+  "lean": 1.533,
+  "reprises": 0.776,
+  "total": 8.1,
+  "prevu": 5.465
+ },
+ "COUT_TOTAL_AFFICHE": 8.1,
+ "COUT_PREVU_AFFICHE": 5.46,
+ "COUT_ECART_PCT": 48.2,
+ "COUT_PART_LEGI_PCT": 64,
+ "COUT_RATIO_LEGI_LEAN": 3.38,
+ "GENERATIONS": 1341,
+ "JETONS_ESTIMATION": 512,
+ "PAR_SUCCES": {
+  "sans": {
+   "n": 178,
+   "total": 1.381,
+   "cents": 0.776,
+   "duree": 14.7
+  },
+  "legi": {
+   "n": 306,
+   "total": 5.186,
+   "cents": 1.695,
+   "duree": 11.5
+  },
+  "lean": {
+   "n": 250,
+   "total": 1.533,
+   "cents": 0.613,
+   "duree": 7.8
+  }
+ },
+ "REPRISES": {
+  "tentatives": 45,
+  "couples": 43,
+  "sans_reprise": 292,
+  "sans_reprise_pct": 67.6,
+  "net": 14,
+  "mistral": 7,
+  "deepseek": 6,
+  "qwen": 1
+ },
+ "PROPRIETAIRES": {
+  "strict": {
+   "sans": 118,
+   "legi": 140,
+   "lean": 116
+  },
+  "finale": {
+   "sans": 127,
+   "legi": 142,
+   "lean": 141
+  },
+  "finale_pct": {
+   "sans": 88.2,
+   "legi": 98.6,
+   "lean": 97.9
+  },
+  "n": 144,
+  "ensemble": 140,
+  "echec_commun": 1,
+  "legi_seul": 2,
+  "lean_seul": 1
+ },
+ "COMPROMIS": [
+  {"cle": "precision", "modele": "gpt", "mode": "legi", "score": 72, "cout": 0.719},
+  {"cle": "cout", "modele": "gpt", "mode": "lean", "score": 71, "cout": 0.261},
+  {"cle": "ouvert", "modele": "glm", "mode": "lean", "score": 54, "cout": 0.136}
+ ],
+ "GPT": {
+  "ecart_cout": 0.458,
+  "reduction_pct": 63.7
+ },
+ "SOURCE": {
+  "fichier": "Passations-Droit.json",
+  "export": "export 3",
+  "date": "2026-12-12",
+  "banque": "0.2.0",
+  "empreinte": "6ddc4fdf…6c8125ba"
+ }
+}

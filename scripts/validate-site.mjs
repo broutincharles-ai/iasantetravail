@@ -443,7 +443,7 @@ if (llms !== resourceDirectory(directoryRecords)) {
 
 // The same measurements are published in both languages. Every CSV must have
 // a visible link, a matching Dataset distribution and a public local file.
-for (const fr of ["benchmark/employeur/index.html", "benchmark/medecin-du-travail/index.html"]) {
+for (const fr of ["benchmark/employeur/index.html", "benchmark/medecin-du-travail/index.html", "benchmark/droit-lean/index.html"]) {
   const sources = [];
   for (const file of [fr, bilingualPages.get(fr)]) {
     const html = await cachedHtml(path.join(root, file));
@@ -451,7 +451,7 @@ for (const fr of ["benchmark/employeur/index.html", "benchmark/medecin-du-travai
       .flatMap(block => topLevelSchemaNodes(JSON.parse(block[1])));
     const data = nodes.find(node => node.mainEntity?.["@type"] === "Dataset")?.mainEntity;
     if (data?.["@id"] !== publicUrl(fr) + "#dataset" || !data?.name || !data?.description || !data?.distribution?.length) {
-      errors.push(file + ": missing or incomplete BenchMedTrav Dataset");
+      errors.push(file + ": missing or incomplete benchmark Dataset");
       continue;
     }
     const downloads = data.distribution.map(item => item.contentUrl).sort();

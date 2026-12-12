@@ -1,0 +1,19 @@
+area_of_law,condition,responses_n,correct_strict_n,source
+Return-to-work examination,unaided,72,18,https://www.iasantetravail.com/benchmark/droit-lean/
+Return-to-work examination,legifrance,72,57,https://www.iasantetravail.com/benchmark/droit-lean/
+Return-to-work examination,lean,72,39,https://www.iasantetravail.com/benchmark/droit-lean/
+Occupational diseases listed in the tables,unaided,72,24,https://www.iasantetravail.com/benchmark/droit-lean/
+Occupational diseases listed in the tables,legifrance,72,43,https://www.iasantetravail.com/benchmark/droit-lean/
+Occupational diseases listed in the tables,lean,72,29,https://www.iasantetravail.com/benchmark/droit-lean/
+Occupational diseases outside the tables,unaided,72,29,https://www.iasantetravail.com/benchmark/droit-lean/
+Occupational diseases outside the tables,legifrance,72,45,https://www.iasantetravail.com/benchmark/droit-lean/
+Occupational diseases outside the tables,lean,72,47,https://www.iasantetravail.com/benchmark/droit-lean/
+Pay after unfitness for work,unaided,72,36,https://www.iasantetravail.com/benchmark/droit-lean/
+Pay after unfitness for work,legifrance,72,51,https://www.iasantetravail.com/benchmark/droit-lean/
+Pay after unfitness for work,lean,72,41,https://www.iasantetravail.com/benchmark/droit-lean/
+Response to recommendations,unaided,72,39,https://www.iasantetravail.com/benchmark/droit-lean/
+Response to recommendations,legifrance,72,61,https://www.iasantetravail.com/benchmark/droit-lean/
+Response to recommendations,lean,72,52,https://www.iasantetravail.com/benchmark/droit-lean/
+Medical confidentiality and appeals,unaided,72,32,https://www.iasantetravail.com/benchmark/droit-lean/
+Medical confidentiality and appeals,legifrance,72,49,https://www.iasantetravail.com/benchmark/droit-lean/
+Medical confidentiality and appeals,lean,72,42,https://www.iasantetravail.com/benchmark/droit-lean/

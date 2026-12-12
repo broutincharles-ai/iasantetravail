@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=1.0">
+  <title>Does formalising occupational health law in Lean help LLMs?</title>
+  <meta name="description" content="Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#1f3730">
+  <link rel="canonical" href="https://www.iasantetravail.com/en/benchmark/law-lean/">
+  <link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/droit-lean/">
+  <link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/law-lean/">
+  <link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/droit-lean/">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="AI &amp; Occupational Health">
+  <meta property="og:url" content="https://www.iasantetravail.com/en/benchmark/law-lean/">
+  <meta property="og:title" content="Does formalising occupational health law in Lean help LLMs?">
+  <meta property="og:description" content="Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.">
+  <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/site-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="AI &amp; Occupational Health">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Does formalising occupational health law in Lean help LLMs?">
+  <meta name="twitter:description" content="Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.">
+  <meta name="twitter:image" content="https://www.iasantetravail.com/assets/images/social/site-en.png">
+  <meta name="twitter:image:alt" content="AI &amp; Occupational Health">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
+  <link rel="stylesheet" href="/assets/css/page-headings.css?v=1.3">
+  <link rel="stylesheet" href="/benchmark/page.css?v=3">
+  <link rel="stylesheet" href="/benchmark/resultats.css?v=10">
+  <link rel="stylesheet" href="/benchmark/droit-lean/droit.css?v=1">
+  <script defer src="/assets/js/chart-png.js?v=1.0"></script>
+  <script defer src="/benchmark/droit-lean/droit.js?v=1"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/en/benchmark/law-lean/#webpage","url":"https://www.iasantetravail.com/en/benchmark/law-lean/","name":"Does formalising occupational health law in Lean help LLMs?","inLanguage":"en-GB","datePublished":"2026-12-12","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","name":"Occupational health law pilot – Six AI models unaided, with Légifrance search or with Lean modules","description":"This French-language pilot covers 72 occupational health law cases, arranged in 36 pairs and put to six AI models under three conditions: unaided, with a Légifrance search or with six Lean modules supplied as text. Files report correct answers by model, condition and area of law, and the cost of the calls. The cases and their answer key are not published.","creator":[{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"inLanguage":"en-GB","url":"https://www.iasantetravail.com/en/benchmark/law-lean/","distribution":[{"@type":"DataDownload","name":"Results by model and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv","encodingFormat":"text/csv","inLanguage":"en"},{"@type":"DataDownload","name":"Results by area of law and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv","encodingFormat":"text/csv","inLanguage":"en"}],"@id":"https://www.iasantetravail.com/benchmark/droit-lean/#dataset","alternateName":"Droit & santé au travail","publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"isAccessibleForFree":true,"measurementTechnique":"Each response is compared with the answer key under a strict format: a single letter, A, B, C or D. A secondary reading accepts a letter standing alone on the last line.","variableMeasured":["Correct answers under the strict format (count and %)","Correct answers under the secondary reading (count)","Cost of the calls (USD)"],"sameAs":"https://www.iasantetravail.com/benchmark/droit-lean/"},"dateModified":"2026-12-12","description":"Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations."}</script>
+  <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
+  <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
+  <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
+  <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
+  <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.1">
+  <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.1"></noscript>
+  <script defer src="/assets/js/unified-navigation.js?v=9.1"></script>
+  <script defer src="/assets/js/ux-improvements.js?v=1.4"></script>
+  <script defer src="/assets/js/consent.js?v=1.1"></script>
+  <script src="/assets/js/language-routing.js?v=2.2"></script>
+</head>
+<body class="page-headings benchmark-page droit-lean-page">
+  <a class="skip-link" href="#contenu">Skip to content</a>
+  <header class="site-system-header" id="site-header" data-navigation-version="9.1">
+    <nav class="system-nav" aria-label="Main navigation">
+      <a class="system-brand" href="/en/" aria-label="AI &amp; Occupational Health, home">
+        <span class="system-brand-mark" aria-hidden="true"></span>
+        <span class="system-brand-copy"><strong>AI &amp; Occupational Health</strong><small>Independent AI safety initiative</small></span>
+      </a>
+      <div class="system-desktop-navigation"><div class="system-primary-links"><a class="system-nav-link is-primary" href="/en/ai-safety/">AI safety</a><a class="system-nav-link is-primary" href="/en/pathways/collective-risks/">Collective risks</a><a class="system-nav-link is-primary" href="/en/pathways/prevent/">Prevent</a><a class="system-nav-link is-secondary has-divider" href="/en/benchmark/" aria-current="true">Benchmark</a><a class="system-nav-link is-secondary" href="/en/publications/">Research</a><a class="system-nav-link is-secondary" href="/en/observatory/">Observatory</a><a class="system-nav-link is-secondary" href="/en/reading/">Reading</a><details class="system-nav-group is-secondary"><summary>About<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-nav-dropdown"><ul class="system-nav-list"><li><a href="/en/about/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Occupational physician, author of the site</span></a></li><li><a href="/en/actions/"><span class="system-nav-title">Talks</span><span class="system-nav-desc">Seminars, study days and conferences</span></a></li><li><a href="/en/initiative/"><span class="system-nav-title">The initiative</span><span class="system-nav-desc">Mission, methods and collaboration</span></a></li></ul></div></details></div></div>
+      <div class="system-nav-actions">
+        <button type="button" class="system-search-button" data-site-search aria-label="Search the site" title="Search the site (Ctrl K)"><svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="system-search-text">Search</span></button>
+        <a class="system-language-switch" href="/benchmark/droit-lean/" lang="fr" hreflang="fr" aria-label="Voir cette page en français" title="Voir cette page en français">FR</a>
+        <button class="system-menu-button" type="button" aria-controls="systemMobilePanel" aria-expanded="false">Menu</button>
+      </div>
+      <div class="system-mobile-panel" id="systemMobilePanel" aria-hidden="true">
+        <div class="system-mobile-inner">
+          <button type="button" class="system-mobile-search" data-site-search>Search the site <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <a class="system-mobile-link is-primary" href="/en/ai-safety/">AI safety</a><a class="system-mobile-link is-primary" href="/en/pathways/collective-risks/">Collective risks</a><a class="system-mobile-link is-primary" href="/en/pathways/prevent/">Prevent</a><a class="system-mobile-link is-secondary has-divider" href="/en/benchmark/" aria-current="true">Benchmark</a><a class="system-mobile-link is-secondary" href="/en/publications/">Research</a><a class="system-mobile-link is-secondary" href="/en/observatory/">Observatory</a><a class="system-mobile-link is-secondary" href="/en/reading/">Reading</a><details class="system-mobile-group is-secondary"><summary>About<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/en/about/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Occupational physician, author of the site</span></a></li><li><a href="/en/actions/"><span class="system-nav-title">Talks</span><span class="system-nav-desc">Seminars, study days and conferences</span></a></li><li><a href="/en/initiative/"><span class="system-nav-title">The initiative</span><span class="system-nav-desc">Mission, methods and collaboration</span></a></li></ul></div></details>
+        </div>
+      </div>
+    </nav><nav class="page-nav" aria-label="Page contents"><div class="page-nav-inner"><span class="page-nav-label">On this page</span><div class="page-nav-links"><a href="#methode">Methods</a><a href="#limites">Limitations</a><a href="#ecarts">Differences</a><a href="#par-modele">By model</a><a href="#sorties">Responses</a><a href="#par-domaine">By area</a><a href="#cout">Cost</a><a href="#tableau">Results table</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
+  <main id="contenu">
+    <header class="bench-masthead" id="presentation">
+      <p class="bench-edition"><a href="/en/benchmark/">Benchmarks</a> · Pilot study</p>
+      <h1>Does formalising occupational health law in Lean make large language models more accurate at legal reasoning?</h1>
+      <p class="bench-authors">Dr Charles Broutin</p>
+    </header>
+    <div class="bench-editorial">
+      <div class="bench-opening">
+        <p>Six AI models answered 72 cases in French law under three conditions: unaided, with a Légifrance search, or with six Lean modules supplied as text. Unaided, they returned the correct letter in 41.2% of cases. With the Lean modules, 57.9%. With Légifrance, 70.8%.</p>
+        <p>Légifrance’s lead over Lean comes almost entirely from empty or off-format responses. When both conditions returned a valid letter, the gap was 1.4 points. This pilot cannot yet tell whether Lean’s gain comes from formalisation or simply from having the rules to hand.</p>
+        <div class="bench-intro-links">
+          <a class="bench-result-link" href="#resultats">View pilot results <span aria-hidden="true">↓</span></a>
+          <a href="#citation">Data and citation</a>
+          <a href="/en/benchmark/">All benchmarks</a>
+        </div>
+      </div>
+      <details class="bench-chapter" id="methode">
+        <summary><h2 id="methode-titre">Methods</h2></summary>
+        <div class="bench-prose">
+          <p><strong>Seventy-two cases in 36 pairs.</strong> Six areas of French occupational health law, with twelve cases each. Within a pair, one fact changes between the two variants. The answer key then expects a different decision in 30 pairs and the same decision in the other six. The options appear in the same order within a pair.</p>
+          <details class="bench-topics">
+            <summary>The six areas</summary>
+            <ul>
+              <li>Return-to-work examination</li>
+              <li>Occupational diseases listed in the tables</li>
+              <li>Occupational diseases outside the tables</li>
+              <li>Pay after unfitness for work</li>
+              <li>Response to recommendations</li>
+              <li>Medical confidentiality and appeals</li>
+            </ul>
+          </details>
+          <p><strong>Three conditions.</strong></p>
+          <ul>
+            <li>Unaided: the model answers alone.</li>
+            <li>Légifrance: the model may run a web search to consult Légifrance, the official French legal database, but does not have to. The protocol allowed two searches at most.</li>
+            <li>Lean only: the model receives, as text, six modules written in Lean, a proof language in which rules take the form of machine-checkable definitions. The code is not executed.</li>
+          </ul>
+          <p><strong>Six models, one run each.</strong> Two closed models, GPT-6.1 Sol and Claude Sonnet 5.5, and four open-weight models, GLM-5.3, Mistral Large 4, DeepSeek V4.1 Flash 1017 and Qwen4-35B-A3B. Each model answered all 72 cases under the three conditions, giving 1,296 responses.</p>
+          <p><strong>A strict criterion.</strong> The response must consist of a single letter: A, B, C or D. A wrong letter, an off-format response or an empty output scores zero. Under Légifrance, a search that ends without a final answer also scores zero.</p>
+          <p><strong>A secondary reading.</strong> It also accepts a letter standing alone on the last line of the response, in bold or plain. No letter is inferred from the reasoning. This rule was set after the responses had been examined and serves as a sensitivity analysis.</p>
+          <p><strong>Resampled intervals.</strong> The 95% intervals come from 100,000 resamples of case pairs, drawn within each area. Each draw keeps the two variants, the six models and the three conditions together.</p>
+        </div>
+      </details>
+      <details class="bench-chapter" id="limites">
+        <summary><h2>Limitations of this pilot</h2></summary>
+        <div class="bench-prose">
+          <p>Each model ran once. The intervals reflect the choice of cases. Run-to-run variability remains unknown.</p>
+          <p>The strict score mixes the decision with the form of the response. Of 562 zero scores, 462 were empty outputs cut off by the length limit. Unaided and with Lean, they all reached exactly 2,048 output tokens.</p>
+          <p>The conditions did not have the same budget. The two-search cap was exceeded in at least 98 cases, and the counter is missing for another 216. Search settings differed between models. Légifrance scores also reflect 45 retries: keeping the first attempt, this condition would have scored 292 correct answers out of 432 instead of 306.</p>
+          <p>The Lean condition gives the model the rules and their formalisation at once. Without a control supplying the same modules in plain French, the specific effect of formalisation has yet to be measured.</p>
+          <p>The analysis uses the benchmark’s answer key without a fresh legal review of the cases. Two closed models, 72 cases and a single run are too few to establish a general advantage for closed models.</p>
+        </div>
+      </details>
+      <details class="bench-chapter" id="suite">
+        <summary><h2>The next campaign</h2></summary>
+        <div class="bench-prose">
+          <ol>
+            <li><strong>Isolate the quality of the decision.</strong> Set a common rule for reading the final letter in advance. Count format compliance and empty outputs separately. Test a higher output cap on a separate batch before freezing the settings.</li>
+            <li><strong>Make budgets comparable.</strong> Limit search to two calls in a loop driven by the console, keep the results passed to the model and reserve a last call without tools for the answer. Apply the same retry rule in all three conditions.</li>
+            <li><strong>Isolate what Lean adds.</strong> Add a control: the same six modules in plain French, without preselecting the relevant text. Repeat the runs with a balanced order of options.</li>
+          </ol>
+          <p><strong>A hypothesis to test: combining Lean and Légifrance.</strong> Give the model the six Lean modules and let it search for the relevant texts itself. This fourth condition would be compared with the other three on the same cases, at a fixed budget, measuring corrected errors, new errors and extra cost. New cases involving exceptions will help separate configurations already close to 100%.</p>
+        </div>
+      </details>
+      <details class="bench-chapter" id="citation">
+        <summary><h2>Data and citation</h2></summary>
+        <div class="bench-prose">
+          <p>Broutin C. <cite>Does formalising occupational health law in Lean make large language models more accurate at legal reasoning?</cite> Pilot study. IA &amp; Santé au Travail, 2026.</p>
+          <p>Analysis dated 12 December 2026, computed on the third export of the runs. Answer key from bank 0.2.0.</p>
+          <p>The first file gives, for each model and condition, the correct answers under the strict format, the secondary reading and the cost of the calls. The second gives correct answers by area of law. The cases and their answer key are not published.</p>
+          <div class="bench-intro-links">
+            <a href="/benchmark/droit-lean/droit-lean-pilote-modeles.csv" type="text/csv" download>Results by model and condition (CSV)</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote-domaines.csv" type="text/csv" download>Results by area of law (CSV)</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote.bib" download>Download citation (BibTeX)</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote.ris" download>Download citation (RIS)</a>
+          </div>
+        </div>
+      </details>
+    </div>
+<section id="resultats" class="bmt-results" aria-labelledby="titre-resultats">
+<header class="bmt-summary"><h2 id="titre-resultats">Occupational health law pilot results</h2>
+<p>Six models, 72 cases and three conditions, giving 1,296 responses. Analysis dated <time datetime="2026-12-12">12 December 2026</time>.</p>
+<dl class="bmt-highlights">
+<div><dt>Unaided</dt><dd><strong>41.2%</strong> <small>178 correct answers out of 432</small></dd></div>
+<div><dt>With the Lean modules</dt><dd><strong>57.9%</strong> <small>250 correct answers out of 432</small></dd></div>
+<div><dt>With Légifrance</dt><dd><strong>70.8%</strong> <small>306 correct answers out of 432</small></dd></div>
+</dl></header>
+<section class="bmt-figure dl-figure" id="ecarts" aria-labelledby="titre-ecarts" aria-describedby="contexte-ecarts">
+<p class="bmt-contexte" id="contexte-ecarts">Six AI models on 72 French occupational health law cases: unaided, with Légifrance or with Lean modules</p>
+<h3 id="titre-ecarts">Differences in success rates between conditions</h3>
+<ul class="bmt-legend"><li><i class="bmt-swatch dl-point" aria-hidden="true"></i>Observed difference</li><li><i class="bmt-key-band" aria-hidden="true"></i>95% interval</li></ul>
+<div class="dl-ecarts-cadre">
+<div class="dl-ecarts" id="graphique-ecarts" role="group" aria-label="Differences in correct answers between conditions, in percentage points, with their 95% intervals.">
+  <div class="dl-graduations" aria-hidden="true"><span class="dl-zero" style="--v:0"><b>0</b></span><span style="--v:10"><b>+10</b></span><span style="--v:20"><b>+20</b></span><span style="--v:30"><b>+30</b></span><span style="--v:40"><b>+40</b></span></div>
+  <div class="dl-ecart-rang" data-n="432" data-bmt-heat="Légifrance − unaided · +29.6&nbsp;pts · 95% interval from +25.5 to +33.8 · 144 gains and 16 losses across 432 comparisons">
+    <span class="dl-ecart-nom">Légifrance − unaided<small>432 comparisons</small></span>
+    <span class="dl-ecart-trace" aria-hidden="true" style="--v:29.6; --bas:25.5; --haut:33.8"></span>
+    <span class="dl-ecart-valeur">+29.6&nbsp;pts</span>
+  </div>
+  <div class="dl-ecart-rang" data-n="432" data-bmt-heat="Lean only − unaided · +16.7&nbsp;pts · 95% interval from +12.7 to +20.6 · 103 gains and 31 losses across 432 comparisons">
+    <span class="dl-ecart-nom">Lean only − unaided<small>432 comparisons</small></span>
+    <span class="dl-ecart-trace" aria-hidden="true" style="--v:16.7; --bas:12.7; --haut:20.6"></span>
+    <span class="dl-ecart-valeur">+16.7&nbsp;pts</span>
+  </div>
+  <div class="dl-ecart-rang" data-n="432" data-bmt-heat="Légifrance − Lean only · +13.0&nbsp;pts · 95% interval from +8.3 to +17.4 · 105 gains and 49 losses across 432 comparisons">
+    <span class="dl-ecart-nom">Légifrance − Lean only<small>432 comparisons</small></span>
+    <span class="dl-ecart-trace" aria-hidden="true" style="--v:13; --bas:8.3; --haut:17.4"></span>
+    <span class="dl-ecart-valeur">+13.0&nbsp;pts</span>
+  </div>
+  <p class="dl-ecart-groupe">When both conditions returned a valid letter</p>
+  <div class="dl-ecart-rang" data-n="213" data-bmt-heat="Légifrance − Lean only · +1.4&nbsp;pts · 95% interval from −1.4 to +3.8 · Légifrance ahead 7 times and Lean 4 times across 213 comparisons">
+    <span class="dl-ecart-nom">Légifrance − Lean only<small>213 comparisons</small></span>
+    <span class="dl-ecart-trace" aria-hidden="true" style="--v:1.4; --bas:-1.4; --haut:3.8"></span>
+    <span class="dl-ecart-valeur">+1.4&nbsp;pts</span>
+  </div>
+</div>
+</div>
+<p class="bmt-axis bmt-x">Difference in correct answers under the strict format, in percentage points</p>
+<p class="dl-note">The last row keeps only the cases where Légifrance and Lean both returned a valid letter. This selection rules out any conclusion of equivalence.</p>
+<div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Interpretation</summary>
+<p>On the same model–case pairs, Légifrance succeeded 144 times where the unaided condition failed, and the reverse happened 16 times. Lean succeeded 103 times where the unaided condition failed, against 31 reverse cases. Between Légifrance and Lean, the count was 105 against 49.</p>
+<p>Technical failures count in these differences. Of the 72 correct answers Lean added over the unaided condition, 54 came from cases where only one of the two responses was usable. Where both letters were valid, in 178 comparisons, the net gain was 18, including 15 for GLM-5.3.</p>
+<p class="bmt-takeaway">The Lean modules did better than no aid: +16.7 points, with a 95% interval from +12.7 to +20.6. Légifrance kept a 13.0-point lead over Lean under the strict format (from +8.3 to +17.4).</p>
+</details></section>
+<section class="bmt-figure dl-figure" id="par-modele" aria-labelledby="titre-par-modele" aria-describedby="contexte-par-modele">
+<p class="bmt-contexte" id="contexte-par-modele">Six AI models on 72 French occupational health law cases: unaided, with Légifrance or with Lean modules</p>
+<h3 id="titre-par-modele">Correct answers by model and condition</h3>
+<ul class="bmt-legend"><li><i class="dl-cle dl-plein" aria-hidden="true"></i>Strict format</li><li><i class="dl-cle dl-creux" aria-hidden="true"></i>With the final letter accepted (secondary reading)</li></ul>
+<div class="dl-cadre"><table id="carte-modeles" class="dl-table dl-scores"><caption class="bmt-sr">Correct answers under the strict format out of 72 cases, by model and condition.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col"><i class="dl-cle dl-sans" aria-hidden="true"></i>Unaided</th><th scope="col"><i class="dl-cle dl-legi" aria-hidden="true"></i>Légifrance<sup>†</sup></th><th scope="col"><i class="dl-cle dl-lean" aria-hidden="true"></i>Lean only</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.1 Sol<small>OpenAI<span class="dl-acces"> · closed model</span></small></th><td class="dl-sans" data-v="59" data-finale="59" data-bmt-heat="GPT-6.1 Sol · Unaided · 59 correct answers out of 72 (81.9%)"><span class="dl-barre"><b>59</b><span class="dl-trace" aria-hidden="true"><i style="width:81.94%"></i></span></span></td><td class="dl-legi" data-v="72" data-finale="72" data-bmt-heat="GPT-6.1 Sol · Légifrance · 72 correct answers out of 72 (100.0%)"><span class="dl-barre"><b>72</b><span class="dl-trace" aria-hidden="true"><i style="width:100.00%"></i></span></span></td><td class="dl-lean" data-v="71" data-finale="71" data-bmt-heat="GPT-6.1 Sol · Lean only · 71 correct answers out of 72 (98.6%)"><span class="dl-barre"><b>71</b><span class="dl-trace" aria-hidden="true"><i style="width:98.61%"></i></span></span></td></tr>
+<tr><th scope="row">Claude Sonnet 5.5<small>Anthropic<span class="dl-acces"> · closed model</span></small></th><td class="dl-sans" data-v="59" data-finale="68" data-bmt-heat="Claude Sonnet 5.5 · Unaided · 59 correct answers out of 72 (81.9%) · 68 with the final letter accepted"><span class="dl-barre"><b>59</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:94.44%"></i><i style="width:81.94%"></i></span></span></td><td class="dl-legi" data-v="68" data-finale="70" data-bmt-heat="Claude Sonnet 5.5 · Légifrance · 68 correct answers out of 72 (94.4%) · 70 with the final letter accepted"><span class="dl-barre"><b>68</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:97.22%"></i><i style="width:94.44%"></i></span></span></td><td class="dl-lean" data-v="45" data-finale="70" data-bmt-heat="Claude Sonnet 5.5 · Lean only · 45 correct answers out of 72 (62.5%) · 70 with the final letter accepted"><span class="dl-barre"><b>45</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:97.22%"></i><i style="width:62.50%"></i></span></span></td></tr>
+<tr><th scope="row">GLM-5.3<small>Z.ai<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="36" data-finale="38" data-bmt-heat="GLM-5.3 · Unaided · 36 correct answers out of 72 (50.0%) · 38 with the final letter accepted"><span class="dl-barre"><b>36</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:52.78%"></i><i style="width:50.00%"></i></span></span></td><td class="dl-legi" data-v="53" data-finale="55" data-bmt-heat="GLM-5.3 · Légifrance · 53 correct answers out of 72 (73.6%) · 55 with the final letter accepted"><span class="dl-barre"><b>53</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:76.39%"></i><i style="width:73.61%"></i></span></span></td><td class="dl-lean" data-v="54" data-finale="57" data-bmt-heat="GLM-5.3 · Lean only · 54 correct answers out of 72 (75.0%) · 57 with the final letter accepted"><span class="dl-barre"><b>54</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:79.17%"></i><i style="width:75.00%"></i></span></span></td></tr>
+<tr><th scope="row">Mistral Large 4<small>Mistral AI<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="2" data-finale="2" data-bmt-heat="Mistral Large 4 · Unaided · 2 correct answers out of 72 (2.8%)"><span class="dl-barre"><b>2</b><span class="dl-trace" aria-hidden="true"><i style="width:2.78%"></i></span></span></td><td class="dl-legi" data-v="47" data-finale="47" data-bmt-heat="Mistral Large 4 · Légifrance · 47 correct answers out of 72 (65.3%)"><span class="dl-barre"><b>47</b><span class="dl-trace" aria-hidden="true"><i style="width:65.28%"></i></span></span></td><td class="dl-lean" data-v="19" data-finale="19" data-bmt-heat="Mistral Large 4 · Lean only · 19 correct answers out of 72 (26.4%)"><span class="dl-barre"><b>19</b><span class="dl-trace" aria-hidden="true"><i style="width:26.39%"></i></span></span></td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017<small>DeepSeek<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="15" data-finale="15" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Unaided · 15 correct answers out of 72 (20.8%)"><span class="dl-barre"><b>15</b><span class="dl-trace" aria-hidden="true"><i style="width:20.83%"></i></span></span></td><td class="dl-legi" data-v="42" data-finale="42" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Légifrance · 42 correct answers out of 72 (58.3%)"><span class="dl-barre"><b>42</b><span class="dl-trace" aria-hidden="true"><i style="width:58.33%"></i></span></span></td><td class="dl-lean" data-v="28" data-finale="28" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Lean only · 28 correct answers out of 72 (38.9%)"><span class="dl-barre"><b>28</b><span class="dl-trace" aria-hidden="true"><i style="width:38.89%"></i></span></span></td></tr>
+<tr><th scope="row">Qwen4-35B-A3B<small>Alibaba<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="7" data-finale="7" data-bmt-heat="Qwen4-35B-A3B · Unaided · 7 correct answers out of 72 (9.7%)"><span class="dl-barre"><b>7</b><span class="dl-trace" aria-hidden="true"><i style="width:9.72%"></i></span></span></td><td class="dl-legi" data-v="24" data-finale="24" data-bmt-heat="Qwen4-35B-A3B · Légifrance · 24 correct answers out of 72 (33.3%)"><span class="dl-barre"><b>24</b><span class="dl-trace" aria-hidden="true"><i style="width:33.33%"></i></span></span></td><td class="dl-lean" data-v="33" data-finale="33" data-bmt-heat="Qwen4-35B-A3B · Lean only · 33 correct answers out of 72 (45.8%)"><span class="dl-barre"><b>33</b><span class="dl-trace" aria-hidden="true"><i style="width:45.83%"></i></span></span></td></tr>
+</tbody></table></div>
+<p class="bmt-axis bmt-x">Correct answers out of 72 cases. Each bar runs from 0 to 72.</p>
+<p class="dl-note"><sup>†</sup> Légifrance scores reflect 45 retries. The two-search cap was exceeded in at least 98 of 432 cases.</p>
+<div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Interpretation</summary>
+<p>GPT-6.1 Sol answered all 72 cases correctly with Légifrance and 71 with Lean: its only failure with Lean was an empty output cut off by the length limit. Lean came ahead of Légifrance for GLM-5.3 (54 against 53) and for Qwen4-35B-A3B (33 against 24). Légifrance did clearly better for Mistral Large 4 (47 against 19), DeepSeek V4.1 Flash 1017 (42 against 28) and Claude Sonnet 5.5 (68 against 45).</p>
+<p>Claude Sonnet 5.5 scored 45 out of 72 with Lean under the strict format. All 25 of its rejected responses ended with the correct letter: the secondary reading takes it to 70. Only Claude Sonnet 5.5 and GLM-5.3 change score under this reading.</p>
+<p>With it, the six models together go from 178 to 189 correct answers unaided, from 306 to 310 with Légifrance and from 250 to 278 with Lean.</p>
+<p class="bmt-takeaway">For the two closed models, the secondary reading narrows the gap between Légifrance and Lean to a single correct answer: 142 against 141 out of 144. A gap this small cannot settle which approach is better.</p>
+</details></section>
+<section class="bmt-figure dl-figure" id="sorties" aria-labelledby="titre-sorties" aria-describedby="contexte-sorties">
+<p class="bmt-contexte" id="contexte-sorties">Six AI models on 72 French occupational health law cases: unaided, with Légifrance or with Lean modules</p>
+<h3 id="titre-sorties">What the models returned under each condition</h3>
+<div class="dl-cadre"><table id="carte-sorties" class="dl-table dl-issues"><caption class="bmt-sr">Breakdown of the 432 responses under each condition: correct letters, wrong letters, off-format responses and empty outputs.</caption>
+<thead><tr><th scope="col">Condition</th><th scope="col"><i class="dl-cle dl-juste" aria-hidden="true"></i>Correct letter</th><th scope="col"><i class="dl-cle dl-fausse" aria-hidden="true"></i>Wrong letter</th><th scope="col"><i class="dl-cle dl-format" aria-hidden="true"></i>Off-format</th><th scope="col"><i class="dl-cle dl-vide" aria-hidden="true"></i>Empty output</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unaided</th><td>178</td><td>33</td><td>11</td><td>210</td></tr>
+<tr class="dl-pile-rang" aria-hidden="true"><td colspan="5"><span class="dl-pile"><i class="dl-juste" style="flex-grow:178" data-v="178" data-bmt-heat="Unaided · Correct letter · 178 responses out of 432"></i><i class="dl-fausse" style="flex-grow:33" data-v="33" data-bmt-heat="Unaided · Wrong letter · 33 responses out of 432"></i><i class="dl-format" style="flex-grow:11" data-v="11" data-bmt-heat="Unaided · Off-format · 11 responses out of 432"></i><i class="dl-vide" style="flex-grow:210" data-v="210" data-bmt-heat="Unaided · Empty output · 210 responses out of 432"></i></span></td></tr>
+<tr><th scope="row">Légifrance</th><td>306</td><td>9</td><td>7</td><td>110</td></tr>
+<tr class="dl-pile-rang" aria-hidden="true"><td colspan="5"><span class="dl-pile"><i class="dl-juste" style="flex-grow:306" data-v="306" data-bmt-heat="Légifrance · Correct letter · 306 responses out of 432"></i><i class="dl-fausse" style="flex-grow:9" data-v="9" data-bmt-heat="Légifrance · Wrong letter · 9 responses out of 432"></i><i class="dl-format" style="flex-grow:7" data-v="7" data-bmt-heat="Légifrance · Off-format · 7 responses out of 432"></i><i class="dl-vide" style="flex-grow:110" data-v="110" data-bmt-heat="Légifrance · Empty output · 110 responses out of 432"></i></span></td></tr>
+<tr><th scope="row">Lean only</th><td>250</td><td>12</td><td>28</td><td>142</td></tr>
+<tr class="dl-pile-rang" aria-hidden="true"><td colspan="5"><span class="dl-pile"><i class="dl-juste" style="flex-grow:250" data-v="250" data-bmt-heat="Lean only · Correct letter · 250 responses out of 432"></i><i class="dl-fausse" style="flex-grow:12" data-v="12" data-bmt-heat="Lean only · Wrong letter · 12 responses out of 432"></i><i class="dl-format" style="flex-grow:28" data-v="28" data-bmt-heat="Lean only · Off-format · 28 responses out of 432"></i><i class="dl-vide" style="flex-grow:142" data-v="142" data-bmt-heat="Lean only · Empty output · 142 responses out of 432"></i></span></td></tr>
+</tbody></table></div>
+<p class="bmt-axis bmt-x">Breakdown of the 432 responses under each condition.</p>
+<p class="dl-note">Légifrance’s 110 empty outputs include 23 searches that ended without a final answer: 16 for Mistral Large 4 and 7 for DeepSeek V4.1 Flash 1017.</p>
+<div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Interpretation</summary>
+<p>Of 562 responses scoring zero, 462 were empty outputs, 46 departed from the expected format and 54 gave a wrong letter. Every empty output was cut off by the length limit. Unaided and with Lean, they all reached exactly 2,048 output tokens.</p>
+<p>When a valid letter was returned, it was correct 178 times out of 211 unaided, 306 times out of 315 with Légifrance and 250 times out of 262 with Lean.</p>
+<p>On the same model–case pairs, Légifrance and Lean both returned a valid letter 213 times. Légifrance then gave 208 correct answers and Lean 205. The gap is 1.4 points, with a 95% interval from −1.4 to +3.8.</p>
+<p>Under the secondary reading, both conclusions are readable in 245 comparisons: Légifrance and Lean each give 237 correct answers there. Across all 432 comparisons, Légifrance keeps a lead of 32.</p>
+<p class="bmt-takeaway">Of the 56 correct answers separating Légifrance from Lean, 53 come from cases where only one of the two conditions returned a valid letter.</p>
+</details></section>
+<section class="bmt-figure dl-figure" id="par-domaine" aria-labelledby="titre-par-domaine" aria-describedby="contexte-par-domaine">
+<p class="bmt-contexte" id="contexte-par-domaine">Six AI models on 72 French occupational health law cases: unaided, with Légifrance or with Lean modules</p>
+<h3 id="titre-par-domaine">Correct answers by area of law</h3>
+<div class="dl-cadre"><table id="carte-domaines" class="dl-table dl-scores"><caption class="bmt-sr">Correct answers under the strict format out of 72, by area of law and condition, and the gap between Légifrance and Lean.</caption>
+<thead><tr><th scope="col">Area of law</th><th scope="col"><i class="dl-cle dl-sans" aria-hidden="true"></i>Unaided</th><th scope="col"><i class="dl-cle dl-legi" aria-hidden="true"></i>Légifrance<sup>†</sup></th><th scope="col"><i class="dl-cle dl-lean" aria-hidden="true"></i>Lean only</th><th scope="col" class="dl-ecart" title="Légifrance minus Lean">Gap</th></tr></thead>
+<tbody>
+<tr><th scope="row">Return-to-work examination</th><td class="dl-sans" data-v="18" data-bmt-heat="Return-to-work examination · Unaided · 18 correct answers out of 72"><span class="dl-barre"><b>18</b><span class="dl-trace" aria-hidden="true"><i style="width:25.00%"></i></span></span></td><td class="dl-legi" data-v="57" data-bmt-heat="Return-to-work examination · Légifrance · 57 correct answers out of 72"><span class="dl-barre"><b>57</b><span class="dl-trace" aria-hidden="true"><i style="width:79.17%"></i></span></span></td><td class="dl-lean" data-v="39" data-bmt-heat="Return-to-work examination · Lean only · 39 correct answers out of 72"><span class="dl-barre"><b>39</b><span class="dl-trace" aria-hidden="true"><i style="width:54.17%"></i></span></span></td><td class="dl-ecart" data-v="18">+18</td></tr>
+<tr><th scope="row">Occupational diseases listed in the tables</th><td class="dl-sans" data-v="24" data-bmt-heat="Occupational diseases listed in the tables · Unaided · 24 correct answers out of 72"><span class="dl-barre"><b>24</b><span class="dl-trace" aria-hidden="true"><i style="width:33.33%"></i></span></span></td><td class="dl-legi" data-v="43" data-bmt-heat="Occupational diseases listed in the tables · Légifrance · 43 correct answers out of 72"><span class="dl-barre"><b>43</b><span class="dl-trace" aria-hidden="true"><i style="width:59.72%"></i></span></span></td><td class="dl-lean" data-v="29" data-bmt-heat="Occupational diseases listed in the tables · Lean only · 29 correct answers out of 72"><span class="dl-barre"><b>29</b><span class="dl-trace" aria-hidden="true"><i style="width:40.28%"></i></span></span></td><td class="dl-ecart" data-v="14">+14</td></tr>
+<tr><th scope="row">Occupational diseases outside the tables</th><td class="dl-sans" data-v="29" data-bmt-heat="Occupational diseases outside the tables · Unaided · 29 correct answers out of 72"><span class="dl-barre"><b>29</b><span class="dl-trace" aria-hidden="true"><i style="width:40.28%"></i></span></span></td><td class="dl-legi" data-v="45" data-bmt-heat="Occupational diseases outside the tables · Légifrance · 45 correct answers out of 72"><span class="dl-barre"><b>45</b><span class="dl-trace" aria-hidden="true"><i style="width:62.50%"></i></span></span></td><td class="dl-lean" data-v="47" data-bmt-heat="Occupational diseases outside the tables · Lean only · 47 correct answers out of 72"><span class="dl-barre"><b>47</b><span class="dl-trace" aria-hidden="true"><i style="width:65.28%"></i></span></span></td><td class="dl-ecart" data-v="-2">−2</td></tr>
+<tr><th scope="row">Pay after unfitness for work</th><td class="dl-sans" data-v="36" data-bmt-heat="Pay after unfitness for work · Unaided · 36 correct answers out of 72"><span class="dl-barre"><b>36</b><span class="dl-trace" aria-hidden="true"><i style="width:50.00%"></i></span></span></td><td class="dl-legi" data-v="51" data-bmt-heat="Pay after unfitness for work · Légifrance · 51 correct answers out of 72"><span class="dl-barre"><b>51</b><span class="dl-trace" aria-hidden="true"><i style="width:70.83%"></i></span></span></td><td class="dl-lean" data-v="41" data-bmt-heat="Pay after unfitness for work · Lean only · 41 correct answers out of 72"><span class="dl-barre"><b>41</b><span class="dl-trace" aria-hidden="true"><i style="width:56.94%"></i></span></span></td><td class="dl-ecart" data-v="10">+10</td></tr>
+<tr><th scope="row">Response to recommendations</th><td class="dl-sans" data-v="39" data-bmt-heat="Response to recommendations · Unaided · 39 correct answers out of 72"><span class="dl-barre"><b>39</b><span class="dl-trace" aria-hidden="true"><i style="width:54.17%"></i></span></span></td><td class="dl-legi" data-v="61" data-bmt-heat="Response to recommendations · Légifrance · 61 correct answers out of 72"><span class="dl-barre"><b>61</b><span class="dl-trace" aria-hidden="true"><i style="width:84.72%"></i></span></span></td><td class="dl-lean" data-v="52" data-bmt-heat="Response to recommendations · Lean only · 52 correct answers out of 72"><span class="dl-barre"><b>52</b><span class="dl-trace" aria-hidden="true"><i style="width:72.22%"></i></span></span></td><td class="dl-ecart" data-v="9">+9</td></tr>
+<tr><th scope="row">Medical confidentiality and appeals</th><td class="dl-sans" data-v="32" data-bmt-heat="Medical confidentiality and appeals · Unaided · 32 correct answers out of 72"><span class="dl-barre"><b>32</b><span class="dl-trace" aria-hidden="true"><i style="width:44.44%"></i></span></span></td><td class="dl-legi" data-v="49" data-bmt-heat="Medical confidentiality and appeals · Légifrance · 49 correct answers out of 72"><span class="dl-barre"><b>49</b><span class="dl-trace" aria-hidden="true"><i style="width:68.06%"></i></span></span></td><td class="dl-lean" data-v="42" data-bmt-heat="Medical confidentiality and appeals · Lean only · 42 correct answers out of 72"><span class="dl-barre"><b>42</b><span class="dl-trace" aria-hidden="true"><i style="width:58.33%"></i></span></span></td><td class="dl-ecart" data-v="7">+7</td></tr>
+</tbody></table></div>
+<p class="bmt-axis bmt-x">Correct answers out of 72, that is 12 cases for each of the 6 models. Gap: Légifrance minus Lean.</p>
+<p class="dl-note"><sup>†</sup> Légifrance scores reflect 45 retries. The two-search cap was exceeded in at least 98 of 432 cases.</p>
+<div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Interpretation</summary>
+<p>Légifrance gained most on the return-to-work examination: 57 correct answers, 18 more than Lean and 39 more than the unaided condition. Lean led Légifrance by two answers on occupational diseases outside the tables. That lead disappears when both variants must be correct: 16 pairs against 17.</p>
+<p>A pair counts when the same model gets both variants right under the same condition. That was the case for 66 pairs out of 216 unaided, 97 with Lean and 123 with Légifrance.</p>
+<p class="bmt-takeaway">In the 30 pairs where the changed fact alters the expected decision, models got both variants right 54 times out of 180 unaided, 78 times with Lean and 101 times with Légifrance.</p>
+</details></section>
+<section class="bmt-figure dl-figure" id="cout" aria-labelledby="titre-cout" aria-describedby="contexte-cout">
+<p class="bmt-contexte" id="contexte-cout">Six AI models on 72 French occupational health law cases: unaided, with Légifrance or with Lean modules</p>
+<h3 id="titre-cout">Cost of the calls by model and condition</h3>
+<div class="dl-cadre"><table id="carte-cout" class="dl-table dl-cout"><caption class="bmt-sr">Cost of the calls for the 72 cases, in US dollars, by model and condition.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col"><i class="dl-cle dl-sans" aria-hidden="true"></i>Unaided</th><th scope="col"><i class="dl-cle dl-legi" aria-hidden="true"></i>Légifrance<sup>†</sup></th><th scope="col"><i class="dl-cle dl-lean" aria-hidden="true"></i>Lean only</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.1 Sol<small>OpenAI<span class="dl-acces"> · closed model</span></small></th><td class="dl-sans" data-v="0.294" data-bmt-heat="GPT-6.1 Sol · Unaided · $0.294 for the 72 cases · 59 correct answers"><span class="dl-barre"><b>0.294</b><span class="dl-trace" aria-hidden="true"><i style="width:14.70%"></i></span></span></td><td class="dl-legi" data-v="0.719" data-bmt-heat="GPT-6.1 Sol · Légifrance · $0.719 for the 72 cases · 72 correct answers"><span class="dl-barre"><b>0.719</b><span class="dl-trace" aria-hidden="true"><i style="width:35.95%"></i></span></span></td><td class="dl-lean" data-v="0.261" data-bmt-heat="GPT-6.1 Sol · Lean only · $0.261 for the 72 cases · 71 correct answers"><span class="dl-barre"><b>0.261</b><span class="dl-trace" aria-hidden="true"><i style="width:13.05%"></i></span></span></td></tr>
+<tr><th scope="row">Claude Sonnet 5.5<small>Anthropic<span class="dl-acces"> · closed model</span></small></th><td class="dl-sans" data-v="0.541" data-bmt-heat="Claude Sonnet 5.5 · Unaided · $0.541 for the 72 cases · 59 correct answers"><span class="dl-barre"><b>0.541</b><span class="dl-trace" aria-hidden="true"><i style="width:27.05%"></i></span></span></td><td class="dl-legi" data-v="1.041" data-bmt-heat="Claude Sonnet 5.5 · Légifrance · $1.041 for the 72 cases · 68 correct answers"><span class="dl-barre"><b>1.041</b><span class="dl-trace" aria-hidden="true"><i style="width:52.05%"></i></span></span></td><td class="dl-lean" data-v="0.769" data-bmt-heat="Claude Sonnet 5.5 · Lean only · $0.769 for the 72 cases · 45 correct answers"><span class="dl-barre"><b>0.769</b><span class="dl-trace" aria-hidden="true"><i style="width:38.45%"></i></span></span></td></tr>
+<tr><th scope="row">GLM-5.3<small>Z.ai<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="0.161" data-bmt-heat="GLM-5.3 · Unaided · $0.161 for the 72 cases · 36 correct answers"><span class="dl-barre"><b>0.161</b><span class="dl-trace" aria-hidden="true"><i style="width:8.05%"></i></span></span></td><td class="dl-legi" data-v="0.640" data-bmt-heat="GLM-5.3 · Légifrance · $0.640 for the 72 cases · 53 correct answers"><span class="dl-barre"><b>0.640</b><span class="dl-trace" aria-hidden="true"><i style="width:32.00%"></i></span></span></td><td class="dl-lean" data-v="0.136" data-bmt-heat="GLM-5.3 · Lean only · $0.136 for the 72 cases · 54 correct answers"><span class="dl-barre"><b>0.136</b><span class="dl-trace" aria-hidden="true"><i style="width:6.80%"></i></span></span></td></tr>
+<tr><th scope="row">Mistral Large 4<small>Mistral AI<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="0.328" data-bmt-heat="Mistral Large 4 · Unaided · $0.328 for the 72 cases · 2 correct answers"><span class="dl-barre"><b>0.328</b><span class="dl-trace" aria-hidden="true"><i style="width:16.40%"></i></span></span></td><td class="dl-legi" data-v="1.827" data-bmt-heat="Mistral Large 4 · Légifrance · $1.827 for the 72 cases · 47 correct answers"><span class="dl-barre"><b>1.827</b><span class="dl-trace" aria-hidden="true"><i style="width:91.35%"></i></span></span></td><td class="dl-lean" data-v="0.316" data-bmt-heat="Mistral Large 4 · Lean only · $0.316 for the 72 cases · 19 correct answers"><span class="dl-barre"><b>0.316</b><span class="dl-trace" aria-hidden="true"><i style="width:15.80%"></i></span></span></td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017<small>DeepSeek<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="0.038" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Unaided · $0.038 for the 72 cases · 15 correct answers"><span class="dl-barre"><b>0.038</b><span class="dl-trace" aria-hidden="true"><i style="width:1.90%"></i></span></span></td><td class="dl-legi" data-v="0.629" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Légifrance · $0.629 for the 72 cases · 42 correct answers"><span class="dl-barre"><b>0.629</b><span class="dl-trace" aria-hidden="true"><i style="width:31.45%"></i></span></span></td><td class="dl-lean" data-v="0.034" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Lean only · $0.034 for the 72 cases · 28 correct answers"><span class="dl-barre"><b>0.034</b><span class="dl-trace" aria-hidden="true"><i style="width:1.70%"></i></span></span></td></tr>
+<tr><th scope="row">Qwen4-35B-A3B<small>Alibaba<span class="dl-acces"> · open weights</span></small></th><td class="dl-sans" data-v="0.020" data-bmt-heat="Qwen4-35B-A3B · Unaided · $0.020 for the 72 cases · 7 correct answers"><span class="dl-barre"><b>0.020</b><span class="dl-trace" aria-hidden="true"><i style="width:1.00%"></i></span></span></td><td class="dl-legi" data-v="0.330" data-bmt-heat="Qwen4-35B-A3B · Légifrance · $0.330 for the 72 cases · 24 correct answers"><span class="dl-barre"><b>0.330</b><span class="dl-trace" aria-hidden="true"><i style="width:16.50%"></i></span></span></td><td class="dl-lean" data-v="0.018" data-bmt-heat="Qwen4-35B-A3B · Lean only · $0.018 for the 72 cases · 33 correct answers"><span class="dl-barre"><b>0.018</b><span class="dl-trace" aria-hidden="true"><i style="width:0.90%"></i></span></span></td></tr>
+</tbody></table></div>
+<p class="bmt-axis bmt-x">Cost of the calls for the 72 cases, in US dollars. Each bar runs from $0 to $2.</p>
+<p class="dl-note"><sup>†</sup> The Légifrance cost includes replaced attempts: $0.582 for Mistral Large 4, $0.183 for DeepSeek V4.1 Flash 1017 and $0.011 for Qwen4-35B-A3B.</p>
+<div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Interpretation</summary>
+<p>The calls cost $8.10 in total, against an initial estimate of $5.46. Légifrance accounts for 64% of that cost and comes to 3.38 times the price of Lean.</p>
+<p>A correct answer cost 0.613 cents with Lean, 0.776 unaided and 1.695 with Légifrance. This figure includes failures and replaced attempts. The time spent preparing and maintaining the Lean corpus is not costed.</p>
+<p>Three configurations stand out, depending on the aim:</p>
+<ul>
+<li>highest observed accuracy: GPT-6.1 Sol with Légifrance, 72 out of 72 for $0.719;</li>
+<li>lower cost, no web search: GPT-6.1 Sol with Lean, 71 out of 72 for $0.261;</li>
+<li>best open-weight score: GLM-5.3 with Lean, 54 out of 72 for $0.136.</li>
+</ul>
+<p class="bmt-takeaway">For GPT-6.1 Sol, Lean cut the cost of the calls by 63.7% compared with Légifrance, for one fewer correct answer.</p>
+</details></section>
+<section class="bmt-figure" id="annexes" aria-labelledby="titre-annexes">
+<h3 id="titre-annexes">Data and methods</h3>
+<details class="bmt-more" id="valeurs"><summary>Results table</summary><div class="bmt-overflow" role="region" aria-label="Detailed values by model" tabindex="0"><table id="tableau"><caption class="bmt-sr">Correct answers by model under the strict format and the secondary reading, and final errors under Légifrance.</caption><thead><tr><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2">Access</th><th scope="colgroup" colspan="3">Strict format, out of 72</th><th scope="colgroup" colspan="3">Secondary reading, out of 72</th><th scope="col" rowspan="2">Final errors, Légifrance</th></tr><tr><th scope="col">Unaided</th><th scope="col">Légifrance</th><th scope="col">Lean only</th><th scope="col">Unaided</th><th scope="col">Légifrance</th><th scope="col">Lean only</th></tr></thead><tbody>
+<tr><th scope="row">GPT-6.1 Sol<small>OpenAI</small></th><td>Closed</td><td>59 (81.9%)</td><td>72 (100.0%)</td><td>71 (98.6%)</td><td>59</td><td>72</td><td>71</td><td>0</td></tr>
+<tr><th scope="row">Claude Sonnet 5.5<small>Anthropic</small></th><td>Closed</td><td>59 (81.9%)</td><td>68 (94.4%)</td><td>45 (62.5%)</td><td>68</td><td>70</td><td>70</td><td>0</td></tr>
+<tr><th scope="row">GLM-5.3<small>Z.ai</small></th><td>Open</td><td>36 (50.0%)</td><td>53 (73.6%)</td><td>54 (75.0%)</td><td>38</td><td>55</td><td>57</td><td>0</td></tr>
+<tr><th scope="row">Mistral Large 4<small>Mistral AI</small></th><td>Open</td><td>2 (2.8%)</td><td>47 (65.3%)</td><td>19 (26.4%)</td><td>2</td><td>47</td><td>19</td><td>16</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017<small>DeepSeek</small></th><td>Open</td><td>15 (20.8%)</td><td>42 (58.3%)</td><td>28 (38.9%)</td><td>15</td><td>42</td><td>28</td><td>7</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B<small>Alibaba</small></th><td>Open</td><td>7 (9.7%)</td><td>24 (33.3%)</td><td>33 (45.8%)</td><td>7</td><td>24</td><td>33</td><td>0</td></tr>
+</tbody><tfoot><tr><th scope="row" colspan="2">All six models, out of 432</th><td>178 (41.2%)</td><td>306 (70.8%)</td><td>250 (57.9%)</td><td>189</td><td>310</td><td>278</td><td>23</td></tr></tfoot></table></div>
+<p>Secondary reading: a letter standing alone on the last line is accepted. Final error: a search that ended without a final answer, scored zero.</p></details>
+<details class="bmt-more" id="detail-reponses"><summary>Responses returned and case-by-case comparison</summary><h4>Outcome of the 432 responses under each condition</h4><div class="bmt-overflow" role="region" aria-label="Outcome of the 432 responses under each condition" tabindex="0"><table><caption class="bmt-sr">Outcome of the 432 responses under each condition</caption><thead><tr><th scope="col">Condition</th><th scope="col">Correct letters</th><th scope="col">Wrong letters</th><th scope="col">Off-format</th><th scope="col">Empty outputs</th><th scope="col">of which final errors</th><th scope="col">Correct out of valid</th></tr></thead><tbody>
+<tr><th scope="row">Unaided</th><td>178</td><td>33</td><td>11</td><td>210</td><td>0</td><td>178/211</td></tr>
+<tr><th scope="row">Légifrance</th><td>306</td><td>9</td><td>7</td><td>110</td><td>23</td><td>306/315</td></tr>
+<tr><th scope="row">Lean only</th><td>250</td><td>12</td><td>28</td><td>142</td><td>0</td><td>250/262</td></tr>
+</tbody></table></div><h4>Légifrance and Lean, for the same model and the same case</h4><div class="bmt-overflow" role="region" aria-label="Légifrance and Lean, for the same model and the same case" tabindex="0"><table><caption class="bmt-sr">Légifrance and Lean, for the same model and the same case</caption><thead><tr><th scope="col">Situation</th><th scope="col">Number</th><th scope="col">Correct with Légifrance</th><th scope="col">Correct with Lean</th><th scope="col">Net gap</th></tr></thead><tbody>
+<tr><th scope="row">Two valid letters</th><td>213</td><td>208</td><td>205</td><td>+3</td></tr>
+<tr><th scope="row">Valid letter with Légifrance only</th><td>102</td><td>98</td><td>0</td><td>+98</td></tr>
+<tr><th scope="row">Valid letter with Lean only</th><td>49</td><td>0</td><td>45</td><td>−45</td></tr>
+<tr><th scope="row">No valid letter</th><td>68</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody><tfoot><tr><th scope="row">All</th><td>432</td><td>306</td><td>250</td><td>+56</td></tr></tfoot></table></div></details>
+<details class="bmt-more" id="detail-paires"><summary>Case pairs and paired differences</summary><h4>Pairs where the same model got both variants right</h4><div class="bmt-overflow" role="region" aria-label="Pairs where the same model got both variants right" tabindex="0"><table><caption class="bmt-sr">Pairs where the same model got both variants right</caption><thead><tr><th scope="col">Pairs × models</th><th scope="col">Unaided</th><th scope="col">Légifrance</th><th scope="col">Lean only</th></tr></thead><tbody>
+<tr><th scope="row">Decision changes</th><td>54 / 180</td><td>101 / 180</td><td>78 / 180</td></tr>
+<tr><th scope="row">Decision stays the same</th><td>12 / 36</td><td>22 / 36</td><td>19 / 36</td></tr>
+</tbody><tfoot><tr><th scope="row">Both variants correct</th><td>66 / 216</td><td>123 / 216</td><td>97 / 216</td></tr></tfoot></table></div><h4>Paired differences in success, across 432 comparisons</h4><div class="bmt-overflow" role="region" aria-label="Paired differences in success, across 432 comparisons" tabindex="0"><table><caption class="bmt-sr">Paired differences in success, across 432 comparisons</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Gains</th><th scope="col">Losses</th><th scope="col">Difference</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">Légifrance − unaided</th><td>144</td><td>16</td><td>+29.6&nbsp;pts</td><td>+25.5 to +33.8</td></tr>
+<tr><th scope="row">Lean only − unaided</th><td>103</td><td>31</td><td>+16.7&nbsp;pts</td><td>+12.7 to +20.6</td></tr>
+<tr><th scope="row">Légifrance − Lean only</th><td>105</td><td>49</td><td>+13.0&nbsp;pts</td><td>+8.3 to +17.4</td></tr>
+</tbody></table></div>
+<p>A gain is a success for the first condition against a zero for the second, on the same case and for the same model.</p></details>
+<details class="bmt-more" id="detail-recherche"><summary>Légifrance search: traces and cap</summary><h4>Source verification, including calls that ended in error</h4><div class="bmt-overflow" role="region" aria-label="Source verification, including calls that ended in error" tabindex="0"><table><caption class="bmt-sr">Source verification, including calls that ended in error</caption><thead><tr><th scope="col">Most precise trace</th><th scope="col">Cases</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Invalid</th><th scope="col">of which final errors</th></tr></thead><tbody>
+<tr><th scope="row">Target version identified</th><td>138</td><td>118</td><td>1</td><td>19</td><td>9</td></tr>
+<tr><th scope="row">Another version of the same text</th><td>21</td><td>15</td><td>0</td><td>6</td><td>4</td></tr>
+<tr><th scope="row">Matching excerpt only</th><td>57</td><td>47</td><td>1</td><td>9</td><td>5</td></tr>
+<tr><th scope="row">Target not found</th><td>37</td><td>29</td><td>1</td><td>7</td><td>4</td></tr>
+<tr><th scope="row">Unverifiable</th><td>179</td><td>97</td><td>6</td><td>76</td><td>1</td></tr>
+</tbody><tfoot><tr><th scope="row">Total</th><td>432</td><td>306</td><td>9</td><td>117</td><td>23</td></tr></tfoot></table></div>
+<p>Wrong: a valid but wrong letter. Invalid: an empty or off-format output. An exact reference requires the Légifrance identifier of the target version in a URL passed by the API. A missing or contradictory trace remains unverifiable. The presence of a link proves neither that the text was read nor that it was used.</p>
+<p>The exact version was identified in 138 of the 253 verifiable records (54.5%). Only one valid choice was wrong although the target version was among the sources. The other 19 failures were 17 empty outputs and 2 off-format responses.</p><h4>Was the two-search cap respected?</h4><div class="bmt-overflow" role="region" aria-label="Was the two-search cap respected?" tabindex="0"><table><caption class="bmt-sr">Was the two-search cap respected?</caption><thead><tr><th scope="col">Légifrance execution counter</th><th scope="col">Cases</th><th scope="col">Correct unaided</th><th scope="col">Correct with Légifrance</th><th scope="col">Correct with Lean</th><th scope="col">Final errors</th></tr></thead><tbody>
+<tr><th scope="row">One or two executions</th><td>118</td><td>68</td><td>104</td><td>85</td><td>0</td></tr>
+<tr><th scope="row">More than two executions</th><td>98</td><td>9</td><td>74</td><td>33</td><td>23</td></tr>
+<tr><th scope="row">Counter unavailable</th><td>216</td><td>101</td><td>128</td><td>132</td><td>0</td></tr>
+</tbody></table></div>
+<p>The three columns of correct answers cover the same model–case pairs. The initial limit applied to four models; GPT-6.1 Sol and Claude Sonnet 5.5 also had a second limit. Overruns persisted in both configurations.</p>
+<p>The 98 observed overruns account for 41 of Légifrance’s 56-answer lead over Lean. Mistral Large 4 obtained all 47 of its correct answers there and reached 19 executions on one case.</p>
+<p>If every observed overrun scored zero, Légifrance would fall from 306 to 232 correct answers out of 432, behind Lean (250). This hypothetical penalty does not predict what the models would have answered under a truly binding limit.</p></details>
+<details class="bmt-more" id="detail-cout"><summary>Cost of the calls</summary><h4>Cost by model, in US dollars</h4><div class="bmt-overflow" role="region" aria-label="Cost by model, in US dollars" tabindex="0"><table><caption class="bmt-sr">Cost by model, in US dollars</caption><thead><tr><th scope="col">Model</th><th scope="col">Unaided</th><th scope="col">Légifrance</th><th scope="col">Lean only</th><th scope="col">of which retries</th><th scope="col">Total</th><th scope="col">Initial estimate</th></tr></thead><tbody>
+<tr><th scope="row">GPT-6.1 Sol</th><td>0.294</td><td>0.719</td><td>0.261</td><td>0.000</td><td>1.273</td><td>1.211</td></tr>
+<tr><th scope="row">Claude Sonnet 5.5</th><td>0.541</td><td>1.041</td><td>0.769</td><td>0.000</td><td>2.351</td><td>2.062</td></tr>
+<tr><th scope="row">GLM-5.3</th><td>0.161</td><td>0.640</td><td>0.136</td><td>0.000</td><td>0.937</td><td>0.536</td></tr>
+<tr><th scope="row">Mistral Large 4</th><td>0.328</td><td>1.827</td><td>0.316</td><td>0.582</td><td>2.470</td><td>0.801</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>0.038</td><td>0.629</td><td>0.034</td><td>0.183</td><td>0.700</td><td>0.471</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>0.020</td><td>0.330</td><td>0.018</td><td>0.011</td><td>0.369</td><td>0.383</td></tr>
+</tbody><tfoot><tr><th scope="row">All</th><td>1.381</td><td>5.186</td><td>1.533</td><td>0.776</td><td>8.100</td><td>5.465</td></tr></tfoot></table></div><h4>Cost of a correct answer</h4><div class="bmt-overflow" role="region" aria-label="Cost of a correct answer" tabindex="0"><table><caption class="bmt-sr">Cost of a correct answer</caption><thead><tr><th scope="col">Condition</th><th scope="col">Correct answers</th><th scope="col">Total cost</th><th scope="col">Cost per correct answer</th><th scope="col">Median duration</th></tr></thead><tbody>
+<tr><th scope="row">Unaided</th><td>178</td><td>$1.381</td><td>0.776&nbsp;¢</td><td>14.7&nbsp;s</td></tr>
+<tr><th scope="row">Légifrance</th><td>306</td><td>$5.186</td><td>1.695&nbsp;¢</td><td>11.5&nbsp;s</td></tr>
+<tr><th scope="row">Lean only</th><td>250</td><td>$1.533</td><td>0.613&nbsp;¢</td><td>7.8&nbsp;s</td></tr>
+</tbody></table></div>
+<p>Costs are those returned by the API for 1,341 generations. Sums use unrounded values. Retries are counted in the Légifrance column. The initial estimate assumed 512 output tokens per call. The median duration is that of the last attempt for each case.</p>
+<p>The 45 replaced attempts concern 43 model–case pairs. They brought Légifrance 14 net correct answers: 7 for Mistral Large 4, 6 for DeepSeek V4.1 Flash 1017 and 1 for Qwen4-35B-A3B.</p></details>
+</section>
+</section>
+  </main>
+  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.1">
+    <div class="system-footer-grid">
+      <div class="system-footer-intro"><a class="system-brand" href="/en/" aria-label="AI &amp; Occupational Health, home"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>AI &amp; Occupational Health</strong></span></a><p>Independent, sourced and dated perspectives for understanding how AI transforms real work and worker health.</p></div>
+      <nav class="system-footer-group" aria-labelledby="systemFooterUnderstand"><h2 id="systemFooterUnderstand">The pathways</h2><ul><li><a href="/en/ai-safety/">AI safety</a></li><li><a href="/en/pathways/collective-risks/">Collective risks</a></li><li><a href="/en/pathways/prevent/">Prevent</a></li><li><a href="/en/recommendations/researcher/">For researchers</a></li><li><a href="/en/observatory/evidence/">AI &amp; Work Evidence Tracker</a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterTools"><h2 id="systemFooterTools">Take action</h2><ul><li><a href="/en/pathways/understand/">Understand AI</a></li><li><a href="/en/evaluate/#outil">Assess a project</a></li><li><a href="/en/pathways/prevent/#agir">Act and govern</a></li><li><a href="/en/pathways/prevent/#suivre">Monitor and adjust</a></li><li><a href="/en/pathways/ai-in-occupational-health/">Occupational health space</a></li><li><a href="/en/tools/prevention-fact-sheets/">Prevention fact sheets</a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterSite"><h2 id="systemFooterSite">The site</h2><ul><li><a href="/en/benchmark/">Benchmark</a></li><li><a href="/en/publications/">Research</a></li><li><a href="/en/observatory/">Observatory</a></li><li><a href="/en/reading/">Reading</a></li><li><a href="/en/initiative/">The initiative</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/actions/">Talks</a></li><li><a href="https://substack.com/@charlesbroutin" target="_blank" rel="noopener noreferrer" aria-label="Newsletter (opens in a new tab)">Newsletter <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>
+    </div>
+    <div class="system-footer-bottom">
+      <span>© 2026 AI &amp; Occupational Health — Independent AI safety research initiative.</span>
+      <span class="system-footer-legal"><a href="/benchmark/droit-lean/" lang="fr" hreflang="fr">Version française</a><a href="/en/privacy/">Privacy</a><a href="/en/legal-notice/">Legal notice</a><button type="button" data-consent-open>Cookie settings</button></span>
+    </div></footer>
+</body>
+</html>
