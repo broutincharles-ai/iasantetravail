@@ -46,6 +46,9 @@ const redirects = {
   "ia-santé-au-travail/index.html": "/",
   "ai-safety-agi/index.html": "/comprendre/",
   "en/ai-safety-agi/index.html": "/en/understand/",
+  // December 2026: the WorkplaceBench protocol page is withdrawn.
+  "benchmark/workplacebench/index.html": "/benchmark/",
+  "en/benchmark/workplacebench/index.html": "/en/benchmark/",
   // October 2026: one assessment tool instead of two (same 18 questions).
   "evaluer/impact/index.html": "/evaluer/",
   "evaluer/impact/suivi.html": "/evaluer/",
