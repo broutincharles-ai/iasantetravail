@@ -1,0 +1,72 @@
+[
+ {
+  "modele": "GPT-6.1 Sol",
+  "passation": "99964",
+  "debut": "13/12/2026 02:36",
+  "effort": "high",
+  "limite_sortie": 2048,
+  "repetitions": 1,
+  "recherches_prevues_par_item": 2,
+  "fournisseurs": "OpenAI",
+  "cout_appels_usd": 1.137,
+  "cout_tentatives_echouees_usd": 0,
+  "tentatives_sans_cout": 0,
+  "cout_total_usd": 1.137
+ },
+ {
+  "modele": "Amazon Ergo",
+  "passation": "526b4",
+  "debut": "13/12/2026 08:27",
+  "effort": "défaut",
+  "limite_sortie": 5000,
+  "repetitions": 1,
+  "recherches_prevues_par_item": 2,
+  "fournisseurs": "Chutes, Relace",
+  "cout_appels_usd": 1.737,
+  "cout_tentatives_echouees_usd": 0.276,
+  "tentatives_sans_cout": 3,
+  "cout_total_usd": 2.013
+ },
+ {
+  "modele": "DeepSeek V4.1 Flash 1017",
+  "passation": "724b2",
+  "debut": "13/12/2026 08:27",
+  "effort": "high",
+  "limite_sortie": 5000,
+  "repetitions": 1,
+  "recherches_prevues_par_item": 2,
+  "fournisseurs": "Cohere, Morph",
+  "cout_appels_usd": 0.528,
+  "cout_tentatives_echouees_usd": 0.213,
+  "tentatives_sans_cout": 0,
+  "cout_total_usd": 0.741
+ },
+ {
+  "modele": "Qwen4-35B-A3B",
+  "passation": "9951f",
+  "debut": "13/12/2026 08:27",
+  "effort": "high",
+  "limite_sortie": 5000,
+  "repetitions": 1,
+  "recherches_prevues_par_item": 2,
+  "fournisseurs": "Darkbloom",
+  "cout_appels_usd": 0.35,
+  "cout_tentatives_echouees_usd": 0.023,
+  "tentatives_sans_cout": 3,
+  "cout_total_usd": 0.373
+ },
+ {
+  "modele": "Mistral: Mistral Small 4",
+  "passation": "ad277",
+  "debut": "12/12/2026 22:04",
+  "effort": "max",
+  "limite_sortie": 2048,
+  "repetitions": 1,
+  "recherches_prevues_par_item": 2,
+  "fournisseurs": "Mistral",
+  "cout_appels_usd": 0.203,
+  "cout_tentatives_echouees_usd": 0,
+  "tentatives_sans_cout": 0,
+  "cout_total_usd": 0.203
+ }
+]

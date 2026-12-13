@@ -1,0 +1,21 @@
+modele,condition,limite_sortie_jetons,effort,bonnes_reponses,lettres_fausses,hors_format,sorties_vides,cout_usd,dont_tentatives_echouees_usd,jetons_sortie_medians
+GPT-6.1 Sol,Modèle seul,2048,high,64,1,0,7,0.273,0.0,452
+GPT-6.1 Sol,Contexte seul,2048,high,72,0,0,0,0.172,0.0,92
+GPT-6.1 Sol,Contexte + Lean,2048,high,72,0,0,0,0.297,0.0,63
+GPT-6.1 Sol,Contexte + Légifrance,2048,high,72,0,0,0,0.394,0.0,98
+Amazon Ergo,Modèle seul,5000,défaut,33,5,0,34,0.535,0.0,4792
+Amazon Ergo,Contexte seul,5000,défaut,64,1,0,7,0.263,0.0,710
+Amazon Ergo,Contexte + Lean,5000,défaut,68,2,0,2,0.185,0.0,458
+Amazon Ergo,Contexte + Légifrance,5000,défaut,68,3,0,1,1.03,0.276,1204
+DeepSeek V4.1 Flash 1017,Modèle seul,5000,high,26,4,0,42,0.078,0.0,5000
+DeepSeek V4.1 Flash 1017,Contexte seul,5000,high,58,1,0,13,0.04,0.0,1014
+DeepSeek V4.1 Flash 1017,Contexte + Lean,5000,high,66,1,0,5,0.029,0.0,852
+DeepSeek V4.1 Flash 1017,Contexte + Légifrance,5000,high,67,3,0,2,0.593,0.213,1650
+Qwen4-35B-A3B,Modèle seul,5000,high,10,2,1,59,0.046,0.0,5000
+Qwen4-35B-A3B,Contexte seul,5000,high,48,6,4,14,0.024,0.0,1358
+Qwen4-35B-A3B,Contexte + Lean,5000,high,59,5,0,8,0.018,0.0,502
+Qwen4-35B-A3B,Contexte + Légifrance,5000,high,59,7,3,3,0.285,0.023,819
+Mistral Small 4,Modèle seul,2048,max,40,30,0,2,0.042,0.0,774
+Mistral Small 4,Contexte seul,2048,max,52,19,0,1,0.049,0.0,752
+Mistral Small 4,Contexte + Lean,2048,max,52,18,0,2,0.053,0.0,748
+Mistral Small 4,Contexte + Légifrance,2048,max,50,22,0,0,0.059,0.0,666

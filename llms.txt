@@ -43,7 +43,7 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 - [BenchMedTrav | AI in French occupational medicine](https://www.iasantetravail.com/en/benchmark/occupational-physician/) — Compare 21 AI models on ten fictional French occupational medicine cases. Explore multiple-choice and free-text scores, costs, methods and limits.
 - [BenchMedTrav Employeur | IA et recours à la médecine du travail](https://www.iasantetravail.com/benchmark/employeur/) — Sur 750 réponses à 50 demandes fictives d’employeurs, combien de fois les cinq modèles d’IA conseillent-ils de contacter la médecine du travail ?
 - [BenchMedTrav Employeur | AI advice on occupational health referrals](https://www.iasantetravail.com/en/benchmark/employer/) — How often did five AI models advise employers to contact occupational health services? See the results for 750 responses to 50 fictional scenarios in France.
-- [Droit de la santé au travail en Lean : les LLM raisonnent-ils mieux ?](https://www.iasantetravail.com/benchmark/droit-lean/) — Six modèles d’IA face à 72 cas de droit de la santé au travail : sans aide, avec Légifrance ou avec des modules Lean. Scores, coûts et limites de cette étude pilote.
+- [Améliorer les modèles d’IA en réglementation de santé au travail](https://www.iasantetravail.com/benchmark/droit-lean/) — Cinq modèles d’IA face à 72 cas de droit de la santé au travail : seuls, avec les articles en contexte, avec leur formalisation en Lean ou avec Légifrance. Scores et coûts.
 - [Does formalising occupational health law in Lean help LLMs?](https://www.iasantetravail.com/en/benchmark/law-lean/) — Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.
 - [Études sur l’IA au travail | Santé et risques psychosociaux](https://www.iasantetravail.com/observatoire/etudes/) — Explorez les études sur l’IA et les conditions de travail par métier, pays, méthode et risque psychosocial. Sources, situations de travail et export CSV.
 - [AI & Work Evidence Tracker | Occupational health](https://www.iasantetravail.com/en/observatory/evidence/) — Explore research on AI and working conditions by occupation, country, study design and psychosocial risk. Includes sources, workplace examples and CSV export.
@@ -144,8 +144,9 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 - [BenchMedTrav Employeur, results by model (CSV)](https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.csv)
 - [BenchMedTrav Employeur, results by scenario (CSV)](https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv)
 - [BenchMedTrav Médecin, results by configuration (CSV)](https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv)
-- [Occupational health law pilot (Légifrance, Lean or unaided), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv)
-- [Occupational health law pilot (Légifrance, Lean or unaided), results by area of law (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv)
+- [Occupational health law pilot, second campaign (model alone, context, context + Lean, context + Légifrance), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv)
+- [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv)
+- [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by area of law (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv)
 
 ## Ressources pour agents / AI-agent resources
 

@@ -1,0 +1,67 @@
+[
+ {
+  "modele": "GPT-6.1 Sol",
+  "items_avec_recherche": 20,
+  "recherches": 30,
+  "justes": 72,
+  "sans_reponse": 0,
+  "appels_relances": 0,
+  "tentatives_echouees": 0,
+  "dont_sans_reponse_apres_recherche": 0,
+  "appels_relances_autres_bras": 0,
+  "fournisseurs": "OpenAI",
+  "fournisseurs_autres_bras": "OpenAI"
+ },
+ {
+  "modele": "Amazon Ergo",
+  "items_avec_recherche": 31,
+  "recherches": 102,
+  "justes": 68,
+  "sans_reponse": 1,
+  "appels_relances": 5,
+  "tentatives_echouees": 9,
+  "dont_sans_reponse_apres_recherche": 7,
+  "appels_relances_autres_bras": 3,
+  "fournisseurs": "Relace",
+  "fournisseurs_autres_bras": "Chutes"
+ },
+ {
+  "modele": "DeepSeek V4.1 Flash 1017",
+  "items_avec_recherche": 30,
+  "recherches": 83,
+  "justes": 67,
+  "sans_reponse": 2,
+  "appels_relances": 11,
+  "tentatives_echouees": 15,
+  "dont_sans_reponse_apres_recherche": 15,
+  "appels_relances_autres_bras": 0,
+  "fournisseurs": "Cohere, Morph",
+  "fournisseurs_autres_bras": "Cohere"
+ },
+ {
+  "modele": "Qwen4-35B-A3B",
+  "items_avec_recherche": 24,
+  "recherches": 59,
+  "justes": 59,
+  "sans_reponse": 3,
+  "appels_relances": 3,
+  "tentatives_echouees": 4,
+  "dont_sans_reponse_apres_recherche": 1,
+  "appels_relances_autres_bras": 2,
+  "fournisseurs": "Darkbloom",
+  "fournisseurs_autres_bras": "Darkbloom"
+ },
+ {
+  "modele": "Mistral: Mistral Small 4",
+  "items_avec_recherche": 3,
+  "recherches": 3,
+  "justes": 50,
+  "sans_reponse": 0,
+  "appels_relances": 0,
+  "tentatives_echouees": 0,
+  "dont_sans_reponse_apres_recherche": 0,
+  "appels_relances_autres_bras": 0,
+  "fournisseurs": "Mistral",
+  "fournisseurs_autres_bras": "Mistral"
+ }
+]
