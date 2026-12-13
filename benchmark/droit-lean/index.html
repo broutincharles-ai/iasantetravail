@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/assets/css/fonts.css?v=1.0">
-  <title>Droit de la santé au travail en Lean : les LLM raisonnent-ils mieux ?</title>
-  <meta name="description" content="Six modèles d’IA face à 72 cas de droit de la santé au travail : sans aide, avec Légifrance ou avec des modules Lean. Scores, coûts et limites de cette étude pilote.">
+  <title>Améliorer les modèles d’IA en réglementation de santé au travail</title>
+  <meta name="description" content="Cinq modèles d’IA face à 72 cas de droit de la santé au travail : seuls, avec les articles en contexte, avec leur formalisation en Lean ou avec Légifrance. Scores et coûts.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#1f3730">
   <link rel="canonical" href="https://www.iasantetravail.com/benchmark/droit-lean/">
@@ -17,16 +17,16 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="IA &amp; Santé au Travail">
   <meta property="og:url" content="https://www.iasantetravail.com/benchmark/droit-lean/">
-  <meta property="og:title" content="Droit de la santé au travail en Lean : les LLM raisonnent-ils mieux ?">
-  <meta property="og:description" content="Six modèles d’IA face à 72 cas de droit de la santé au travail : sans aide, avec Légifrance ou avec des modules Lean. Scores, coûts et limites de cette étude pilote.">
+  <meta property="og:title" content="Améliorer les modèles d’IA en réglementation de santé au travail">
+  <meta property="og:description" content="Cinq modèles d’IA face à 72 cas de droit de la santé au travail : seuls, avec les articles en contexte, avec leur formalisation en Lean ou avec Légifrance. Scores et coûts.">
   <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/site-fr.png?v=c55b0d5c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="IA &amp; Santé au Travail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Droit de la santé au travail en Lean : les LLM raisonnent-ils mieux ?">
-  <meta name="twitter:description" content="Six modèles d’IA face à 72 cas de droit de la santé au travail : sans aide, avec Légifrance ou avec des modules Lean. Scores, coûts et limites de cette étude pilote.">
+  <meta name="twitter:title" content="Améliorer les modèles d’IA en réglementation de santé au travail">
+  <meta name="twitter:description" content="Cinq modèles d’IA face à 72 cas de droit de la santé au travail : seuls, avec les articles en contexte, avec leur formalisation en Lean ou avec Légifrance. Scores et coûts.">
   <meta name="twitter:image" content="https://www.iasantetravail.com/assets/images/social/site-fr.png?v=c55b0d5c">
   <meta name="twitter:image:alt" content="IA &amp; Santé au Travail">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
@@ -34,9 +34,10 @@
   <link rel="stylesheet" href="/benchmark/page.css?v=3">
   <link rel="stylesheet" href="/benchmark/resultats.css?v=10">
   <link rel="stylesheet" href="/benchmark/droit-lean/droit.css?v=1">
-  <script defer src="/assets/js/chart-png.js?v=1.0"></script>
-  <script defer src="/benchmark/droit-lean/droit.js?v=1"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/droit-lean/#webpage","url":"https://www.iasantetravail.com/benchmark/droit-lean/","name":"Droit de la santé au travail en Lean : les LLM raisonnent-ils mieux ?","inLanguage":"fr-FR","datePublished":"2026-12-12","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","name":"Droit & santé au travail, étude pilote – Six modèles d’IA sans aide, avec Légifrance ou avec des modules Lean","description":"Cette étude pilote en français porte sur 72 cas de droit de la santé au travail, organisés en 36 paires et soumis à six modèles d’IA dans trois conditions : sans aide, avec une recherche sur Légifrance ou avec six modules Lean fournis en texte. Les fichiers donnent les bonnes réponses par modèle, par condition et par domaine, ainsi que le coût des appels. Les cas et leur corrigé ne sont pas publiés.","creator":[{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"inLanguage":"fr-FR","url":"https://www.iasantetravail.com/benchmark/droit-lean/","distribution":[{"@type":"DataDownload","name":"Résultats par modèle et par condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv","encodingFormat":"text/csv","inLanguage":"en"},{"@type":"DataDownload","name":"Résultats par domaine et par condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv","encodingFormat":"text/csv","inLanguage":"en"}],"@id":"https://www.iasantetravail.com/benchmark/droit-lean/#dataset","alternateName":"Droit & santé au travail","publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"isAccessibleForFree":true,"measurementTechnique":"Chaque réponse est comparée au corrigé au format strict : une lettre seule, A, B, C ou D. Une lecture secondaire accepte une lettre isolée en dernière ligne.","variableMeasured":["Bonnes réponses au format strict (nombre et %)","Bonnes réponses avec la lecture secondaire (nombre)","Coût des appels (USD)"]},"dateModified":"2026-12-12","description":"Six modèles d’IA face à 72 cas de droit de la santé au travail : sans aide, avec Légifrance ou avec des modules Lean. Scores, coûts et limites de cette étude pilote."}</script>
+  <link rel="stylesheet" href="/benchmark/droit-lean/campagne-2.css?v=1">
+  <script defer src="/benchmark/droit-lean/d3.min.js?v=7.9.0"></script>
+  <script defer src="/benchmark/droit-lean/campagne-2.js?v=1"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/droit-lean/#webpage","url":"https://www.iasantetravail.com/benchmark/droit-lean/","name":"Améliorer les modèles d’IA en réglementation de santé au travail","inLanguage":"fr-FR","datePublished":"2026-12-12","dateModified":"2026-12-13","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","@id":"https://www.iasantetravail.com/benchmark/droit-lean/#dataset","name":"Droit & santé au travail, étude pilote, deuxième campagne – Cinq modèles d’IA seuls, avec le contexte, avec Lean ou avec Légifrance","alternateName":"Droit & santé au travail","description":"72 cas de droit de la santé au travail soumis à cinq modèles d’IA dans quatre conditions : modèle seul, articles fournis en contexte, contexte et formalisation Lean, contexte et recherche sur Légifrance. Le fichier donne les bonnes réponses, les erreurs et le coût des appels par modèle et par condition. Les cas et leur corrigé ne sont pas publiés.","creator":[{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"inLanguage":"fr-FR","url":"https://www.iasantetravail.com/benchmark/droit-lean/","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Résultats par modèle et par condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv","encodingFormat":"text/csv","inLanguage":"fr"},{"@type":"DataDownload","name":"Première campagne : résultats par modèle et par condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv","encodingFormat":"text/csv","inLanguage":"en"},{"@type":"DataDownload","name":"Première campagne : résultats par domaine et par condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv","encodingFormat":"text/csv","inLanguage":"en"}],"measurementTechnique":"Chaque réponse est comparée au corrigé au format strict : une lettre seule, A, B, C ou D. Tout le reste compte faux, absence de réponse comprise.","variableMeasured":["Bonnes réponses au format strict (nombre et %)","Réponses fausses et absences de réponse (nombre)","Coût des appels (USD)"]},"description":"Cinq modèles d’IA face à 72 cas de droit de la santé au travail : seuls, avec les articles en contexte, avec leur formalisation en Lean ou avec Légifrance. Scores et coûts."}</script>
   <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
   <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
@@ -68,19 +69,19 @@
           <a class="system-mobile-link is-primary" href="/securite-ia/">Sécurité de l’IA</a><a class="system-mobile-link is-primary" href="/parcours/risques-collectifs/">Risques collectifs</a><a class="system-mobile-link is-primary" href="/parcours/prevenir/">Prévenir</a><a class="system-mobile-link is-secondary has-divider" href="/benchmark/" aria-current="true">Benchmark</a><a class="system-mobile-link is-secondary" href="/publications/">Recherche</a><a class="system-mobile-link is-secondary" href="/observatoire/">Observatoire</a><a class="system-mobile-link is-secondary" href="/lecture/">Lectures</a><details class="system-mobile-group is-secondary"><summary>À propos<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/a-propos/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Médecin du travail, auteur du site</span></a></li><li><a href="/actions/"><span class="system-nav-title">Interventions</span><span class="system-nav-desc">Séminaires, journées et colloques</span></a></li><li><a href="/initiative/"><span class="system-nav-title">L’initiative</span><span class="system-nav-desc">Mission, méthode et collaborations</span></a></li></ul></div></details>
         </div>
       </div>
-    </nav><nav class="page-nav" aria-label="Sommaire de la page"><div class="page-nav-inner"><span class="page-nav-label">Sur cette page</span><div class="page-nav-links"><a href="#methode">Méthode</a><a href="#limites">Limites</a><a href="#ecarts">Écarts</a><a href="#par-modele">Par modèle</a><a href="#sorties">Réponses rendues</a><a href="#par-domaine">Par domaine</a><a href="#cout">Coût</a><a href="#tableau">Tableau des valeurs</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
+    </nav><nav class="page-nav" aria-label="Sommaire de la page"><div class="page-nav-inner"><span class="page-nav-label">Sur cette page</span><div class="page-nav-links"><a href="#methode">Méthode</a><a href="#composition">Composition des scores</a><a href="#budget">Tokens</a><a href="#prix">Prix</a><a href="#methodes">Les quatre méthodes</a><a href="#comparaison">Lean face aux autres</a><a href="#lean">Par modèle</a><a href="#tableau">Tableau des valeurs</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
   <main id="contenu">
     <header class="bench-masthead" id="presentation">
-      <p class="bench-edition"><a href="/benchmark/">Benchmark</a> · Étude pilote</p>
-      <h1>Formaliser le droit de la santé au travail en Lean <span class="insecable">améliore-t-il</span> le raisonnement juridique des modèles de langage&nbsp;?</h1>
+      <p class="bench-edition"><a href="/benchmark/">Benchmark</a> · Étude pilote, deuxième campagne</p>
+      <h1>Quel est le meilleur moyen d’améliorer la performance des modèles en réglementation de prévention et santé au travail&nbsp;?</h1>
       <p class="bench-authors">Dr Charles Broutin</p>
     </header>
     <div class="bench-editorial">
       <div class="bench-opening">
-        <p>Six modèles d’IA ont répondu à 72 cas juridiques dans trois conditions&nbsp;: sans aide, avec une recherche sur Légifrance, ou avec six modules Lean fournis en texte. Sans aide, ils rendent la bonne lettre dans 41,2&nbsp;% des cas. Avec les modules Lean, 57,9&nbsp;%. Avec Légifrance, 70,8&nbsp;%.</p>
-        <p>L’avance de Légifrance sur Lean vient presque entièrement des réponses vides ou hors format&nbsp;: quand les deux conditions rendent une lettre valide, 1,4 point les sépare. Ce pilote ne dit pas encore si le gain de Lean tient à la formalisation ou au simple accès aux règles.</p>
+        <p>Cinq modèles d’IA ont répondu à 72 cas juridiques dans quatre conditions&nbsp;: seuls, avec les articles de loi pertinents fournis en contexte, avec ce même contexte et sa formalisation en Lean, ou avec ce contexte et une recherche sur Légifrance. Seuls, ils rendent la bonne lettre dans 48,1&nbsp;% des cas. Avec le contexte, 81,7&nbsp;%. Avec le contexte et Lean, 88,1&nbsp;%. Avec le contexte et Légifrance, 87,8&nbsp;%.</p>
+        <p>Le contexte apporte l’essentiel du gain. Lean et Légifrance ajoutent ensuite chacun environ six points, pour des coûts très différents&nbsp;: 0,58&nbsp;$ d’appels avec Lean, 2,36&nbsp;$ avec Légifrance. GPT-6.1 Sol réussit les 72 cas dès qu’il dispose du contexte&nbsp;; aucun autre modèle n’atteint ce niveau.</p>
         <div class="bench-intro-links">
-          <a class="bench-result-link" href="#resultats">Voir les résultats du pilote <span aria-hidden="true">↓</span></a>
+          <a class="bench-result-link" href="#resultats">Voir les résultats <span aria-hidden="true">↓</span></a>
           <a href="#citation">Données et citation</a>
           <a href="/benchmark/">Tous les benchmarks</a>
         </div>
@@ -88,7 +89,7 @@
       <details class="bench-chapter" id="methode">
         <summary><h2 id="methode-titre">La méthode</h2></summary>
         <div class="bench-prose">
-          <p><strong>Soixante-douze cas, en 36 paires.</strong> Six domaines du droit de la santé au travail, avec douze cas chacun. Dans une paire, un fait change d’une variante à l’autre. Le corrigé attend alors une décision différente dans 30 paires, et la même décision dans les 6 autres. L’ordre des options est identique au sein d’une paire.</p>
+          <p><strong>Soixante-douze cas, en 36 paires.</strong> Ce sont les cas de la première campagne&nbsp;: six domaines du droit de la santé au travail, douze cas chacun. Dans une paire, un fait change d’une variante à l’autre, et le corrigé attend une décision différente dans 30 paires sur 36.</p>
           <details class="bench-topics">
             <summary>Les six domaines</summary>
             <ul>
@@ -100,262 +101,190 @@
               <li>Secret médical et contestation</li>
             </ul>
           </details>
-          <p><strong>Trois conditions.</strong></p>
+          <p><strong>Quatre conditions.</strong></p>
           <ul>
-            <li>Sans aide&nbsp;: le modèle répond seul.</li>
-            <li>Légifrance&nbsp;: il peut lancer une recherche web pour consulter Légifrance, sans y être obligé. Le protocole prévoyait deux recherches au plus.</li>
-            <li>Lean seul&nbsp;: il reçoit en texte six modules écrits en Lean, un langage de preuve où les règles prennent la forme de définitions vérifiables par la machine. Le code n’est pas exécuté.</li>
+            <li>Modèle seul&nbsp;: le modèle répond sans aide.</li>
+            <li>Contexte seul&nbsp;: il reçoit les articles du code du travail, du code de la sécurité sociale et du code de la santé publique qui touchent à la santé au travail, vectorisés et fournis en contexte.</li>
+            <li>Contexte + Lean&nbsp;: il reçoit le même contexte et la formalisation de ces articles en Lean, un langage de preuve où les règles prennent la forme de définitions vérifiables par la machine. Ce bloc, d’environ 1&nbsp;600 jetons, est le même pour tous les cas. Le code n’est pas exécuté.</li>
+            <li>Contexte + Légifrance&nbsp;: il reçoit le même contexte et peut lancer une recherche web sur Légifrance, sans y être obligé. Le protocole prévoyait deux recherches au plus.</li>
           </ul>
-          <p><strong>Six modèles, une passation chacun.</strong> Deux modèles fermés, GPT-6.1 Sol et Claude Sonnet 5.5, et quatre modèles à poids ouverts, GLM-5.3, Mistral Large 4, DeepSeek V4.1 Flash 1017 et Qwen4-35B-A3B. Chacun traite les 72 cas dans les trois conditions, soit 1&nbsp;296 réponses.</p>
-          <p><strong>Un critère strict.</strong> La réponse doit se limiter à une lettre, A, B, C ou D. Une lettre fausse, une réponse hors format ou une sortie vide valent zéro. En mode Légifrance, l’absence de réponse finale après la recherche vaut aussi zéro.</p>
-          <p><strong>Une lecture secondaire.</strong> Elle accepte en plus une lettre isolée sur la dernière ligne de la réponse, éventuellement en gras. Aucune lettre n’est déduite du raisonnement. Cette règle a été fixée après examen des réponses&nbsp;: elle sert d’analyse de sensibilité.</p>
-          <p><strong>Des intervalles par rééchantillonnage.</strong> Les intervalles à 95&nbsp;% viennent de 100&nbsp;000 rééchantillonnages des paires de cas, domaine par domaine. Chaque tirage garde ensemble les deux variantes, les six modèles et les trois conditions.</p>
-        </div>
-      </details>
-      <details class="bench-chapter" id="limites">
-        <summary><h2>Les limites de cette étude pilote</h2></summary>
-        <div class="bench-prose">
-          <p>Chaque modèle n’a passé l’épreuve qu’une fois. Les intervalles reflètent le choix des cas. La variabilité d’un lancement à l’autre reste inconnue.</p>
-          <p>Le score strict mêle la décision et la forme de la réponse. Sur 562 zéros, 462 sont des sorties vides arrêtées par la limite de longueur. Sans aide et avec Lean, elles ont toutes atteint exactement 2&nbsp;048 jetons de sortie.</p>
-          <p>Les conditions n’ont pas eu le même budget. Le plafond de deux recherches a été dépassé dans 98 cas au moins, et le compteur manque pour 216 autres. Les paramètres de recherche différaient selon les modèles. Les scores de Légifrance tiennent aussi compte de 45 reprises&nbsp;: en gardant la première tentative, ce mode aurait obtenu 292 bonnes réponses sur 432 au lieu de 306.</p>
-          <p>Le mode Lean donne au modèle les règles et leur formalisation en même temps. Sans un contrôle où les mêmes modules seraient fournis en français courant, l’effet propre de la formalisation reste à mesurer.</p>
-          <p>L’analyse reprend le corrigé du benchmark sans réévaluation juridique des cas. Deux modèles fermés, 72 cas et une seule passation ne suffisent pas à établir un avantage général des modèles fermés.</p>
-        </div>
-      </details>
-      <details class="bench-chapter" id="suite">
-        <summary><h2>La prochaine campagne</h2></summary>
-        <div class="bench-prose">
-          <ol>
-            <li><strong>Isoler la qualité de la décision.</strong> Fixer à l’avance une règle commune de lecture de la lettre finale. Compter à part le respect du format et les sorties vides. Tester un plafond de sortie plus élevé sur un lot distinct avant de figer les paramètres.</li>
-            <li><strong>Rendre le budget comparable.</strong> Limiter la recherche à deux appels dans une boucle pilotée par la console, conserver les résultats transmis et réserver un dernier appel sans outil pour la réponse. Appliquer la même règle de reprise dans les trois conditions.</li>
-            <li><strong>Isoler l’apport de Lean.</strong> Ajouter un contrôle&nbsp;: les mêmes six modules en français courant, sans présélection du texte pertinent. Répéter les passations avec un ordre des options équilibré.</li>
-          </ol>
-          <p><strong>Une hypothèse à tester&nbsp;: combiner Lean et Légifrance.</strong> Donner au modèle les six modules Lean et le laisser chercher lui-même les textes pertinents. Ce quatrième mode serait comparé aux trois autres sur les mêmes cas, à budget fixé, en mesurant les erreurs corrigées, les nouvelles erreurs et le surcoût. Des cas inédits comportant des exceptions aideront à départager les configurations déjà proches de 100&nbsp;%.</p>
+          <p><strong>Cinq modèles, une passation chacun.</strong> GPT-6.1 Sol, Amazon Ergo, DeepSeek V4.1 Flash 1017, Qwen4-35B-A3B et Mistral Small 4 traitent les 72 cas dans les quatre conditions, soit 1&nbsp;440 réponses. GPT-6.1 Sol et Mistral Small 4 disposent de 2&nbsp;048 jetons de sortie. Amazon Ergo, DeepSeek et Qwen, souvent coupés à cette limite lors d’un premier essai, ont été repassés avec 5&nbsp;000 jetons.</p>
+          <p><strong>Un critère strict.</strong> La réponse doit se limiter à une lettre, A, B, C ou D. Tout le reste vaut zéro&nbsp;: lettre fausse, réponse hors format, sortie vide. Accepter la lettre écrite en gras ajouterait 8 bonnes réponses, toutes de Qwen4-35B-A3B.</p>
+          <p><strong>Des intervalles par rééchantillonnage.</strong> Les intervalles à 95&nbsp;% viennent de 20&nbsp;000 rééchantillonnages des 72 cas. Chaque tirage garde ensemble les cinq modèles et les quatre conditions. L’export des passations ne donne pas les paires&nbsp;: le tirage se fait cas par cas.</p>
         </div>
       </details>
       <details class="bench-chapter" id="citation">
         <summary><h2>Données et citation</h2></summary>
         <div class="bench-prose">
-          <p>Broutin C. <cite>Formaliser le droit de la santé au travail en Lean améliore-t-il le raisonnement juridique des modèles de langage&nbsp;?</cite> Étude pilote. IA &amp; Santé au Travail, 2026.</p>
-          <p>Analyse du 12 décembre 2026, calculée sur l’export 3 des passations. Corrigé de la banque 0.2.0.</p>
-          <p>Le premier fichier donne, pour chaque modèle et chaque condition, les bonnes réponses au format strict, la lecture secondaire et le coût des appels. Le second donne les bonnes réponses par domaine. Les cas et leur corrigé ne sont pas publiés.</p>
+          <p>Broutin C. <cite>Quel est le meilleur moyen d’améliorer la performance des modèles en réglementation de prévention et santé au travail&nbsp;?</cite> Étude pilote, deuxième campagne. IA &amp; Santé au Travail, 2026.</p>
+          <p>Analyse du 13 décembre 2026, calculée sur le second export des passations. Le corrigé est celui de la console d’évaluation.</p>
+          <p>Le fichier donne, pour chaque modèle et chaque condition, les bonnes réponses au format strict, les lettres fausses, les réponses hors format, les sorties vides et le coût des appels. Les cas et leur corrigé ne sont pas publiés.</p>
           <div class="bench-intro-links">
-            <a href="/benchmark/droit-lean/droit-lean-pilote-modeles.csv" type="text/csv" download>Résultats par modèle et par condition (CSV)</a>
-            <a href="/benchmark/droit-lean/droit-lean-pilote-domaines.csv" type="text/csv" download>Résultats par domaine (CSV)</a>
-            <a href="/benchmark/droit-lean/droit-lean-pilote.bib" download>Télécharger la citation (BibTeX)</a>
-            <a href="/benchmark/droit-lean/droit-lean-pilote.ris" download>Télécharger la citation (RIS)</a>
+            <a href="/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv" type="text/csv" download>Résultats par modèle et par condition (CSV)</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote-modeles.csv" type="text/csv" download>Première campagne : résultats par modèle (CSV)</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote-domaines.csv" type="text/csv" download>Première campagne : résultats par domaine (CSV)</a>
           </div>
         </div>
       </details>
     </div>
 <section id="resultats" class="bmt-results" aria-labelledby="titre-resultats">
-<header class="bmt-summary"><h2 id="titre-resultats">Résultats du pilote Droit &amp; santé au travail</h2>
-<p>Six modèles, 72 cas et trois conditions, soit 1&nbsp;296 réponses. Analyse du <time datetime="2026-12-12">12 décembre 2026</time>.</p>
-<dl class="bmt-highlights">
-<div><dt>Sans aide</dt><dd><strong>41,2&nbsp;%</strong> <small>178 bonnes réponses sur 432</small></dd></div>
-<div><dt>Avec les modules Lean</dt><dd><strong>57,9&nbsp;%</strong> <small>250 bonnes réponses sur 432</small></dd></div>
-<div><dt>Avec Légifrance</dt><dd><strong>70,8&nbsp;%</strong> <small>306 bonnes réponses sur 432</small></dd></div>
+<header class="bmt-summary"><h2 id="titre-resultats">Résultats de la deuxième campagne</h2>
+<p>Cinq modèles, 72 cas et quatre conditions, soit 1&nbsp;440 réponses. Analyse du <time datetime="2026-12-13">13 décembre 2026</time>.</p>
+<dl class="bmt-highlights dl-quatre-cles">
+<div><dt>Modèle seul</dt><dd><strong>48,1&nbsp;%</strong> <small>173 bonnes réponses sur 360</small></dd></div>
+<div><dt>Contexte seul</dt><dd><strong>81,7&nbsp;%</strong> <small>294 bonnes réponses sur 360</small></dd></div>
+<div><dt>Contexte + Lean</dt><dd><strong>88,1&nbsp;%</strong> <small>317 bonnes réponses sur 360</small></dd></div>
+<div><dt>Contexte + Légifrance</dt><dd><strong>87,8&nbsp;%</strong> <small>316 bonnes réponses sur 360</small></dd></div>
 </dl></header>
-<section class="bmt-figure dl-figure" id="ecarts" aria-labelledby="titre-ecarts" aria-describedby="contexte-ecarts">
-<p class="bmt-contexte" id="contexte-ecarts">Six modèles d’IA devant 72 cas de droit de la santé au travail&nbsp;: sans aide, avec Légifrance ou avec des modules Lean</p>
-<h3 id="titre-ecarts">Écarts de réussite entre conditions</h3>
-<ul class="bmt-legend"><li><i class="bmt-swatch dl-point" aria-hidden="true"></i>Écart observé</li><li><i class="bmt-key-band" aria-hidden="true"></i>Intervalle à 95 %</li></ul>
-<div class="dl-ecarts-cadre">
-<div class="dl-ecarts" id="graphique-ecarts" role="group" aria-label="Écarts de bonnes réponses entre conditions, en points de pourcentage, avec leur intervalle à 95 %.">
-  <div class="dl-graduations" aria-hidden="true"><span class="dl-zero" style="--v:0"><b>0</b></span><span style="--v:10"><b>+10</b></span><span style="--v:20"><b>+20</b></span><span style="--v:30"><b>+30</b></span><span style="--v:40"><b>+40</b></span></div>
-  <div class="dl-ecart-rang" data-n="432" data-bmt-heat="Légifrance − sans aide · +29,6&nbsp;pts · intervalle à 95 % de +25,5 à +33,8 · 144 gains et 16 pertes sur 432 comparaisons">
-    <span class="dl-ecart-nom">Légifrance − sans aide<small>432 comparaisons</small></span>
-    <span class="dl-ecart-trace" aria-hidden="true" style="--v:29.6; --bas:25.5; --haut:33.8"></span>
-    <span class="dl-ecart-valeur">+29,6&nbsp;pts</span>
-  </div>
-  <div class="dl-ecart-rang" data-n="432" data-bmt-heat="Lean seul − sans aide · +16,7&nbsp;pts · intervalle à 95 % de +12,7 à +20,6 · 103 gains et 31 pertes sur 432 comparaisons">
-    <span class="dl-ecart-nom">Lean seul − sans aide<small>432 comparaisons</small></span>
-    <span class="dl-ecart-trace" aria-hidden="true" style="--v:16.7; --bas:12.7; --haut:20.6"></span>
-    <span class="dl-ecart-valeur">+16,7&nbsp;pts</span>
-  </div>
-  <div class="dl-ecart-rang" data-n="432" data-bmt-heat="Légifrance − Lean seul · +13,0&nbsp;pts · intervalle à 95 % de +8,3 à +17,4 · 105 gains et 49 pertes sur 432 comparaisons">
-    <span class="dl-ecart-nom">Légifrance − Lean seul<small>432 comparaisons</small></span>
-    <span class="dl-ecart-trace" aria-hidden="true" style="--v:13; --bas:8.3; --haut:17.4"></span>
-    <span class="dl-ecart-valeur">+13,0&nbsp;pts</span>
-  </div>
-  <p class="dl-ecart-groupe">Quand les deux conditions rendent une lettre valide</p>
-  <div class="dl-ecart-rang" data-n="213" data-bmt-heat="Légifrance − Lean seul · +1,4&nbsp;pt · intervalle à 95 % de −1,4 à +3,8 · Légifrance gagne 7 fois et Lean 4 fois sur 213 comparaisons">
-    <span class="dl-ecart-nom">Légifrance − Lean seul<small>213 comparaisons</small></span>
-    <span class="dl-ecart-trace" aria-hidden="true" style="--v:1.4; --bas:-1.4; --haut:3.8"></span>
-    <span class="dl-ecart-valeur">+1,4&nbsp;pt</span>
-  </div>
+<div class="pd-zone">
+<section id="composition">
+<h3 id="composition-titre">Composition des scores</h3>
+<div class="pd-card" id="carte-scores" data-source="scores">
+<div class="pd-legend" id="legende-scores">
+<span class="pd-legend-item"><svg width="16" height="12" aria-hidden="true"><rect width="16" height="12" fill="#2F5D62"/></svg>juste</span>
+<span class="pd-legend-item"><svg width="16" height="12" aria-hidden="true"><rect width="16" height="12" fill="#B8452F"/></svg>fausse, réponse rendue</span>
+<span class="pd-legend-item"><svg width="16" height="12" aria-hidden="true"><rect x="0.6" y="0.6" width="14.8" height="10.8" fill="#F3DDD6" stroke="#B8452F" stroke-width="1.2"/><path d="M-2 8 L8 -2 M2 12 L12 2 M6 16 L16 6" stroke="#B8452F" stroke-width="1.2"/></svg>fausse, sans réponse</span>
 </div>
+<div class="pd-chart" id="graphique-scores" data-draw="graphique-scores"></div>
 </div>
-<p class="bmt-axis bmt-x">Écart de bonnes réponses au format strict, en points de pourcentage</p>
-<p class="dl-note">La dernière ligne ne retient que les cas où Légifrance et Lean rendent tous deux une lettre valide. Cette sélection empêche de conclure à l’équivalence.</p>
-<div class="bmt-inspect" hidden></div>
-<details class="bmt-lecture">
-<summary>Lire le commentaire</summary>
-<p>Sur les mêmes couples modèle-cas, Légifrance réussit 144 fois là où le mode sans aide échoue, et l’inverse se produit 16 fois. Lean réussit 103 fois là où le mode sans aide échoue, pour 31 cas inverses. Entre Légifrance et Lean, le compte est de 105 contre 49.</p>
-<p>Les échecs techniques comptent dans ces écarts. Sur les 72 bonnes réponses que Lean ajoute au mode sans aide, 54 viennent de cas où une seule des deux réponses est exploitable. Quand les deux lettres sont valides, soit 178 comparaisons, le gain net est de 18, dont 15 pour GLM-5.3.</p>
-<p class="bmt-takeaway">Les modules Lean font mieux que l’absence d’aide&nbsp;: +16,7&nbsp;points, avec un intervalle à 95&nbsp;% de +12,7 à +20,6. Légifrance garde 13,0 points d’avance sur Lean au format strict (de +8,3 à +17,4).</p>
-</details></section>
-<section class="bmt-figure dl-figure" id="par-modele" aria-labelledby="titre-par-modele" aria-describedby="contexte-par-modele">
-<p class="bmt-contexte" id="contexte-par-modele">Six modèles d’IA devant 72 cas de droit de la santé au travail&nbsp;: sans aide, avec Légifrance ou avec des modules Lean</p>
-<h3 id="titre-par-modele">Bonnes réponses par modèle et par condition</h3>
-<ul class="bmt-legend"><li><i class="dl-cle dl-plein" aria-hidden="true"></i>Format strict</li><li><i class="dl-cle dl-creux" aria-hidden="true"></i>Avec la lettre finale acceptée (lecture secondaire)</li></ul>
-<div class="dl-cadre"><table id="carte-modeles" class="dl-table dl-scores"><caption class="bmt-sr">Bonnes réponses au format strict sur 72 cas, par modèle et par condition.</caption>
-<thead><tr><th scope="col">Modèle</th><th scope="col"><i class="dl-cle dl-sans" aria-hidden="true"></i>Sans aide</th><th scope="col"><i class="dl-cle dl-legi" aria-hidden="true"></i>Légifrance<sup>†</sup></th><th scope="col"><i class="dl-cle dl-lean" aria-hidden="true"></i>Lean seul</th></tr></thead>
-<tbody>
-<tr><th scope="row">GPT-6.1 Sol<small>OpenAI<span class="dl-acces"> · modèle fermé</span></small></th><td class="dl-sans" data-v="59" data-finale="59" data-bmt-heat="GPT-6.1 Sol · Sans aide · 59 bonnes réponses sur 72 (81,9&nbsp;%)"><span class="dl-barre"><b>59</b><span class="dl-trace" aria-hidden="true"><i style="width:81.94%"></i></span></span></td><td class="dl-legi" data-v="72" data-finale="72" data-bmt-heat="GPT-6.1 Sol · Légifrance · 72 bonnes réponses sur 72 (100,0&nbsp;%)"><span class="dl-barre"><b>72</b><span class="dl-trace" aria-hidden="true"><i style="width:100.00%"></i></span></span></td><td class="dl-lean" data-v="71" data-finale="71" data-bmt-heat="GPT-6.1 Sol · Lean seul · 71 bonnes réponses sur 72 (98,6&nbsp;%)"><span class="dl-barre"><b>71</b><span class="dl-trace" aria-hidden="true"><i style="width:98.61%"></i></span></span></td></tr>
-<tr><th scope="row">Claude Sonnet 5.5<small>Anthropic<span class="dl-acces"> · modèle fermé</span></small></th><td class="dl-sans" data-v="59" data-finale="68" data-bmt-heat="Claude Sonnet 5.5 · Sans aide · 59 bonnes réponses sur 72 (81,9&nbsp;%) · 68 avec la lettre finale acceptée"><span class="dl-barre"><b>59</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:94.44%"></i><i style="width:81.94%"></i></span></span></td><td class="dl-legi" data-v="68" data-finale="70" data-bmt-heat="Claude Sonnet 5.5 · Légifrance · 68 bonnes réponses sur 72 (94,4&nbsp;%) · 70 avec la lettre finale acceptée"><span class="dl-barre"><b>68</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:97.22%"></i><i style="width:94.44%"></i></span></span></td><td class="dl-lean" data-v="45" data-finale="70" data-bmt-heat="Claude Sonnet 5.5 · Lean seul · 45 bonnes réponses sur 72 (62,5&nbsp;%) · 70 avec la lettre finale acceptée"><span class="dl-barre"><b>45</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:97.22%"></i><i style="width:62.50%"></i></span></span></td></tr>
-<tr><th scope="row">GLM-5.3<small>Z.ai<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="36" data-finale="38" data-bmt-heat="GLM-5.3 · Sans aide · 36 bonnes réponses sur 72 (50,0&nbsp;%) · 38 avec la lettre finale acceptée"><span class="dl-barre"><b>36</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:52.78%"></i><i style="width:50.00%"></i></span></span></td><td class="dl-legi" data-v="53" data-finale="55" data-bmt-heat="GLM-5.3 · Légifrance · 53 bonnes réponses sur 72 (73,6&nbsp;%) · 55 avec la lettre finale acceptée"><span class="dl-barre"><b>53</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:76.39%"></i><i style="width:73.61%"></i></span></span></td><td class="dl-lean" data-v="54" data-finale="57" data-bmt-heat="GLM-5.3 · Lean seul · 54 bonnes réponses sur 72 (75,0&nbsp;%) · 57 avec la lettre finale acceptée"><span class="dl-barre"><b>54</b><span class="dl-trace" aria-hidden="true"><i class="dl-creux" style="width:79.17%"></i><i style="width:75.00%"></i></span></span></td></tr>
-<tr><th scope="row">Mistral Large 4<small>Mistral AI<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="2" data-finale="2" data-bmt-heat="Mistral Large 4 · Sans aide · 2 bonnes réponses sur 72 (2,8&nbsp;%)"><span class="dl-barre"><b>2</b><span class="dl-trace" aria-hidden="true"><i style="width:2.78%"></i></span></span></td><td class="dl-legi" data-v="47" data-finale="47" data-bmt-heat="Mistral Large 4 · Légifrance · 47 bonnes réponses sur 72 (65,3&nbsp;%)"><span class="dl-barre"><b>47</b><span class="dl-trace" aria-hidden="true"><i style="width:65.28%"></i></span></span></td><td class="dl-lean" data-v="19" data-finale="19" data-bmt-heat="Mistral Large 4 · Lean seul · 19 bonnes réponses sur 72 (26,4&nbsp;%)"><span class="dl-barre"><b>19</b><span class="dl-trace" aria-hidden="true"><i style="width:26.39%"></i></span></span></td></tr>
-<tr><th scope="row">DeepSeek V4.1 Flash 1017<small>DeepSeek<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="15" data-finale="15" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Sans aide · 15 bonnes réponses sur 72 (20,8&nbsp;%)"><span class="dl-barre"><b>15</b><span class="dl-trace" aria-hidden="true"><i style="width:20.83%"></i></span></span></td><td class="dl-legi" data-v="42" data-finale="42" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Légifrance · 42 bonnes réponses sur 72 (58,3&nbsp;%)"><span class="dl-barre"><b>42</b><span class="dl-trace" aria-hidden="true"><i style="width:58.33%"></i></span></span></td><td class="dl-lean" data-v="28" data-finale="28" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Lean seul · 28 bonnes réponses sur 72 (38,9&nbsp;%)"><span class="dl-barre"><b>28</b><span class="dl-trace" aria-hidden="true"><i style="width:38.89%"></i></span></span></td></tr>
-<tr><th scope="row">Qwen4-35B-A3B<small>Alibaba<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="7" data-finale="7" data-bmt-heat="Qwen4-35B-A3B · Sans aide · 7 bonnes réponses sur 72 (9,7&nbsp;%)"><span class="dl-barre"><b>7</b><span class="dl-trace" aria-hidden="true"><i style="width:9.72%"></i></span></span></td><td class="dl-legi" data-v="24" data-finale="24" data-bmt-heat="Qwen4-35B-A3B · Légifrance · 24 bonnes réponses sur 72 (33,3&nbsp;%)"><span class="dl-barre"><b>24</b><span class="dl-trace" aria-hidden="true"><i style="width:33.33%"></i></span></span></td><td class="dl-lean" data-v="33" data-finale="33" data-bmt-heat="Qwen4-35B-A3B · Lean seul · 33 bonnes réponses sur 72 (45,8&nbsp;%)"><span class="dl-barre"><b>33</b><span class="dl-trace" aria-hidden="true"><i style="width:45.83%"></i></span></span></td></tr>
-</tbody></table></div>
-<p class="bmt-axis bmt-x">Bonnes réponses sur 72 cas. Chaque barre va de 0 à 72.</p>
-<p class="dl-note"><sup>†</sup> Les scores de Légifrance tiennent compte de 45 reprises. Le plafond de deux recherches a été dépassé dans 98 cas au moins sur 432.</p>
-<div class="bmt-inspect" hidden></div>
-<details class="bmt-lecture">
-<summary>Lire le commentaire</summary>
-<p>GPT-6.1 Sol réussit les 72 cas avec Légifrance et 71 avec Lean&nbsp;: son seul échec avec Lean est une sortie vide, arrêtée par la limite de longueur. Lean devance Légifrance pour GLM-5.3 (54 contre 53) et pour Qwen4-35B-A3B (33 contre 24). Légifrance fait nettement mieux pour Mistral Large 4 (47 contre 19), DeepSeek V4.1 Flash 1017 (42 contre 28) et Claude Sonnet 5.5 (68 contre 45).</p>
-<p>Claude Sonnet 5.5 obtient 45 sur 72 avec Lean au format strict. Ses 25 réponses rejetées se terminent toutes par la bonne lettre&nbsp;: la lecture secondaire le porte à 70. Seuls Claude Sonnet 5.5 et GLM-5.3 changent de score avec cette lecture.</p>
-<p>Avec elle, l’ensemble des six modèles passe de 178 à 189 bonnes réponses sans aide, de 306 à 310 avec Légifrance et de 250 à 278 avec Lean.</p>
-<p class="bmt-takeaway">Pour les deux modèles fermés, la lecture secondaire ramène l’écart entre Légifrance et Lean à une seule bonne réponse&nbsp;: 142 contre 141 sur 144. Un écart aussi faible ne permet pas de trancher entre les deux approches.</p>
-</details></section>
-<section class="bmt-figure dl-figure" id="sorties" aria-labelledby="titre-sorties" aria-describedby="contexte-sorties">
-<p class="bmt-contexte" id="contexte-sorties">Six modèles d’IA devant 72 cas de droit de la santé au travail&nbsp;: sans aide, avec Légifrance ou avec des modules Lean</p>
-<h3 id="titre-sorties">Ce que les modèles ont rendu, dans chaque condition</h3>
-<div class="dl-cadre"><table id="carte-sorties" class="dl-table dl-issues"><caption class="bmt-sr">Répartition des 432 réponses de chaque condition : bonnes lettres, lettres fausses, réponses hors format et sorties vides.</caption>
-<thead><tr><th scope="col">Condition</th><th scope="col"><i class="dl-cle dl-juste" aria-hidden="true"></i>Bonne lettre</th><th scope="col"><i class="dl-cle dl-fausse" aria-hidden="true"></i>Lettre fausse</th><th scope="col"><i class="dl-cle dl-format" aria-hidden="true"></i>Hors format</th><th scope="col"><i class="dl-cle dl-vide" aria-hidden="true"></i>Sortie vide</th></tr></thead>
-<tbody>
-<tr><th scope="row">Sans aide</th><td>178</td><td>33</td><td>11</td><td>210</td></tr>
-<tr class="dl-pile-rang" aria-hidden="true"><td colspan="5"><span class="dl-pile"><i class="dl-juste" style="flex-grow:178" data-v="178" data-bmt-heat="Sans aide · Bonne lettre · 178 réponses sur 432"></i><i class="dl-fausse" style="flex-grow:33" data-v="33" data-bmt-heat="Sans aide · Lettre fausse · 33 réponses sur 432"></i><i class="dl-format" style="flex-grow:11" data-v="11" data-bmt-heat="Sans aide · Hors format · 11 réponses sur 432"></i><i class="dl-vide" style="flex-grow:210" data-v="210" data-bmt-heat="Sans aide · Sortie vide · 210 réponses sur 432"></i></span></td></tr>
-<tr><th scope="row">Légifrance</th><td>306</td><td>9</td><td>7</td><td>110</td></tr>
-<tr class="dl-pile-rang" aria-hidden="true"><td colspan="5"><span class="dl-pile"><i class="dl-juste" style="flex-grow:306" data-v="306" data-bmt-heat="Légifrance · Bonne lettre · 306 réponses sur 432"></i><i class="dl-fausse" style="flex-grow:9" data-v="9" data-bmt-heat="Légifrance · Lettre fausse · 9 réponses sur 432"></i><i class="dl-format" style="flex-grow:7" data-v="7" data-bmt-heat="Légifrance · Hors format · 7 réponses sur 432"></i><i class="dl-vide" style="flex-grow:110" data-v="110" data-bmt-heat="Légifrance · Sortie vide · 110 réponses sur 432"></i></span></td></tr>
-<tr><th scope="row">Lean seul</th><td>250</td><td>12</td><td>28</td><td>142</td></tr>
-<tr class="dl-pile-rang" aria-hidden="true"><td colspan="5"><span class="dl-pile"><i class="dl-juste" style="flex-grow:250" data-v="250" data-bmt-heat="Lean seul · Bonne lettre · 250 réponses sur 432"></i><i class="dl-fausse" style="flex-grow:12" data-v="12" data-bmt-heat="Lean seul · Lettre fausse · 12 réponses sur 432"></i><i class="dl-format" style="flex-grow:28" data-v="28" data-bmt-heat="Lean seul · Hors format · 28 réponses sur 432"></i><i class="dl-vide" style="flex-grow:142" data-v="142" data-bmt-heat="Lean seul · Sortie vide · 142 réponses sur 432"></i></span></td></tr>
-</tbody></table></div>
-<p class="bmt-axis bmt-x">Répartition des 432 réponses de chaque condition.</p>
-<p class="dl-note">Les 110 sorties vides de Légifrance comprennent 23 absences de réponse finale après la recherche&nbsp;: 16 pour Mistral Large 4 et 7 pour DeepSeek V4.1 Flash 1017.</p>
-<div class="bmt-inspect" hidden></div>
-<details class="bmt-lecture">
-<summary>Lire le commentaire</summary>
-<p>Sur 562 réponses notées zéro, 462 sont des sorties vides, 46 s’écartent du format attendu et 54 donnent une lettre fausse. Toutes les sorties vides ont été arrêtées par la limite de longueur. Sans aide et avec Lean, elles ont toutes atteint exactement 2&nbsp;048 jetons de sortie.</p>
-<p>Quand une lettre valide est rendue, elle est juste 178 fois sur 211 sans aide, 306 fois sur 315 avec Légifrance et 250 fois sur 262 avec Lean.</p>
-<p>Sur les mêmes couples modèle-cas, Légifrance et Lean rendent tous deux une lettre valide 213 fois. Légifrance donne alors 208 bonnes réponses et Lean 205. L’écart est de 1,4 point, avec un intervalle à 95&nbsp;% de −1,4 à +3,8.</p>
-<p>Avec la lecture secondaire, les deux conclusions sont lisibles dans 245 comparaisons&nbsp;: Légifrance et Lean y obtiennent chacun 237 bonnes réponses. Sur les 432 comparaisons, Légifrance garde 32 réussites d’avance.</p>
-<p class="bmt-takeaway">Des 56 bonnes réponses qui séparent Légifrance et Lean, 53 viennent de cas où une seule des deux conditions rend une lettre valide.</p>
-</details></section>
-<section class="bmt-figure dl-figure" id="par-domaine" aria-labelledby="titre-par-domaine" aria-describedby="contexte-par-domaine">
-<p class="bmt-contexte" id="contexte-par-domaine">Six modèles d’IA devant 72 cas de droit de la santé au travail&nbsp;: sans aide, avec Légifrance ou avec des modules Lean</p>
-<h3 id="titre-par-domaine">Bonnes réponses par domaine</h3>
-<div class="dl-cadre"><table id="carte-domaines" class="dl-table dl-scores"><caption class="bmt-sr">Bonnes réponses au format strict sur 72, par domaine et par condition, et écart entre Légifrance et Lean.</caption>
-<thead><tr><th scope="col">Domaine</th><th scope="col"><i class="dl-cle dl-sans" aria-hidden="true"></i>Sans aide</th><th scope="col"><i class="dl-cle dl-legi" aria-hidden="true"></i>Légifrance<sup>†</sup></th><th scope="col"><i class="dl-cle dl-lean" aria-hidden="true"></i>Lean seul</th><th scope="col" class="dl-ecart" title="Légifrance moins Lean">Écart</th></tr></thead>
-<tbody>
-<tr><th scope="row">Examen de reprise</th><td class="dl-sans" data-v="18" data-bmt-heat="Examen de reprise · Sans aide · 18 bonnes réponses sur 72"><span class="dl-barre"><b>18</b><span class="dl-trace" aria-hidden="true"><i style="width:25.00%"></i></span></span></td><td class="dl-legi" data-v="57" data-bmt-heat="Examen de reprise · Légifrance · 57 bonnes réponses sur 72"><span class="dl-barre"><b>57</b><span class="dl-trace" aria-hidden="true"><i style="width:79.17%"></i></span></span></td><td class="dl-lean" data-v="39" data-bmt-heat="Examen de reprise · Lean seul · 39 bonnes réponses sur 72"><span class="dl-barre"><b>39</b><span class="dl-trace" aria-hidden="true"><i style="width:54.17%"></i></span></span></td><td class="dl-ecart" data-v="18">+18</td></tr>
-<tr><th scope="row">Maladies sur tableau</th><td class="dl-sans" data-v="24" data-bmt-heat="Maladies sur tableau · Sans aide · 24 bonnes réponses sur 72"><span class="dl-barre"><b>24</b><span class="dl-trace" aria-hidden="true"><i style="width:33.33%"></i></span></span></td><td class="dl-legi" data-v="43" data-bmt-heat="Maladies sur tableau · Légifrance · 43 bonnes réponses sur 72"><span class="dl-barre"><b>43</b><span class="dl-trace" aria-hidden="true"><i style="width:59.72%"></i></span></span></td><td class="dl-lean" data-v="29" data-bmt-heat="Maladies sur tableau · Lean seul · 29 bonnes réponses sur 72"><span class="dl-barre"><b>29</b><span class="dl-trace" aria-hidden="true"><i style="width:40.28%"></i></span></span></td><td class="dl-ecart" data-v="14">+14</td></tr>
-<tr><th scope="row">Maladies hors tableau</th><td class="dl-sans" data-v="29" data-bmt-heat="Maladies hors tableau · Sans aide · 29 bonnes réponses sur 72"><span class="dl-barre"><b>29</b><span class="dl-trace" aria-hidden="true"><i style="width:40.28%"></i></span></span></td><td class="dl-legi" data-v="45" data-bmt-heat="Maladies hors tableau · Légifrance · 45 bonnes réponses sur 72"><span class="dl-barre"><b>45</b><span class="dl-trace" aria-hidden="true"><i style="width:62.50%"></i></span></span></td><td class="dl-lean" data-v="47" data-bmt-heat="Maladies hors tableau · Lean seul · 47 bonnes réponses sur 72"><span class="dl-barre"><b>47</b><span class="dl-trace" aria-hidden="true"><i style="width:65.28%"></i></span></span></td><td class="dl-ecart" data-v="-2">−2</td></tr>
-<tr><th scope="row">Salaire après inaptitude</th><td class="dl-sans" data-v="36" data-bmt-heat="Salaire après inaptitude · Sans aide · 36 bonnes réponses sur 72"><span class="dl-barre"><b>36</b><span class="dl-trace" aria-hidden="true"><i style="width:50.00%"></i></span></span></td><td class="dl-legi" data-v="51" data-bmt-heat="Salaire après inaptitude · Légifrance · 51 bonnes réponses sur 72"><span class="dl-barre"><b>51</b><span class="dl-trace" aria-hidden="true"><i style="width:70.83%"></i></span></span></td><td class="dl-lean" data-v="41" data-bmt-heat="Salaire après inaptitude · Lean seul · 41 bonnes réponses sur 72"><span class="dl-barre"><b>41</b><span class="dl-trace" aria-hidden="true"><i style="width:56.94%"></i></span></span></td><td class="dl-ecart" data-v="10">+10</td></tr>
-<tr><th scope="row">Réponse aux préconisations</th><td class="dl-sans" data-v="39" data-bmt-heat="Réponse aux préconisations · Sans aide · 39 bonnes réponses sur 72"><span class="dl-barre"><b>39</b><span class="dl-trace" aria-hidden="true"><i style="width:54.17%"></i></span></span></td><td class="dl-legi" data-v="61" data-bmt-heat="Réponse aux préconisations · Légifrance · 61 bonnes réponses sur 72"><span class="dl-barre"><b>61</b><span class="dl-trace" aria-hidden="true"><i style="width:84.72%"></i></span></span></td><td class="dl-lean" data-v="52" data-bmt-heat="Réponse aux préconisations · Lean seul · 52 bonnes réponses sur 72"><span class="dl-barre"><b>52</b><span class="dl-trace" aria-hidden="true"><i style="width:72.22%"></i></span></span></td><td class="dl-ecart" data-v="9">+9</td></tr>
-<tr><th scope="row">Secret médical et contestation</th><td class="dl-sans" data-v="32" data-bmt-heat="Secret médical et contestation · Sans aide · 32 bonnes réponses sur 72"><span class="dl-barre"><b>32</b><span class="dl-trace" aria-hidden="true"><i style="width:44.44%"></i></span></span></td><td class="dl-legi" data-v="49" data-bmt-heat="Secret médical et contestation · Légifrance · 49 bonnes réponses sur 72"><span class="dl-barre"><b>49</b><span class="dl-trace" aria-hidden="true"><i style="width:68.06%"></i></span></span></td><td class="dl-lean" data-v="42" data-bmt-heat="Secret médical et contestation · Lean seul · 42 bonnes réponses sur 72"><span class="dl-barre"><b>42</b><span class="dl-trace" aria-hidden="true"><i style="width:58.33%"></i></span></span></td><td class="dl-ecart" data-v="7">+7</td></tr>
-</tbody></table></div>
-<p class="bmt-axis bmt-x">Bonnes réponses sur 72, soit 12 cas pour chacun des 6 modèles. Écart&nbsp;: Légifrance moins Lean.</p>
-<p class="dl-note"><sup>†</sup> Les scores de Légifrance tiennent compte de 45 reprises. Le plafond de deux recherches a été dépassé dans 98 cas au moins sur 432.</p>
-<div class="bmt-inspect" hidden></div>
-<details class="bmt-lecture">
-<summary>Lire le commentaire</summary>
-<p>Légifrance gagne le plus sur l’examen de reprise&nbsp;: 57 bonnes réponses, soit 18 de plus que Lean et 39 de plus que le mode sans aide. Lean devance Légifrance de deux réponses sur les maladies hors tableau. Cet avantage disparaît quand on exige les deux variantes justes&nbsp;: 16 paires contre 17.</p>
-<p>Une paire compte quand le même modèle réussit ses deux variantes dans la même condition. C’est le cas de 66 paires sur 216 sans aide, de 97 avec Lean et de 123 avec Légifrance.</p>
-<p class="bmt-takeaway">Dans les 30 paires où le fait modifié change la décision attendue, les modèles réussissent les deux variantes 54 fois sur 180 sans aide, 78 fois avec Lean et 101 fois avec Légifrance.</p>
-</details></section>
-<section class="bmt-figure dl-figure" id="cout" aria-labelledby="titre-cout" aria-describedby="contexte-cout">
-<p class="bmt-contexte" id="contexte-cout">Six modèles d’IA devant 72 cas de droit de la santé au travail&nbsp;: sans aide, avec Légifrance ou avec des modules Lean</p>
-<h3 id="titre-cout">Coût des appels par modèle et par condition</h3>
-<div class="dl-cadre"><table id="carte-cout" class="dl-table dl-cout"><caption class="bmt-sr">Coût des appels pour les 72 cas, en dollars, par modèle et par condition.</caption>
-<thead><tr><th scope="col">Modèle</th><th scope="col"><i class="dl-cle dl-sans" aria-hidden="true"></i>Sans aide</th><th scope="col"><i class="dl-cle dl-legi" aria-hidden="true"></i>Légifrance<sup>†</sup></th><th scope="col"><i class="dl-cle dl-lean" aria-hidden="true"></i>Lean seul</th></tr></thead>
-<tbody>
-<tr><th scope="row">GPT-6.1 Sol<small>OpenAI<span class="dl-acces"> · modèle fermé</span></small></th><td class="dl-sans" data-v="0.294" data-bmt-heat="GPT-6.1 Sol · Sans aide · 0,294&nbsp;$ pour les 72 cas · 59 bonnes réponses"><span class="dl-barre"><b>0,294</b><span class="dl-trace" aria-hidden="true"><i style="width:14.70%"></i></span></span></td><td class="dl-legi" data-v="0.719" data-bmt-heat="GPT-6.1 Sol · Légifrance · 0,719&nbsp;$ pour les 72 cas · 72 bonnes réponses"><span class="dl-barre"><b>0,719</b><span class="dl-trace" aria-hidden="true"><i style="width:35.95%"></i></span></span></td><td class="dl-lean" data-v="0.261" data-bmt-heat="GPT-6.1 Sol · Lean seul · 0,261&nbsp;$ pour les 72 cas · 71 bonnes réponses"><span class="dl-barre"><b>0,261</b><span class="dl-trace" aria-hidden="true"><i style="width:13.05%"></i></span></span></td></tr>
-<tr><th scope="row">Claude Sonnet 5.5<small>Anthropic<span class="dl-acces"> · modèle fermé</span></small></th><td class="dl-sans" data-v="0.541" data-bmt-heat="Claude Sonnet 5.5 · Sans aide · 0,541&nbsp;$ pour les 72 cas · 59 bonnes réponses"><span class="dl-barre"><b>0,541</b><span class="dl-trace" aria-hidden="true"><i style="width:27.05%"></i></span></span></td><td class="dl-legi" data-v="1.041" data-bmt-heat="Claude Sonnet 5.5 · Légifrance · 1,041&nbsp;$ pour les 72 cas · 68 bonnes réponses"><span class="dl-barre"><b>1,041</b><span class="dl-trace" aria-hidden="true"><i style="width:52.05%"></i></span></span></td><td class="dl-lean" data-v="0.769" data-bmt-heat="Claude Sonnet 5.5 · Lean seul · 0,769&nbsp;$ pour les 72 cas · 45 bonnes réponses"><span class="dl-barre"><b>0,769</b><span class="dl-trace" aria-hidden="true"><i style="width:38.45%"></i></span></span></td></tr>
-<tr><th scope="row">GLM-5.3<small>Z.ai<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="0.161" data-bmt-heat="GLM-5.3 · Sans aide · 0,161&nbsp;$ pour les 72 cas · 36 bonnes réponses"><span class="dl-barre"><b>0,161</b><span class="dl-trace" aria-hidden="true"><i style="width:8.05%"></i></span></span></td><td class="dl-legi" data-v="0.640" data-bmt-heat="GLM-5.3 · Légifrance · 0,640&nbsp;$ pour les 72 cas · 53 bonnes réponses"><span class="dl-barre"><b>0,640</b><span class="dl-trace" aria-hidden="true"><i style="width:32.00%"></i></span></span></td><td class="dl-lean" data-v="0.136" data-bmt-heat="GLM-5.3 · Lean seul · 0,136&nbsp;$ pour les 72 cas · 54 bonnes réponses"><span class="dl-barre"><b>0,136</b><span class="dl-trace" aria-hidden="true"><i style="width:6.80%"></i></span></span></td></tr>
-<tr><th scope="row">Mistral Large 4<small>Mistral AI<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="0.328" data-bmt-heat="Mistral Large 4 · Sans aide · 0,328&nbsp;$ pour les 72 cas · 2 bonnes réponses"><span class="dl-barre"><b>0,328</b><span class="dl-trace" aria-hidden="true"><i style="width:16.40%"></i></span></span></td><td class="dl-legi" data-v="1.827" data-bmt-heat="Mistral Large 4 · Légifrance · 1,827&nbsp;$ pour les 72 cas · 47 bonnes réponses"><span class="dl-barre"><b>1,827</b><span class="dl-trace" aria-hidden="true"><i style="width:91.35%"></i></span></span></td><td class="dl-lean" data-v="0.316" data-bmt-heat="Mistral Large 4 · Lean seul · 0,316&nbsp;$ pour les 72 cas · 19 bonnes réponses"><span class="dl-barre"><b>0,316</b><span class="dl-trace" aria-hidden="true"><i style="width:15.80%"></i></span></span></td></tr>
-<tr><th scope="row">DeepSeek V4.1 Flash 1017<small>DeepSeek<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="0.038" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Sans aide · 0,038&nbsp;$ pour les 72 cas · 15 bonnes réponses"><span class="dl-barre"><b>0,038</b><span class="dl-trace" aria-hidden="true"><i style="width:1.90%"></i></span></span></td><td class="dl-legi" data-v="0.629" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Légifrance · 0,629&nbsp;$ pour les 72 cas · 42 bonnes réponses"><span class="dl-barre"><b>0,629</b><span class="dl-trace" aria-hidden="true"><i style="width:31.45%"></i></span></span></td><td class="dl-lean" data-v="0.034" data-bmt-heat="DeepSeek V4.1 Flash 1017 · Lean seul · 0,034&nbsp;$ pour les 72 cas · 28 bonnes réponses"><span class="dl-barre"><b>0,034</b><span class="dl-trace" aria-hidden="true"><i style="width:1.70%"></i></span></span></td></tr>
-<tr><th scope="row">Qwen4-35B-A3B<small>Alibaba<span class="dl-acces"> · poids ouverts</span></small></th><td class="dl-sans" data-v="0.020" data-bmt-heat="Qwen4-35B-A3B · Sans aide · 0,020&nbsp;$ pour les 72 cas · 7 bonnes réponses"><span class="dl-barre"><b>0,020</b><span class="dl-trace" aria-hidden="true"><i style="width:1.00%"></i></span></span></td><td class="dl-legi" data-v="0.330" data-bmt-heat="Qwen4-35B-A3B · Légifrance · 0,330&nbsp;$ pour les 72 cas · 24 bonnes réponses"><span class="dl-barre"><b>0,330</b><span class="dl-trace" aria-hidden="true"><i style="width:16.50%"></i></span></span></td><td class="dl-lean" data-v="0.018" data-bmt-heat="Qwen4-35B-A3B · Lean seul · 0,018&nbsp;$ pour les 72 cas · 33 bonnes réponses"><span class="dl-barre"><b>0,018</b><span class="dl-trace" aria-hidden="true"><i style="width:0.90%"></i></span></span></td></tr>
-</tbody></table></div>
-<p class="bmt-axis bmt-x">Coût des appels pour les 72 cas, en dollars. Chaque barre va de 0 à 2&nbsp;$.</p>
-<p class="dl-note"><sup>†</sup> Le coût de Légifrance comprend les tentatives remplacées&nbsp;: 0,582&nbsp;$ pour Mistral Large 4, 0,183&nbsp;$ pour DeepSeek V4.1 Flash 1017 et 0,011&nbsp;$ pour Qwen4-35B-A3B.</p>
-<div class="bmt-inspect" hidden></div>
-<details class="bmt-lecture">
-<summary>Lire le commentaire</summary>
-<p>Les appels ont coûté 8,10&nbsp;$ au total, contre une estimation initiale de 5,46&nbsp;$. Légifrance représente 64&nbsp;% de ce coût et revient à 3,38 fois le prix de Lean.</p>
-<p>Une bonne réponse coûte 0,613 centime avec Lean, 0,776 sans aide et 1,695 avec Légifrance. Ce calcul inclut les échecs et les tentatives remplacées. Le temps de préparation et de maintenance du corpus Lean n’est pas chiffré.</p>
-<p>Trois configurations ressortent selon l’objectif&nbsp;:</p>
-<ul>
-<li>précision maximale observée&nbsp;: GPT-6.1 Sol avec Légifrance, 72 sur 72 pour 0,719&nbsp;$&nbsp;;</li>
-<li>coût réduit, sans recherche web&nbsp;: GPT-6.1 Sol avec Lean, 71 sur 72 pour 0,261&nbsp;$&nbsp;;</li>
-<li>meilleur score à poids ouverts&nbsp;: GLM-5.3 avec Lean, 54 sur 72 pour 0,136&nbsp;$.</li>
-</ul>
-<p class="bmt-takeaway">Chez GPT-6.1 Sol, Lean réduit le coût des appels de 63,7&nbsp;% par rapport à Légifrance, pour une bonne réponse de moins.</p>
-</details></section>
+</section>
+
+<section id="budget">
+<h3 id="budget-titre">Score selon les tokens de sortie dépensés</h3>
+<p class="pd-p">Lean atteint dès <span class="pd-num" data-draw="valeur" data-source="budget_synthese" data-field="budget_rejoint" data-row="0">—</span> tokens le score final du contexte seul (<span class="pd-num" data-draw="valeur" data-source="budget_synthese" data-field="contexte_final" data-row="0">—</span>). Légifrance n’atteint <span class="pd-num" data-draw="valeur" data-source="budget_synthese" data-field="legifrance_final" data-row="0">—</span> qu’au-delà de <span class="pd-num" data-draw="valeur" data-source="budget_synthese" data-field="limite_haute" data-row="0">—</span> tokens, en enchaînant plusieurs générations.</p>
+<div class="pd-card" id="carte-budgets" data-source="budgets budget_synthese">
+<div class="pd-legend" id="legende-budgets">
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#3D4F8F" stroke-width="2.6"/></svg>Lean</span>
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#8F5F14" stroke-width="1.8" stroke-dasharray="9 3 2 3"/></svg>Légifrance</span>
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5A645F" stroke-width="1.8"/></svg>Contexte seul</span>
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5A645F" stroke-width="1.8" stroke-dasharray="5 4"/></svg>Modèle seul</span>
+<span class="pd-legend-item"><svg width="10" height="14" aria-hidden="true"><line x1="5" y1="0" x2="5" y2="14" stroke="#7C857F" stroke-width="1.4" stroke-dasharray="2 3"/></svg>limites de sortie des passations</span>
+</div>
+<div class="pd-chart" id="graphique-budgets" data-draw="graphique-budgets"></div>
+</div>
+<p class="pd-note">Limite de sortie : <span class="pd-num" data-draw="valeur" data-source="budget_synthese" data-field="limite_basse" data-row="0">—</span> tokens pour GPT-6.1 Sol et Mistral Small 4, <span class="pd-num" data-draw="valeur" data-source="budget_synthese" data-field="limite_haute" data-row="0">—</span> pour les trois autres.</p>
+</section>
+
+<section id="prix">
+<h3 id="prix-titre">Score selon le prix par question</h3>
+<p class="pd-p">À <span class="pd-num" data-draw="valeur" data-format="prix" data-source="prix_synthese" data-field="repere_usd" data-row="0">—</span> par question : Lean <span class="pd-num" data-draw="valeur" data-source="prix_synthese" data-field="lean_au_repere" data-row="0">—</span> réponses justes, contexte seul <span class="pd-num" data-draw="valeur" data-source="prix_synthese" data-field="contexte_au_repere" data-row="0">—</span>, Légifrance <span class="pd-num" data-draw="valeur" data-source="prix_synthese" data-field="legifrance_au_repere" data-row="0">—</span>, modèle seul <span class="pd-num" data-draw="valeur" data-source="prix_synthese" data-field="modele_au_repere" data-row="0">—</span>.</p>
+<div class="pd-card" id="carte-prix" data-source="prix">
+<div class="pd-legend" id="legende-prix">
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#3D4F8F" stroke-width="2.6"/></svg>Lean</span>
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#8F5F14" stroke-width="1.8" stroke-dasharray="9 3 2 3"/></svg>Légifrance</span>
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5A645F" stroke-width="1.8"/></svg>Contexte seul</span>
+<span class="pd-legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5A645F" stroke-width="1.8" stroke-dasharray="5 4"/></svg>Modèle seul</span>
+</div>
+<div class="pd-chart" id="graphique-prix" data-draw="graphique-prix"></div>
+</div>
+<p class="pd-note">Prix par appel, tentatives échouées comprises. Axe logarithmique.</p>
+</section>
+
+<section id="methodes">
+<h3 id="methodes-titre">Scores des quatre méthodes</h3>
+<p class="pd-p">Cinq modèles cumulés, <span class="pd-num" data-draw="valeur" data-source="methodes" data-field="items" data-where="bras=Contexte seul">—</span> items par méthode. Tout ce qui n’est pas juste compte faux, absence de réponse comprise.</p>
+<div class="pd-tablewrap" id="table-quatre">
+<table class="pd-table" data-source="methodes" data-row-key="bras">
+<thead><tr>
+<th class="pd-th pd-gauche" data-field="bras">Méthode</th>
+<th class="pd-th" data-field="justes">Justes</th>
+<th class="pd-th" data-field="score_pct" data-format="pct">Score</th>
+<th class="pd-th" data-field="fausses">Fausses</th>
+<th class="pd-th" data-field="sans_reponse">dont sans réponse</th>
+<th class="pd-th" data-field="cout_usd" data-format="usd">Coût des appels</th>
+<th class="pd-th" data-field="cout_par_juste_usd" data-format="usd4">Coût par réponse juste</th>
+</tr></thead>
+<tbody data-draw="lignes"></tbody>
+</table>
+</div>
+<p class="pd-note">Le coût inclut les tentatives échouées.</p>
+</section>
+
+<section id="comparaison">
+<h3 id="comparaison-titre">Écart entre Lean et chaque autre méthode</h3>
+<div class="pd-tablewrap" id="table-methodes">
+<table class="pd-table" data-source="lean_par_methode" data-row-key="methode">
+<thead><tr>
+<th class="pd-th pd-gauche" data-field="methode">Lean comparé à</th>
+<th class="pd-th" data-field="justes_autre">Justes, autre méthode</th>
+<th class="pd-th" data-field="justes_lean">Justes, Lean</th>
+<th class="pd-th" data-field="ecart_items" data-format="signe0">Écart (items)</th>
+<th class="pd-th" data-field="lean_seul_juste">Justes avec Lean seulement</th>
+<th class="pd-th" data-field="autre_seul_juste">Justes avec l’autre méthode seulement</th>
+<th class="pd-th" data-field="p_mcnemar_affiche">p</th>
+</tr></thead>
+<tbody data-draw="lignes"></tbody>
+</table>
+</div>
+<p class="pd-note">p : test exact de McNemar.</p>
+<p class="pd-p">Face au contexte seul, Lean gagne <span class="pd-num" data-draw="valeur" data-format="signe1" data-source="lean_par_methode" data-field="ecart_points" data-where="methode=Contexte seul">—</span> points (IC à 95&nbsp;% : <span class="pd-num" data-draw="valeur" data-format="signe1" data-source="lean_par_methode" data-field="ic95_bas_points" data-where="methode=Contexte seul">—</span> à <span class="pd-num" data-draw="valeur" data-format="signe1" data-source="lean_par_methode" data-field="ic95_haut_points" data-where="methode=Contexte seul">—</span>). Face à Légifrance, jeu égal.</p>
+</section>
+
+<section id="lean">
+<h3 id="lean-titre">Le détail par modèle, face au contexte seul</h3>
+<p class="pd-p">L’avance vient des modèles qui laissent des réponses sans lettre en contexte seul : Qwen, DeepSeek et Amazon Ergo.</p>
+<div class="pd-tablewrap" id="table-lean">
+<table class="pd-table" data-source="lean_contexte" data-row-key="modele">
+<thead><tr>
+<th class="pd-th pd-gauche" data-field="modele">Modèle</th>
+<th class="pd-th" data-field="limite_sortie">Limite de sortie (tokens)</th>
+<th class="pd-th" data-field="justes_contexte">Justes, contexte seul</th>
+<th class="pd-th" data-field="justes_lean">Justes, Lean</th>
+<th class="pd-th" data-field="ecart_items" data-format="signe0">Écart (items)</th>
+<th class="pd-th" data-field="lean_seul_juste">Justes avec Lean seulement</th>
+<th class="pd-th" data-field="contexte_seul_juste">Justes avec le contexte seul seulement</th>
+<th class="pd-th" data-field="p_mcnemar_affiche">p</th>
+</tr></thead>
+<tbody data-draw="lignes"></tbody>
+</table>
+</div>
+<p class="pd-note">Après correction de Holm sur les cinq modèles, seul Qwen reste sous 0,05 (<span class="pd-num" data-draw="valeur" data-format="p" data-source="lean_contexte" data-field="p_holm" data-where="modele=Qwen4-35B-A3B">—</span>).</p>
+</section>
+
+</div>
 <section class="bmt-figure" id="annexes" aria-labelledby="titre-annexes">
-<h3 id="titre-annexes">Données et méthode</h3>
-<details class="bmt-more" id="valeurs"><summary>Tableau des valeurs</summary><div class="bmt-overflow" role="region" aria-label="Valeurs détaillées par modèle" tabindex="0"><table id="tableau"><caption class="bmt-sr">Bonnes réponses par modèle au format strict et avec la lecture secondaire, et erreurs finales en mode Légifrance.</caption><thead><tr><th scope="col" rowspan="2">Modèle</th><th scope="col" rowspan="2">Accès</th><th scope="colgroup" colspan="3">Format strict, sur 72</th><th scope="colgroup" colspan="3">Lecture secondaire, sur 72</th><th scope="col" rowspan="2">Erreurs finales Légifrance</th></tr><tr><th scope="col">Sans aide</th><th scope="col">Légifrance</th><th scope="col">Lean seul</th><th scope="col">Sans aide</th><th scope="col">Légifrance</th><th scope="col">Lean seul</th></tr></thead><tbody>
-<tr><th scope="row">GPT-6.1 Sol<small>OpenAI</small></th><td>Fermé</td><td>59 (81,9&nbsp;%)</td><td>72 (100,0&nbsp;%)</td><td>71 (98,6&nbsp;%)</td><td>59</td><td>72</td><td>71</td><td>0</td></tr>
-<tr><th scope="row">Claude Sonnet 5.5<small>Anthropic</small></th><td>Fermé</td><td>59 (81,9&nbsp;%)</td><td>68 (94,4&nbsp;%)</td><td>45 (62,5&nbsp;%)</td><td>68</td><td>70</td><td>70</td><td>0</td></tr>
-<tr><th scope="row">GLM-5.3<small>Z.ai</small></th><td>Ouvert</td><td>36 (50,0&nbsp;%)</td><td>53 (73,6&nbsp;%)</td><td>54 (75,0&nbsp;%)</td><td>38</td><td>55</td><td>57</td><td>0</td></tr>
-<tr><th scope="row">Mistral Large 4<small>Mistral AI</small></th><td>Ouvert</td><td>2 (2,8&nbsp;%)</td><td>47 (65,3&nbsp;%)</td><td>19 (26,4&nbsp;%)</td><td>2</td><td>47</td><td>19</td><td>16</td></tr>
-<tr><th scope="row">DeepSeek V4.1 Flash 1017<small>DeepSeek</small></th><td>Ouvert</td><td>15 (20,8&nbsp;%)</td><td>42 (58,3&nbsp;%)</td><td>28 (38,9&nbsp;%)</td><td>15</td><td>42</td><td>28</td><td>7</td></tr>
-<tr><th scope="row">Qwen4-35B-A3B<small>Alibaba</small></th><td>Ouvert</td><td>7 (9,7&nbsp;%)</td><td>24 (33,3&nbsp;%)</td><td>33 (45,8&nbsp;%)</td><td>7</td><td>24</td><td>33</td><td>0</td></tr>
-</tbody><tfoot><tr><th scope="row" colspan="2">Les six modèles, sur 432</th><td>178 (41,2&nbsp;%)</td><td>306 (70,8&nbsp;%)</td><td>250 (57,9&nbsp;%)</td><td>189</td><td>310</td><td>278</td><td>23</td></tr></tfoot></table></div>
-<p>Lecture secondaire&nbsp;: une lettre isolée sur la dernière ligne est acceptée. Erreur finale&nbsp;: absence de réponse finale après la recherche, notée zéro.</p></details>
-<details class="bmt-more" id="detail-reponses"><summary>Réponses rendues et comparaison cas par cas</summary><h4>Issue des 432 réponses de chaque condition</h4><div class="bmt-overflow" role="region" aria-label="Issue des 432 réponses de chaque condition" tabindex="0"><table><caption class="bmt-sr">Issue des 432 réponses de chaque condition</caption><thead><tr><th scope="col">Condition</th><th scope="col">Bonnes lettres</th><th scope="col">Lettres fausses</th><th scope="col">Hors format</th><th scope="col">Sorties vides</th><th scope="col">dont erreur finale</th><th scope="col">Justes sur valides</th></tr></thead><tbody>
-<tr><th scope="row">Sans aide</th><td>178</td><td>33</td><td>11</td><td>210</td><td>0</td><td>178/211</td></tr>
-<tr><th scope="row">Légifrance</th><td>306</td><td>9</td><td>7</td><td>110</td><td>23</td><td>306/315</td></tr>
-<tr><th scope="row">Lean seul</th><td>250</td><td>12</td><td>28</td><td>142</td><td>0</td><td>250/262</td></tr>
-</tbody></table></div><h4>Légifrance et Lean, pour le même modèle et le même cas</h4><div class="bmt-overflow" role="region" aria-label="Légifrance et Lean, pour le même modèle et le même cas" tabindex="0"><table><caption class="bmt-sr">Légifrance et Lean, pour le même modèle et le même cas</caption><thead><tr><th scope="col">Situation</th><th scope="col">Nombre</th><th scope="col">Justes avec Légifrance</th><th scope="col">Justes avec Lean</th><th scope="col">Écart net</th></tr></thead><tbody>
-<tr><th scope="row">Deux lettres valides</th><td>213</td><td>208</td><td>205</td><td>+3</td></tr>
-<tr><th scope="row">Lettre valide avec Légifrance seulement</th><td>102</td><td>98</td><td>0</td><td>+98</td></tr>
-<tr><th scope="row">Lettre valide avec Lean seulement</th><td>49</td><td>0</td><td>45</td><td>−45</td></tr>
-<tr><th scope="row">Aucune lettre valide</th><td>68</td><td>0</td><td>0</td><td>0</td></tr>
-</tbody><tfoot><tr><th scope="row">Ensemble</th><td>432</td><td>306</td><td>250</td><td>+56</td></tr></tfoot></table></div></details>
-<details class="bmt-more" id="detail-paires"><summary>Paires de cas et écarts appariés</summary><h4>Paires dont les deux variantes sont réussies par le même modèle</h4><div class="bmt-overflow" role="region" aria-label="Paires dont les deux variantes sont réussies par le même modèle" tabindex="0"><table><caption class="bmt-sr">Paires dont les deux variantes sont réussies par le même modèle</caption><thead><tr><th scope="col">Paires × modèles</th><th scope="col">Sans aide</th><th scope="col">Légifrance</th><th scope="col">Lean seul</th></tr></thead><tbody>
-<tr><th scope="row">Décision à modifier</th><td>54 / 180</td><td>101 / 180</td><td>78 / 180</td></tr>
-<tr><th scope="row">Décision à maintenir</th><td>12 / 36</td><td>22 / 36</td><td>19 / 36</td></tr>
-</tbody><tfoot><tr><th scope="row">Deux variantes justes</th><td>66 / 216</td><td>123 / 216</td><td>97 / 216</td></tr></tfoot></table></div><h4>Écarts appariés de réussite, sur 432 comparaisons</h4><div class="bmt-overflow" role="region" aria-label="Écarts appariés de réussite, sur 432 comparaisons" tabindex="0"><table><caption class="bmt-sr">Écarts appariés de réussite, sur 432 comparaisons</caption><thead><tr><th scope="col">Comparaison</th><th scope="col">Gains</th><th scope="col">Pertes</th><th scope="col">Écart</th><th scope="col">Intervalle à 95 %</th></tr></thead><tbody>
-<tr><th scope="row">Légifrance − sans aide</th><td>144</td><td>16</td><td>+29,6&nbsp;pts</td><td>de +25,5 à +33,8</td></tr>
-<tr><th scope="row">Lean seul − sans aide</th><td>103</td><td>31</td><td>+16,7&nbsp;pts</td><td>de +12,7 à +20,6</td></tr>
-<tr><th scope="row">Légifrance − Lean seul</th><td>105</td><td>49</td><td>+13,0&nbsp;pts</td><td>de +8,3 à +17,4</td></tr>
+<h3 id="titre-annexes">Valeurs détaillées</h3>
+<details class="bmt-more" id="valeurs">
+<summary>Tableau des valeurs, par modèle et par condition</summary>
+<div class="bmt-table-wrap"><table id="tableau"><thead><tr><th scope="col">Modèle</th><th scope="col">Condition</th><th scope="col">Bonnes</th><th scope="col">Fausses</th><th scope="col">Hors format</th><th scope="col">Vides</th><th scope="col">Coût ($)</th><th scope="col">Jetons de sortie (médiane)</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.1 Sol</th><td>Modèle seul</td><td>64</td><td>1</td><td>0</td><td>7</td><td>0,273</td><td>452</td></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td>Contexte seul</td><td>72</td><td>0</td><td>0</td><td>0</td><td>0,172</td><td>92</td></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td>Contexte + Lean</td><td>72</td><td>0</td><td>0</td><td>0</td><td>0,297</td><td>63</td></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td>Contexte + Légifrance</td><td>72</td><td>0</td><td>0</td><td>0</td><td>0,394</td><td>98</td></tr>
+<tr><th scope="row">Amazon Ergo</th><td>Modèle seul</td><td>33</td><td>5</td><td>0</td><td>34</td><td>0,535</td><td>4&nbsp;792</td></tr>
+<tr><th scope="row">Amazon Ergo</th><td>Contexte seul</td><td>64</td><td>1</td><td>0</td><td>7</td><td>0,263</td><td>710</td></tr>
+<tr><th scope="row">Amazon Ergo</th><td>Contexte + Lean</td><td>68</td><td>2</td><td>0</td><td>2</td><td>0,185</td><td>458</td></tr>
+<tr><th scope="row">Amazon Ergo</th><td>Contexte + Légifrance</td><td>68</td><td>3</td><td>0</td><td>1</td><td>1,030</td><td>1&nbsp;204</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>Modèle seul</td><td>26</td><td>4</td><td>0</td><td>42</td><td>0,078</td><td>5&nbsp;000</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>Contexte seul</td><td>58</td><td>1</td><td>0</td><td>13</td><td>0,040</td><td>1&nbsp;014</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>Contexte + Lean</td><td>66</td><td>1</td><td>0</td><td>5</td><td>0,029</td><td>852</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>Contexte + Légifrance</td><td>67</td><td>3</td><td>0</td><td>2</td><td>0,593</td><td>1&nbsp;650</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>Modèle seul</td><td>10</td><td>2</td><td>1</td><td>59</td><td>0,046</td><td>5&nbsp;000</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>Contexte seul</td><td>48</td><td>6</td><td>4</td><td>14</td><td>0,024</td><td>1&nbsp;358</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>Contexte + Lean</td><td>59</td><td>5</td><td>0</td><td>8</td><td>0,018</td><td>502</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>Contexte + Légifrance</td><td>59</td><td>7</td><td>3</td><td>3</td><td>0,285</td><td>819</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>Modèle seul</td><td>40</td><td>30</td><td>0</td><td>2</td><td>0,042</td><td>774</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>Contexte seul</td><td>52</td><td>19</td><td>0</td><td>1</td><td>0,049</td><td>752</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>Contexte + Lean</td><td>52</td><td>18</td><td>0</td><td>2</td><td>0,053</td><td>748</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>Contexte + Légifrance</td><td>50</td><td>22</td><td>0</td><td>0</td><td>0,059</td><td>666</td></tr>
 </tbody></table></div>
-<p>Un gain est un succès de la première condition face à un zéro de la seconde, sur le même cas et pour le même modèle.</p></details>
-<details class="bmt-more" id="detail-recherche"><summary>Recherche sur Légifrance&nbsp;: traces et plafond</summary><h4>Vérification des sources, appels en erreur compris</h4><div class="bmt-overflow" role="region" aria-label="Vérification des sources, appels en erreur compris" tabindex="0"><table><caption class="bmt-sr">Vérification des sources, appels en erreur compris</caption><thead><tr><th scope="col">Trace la plus précise</th><th scope="col">Cas</th><th scope="col">Justes</th><th scope="col">Fausses</th><th scope="col">Invalides</th><th scope="col">dont erreur finale</th></tr></thead><tbody>
-<tr><th scope="row">Version cible identifiée</th><td>138</td><td>118</td><td>1</td><td>19</td><td>9</td></tr>
-<tr><th scope="row">Autre version du même texte</th><td>21</td><td>15</td><td>0</td><td>6</td><td>4</td></tr>
-<tr><th scope="row">Extrait concordant seul</th><td>57</td><td>47</td><td>1</td><td>9</td><td>5</td></tr>
-<tr><th scope="row">Cible non repérée</th><td>37</td><td>29</td><td>1</td><td>7</td><td>4</td></tr>
-<tr><th scope="row">Invérifiable</th><td>179</td><td>97</td><td>6</td><td>76</td><td>1</td></tr>
-</tbody><tfoot><tr><th scope="row">Total</th><td>432</td><td>306</td><td>9</td><td>117</td><td>23</td></tr></tfoot></table></div>
-<p>Fausse&nbsp;: lettre valide mais fausse. Invalide&nbsp;: sortie vide ou hors format. Une référence exacte exige l’identifiant Légifrance de la version cible dans une adresse transmise par l’API. Une trace absente ou contradictoire reste invérifiable. La présence d’un lien ne prouve ni la lecture ni l’utilisation du texte.</p>
-<p>La version exacte est identifiée dans 138 des 253 dossiers vérifiables (54,5&nbsp;%). Un seul choix valide est faux alors que la version cible figure parmi les sources. Les 19 autres échecs sont 17 sorties vides et 2 réponses hors format.</p><h4>Le plafond de deux recherches a-t-il été respecté&nbsp;?</h4><div class="bmt-overflow" role="region" aria-label="Le plafond de deux recherches a-t-il été respecté&nbsp;?" tabindex="0"><table><caption class="bmt-sr">Le plafond de deux recherches a-t-il été respecté&nbsp;?</caption><thead><tr><th scope="col">Compteur du mode Légifrance</th><th scope="col">Cas</th><th scope="col">Justes sans aide</th><th scope="col">Justes avec Légifrance</th><th scope="col">Justes avec Lean</th><th scope="col">Erreurs finales</th></tr></thead><tbody>
-<tr><th scope="row">Une ou deux exécutions</th><td>118</td><td>68</td><td>104</td><td>85</td><td>0</td></tr>
-<tr><th scope="row">Plus de deux exécutions</th><td>98</td><td>9</td><td>74</td><td>33</td><td>23</td></tr>
-<tr><th scope="row">Compteur indisponible</th><td>216</td><td>101</td><td>128</td><td>132</td><td>0</td></tr>
+</details>
+<details class="bmt-more" id="detail-recherche">
+<summary>Recherche Légifrance, par modèle</summary>
+<p>Cas où la recherche a été lancée, recherches exécutées, appels relancés et fournisseurs, pour le mode contexte + Légifrance.</p>
+<div class="bmt-table-wrap"><table><thead><tr><th scope="col">Modèle</th><th scope="col">Cas avec recherche</th><th scope="col">Recherches</th><th scope="col">Appels relancés</th><th scope="col">Tentatives échouées</th><th scope="col">Fournisseurs du mode</th><th scope="col">Fournisseurs des autres modes</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.1 Sol</th><td>20</td><td>30</td><td>0</td><td>0</td><td>OpenAI</td><td>OpenAI</td></tr>
+<tr><th scope="row">Amazon Ergo</th><td>31</td><td>102</td><td>5</td><td>9</td><td>Relace</td><td>Chutes</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>30</td><td>83</td><td>11</td><td>15</td><td>Cohere, Morph</td><td>Cohere</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B</th><td>24</td><td>59</td><td>3</td><td>4</td><td>Darkbloom</td><td>Darkbloom</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>3</td><td>3</td><td>0</td><td>0</td><td>Mistral</td><td>Mistral</td></tr>
 </tbody></table></div>
-<p>Les trois colonnes de bonnes réponses portent sur les mêmes couples modèle-cas. La limite initiale s’appliquait à quatre modèles&nbsp;; GPT-6.1 Sol et Claude Sonnet 5.5 disposaient en plus d’une seconde limite. Des dépassements persistent dans les deux configurations.</p>
-<p>Les 98 dépassements observés regroupent 41 des 56 bonnes réponses d’avance de Légifrance sur Lean. Mistral Large 4 y obtient ses 47 bonnes réponses et atteint 19 exécutions sur un cas.</p>
-<p>Si tout dépassement constaté valait zéro, Légifrance passerait de 306 à 232 bonnes réponses sur 432, derrière Lean (250). Cette pénalité hypothétique ne prédit pas ce que les modèles auraient répondu avec une limite réellement bloquante.</p></details>
-<details class="bmt-more" id="detail-cout"><summary>Coût des appels</summary><h4>Coût par modèle, en dollars</h4><div class="bmt-overflow" role="region" aria-label="Coût par modèle, en dollars" tabindex="0"><table><caption class="bmt-sr">Coût par modèle, en dollars</caption><thead><tr><th scope="col">Modèle</th><th scope="col">Sans aide</th><th scope="col">Légifrance</th><th scope="col">Lean seul</th><th scope="col">dont reprises</th><th scope="col">Total</th><th scope="col">Estimation initiale</th></tr></thead><tbody>
-<tr><th scope="row">GPT-6.1 Sol</th><td>0,294</td><td>0,719</td><td>0,261</td><td>0,000</td><td>1,273</td><td>1,211</td></tr>
-<tr><th scope="row">Claude Sonnet 5.5</th><td>0,541</td><td>1,041</td><td>0,769</td><td>0,000</td><td>2,351</td><td>2,062</td></tr>
-<tr><th scope="row">GLM-5.3</th><td>0,161</td><td>0,640</td><td>0,136</td><td>0,000</td><td>0,937</td><td>0,536</td></tr>
-<tr><th scope="row">Mistral Large 4</th><td>0,328</td><td>1,827</td><td>0,316</td><td>0,582</td><td>2,470</td><td>0,801</td></tr>
-<tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>0,038</td><td>0,629</td><td>0,034</td><td>0,183</td><td>0,700</td><td>0,471</td></tr>
-<tr><th scope="row">Qwen4-35B-A3B</th><td>0,020</td><td>0,330</td><td>0,018</td><td>0,011</td><td>0,369</td><td>0,383</td></tr>
-</tbody><tfoot><tr><th scope="row">Ensemble</th><td>1,381</td><td>5,186</td><td>1,533</td><td>0,776</td><td>8,100</td><td>5,465</td></tr></tfoot></table></div><h4>Coût d’une bonne réponse</h4><div class="bmt-overflow" role="region" aria-label="Coût d’une bonne réponse" tabindex="0"><table><caption class="bmt-sr">Coût d’une bonne réponse</caption><thead><tr><th scope="col">Condition</th><th scope="col">Bonnes réponses</th><th scope="col">Coût total</th><th scope="col">Coût par bonne réponse</th><th scope="col">Durée médiane</th></tr></thead><tbody>
-<tr><th scope="row">Sans aide</th><td>178</td><td>1,381&nbsp;$</td><td>0,776&nbsp;¢</td><td>14,7&nbsp;s</td></tr>
-<tr><th scope="row">Légifrance</th><td>306</td><td>5,186&nbsp;$</td><td>1,695&nbsp;¢</td><td>11,5&nbsp;s</td></tr>
-<tr><th scope="row">Lean seul</th><td>250</td><td>1,533&nbsp;$</td><td>0,613&nbsp;¢</td><td>7,8&nbsp;s</td></tr>
-</tbody></table></div>
-<p>Les coûts sont ceux renvoyés par l’API pour 1&nbsp;341 générations. Les sommes utilisent les valeurs non arrondies. Les reprises sont comptées dans la colonne Légifrance. L’estimation initiale reposait sur 512 jetons de sortie par appel. La durée médiane est celle de la dernière tentative de chaque cas.</p>
-<p>Les 45 tentatives remplacées concernent 43 couples modèle-cas. Elles apportent 14 bonnes réponses nettes à Légifrance&nbsp;: 7 pour Mistral Large 4, 6 pour DeepSeek V4.1 Flash 1017 et 1 pour Qwen4-35B-A3B.</p></details>
+</details>
 </section>
 </section>
-  </main>
+</main>
   <footer class="site-system-footer" id="site-footer" data-navigation-version="9.1">
     <div class="system-footer-grid">
       <div class="system-footer-intro"><a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong></span></a><p>Des repères indépendants, sourcés et datés pour comprendre comment l’IA transforme le travail réel et la santé.</p></div>

@@ -1,0 +1,1662 @@
+{
+"modeles": [
+"GPT-6.1 Sol",
+"Amazon Ergo",
+"DeepSeek V4.1 Flash 1017",
+"Qwen4-35B-A3B",
+"Mistral: Mistral Small 4"
+],
+"bras": [
+"Modèle seul",
+"Contexte seul",
+"Légifrance",
+"Lean"
+],
+"par_modele": [
+{
+"modele": "GPT-6.1 Sol",
+"bras": "Modèle seul",
+"limite": 2048,
+"effort": "high",
+"justes": 64,
+"fausses": 1,
+"format": 0,
+"vides": 7,
+"cout": 0.273,
+"cout_tentatives": 0.0,
+"tokens_medians": 452
+},
+{
+"modele": "GPT-6.1 Sol",
+"bras": "Contexte seul",
+"limite": 2048,
+"effort": "high",
+"justes": 72,
+"fausses": 0,
+"format": 0,
+"vides": 0,
+"cout": 0.172,
+"cout_tentatives": 0.0,
+"tokens_medians": 92
+},
+{
+"modele": "GPT-6.1 Sol",
+"bras": "Légifrance",
+"limite": 2048,
+"effort": "high",
+"justes": 72,
+"fausses": 0,
+"format": 0,
+"vides": 0,
+"cout": 0.394,
+"cout_tentatives": 0.0,
+"tokens_medians": 98
+},
+{
+"modele": "GPT-6.1 Sol",
+"bras": "Lean",
+"limite": 2048,
+"effort": "high",
+"justes": 72,
+"fausses": 0,
+"format": 0,
+"vides": 0,
+"cout": 0.297,
+"cout_tentatives": 0.0,
+"tokens_medians": 63
+},
+{
+"modele": "Amazon Ergo",
+"bras": "Modèle seul",
+"limite": 5000,
+"effort": "défaut",
+"justes": 33,
+"fausses": 5,
+"format": 0,
+"vides": 34,
+"cout": 0.535,
+"cout_tentatives": 0.0,
+"tokens_medians": 4792
+},
+{
+"modele": "Amazon Ergo",
+"bras": "Contexte seul",
+"limite": 5000,
+"effort": "défaut",
+"justes": 64,
+"fausses": 1,
+"format": 0,
+"vides": 7,
+"cout": 0.263,
+"cout_tentatives": 0.0,
+"tokens_medians": 710
+},
+{
+"modele": "Amazon Ergo",
+"bras": "Légifrance",
+"limite": 5000,
+"effort": "défaut",
+"justes": 68,
+"fausses": 3,
+"format": 0,
+"vides": 1,
+"cout": 1.03,
+"cout_tentatives": 0.276,
+"tokens_medians": 1204
+},
+{
+"modele": "Amazon Ergo",
+"bras": "Lean",
+"limite": 5000,
+"effort": "défaut",
+"justes": 68,
+"fausses": 2,
+"format": 0,
+"vides": 2,
+"cout": 0.185,
+"cout_tentatives": 0.0,
+"tokens_medians": 458
+},
+{
+"modele": "DeepSeek V4.1 Flash 1017",
+"bras": "Modèle seul",
+"limite": 5000,
+"effort": "high",
+"justes": 26,
+"fausses": 4,
+"format": 0,
+"vides": 42,
+"cout": 0.078,
+"cout_tentatives": 0.0,
+"tokens_medians": 5000
+},
+{
+"modele": "DeepSeek V4.1 Flash 1017",
+"bras": "Contexte seul",
+"limite": 5000,
+"effort": "high",
+"justes": 58,
+"fausses": 1,
+"format": 0,
+"vides": 13,
+"cout": 0.04,
+"cout_tentatives": 0.0,
+"tokens_medians": 1014
+},
+{
+"modele": "DeepSeek V4.1 Flash 1017",
+"bras": "Légifrance",
+"limite": 5000,
+"effort": "high",
+"justes": 67,
+"fausses": 3,
+"format": 0,
+"vides": 2,
+"cout": 0.593,
+"cout_tentatives": 0.213,
+"tokens_medians": 1650
+},
+{
+"modele": "DeepSeek V4.1 Flash 1017",
+"bras": "Lean",
+"limite": 5000,
+"effort": "high",
+"justes": 66,
+"fausses": 1,
+"format": 0,
+"vides": 5,
+"cout": 0.029,
+"cout_tentatives": 0.0,
+"tokens_medians": 852
+},
+{
+"modele": "Qwen4-35B-A3B",
+"bras": "Modèle seul",
+"limite": 5000,
+"effort": "high",
+"justes": 10,
+"fausses": 2,
+"format": 1,
+"vides": 59,
+"cout": 0.046,
+"cout_tentatives": 0.0,
+"tokens_medians": 5000
+},
+{
+"modele": "Qwen4-35B-A3B",
+"bras": "Contexte seul",
+"limite": 5000,
+"effort": "high",
+"justes": 48,
+"fausses": 6,
+"format": 4,
+"vides": 14,
+"cout": 0.024,
+"cout_tentatives": 0.0,
+"tokens_medians": 1358
+},
+{
+"modele": "Qwen4-35B-A3B",
+"bras": "Légifrance",
+"limite": 5000,
+"effort": "high",
+"justes": 59,
+"fausses": 7,
+"format": 3,
+"vides": 3,
+"cout": 0.285,
+"cout_tentatives": 0.023,
+"tokens_medians": 819
+},
+{
+"modele": "Qwen4-35B-A3B",
+"bras": "Lean",
+"limite": 5000,
+"effort": "high",
+"justes": 59,
+"fausses": 5,
+"format": 0,
+"vides": 8,
+"cout": 0.018,
+"cout_tentatives": 0.0,
+"tokens_medians": 502
+},
+{
+"modele": "Mistral: Mistral Small 4",
+"bras": "Modèle seul",
+"limite": 2048,
+"effort": "max",
+"justes": 40,
+"fausses": 30,
+"format": 0,
+"vides": 2,
+"cout": 0.042,
+"cout_tentatives": 0.0,
+"tokens_medians": 774
+},
+{
+"modele": "Mistral: Mistral Small 4",
+"bras": "Contexte seul",
+"limite": 2048,
+"effort": "max",
+"justes": 52,
+"fausses": 19,
+"format": 0,
+"vides": 1,
+"cout": 0.049,
+"cout_tentatives": 0.0,
+"tokens_medians": 752
+},
+{
+"modele": "Mistral: Mistral Small 4",
+"bras": "Légifrance",
+"limite": 2048,
+"effort": "max",
+"justes": 50,
+"fausses": 22,
+"format": 0,
+"vides": 0,
+"cout": 0.059,
+"cout_tentatives": 0.0,
+"tokens_medians": 666
+},
+{
+"modele": "Mistral: Mistral Small 4",
+"bras": "Lean",
+"limite": 2048,
+"effort": "max",
+"justes": 52,
+"fausses": 18,
+"format": 0,
+"vides": 2,
+"cout": 0.053,
+"cout_tentatives": 0.0,
+"tokens_medians": 748
+}
+],
+"totaux": {
+"Modèle seul": {
+"n": 360,
+"justes": 173,
+"fausses": 42,
+"format": 1,
+"vides": 144,
+"pct": 48.1,
+"cout": 0.974,
+"cents_par_juste": 0.563,
+"cout_tentatives": 0.0
+},
+"Contexte seul": {
+"n": 360,
+"justes": 294,
+"fausses": 27,
+"format": 4,
+"vides": 35,
+"pct": 81.7,
+"cout": 0.549,
+"cents_par_juste": 0.187,
+"cout_tentatives": 0.0
+},
+"Légifrance": {
+"n": 360,
+"justes": 316,
+"fausses": 35,
+"format": 3,
+"vides": 6,
+"pct": 87.8,
+"cout": 2.362,
+"cents_par_juste": 0.747,
+"cout_tentatives": 0.512
+},
+"Lean": {
+"n": 360,
+"justes": 317,
+"fausses": 26,
+"format": 0,
+"vides": 17,
+"pct": 88.1,
+"cout": 0.582,
+"cents_par_juste": 0.184,
+"cout_tentatives": 0.0
+}
+},
+"ecarts": [
+{
+"x": "Contexte seul",
+"y": "Modèle seul",
+"n": 360,
+"pts": 33.6,
+"bas": 26.9,
+"haut": 40.0,
+"gains": 136,
+"pertes": 15
+},
+{
+"x": "Lean",
+"y": "Contexte seul",
+"n": 360,
+"pts": 6.4,
+"bas": 2.5,
+"haut": 10.6,
+"gains": 34,
+"pertes": 11
+},
+{
+"x": "Légifrance",
+"y": "Contexte seul",
+"n": 360,
+"pts": 6.1,
+"bas": 1.7,
+"haut": 10.8,
+"gains": 37,
+"pertes": 15
+},
+{
+"x": "Lean",
+"y": "Légifrance",
+"n": 360,
+"pts": 0.3,
+"bas": -3.9,
+"haut": 4.4,
+"gains": 24,
+"pertes": 23
+},
+{
+"x": "Lean",
+"y": "Contexte seul",
+"n": 318,
+"pts": 1.9,
+"bas": -0.6,
+"haut": 4.5,
+"gains": 12,
+"pertes": 6,
+"groupe": "deux"
+}
+],
+"courbe_tokens": [
+{
+"x": 100,
+"Modèle seul": 15,
+"Contexte seul": 40,
+"Légifrance": 38,
+"Lean": 62
+},
+{
+"x": 200,
+"Modèle seul": 26,
+"Contexte seul": 66,
+"Légifrance": 66,
+"Lean": 77
+},
+{
+"x": 300,
+"Modèle seul": 31,
+"Contexte seul": 83,
+"Légifrance": 85,
+"Lean": 107
+},
+{
+"x": 400,
+"Modèle seul": 35,
+"Contexte seul": 103,
+"Légifrance": 106,
+"Lean": 135
+},
+{
+"x": 500,
+"Modèle seul": 48,
+"Contexte seul": 125,
+"Légifrance": 124,
+"Lean": 158
+},
+{
+"x": 600,
+"Modèle seul": 59,
+"Contexte seul": 156,
+"Légifrance": 144,
+"Lean": 194
+},
+{
+"x": 700,
+"Modèle seul": 74,
+"Contexte seul": 170,
+"Légifrance": 170,
+"Lean": 215
+},
+{
+"x": 800,
+"Modèle seul": 81,
+"Contexte seul": 194,
+"Légifrance": 190,
+"Lean": 234
+},
+{
+"x": 900,
+"Modèle seul": 87,
+"Contexte seul": 204,
+"Légifrance": 200,
+"Lean": 246
+},
+{
+"x": 1000,
+"Modèle seul": 98,
+"Contexte seul": 217,
+"Légifrance": 208,
+"Lean": 255
+},
+{
+"x": 1100,
+"Modèle seul": 105,
+"Contexte seul": 224,
+"Légifrance": 215,
+"Lean": 268
+},
+{
+"x": 1200,
+"Modèle seul": 108,
+"Contexte seul": 229,
+"Légifrance": 220,
+"Lean": 274
+},
+{
+"x": 1300,
+"Modèle seul": 111,
+"Contexte seul": 234,
+"Légifrance": 228,
+"Lean": 283
+},
+{
+"x": 1400,
+"Modèle seul": 118,
+"Contexte seul": 239,
+"Légifrance": 234,
+"Lean": 285
+},
+{
+"x": 1500,
+"Modèle seul": 121,
+"Contexte seul": 241,
+"Légifrance": 240,
+"Lean": 289
+},
+{
+"x": 1600,
+"Modèle seul": 127,
+"Contexte seul": 243,
+"Légifrance": 241,
+"Lean": 294
+},
+{
+"x": 1700,
+"Modèle seul": 133,
+"Contexte seul": 249,
+"Légifrance": 246,
+"Lean": 298
+},
+{
+"x": 1800,
+"Modèle seul": 134,
+"Contexte seul": 252,
+"Légifrance": 252,
+"Lean": 299
+},
+{
+"x": 1900,
+"Modèle seul": 136,
+"Contexte seul": 256,
+"Légifrance": 258,
+"Lean": 302
+},
+{
+"x": 2000,
+"Modèle seul": 136,
+"Contexte seul": 258,
+"Légifrance": 262,
+"Lean": 303
+},
+{
+"x": 2100,
+"Modèle seul": 139,
+"Contexte seul": 262,
+"Légifrance": 263,
+"Lean": 305
+},
+{
+"x": 2200,
+"Modèle seul": 142,
+"Contexte seul": 264,
+"Légifrance": 270,
+"Lean": 307
+},
+{
+"x": 2300,
+"Modèle seul": 143,
+"Contexte seul": 267,
+"Légifrance": 270,
+"Lean": 308
+},
+{
+"x": 2400,
+"Modèle seul": 144,
+"Contexte seul": 269,
+"Légifrance": 273,
+"Lean": 308
+},
+{
+"x": 2500,
+"Modèle seul": 145,
+"Contexte seul": 269,
+"Légifrance": 276,
+"Lean": 309
+},
+{
+"x": 2600,
+"Modèle seul": 147,
+"Contexte seul": 270,
+"Légifrance": 278,
+"Lean": 309
+},
+{
+"x": 2700,
+"Modèle seul": 147,
+"Contexte seul": 270,
+"Légifrance": 281,
+"Lean": 309
+},
+{
+"x": 2800,
+"Modèle seul": 150,
+"Contexte seul": 273,
+"Légifrance": 282,
+"Lean": 309
+},
+{
+"x": 2900,
+"Modèle seul": 153,
+"Contexte seul": 278,
+"Légifrance": 282,
+"Lean": 309
+},
+{
+"x": 3000,
+"Modèle seul": 155,
+"Contexte seul": 279,
+"Légifrance": 285,
+"Lean": 309
+},
+{
+"x": 3100,
+"Modèle seul": 155,
+"Contexte seul": 279,
+"Légifrance": 285,
+"Lean": 309
+},
+{
+"x": 3200,
+"Modèle seul": 156,
+"Contexte seul": 281,
+"Légifrance": 285,
+"Lean": 310
+},
+{
+"x": 3300,
+"Modèle seul": 157,
+"Contexte seul": 284,
+"Légifrance": 287,
+"Lean": 311
+},
+{
+"x": 3400,
+"Modèle seul": 158,
+"Contexte seul": 284,
+"Légifrance": 288,
+"Lean": 312
+},
+{
+"x": 3500,
+"Modèle seul": 159,
+"Contexte seul": 284,
+"Légifrance": 288,
+"Lean": 312
+},
+{
+"x": 3600,
+"Modèle seul": 161,
+"Contexte seul": 284,
+"Légifrance": 288,
+"Lean": 312
+},
+{
+"x": 3700,
+"Modèle seul": 163,
+"Contexte seul": 284,
+"Légifrance": 290,
+"Lean": 312
+},
+{
+"x": 3800,
+"Modèle seul": 163,
+"Contexte seul": 285,
+"Légifrance": 293,
+"Lean": 312
+},
+{
+"x": 3900,
+"Modèle seul": 164,
+"Contexte seul": 285,
+"Légifrance": 293,
+"Lean": 312
+},
+{
+"x": 4000,
+"Modèle seul": 165,
+"Contexte seul": 287,
+"Légifrance": 294,
+"Lean": 313
+},
+{
+"x": 4100,
+"Modèle seul": 165,
+"Contexte seul": 288,
+"Légifrance": 294,
+"Lean": 315
+},
+{
+"x": 4200,
+"Modèle seul": 165,
+"Contexte seul": 288,
+"Légifrance": 295,
+"Lean": 315
+},
+{
+"x": 4300,
+"Modèle seul": 167,
+"Contexte seul": 288,
+"Légifrance": 295,
+"Lean": 316
+},
+{
+"x": 4400,
+"Modèle seul": 167,
+"Contexte seul": 289,
+"Légifrance": 296,
+"Lean": 316
+},
+{
+"x": 4500,
+"Modèle seul": 168,
+"Contexte seul": 290,
+"Légifrance": 296,
+"Lean": 316
+},
+{
+"x": 4600,
+"Modèle seul": 168,
+"Contexte seul": 291,
+"Légifrance": 298,
+"Lean": 316
+},
+{
+"x": 4700,
+"Modèle seul": 171,
+"Contexte seul": 293,
+"Légifrance": 298,
+"Lean": 316
+},
+{
+"x": 4800,
+"Modèle seul": 171,
+"Contexte seul": 294,
+"Légifrance": 298,
+"Lean": 316
+},
+{
+"x": 4900,
+"Modèle seul": 172,
+"Contexte seul": 294,
+"Légifrance": 298,
+"Lean": 317
+},
+{
+"x": 5000,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 298,
+"Lean": 317
+},
+{
+"x": 5100,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 300,
+"Lean": 317
+},
+{
+"x": 5200,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 300,
+"Lean": 317
+},
+{
+"x": 5300,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 302,
+"Lean": 317
+},
+{
+"x": 5400,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 302,
+"Lean": 317
+},
+{
+"x": 5500,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 303,
+"Lean": 317
+},
+{
+"x": 5600,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 5700,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 5800,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 5900,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 6000,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 6100,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 6200,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 305,
+"Lean": 317
+},
+{
+"x": 6300,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 305,
+"Lean": 317
+},
+{
+"x": 6400,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 305,
+"Lean": 317
+},
+{
+"x": 6500,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 305,
+"Lean": 317
+},
+{
+"x": 6600,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 305,
+"Lean": 317
+},
+{
+"x": 6700,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 307,
+"Lean": 317
+},
+{
+"x": 6800,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 308,
+"Lean": 317
+},
+{
+"x": 6900,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 308,
+"Lean": 317
+},
+{
+"x": 7000,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 309,
+"Lean": 317
+},
+{
+"x": 7100,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 312,
+"Lean": 317
+},
+{
+"x": 7200,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 312,
+"Lean": 317
+},
+{
+"x": 7300,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 312,
+"Lean": 317
+},
+{
+"x": 7400,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 312,
+"Lean": 317
+},
+{
+"x": 7500,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 312,
+"Lean": 317
+},
+{
+"x": 7600,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 312,
+"Lean": 317
+},
+{
+"x": 7700,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 313,
+"Lean": 317
+},
+{
+"x": 7800,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 313,
+"Lean": 317
+},
+{
+"x": 7900,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8000,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8100,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8200,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8300,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8400,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8500,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8600,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8700,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8800,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 8900,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 9000,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 9100,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 9200,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 9300,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 314,
+"Lean": 317
+},
+{
+"x": 9400,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 316,
+"Lean": 317
+}
+],
+"courbe_prix": [
+{
+"x": 4.47e-05,
+"Modèle seul": 0,
+"Contexte seul": 0,
+"Légifrance": 0,
+"Lean": 0
+},
+{
+"x": 5.01e-05,
+"Modèle seul": 1,
+"Contexte seul": 1,
+"Légifrance": 0,
+"Lean": 2
+},
+{
+"x": 5.62e-05,
+"Modèle seul": 1,
+"Contexte seul": 2,
+"Légifrance": 1,
+"Lean": 3
+},
+{
+"x": 6.31e-05,
+"Modèle seul": 1,
+"Contexte seul": 4,
+"Légifrance": 1,
+"Lean": 5
+},
+{
+"x": 7.08e-05,
+"Modèle seul": 1,
+"Contexte seul": 7,
+"Légifrance": 4,
+"Lean": 8
+},
+{
+"x": 7.94e-05,
+"Modèle seul": 2,
+"Contexte seul": 13,
+"Légifrance": 4,
+"Lean": 10
+},
+{
+"x": 8.91e-05,
+"Modèle seul": 3,
+"Contexte seul": 16,
+"Légifrance": 7,
+"Lean": 17
+},
+{
+"x": 0.0001,
+"Modèle seul": 4,
+"Contexte seul": 20,
+"Légifrance": 13,
+"Lean": 22
+},
+{
+"x": 0.000112,
+"Modèle seul": 4,
+"Contexte seul": 26,
+"Légifrance": 15,
+"Lean": 27
+},
+{
+"x": 0.000126,
+"Modèle seul": 4,
+"Contexte seul": 31,
+"Légifrance": 19,
+"Lean": 41
+},
+{
+"x": 0.000141,
+"Modèle seul": 5,
+"Contexte seul": 34,
+"Légifrance": 22,
+"Lean": 48
+},
+{
+"x": 0.000158,
+"Modèle seul": 5,
+"Contexte seul": 38,
+"Légifrance": 27,
+"Lean": 59
+},
+{
+"x": 0.000178,
+"Modèle seul": 6,
+"Contexte seul": 43,
+"Légifrance": 31,
+"Lean": 64
+},
+{
+"x": 0.0002,
+"Modèle seul": 6,
+"Contexte seul": 51,
+"Légifrance": 34,
+"Lean": 67
+},
+{
+"x": 0.000224,
+"Modèle seul": 7,
+"Contexte seul": 55,
+"Légifrance": 38,
+"Lean": 77
+},
+{
+"x": 0.000251,
+"Modèle seul": 8,
+"Contexte seul": 60,
+"Légifrance": 42,
+"Lean": 83
+},
+{
+"x": 0.000282,
+"Modèle seul": 9,
+"Contexte seul": 68,
+"Légifrance": 46,
+"Lean": 88
+},
+{
+"x": 0.000316,
+"Modèle seul": 13,
+"Contexte seul": 73,
+"Légifrance": 51,
+"Lean": 94
+},
+{
+"x": 0.000355,
+"Modèle seul": 19,
+"Contexte seul": 79,
+"Légifrance": 56,
+"Lean": 97
+},
+{
+"x": 0.000398,
+"Modèle seul": 24,
+"Contexte seul": 83,
+"Légifrance": 65,
+"Lean": 105
+},
+{
+"x": 0.000447,
+"Modèle seul": 33,
+"Contexte seul": 90,
+"Légifrance": 77,
+"Lean": 110
+},
+{
+"x": 0.000501,
+"Modèle seul": 42,
+"Contexte seul": 101,
+"Légifrance": 88,
+"Lean": 120
+},
+{
+"x": 0.000562,
+"Modèle seul": 47,
+"Contexte seul": 111,
+"Légifrance": 93,
+"Lean": 134
+},
+{
+"x": 0.000631,
+"Modèle seul": 56,
+"Contexte seul": 126,
+"Légifrance": 100,
+"Lean": 140
+},
+{
+"x": 0.000708,
+"Modèle seul": 65,
+"Contexte seul": 138,
+"Légifrance": 104,
+"Lean": 155
+},
+{
+"x": 0.000794,
+"Modèle seul": 72,
+"Contexte seul": 142,
+"Légifrance": 109,
+"Lean": 162
+},
+{
+"x": 0.000891,
+"Modèle seul": 83,
+"Contexte seul": 144,
+"Légifrance": 112,
+"Lean": 164
+},
+{
+"x": 0.001,
+"Modèle seul": 90,
+"Contexte seul": 152,
+"Légifrance": 117,
+"Lean": 175
+},
+{
+"x": 0.00112,
+"Modèle seul": 94,
+"Contexte seul": 160,
+"Légifrance": 118,
+"Lean": 180
+},
+{
+"x": 0.00126,
+"Modèle seul": 100,
+"Contexte seul": 177,
+"Légifrance": 119,
+"Lean": 185
+},
+{
+"x": 0.00141,
+"Modèle seul": 104,
+"Contexte seul": 184,
+"Légifrance": 120,
+"Lean": 192
+},
+{
+"x": 0.00158,
+"Modèle seul": 108,
+"Contexte seul": 193,
+"Légifrance": 122,
+"Lean": 198
+},
+{
+"x": 0.00178,
+"Modèle seul": 110,
+"Contexte seul": 212,
+"Légifrance": 127,
+"Lean": 200
+},
+{
+"x": 0.002,
+"Modèle seul": 111,
+"Contexte seul": 229,
+"Légifrance": 141,
+"Lean": 208
+},
+{
+"x": 0.00224,
+"Modèle seul": 118,
+"Contexte seul": 234,
+"Légifrance": 155,
+"Lean": 214
+},
+{
+"x": 0.00251,
+"Modèle seul": 121,
+"Contexte seul": 246,
+"Légifrance": 169,
+"Lean": 222
+},
+{
+"x": 0.00282,
+"Modèle seul": 125,
+"Contexte seul": 254,
+"Légifrance": 180,
+"Lean": 227
+},
+{
+"x": 0.00316,
+"Modèle seul": 128,
+"Contexte seul": 262,
+"Légifrance": 189,
+"Lean": 236
+},
+{
+"x": 0.00355,
+"Modèle seul": 133,
+"Contexte seul": 266,
+"Légifrance": 199,
+"Lean": 263
+},
+{
+"x": 0.00398,
+"Modèle seul": 137,
+"Contexte seul": 272,
+"Légifrance": 203,
+"Lean": 288
+},
+{
+"x": 0.00447,
+"Modèle seul": 143,
+"Contexte seul": 275,
+"Légifrance": 206,
+"Lean": 301
+},
+{
+"x": 0.00501,
+"Modèle seul": 145,
+"Contexte seul": 279,
+"Légifrance": 207,
+"Lean": 309
+},
+{
+"x": 0.00562,
+"Modèle seul": 150,
+"Contexte seul": 285,
+"Légifrance": 209,
+"Lean": 311
+},
+{
+"x": 0.00631,
+"Modèle seul": 154,
+"Contexte seul": 289,
+"Légifrance": 215,
+"Lean": 314
+},
+{
+"x": 0.00708,
+"Modèle seul": 160,
+"Contexte seul": 292,
+"Légifrance": 218,
+"Lean": 315
+},
+{
+"x": 0.00794,
+"Modèle seul": 165,
+"Contexte seul": 292,
+"Légifrance": 219,
+"Lean": 315
+},
+{
+"x": 0.00891,
+"Modèle seul": 171,
+"Contexte seul": 292,
+"Légifrance": 219,
+"Lean": 316
+},
+{
+"x": 0.01,
+"Modèle seul": 173,
+"Contexte seul": 293,
+"Légifrance": 224,
+"Lean": 316
+},
+{
+"x": 0.0112,
+"Modèle seul": 173,
+"Contexte seul": 293,
+"Légifrance": 254,
+"Lean": 317
+},
+{
+"x": 0.0126,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 269,
+"Lean": 317
+},
+{
+"x": 0.0141,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 279,
+"Lean": 317
+},
+{
+"x": 0.0158,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 290,
+"Lean": 317
+},
+{
+"x": 0.0178,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 295,
+"Lean": 317
+},
+{
+"x": 0.02,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 302,
+"Lean": 317
+},
+{
+"x": 0.0224,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 0.0251,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 304,
+"Lean": 317
+},
+{
+"x": 0.0282,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 306,
+"Lean": 317
+},
+{
+"x": 0.0316,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 309,
+"Lean": 317
+},
+{
+"x": 0.0355,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 311,
+"Lean": 317
+},
+{
+"x": 0.0398,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 311,
+"Lean": 317
+},
+{
+"x": 0.0447,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 312,
+"Lean": 317
+},
+{
+"x": 0.0501,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 313,
+"Lean": 317
+},
+{
+"x": 0.0562,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 313,
+"Lean": 317
+},
+{
+"x": 0.0631,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 315,
+"Lean": 317
+},
+{
+"x": 0.0708,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 315,
+"Lean": 317
+},
+{
+"x": 0.0794,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 315,
+"Lean": 317
+},
+{
+"x": 0.0891,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 315,
+"Lean": 317
+},
+{
+"x": 0.1,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 315,
+"Lean": 317
+},
+{
+"x": 0.112,
+"Modèle seul": 173,
+"Contexte seul": 294,
+"Légifrance": 316,
+"Lean": 317
+}
+],
+"legifrance": [
+{
+"modele": "GPT-6.1 Sol",
+"items_avec_recherche": 20,
+"recherches": 30,
+"justes": 72,
+"sans_reponse": 0,
+"appels_relances": 0,
+"tentatives_echouees": 0,
+"dont_sans_reponse_apres_recherche": 0,
+"appels_relances_autres_bras": 0,
+"fournisseurs": "OpenAI",
+"fournisseurs_autres_bras": "OpenAI"
+},
+{
+"modele": "Amazon Ergo",
+"items_avec_recherche": 31,
+"recherches": 102,
+"justes": 68,
+"sans_reponse": 1,
+"appels_relances": 5,
+"tentatives_echouees": 9,
+"dont_sans_reponse_apres_recherche": 7,
+"appels_relances_autres_bras": 3,
+"fournisseurs": "Relace",
+"fournisseurs_autres_bras": "Chutes"
+},
+{
+"modele": "DeepSeek V4.1 Flash 1017",
+"items_avec_recherche": 30,
+"recherches": 83,
+"justes": 67,
+"sans_reponse": 2,
+"appels_relances": 11,
+"tentatives_echouees": 15,
+"dont_sans_reponse_apres_recherche": 15,
+"appels_relances_autres_bras": 0,
+"fournisseurs": "Cohere, Morph",
+"fournisseurs_autres_bras": "Cohere"
+},
+{
+"modele": "Qwen4-35B-A3B",
+"items_avec_recherche": 24,
+"recherches": 59,
+"justes": 59,
+"sans_reponse": 3,
+"appels_relances": 3,
+"tentatives_echouees": 4,
+"dont_sans_reponse_apres_recherche": 1,
+"appels_relances_autres_bras": 2,
+"fournisseurs": "Darkbloom",
+"fournisseurs_autres_bras": "Darkbloom"
+},
+{
+"modele": "Mistral: Mistral Small 4",
+"items_avec_recherche": 3,
+"recherches": 3,
+"justes": 50,
+"sans_reponse": 0,
+"appels_relances": 0,
+"tentatives_echouees": 0,
+"dont_sans_reponse_apres_recherche": 0,
+"appels_relances_autres_bras": 0,
+"fournisseurs": "Mistral",
+"fournisseurs_autres_bras": "Mistral"
+}
+],
+"reglages": [
+{
+"modele": "GPT-6.1 Sol",
+"passation": "99964",
+"debut": "13/12/2026 02:36",
+"effort": "high",
+"limite_sortie": 2048,
+"repetitions": 1,
+"recherches_prevues_par_item": 2,
+"fournisseurs": "OpenAI",
+"cout_appels_usd": 1.137,
+"cout_tentatives_echouees_usd": 0,
+"tentatives_sans_cout": 0,
+"cout_total_usd": 1.137
+},
+{
+"modele": "Amazon Ergo",
+"passation": "526b4",
+"debut": "13/12/2026 08:27",
+"effort": "défaut",
+"limite_sortie": 5000,
+"repetitions": 1,
+"recherches_prevues_par_item": 2,
+"fournisseurs": "Chutes, Relace",
+"cout_appels_usd": 1.737,
+"cout_tentatives_echouees_usd": 0.276,
+"tentatives_sans_cout": 3,
+"cout_total_usd": 2.013
+},
+{
+"modele": "DeepSeek V4.1 Flash 1017",
+"passation": "724b2",
+"debut": "13/12/2026 08:27",
+"effort": "high",
+"limite_sortie": 5000,
+"repetitions": 1,
+"recherches_prevues_par_item": 2,
+"fournisseurs": "Cohere, Morph",
+"cout_appels_usd": 0.528,
+"cout_tentatives_echouees_usd": 0.213,
+"tentatives_sans_cout": 0,
+"cout_total_usd": 0.741
+},
+{
+"modele": "Qwen4-35B-A3B",
+"passation": "9951f",
+"debut": "13/12/2026 08:27",
+"effort": "high",
+"limite_sortie": 5000,
+"repetitions": 1,
+"recherches_prevues_par_item": 2,
+"fournisseurs": "Darkbloom",
+"cout_appels_usd": 0.35,
+"cout_tentatives_echouees_usd": 0.023,
+"tentatives_sans_cout": 3,
+"cout_total_usd": 0.373
+},
+{
+"modele": "Mistral: Mistral Small 4",
+"passation": "ad277",
+"debut": "12/12/2026 22:04",
+"effort": "max",
+"limite_sortie": 2048,
+"repetitions": 1,
+"recherches_prevues_par_item": 2,
+"fournisseurs": "Mistral",
+"cout_appels_usd": 0.203,
+"cout_tentatives_echouees_usd": 0,
+"tentatives_sans_cout": 0,
+"cout_total_usd": 0.203
+}
+],
+"n_appels": 1440,
+"tokens_max": 9307
+}

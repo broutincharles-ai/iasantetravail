@@ -30,8 +30,9 @@ const supplements = `## Données publiques / Public data
 - [BenchMedTrav Employeur, results by model (CSV)](https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.csv)
 - [BenchMedTrav Employeur, results by scenario (CSV)](https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv)
 - [BenchMedTrav Médecin, results by configuration (CSV)](https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv)
-- [Occupational health law pilot (Légifrance, Lean or unaided), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv)
-- [Occupational health law pilot (Légifrance, Lean or unaided), results by area of law (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv)
+- [Occupational health law pilot, second campaign (model alone, context, context + Lean, context + Légifrance), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv)
+- [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv)
+- [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by area of law (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv)
 
 ## Ressources pour agents / AI-agent resources
 

@@ -175,6 +175,7 @@ FR = dict(
     citation_date="Analyse du 12 décembre 2026, calculée sur l’export 3 des passations. Corrigé de la banque {banque}.",
     citation_fichiers="Le premier fichier donne, pour chaque modèle et chaque condition, les bonnes réponses au format strict, la lecture secondaire et le coût des appels. Le second donne les bonnes réponses par domaine. Les cas et leur corrigé ne sont pas publiés.",
     csv_modeles="Résultats par modèle et par condition (CSV)", csv_domaines="Résultats par domaine (CSV)",
+    csv_campagne_2="Deuxième campagne : résultats par modèle et par condition (CSV)",
     bib="Télécharger la citation (BibTeX)", ris="Télécharger la citation (RIS)",
     resultats_h2="Résultats du pilote Droit &amp; santé au travail",
     resultats_p="Six modèles, {n_cas} cas et trois conditions, soit {n_resultats} réponses. Analyse du <time datetime=\"2026-12-12\">12 décembre 2026</time>.",
@@ -325,6 +326,7 @@ FR = dict(
     dataset_alt="Droit & santé au travail",
     dataset_description="Cette étude pilote en français porte sur 72 cas de droit de la santé au travail, organisés en 36 paires et soumis à six modèles d’IA dans trois conditions : sans aide, avec une recherche sur Légifrance ou avec six modules Lean fournis en texte. Les fichiers donnent les bonnes réponses par modèle, par condition et par domaine, ainsi que le coût des appels. Les cas et leur corrigé ne sont pas publiés.",
     dl_modeles="Résultats par modèle et par condition", dl_domaines="Résultats par domaine et par condition",
+    dl_campagne_2="Deuxième campagne : résultats par modèle et par condition",
     mesure="Chaque réponse est comparée au corrigé au format strict : une lettre seule, A, B, C ou D. Une lecture secondaire accepte une lettre isolée en dernière ligne.",
     variables=["Bonnes réponses au format strict (nombre et %)", "Bonnes réponses avec la lecture secondaire (nombre)", "Coût des appels (USD)"],
 )
@@ -380,6 +382,7 @@ EN = dict(
     citation_date="Analysis dated 12 December 2026, computed on the third export of the runs. Answer key from bank {banque}.",
     citation_fichiers="The first file gives, for each model and condition, the correct answers under the strict format, the secondary reading and the cost of the calls. The second gives correct answers by area of law. The cases and their answer key are not published.",
     csv_modeles="Results by model and condition (CSV)", csv_domaines="Results by area of law (CSV)",
+    csv_campagne_2="Second campaign: results by model and condition (CSV, French labels)",
     bib="Download citation (BibTeX)", ris="Download citation (RIS)",
     resultats_h2="Occupational health law pilot results",
     resultats_p="Six models, {n_cas} cases and three conditions, giving {n_resultats} responses. Analysis dated <time datetime=\"2026-12-12\">12 December 2026</time>.",
@@ -523,6 +526,7 @@ EN = dict(
     dataset_alt="Droit & santé au travail",
     dataset_description="This French-language pilot covers 72 occupational health law cases, arranged in 36 pairs and put to six AI models under three conditions: unaided, with a Légifrance search or with six Lean modules supplied as text. Files report correct answers by model, condition and area of law, and the cost of the calls. The cases and their answer key are not published.",
     dl_modeles="Results by model and condition", dl_domaines="Results by area of law and condition",
+    dl_campagne_2="Second campaign: results by model and condition",
     mesure="Each response is compared with the answer key under a strict format: a single letter, A, B, C or D. A secondary reading accepts a letter standing alone on the last line.",
     variables=["Correct answers under the strict format (count and %)", "Correct answers under the secondary reading (count)", "Cost of the calls (USD)"],
 )
@@ -535,6 +539,7 @@ FR_DIR = "benchmark/droit-lean"
 EN_DIR = "en/benchmark/law-lean"
 CSV_MODELES = "droit-lean-pilote-modeles.csv"
 CSV_DOMAINES = "droit-lean-pilote-domaines.csv"
+CSV_CAMPAGNE_2 = "droit-lean-campagne-2-modeles.csv"  # écrit par scripts/build-droit-lean-campagne-2.py
 BIB = "droit-lean-pilote.bib"
 RIS = "droit-lean-pilote.ris"
 COUT_MAX = 2.0          # étendue commune des barres de coût, en dollars
@@ -693,6 +698,7 @@ def donnees_structurees(T):
         "distribution": [
             {"@type": "DataDownload", "name": T["dl_modeles"], "contentUrl": f"{fr_url}{CSV_MODELES}", "encodingFormat": "text/csv", "inLanguage": "en"},
             {"@type": "DataDownload", "name": T["dl_domaines"], "contentUrl": f"{fr_url}{CSV_DOMAINES}", "encodingFormat": "text/csv", "inLanguage": "en"},
+            {"@type": "DataDownload", "name": T["dl_campagne_2"], "contentUrl": f"{fr_url}{CSV_CAMPAGNE_2}", "encodingFormat": "text/csv", "inLanguage": "fr"},
         ],
         "@id": f"{fr_url}#dataset",
         "alternateName": T["dataset_alt"],
@@ -770,6 +776,7 @@ def editorial(T, v):
           <div class="bench-intro-links">
             <a href="{base}{CSV_MODELES}" type="text/csv" download>{T['csv_modeles']}</a>
             <a href="{base}{CSV_DOMAINES}" type="text/csv" download>{T['csv_domaines']}</a>
+            <a href="{base}{CSV_CAMPAGNE_2}" type="text/csv" download>{T['csv_campagne_2']}</a>
             <a href="{base}{BIB}" download>{T['bib']}</a>
             <a href="{base}{RIS}" download>{T['ris']}</a>
           </div>
@@ -1057,9 +1064,10 @@ if __name__ == "__main__":
     racine = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
     (racine / FR_DIR).mkdir(parents=True, exist_ok=True)
     (racine / EN_DIR).mkdir(parents=True, exist_ok=True)
-    (racine / FR_DIR / "index.html").write_text(page(FR), encoding="utf-8")
+    # La page française présente désormais la deuxième campagne : scripts/build-droit-lean-campagne-2.py.
+    # Ce script n’écrit plus que la page anglaise (première campagne) et les fichiers de données de la première campagne.
     (racine / EN_DIR / "index.html").write_text(page(EN), encoding="utf-8")
     for nom, contenu in fichiers_donnees().items():
         (racine / FR_DIR / nom).write_text(contenu, encoding="utf-8")
-    for T in (FR, EN):
+    for T in (EN,):
         print(f"{T['route']} · title {len(T['title'])} characters · description {len(T['description'])} characters")
