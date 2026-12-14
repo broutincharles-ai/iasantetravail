@@ -331,3 +331,225 @@
   }
   .prevention-topics details::details-content { content-visibility: visible; display: block; }
 }
+
+/* Prévenir, mise en page de décembre 2026 (page française) : outils en encarts, les trois temps de l'essai
+   côte à côte, guides en groupes visibles, carte en encart qui s'ouvre sur toute la largeur.
+   Les règles au-dessus restent en service pour la page anglaise. */
+.ai-safety-pathway :is(.tool-cards, .trial, .guides) { padding-block: clamp(44px, 5vw, 72px); }
+.ai-safety-pathway .guides { padding-bottom: clamp(28px, 3vw, 44px); }
+.ai-safety-pathway .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 56px;
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+.ai-safety-pathway .section-head h2 { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.1; text-wrap: balance; }
+.ai-safety-pathway .section-head .eyebrow { margin-bottom: 12px; }
+.ai-safety-pathway .section-head > p { flex: 1 1 340px; max-width: 54ch; color: var(--ink-soft); font-size: 17px; line-height: 1.6; }
+.ai-safety-pathway main a.section-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--terra-interactive);
+  text-decoration-thickness: 1px;
+  text-decoration-color: #87301f72;
+}
+.ai-safety-pathway main a.section-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* Outils : même encart que les rubriques de l'Observatoire (vignette claire, pictogramme, nom de l'outil),
+   puis ce que l'outil permet de faire. */
+.ai-safety-pathway .tool-cards ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ai-safety-pathway .tool-cards li { display: grid; }
+.ai-safety-pathway main a.tool-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--white);
+  text-decoration: none;
+}
+.ai-safety-pathway .tool-card-screen {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 168px;
+  padding: 24px 16px;
+  background: var(--cream, #eee8dc);
+  color: var(--ink);
+  text-align: center;
+  transition: background .15s ease;
+}
+.ai-safety-pathway .tool-card-screen svg {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--terracotta-deep, #8f5747);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ai-safety-pathway .tool-card-name { font: 400 clamp(23px, 2vw, 28px)/1.15 var(--serif); letter-spacing: -.015em; }
+.ai-safety-pathway .tool-card-text {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px 18px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+/* Flèche décorative : le second « content » la retire de la lecture d'écran là où c'est pris en charge. */
+.ai-safety-pathway :is(.tool-card-text, .guide-group .journey-links a)::after {
+  content: "→";
+  content: "→" / "";
+  flex: none;
+  color: var(--terra-bright, #c85a3a);
+  transition: transform .15s ease;
+}
+.ai-safety-pathway main a.tool-card:hover .tool-card-screen { background: var(--terracotta-wash, #ead8d1); }
+.ai-safety-pathway main a.tool-card:hover .tool-card-text { color: var(--terra-interactive); }
+.ai-safety-pathway :is(a.tool-card:hover .tool-card-text, .guide-group .journey-links a:hover)::after { transform: translateX(3px); }
+.ai-safety-pathway main a.tool-card:focus-visible { outline: 3px solid var(--terra-interactive); outline-offset: 3px; }
+
+/* La démarche : trois temps numérotés sur une même ligne, tous visibles. */
+.ai-safety-pathway .trial {
+  background: var(--white);
+  box-shadow: 0 0 0 100vmax var(--white);
+  clip-path: inset(0 -100vmax);
+}
+.ai-safety-pathway .trial-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  counter-reset: temps;
+}
+/* Les trois temps partagent leurs rangées : repère, titre et liste démarrent à la même hauteur. */
+.ai-safety-pathway .trial-step {
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  padding: 36px 40px 0 0;
+  border-top: 1px solid var(--prevention);
+}
+.ai-safety-pathway .trial-step:last-child { padding-right: 0; }
+.ai-safety-pathway .trial-step::before {
+  counter-increment: temps;
+  content: counter(temps);
+  position: absolute;
+  top: -18px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--prevention);
+  color: var(--paper);
+  font: 600 15px/1 var(--sans);
+}
+.ai-safety-pathway .trial-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 14px; color: var(--muted); }
+.ai-safety-pathway .trial-when strong { font-size: 15px; font-weight: 650; color: var(--ink); }
+.ai-safety-pathway .trial-step h3 { margin-top: 10px; font-size: clamp(23px, 2.1vw, 27px); line-height: 1.18; text-wrap: balance; }
+.ai-safety-pathway .trial-step ul { margin: 16px 0 0; padding-left: 18px; list-style: disc; }
+.ai-safety-pathway .trial-step li { padding: 0 0 9px 4px; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+.ai-safety-pathway .trial-step li::marker { color: var(--terra-interactive); }
+
+/* Guides : un encart par groupe de liens, puis la carte. Fermée, elle tient dans une case ; ouverte, elle prend la largeur. */
+.ai-safety-pathway .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.ai-safety-pathway .guide-group { padding: 22px 24px 12px; border: 1px solid var(--line); background: var(--white); }
+/* Deux lignes réservées au titre : les listes démarrent à la même hauteur d'un encart à l'autre. */
+.ai-safety-pathway .guide-group h3 { min-height: 2.4em; font-size: clamp(22px, 1.9vw, 25px); line-height: 1.2; text-wrap: balance; }
+.ai-safety-pathway .guide-group .journey-links { align-content: start; margin-top: 10px; gap: 0; font-size: 15.5px; }
+.ai-safety-pathway .guide-group .journey-links li + li { border-top: 1px solid var(--line); }
+.ai-safety-pathway main .guide-group .journey-links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.ai-safety-pathway main .guide-group .journey-links a:hover { color: var(--terra-interactive); }
+.ai-safety-pathway .guide-map { border: 1px solid var(--line); background: var(--white); }
+.ai-safety-pathway .guide-map[open] { grid-column: 1 / -1; }
+.ai-safety-pathway .guide-map summary { display: block; cursor: pointer; list-style: none; }
+.ai-safety-pathway .guide-map summary::-webkit-details-marker { display: none; }
+.ai-safety-pathway .guide-map-thumb { display: block; width: 100%; aspect-ratio: 1.85; }
+.ai-safety-pathway .guide-map[open] .guide-map-thumb { display: none; }
+.ai-safety-pathway .guide-map-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 18px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.ai-safety-pathway .guide-map-title::after { content: "+"; flex: none; color: var(--terra-bright, #c85a3a); font-size: 22px; font-weight: 400; line-height: 1; }
+.ai-safety-pathway .guide-map[open] .guide-map-title::after { content: "−"; }
+.ai-safety-pathway .guide-map summary:hover .guide-map-title { color: var(--terra-interactive); }
+.ai-safety-pathway .guide-map summary:focus-visible { outline: 3px solid var(--terra-interactive); outline-offset: 3px; }
+.ai-safety-pathway .guide-map .prevention-guide { padding: 8px clamp(16px, 3vw, 40px) 34px; }
+.ai-safety-pathway .guide-map .prevention-guide > section { border-top: 0; padding-block: 0; }
+.ai-safety-pathway .guide-map .safety-map h2 { font-size: clamp(26px, 3.2cqw, 36px); }
+
+@media (max-width: 980px) {
+  .ai-safety-pathway .tool-cards ul, .ai-safety-pathway .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .ai-safety-pathway .trial-steps { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 18px; }
+  .ai-safety-pathway .trial-step { padding: 0 0 30px 34px; border-top: 0; border-left: 1px solid var(--prevention); }
+  .ai-safety-pathway .trial-step:last-child { padding-bottom: 0; }
+  .ai-safety-pathway .trial-step::before { top: 0; left: -18px; }
+  .ai-safety-pathway .trial-when { min-height: 36px; align-items: center; }
+}
+@media (max-width: 620px) {
+  .ai-safety-pathway .tool-cards ul { gap: 14px; }
+  .ai-safety-pathway .tool-card-screen { min-height: 126px; padding: 18px 10px; gap: 10px; }
+  .ai-safety-pathway .tool-card-screen svg { width: 42px; height: 42px; }
+  .ai-safety-pathway .tool-card-name { font-size: 21px; }
+  .ai-safety-pathway .tool-card-text { gap: 8px; padding: 12px 14px 14px; font-size: 15px; }
+  .ai-safety-pathway .guide-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ai-safety-pathway .guide-group { padding: 18px 18px 8px; }
+  .ai-safety-pathway .guide-group h3 { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-safety-pathway .tool-card-screen, .ai-safety-pathway :is(.tool-card-text, .guide-group .journey-links a)::after { transition: none; }
+}
+@media print {
+  .ai-safety-pathway .trial { background: none; box-shadow: none; clip-path: none; }
+  .ai-safety-pathway .tool-card-screen { min-height: 0; background: none; }
+  .ai-safety-pathway .tool-card-screen svg { width: 34px; height: 34px; }
+  .ai-safety-pathway .trial-step::before { background: none; color: var(--ink); border: 1px solid currentColor; }
+  .ai-safety-pathway :is(.tool-card, .trial-step, .guide-group) { break-inside: avoid; }
+  .ai-safety-pathway .guide-map { grid-column: 1 / -1; }
+  .ai-safety-pathway .guide-map::details-content { content-visibility: visible; display: block; }
+  .ai-safety-pathway .guide-map-thumb { display: none; }
+}
