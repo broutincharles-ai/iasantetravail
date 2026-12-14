@@ -31,7 +31,7 @@ L’objectif n’est donc ni de promouvoir ni de rejeter l’IA par principe, ma
 
 ## Organisation du site
 
-Les deux accueils proposent un résultat de recherche interactif, les programmes, des publications, les outils de prévention par profession et une sélection d’analyses. Le bandeau d’introduction est uni. Les contenus et le graphique initial restent lisibles sans JavaScript.
+Les deux accueils (`index.html`, `en/index.html`) présentent, sous un bandeau uni : une bande d’actualités, les six programmes avec leur logo, les dernières évaluations de modèles, l’Observatoire (radar des études par risque), une sélection de publications et d’interventions, puis l’initiative et la lettre. Leur contenu est entièrement écrit dans le HTML, sans JavaScript ; les styles sont dans `assets/css/home-v5.css`.
 
 - **Recherche** donne accès aux publications et aux méthodes pour les chercheurs.
 - **Benchmarks** rassemble les deux études pilotes de BenchMedTrav, l’étude pilote Droit & santé au travail, qui compare quatre conditions (modèle seul, contexte, contexte + Lean, contexte + Légifrance), et l’étude pilote Codage CIM-11 (codage libre, choix guidé, recherche autonome). Les banques privées ne sont pas publiées.
@@ -79,12 +79,12 @@ Après une modification, depuis la racine du dépôt :
 
 1. `node scripts/render-static-navigation.mjs` : réécrit l’en-tête, le pied de page et les ressources communes du `<head>` de chaque page à partir de `assets/js/unified-navigation.js` (menu, libellés, liens) ;
 2. `node scripts/build-home-latest.mjs` : conservé pour les anciens gabarits ; il laisse la sélection éditoriale des deux accueils inchangée. `node scripts/build-chapter-toc.mjs` : après l’ajout ou la réécriture d’un chapitre de Comprendre, met à jour son sommaire (titres et temps de lecture) ; `node scripts/build-network-figure.mjs` : après une modification du script de la figure « réseau de neurones » de Comprendre, régénère l’image statique affichée sans JavaScript ;
-   `python3 scripts/build-home-marks.py` : après une mise à jour des résultats de BenchMedTrav Employeur ou des chiffres de l’Observatoire, redessine les deux visuels de la section « Programmes de recherche » des accueils (grille des réponses par modèle et par situation ; carte en points ombrés selon l’usage de l’IA générative) ;
+   `python3 scripts/build-home.py` : réécrit le contenu des deux accueils (textes, liens, ordre des sections) ainsi que leurs titres, descriptions et données JSON-LD, à partir des listes en tête du script ; à relancer après l’ajout d’une évaluation, d’une publication ou d’une intervention à mettre en avant. `scripts/build-home-marks.py` dessinait les visuels de l’ancien accueil et n’est plus utilisé ;
 3. `node scripts/create-redirects.mjs` : après le retrait ou le déplacement d’une page, écrit une page de redirection à l’ancienne adresse ;
 4. `node scripts/enforce-indexing-scope.mjs` puis `node scripts/build-search-index.mjs` : indexation, sitemap et index de recherche, à partir de `scripts/indexing-scope.mjs` ;
 5. `node scripts/validate-site.mjs` : contrôle des liens, métadonnées, hreflang et règles du site. Il doit se terminer sans erreur avant publication.
 
-Le contrôle `node scripts/check-featured-study.mjs` compare le graphique des deux accueils aux données publiques par scénario de BenchMedTrav Employeur. Après une mise à jour des résultats, vérifier le texte et les valeurs des barres dans les deux langues. L’option `--write` reconstruit le CSV par scénario à partir de la table publique. Les colonnes de modèles donnent le nombre de réponses conseillant un recours sur trois essais.
+Le contrôle `node scripts/check-featured-study.mjs` vérifie que l’écart entre modèles cité par les deux accueils pour BenchMedTrav Employeur (75,3 % à 96,7 %) correspond aux données publiques par scénario. Après une mise à jour des résultats, corriger ce texte dans `scripts/build-home.py` pour les deux langues. L’option `--write` reconstruit le CSV par scénario à partir de la table publique. Les colonnes de modèles donnent le nombre de réponses conseillant un recours sur trois essais.
 
 Une nouvelle page doit être ajoutée à `scripts/indexing-scope.mjs` (avec sa traduction s’il y en a une) pour recevoir l’en-tête commun et figurer dans le sitemap. Déclarer également la correspondance dans `PAIRS` de `assets/js/unified-navigation.js` pour le bouton de langue.
 

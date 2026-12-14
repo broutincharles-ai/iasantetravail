@@ -1,4 +1,4 @@
-// Check the bilingual homepage against the public per-scenario table and build its CSV.
+// Check the BenchMedTrav Employeur figures quoted on both homepages against the public per-scenario table, and build its CSV.
 import { readFile, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
@@ -29,17 +29,16 @@ const categories = [0, 1, 2, 5, 3, 4].map(i => {
 const results = models.map((model, i) => [sum(cases.map(row => row[i + 1])), cases.length * 3]);
 assert.equal(sum(results.map(a => a[0])), 664);
 assert.equal(sum(cases[35].slice(1)), 2);
-for (const file of ["index.html", "en/index.html"]) {
-  const html = await readFile(file, "utf8");
-  const bars = Array.from(html.matchAll(/<button class="bar[^"]*" data-n="(\d+)" data-total="(\d+)"[^>]*><span>([^<]+)<\/span>.*?style="width:([\d.]+)%".*?<strong>([^<]+)<\/strong>/g));
-  assert.deepEqual(bars.map(m => [+m[1], +m[2]]), [...categories, ...results], file);
-  assert.deepEqual(bars.slice(6).map(m => m[3]), models);
-  for (const [i, bar] of bars.entries()) {
-    const pct = 100 * bar[1] / bar[2];
-    assert.ok(Math.abs(+bar[4] - pct) < 0.0001);
-    assert.equal(parseFloat(bar[5].replace(",", ".")), +pct.toFixed(i < 6 ? 0 : 1));
-  }
-  assert.doesNotMatch(html.match(/<section class="hero"[^>]*>[\s\S]*?<\/section>/)[0], /<(?:svg|img|canvas|video)\b/);
+// The homepages quote the range across models in their "latest evaluations" list.
+const pcts = results.map(([n, total]) => 100 * n / total);
+const [low, high] = [Math.min(...pcts), Math.max(...pcts)].map(v => v.toFixed(1));
+for (const [file, fmt] of [["index.html", v => v.replace(".", ",") + "\u00a0%"], ["en/index.html", v => v + "%"]]) {
+  const html = (await readFile(file, "utf8")).replace(/&nbsp;|\u202f/g, "\u00a0");
+  const row = html.match(/<a class="hv-row" href="\/(?:en\/)?benchmark\/(?:employeur|employer)\/"[\s\S]*?<\/a>/)?.[0];
+  assert.ok(row, file + ": BenchMedTrav Employeur row is missing");
+  const text = row.replace(/ /g, "\u00a0");
+  for (const v of [low, high]) assert.ok(text.includes(fmt(v)), `${file}: ${fmt(v)} not found in the BenchMedTrav row`);
+  assert.ok(row.includes("750") && row.includes("50"), file + ": response or scenario count missing");
 }
 const groupsEN = ["Health limits work tasks", "Return to work and retention", "Mental health and tensions", "Absence, accidents and turnover", "Organisational or tech change", "Special exposures and other cases"];
 const data = [["scenario_id", "category", ...models, "runs_per_model", "source"],
@@ -50,4 +49,4 @@ const csv = data.map(fields => fields.map(v => '"' + String(v).replaceAll('"', '
 const path = directory + "benchmedtrav-employeur-v1-scenarios.csv";
 if (process.argv.includes("--write")) await writeFile(path, csv);
 else assert.equal(await readFile(path, "utf8"), csv, "Update the CSV with --write");
-console.log("Featured study verified: 50 scenarios, 750 responses, 22 bars and counts in FR/EN, CSV.");
+console.log(`Featured study verified: 50 scenarios, 750 responses, range ${low}–${high} % on both homepages, CSV.`);

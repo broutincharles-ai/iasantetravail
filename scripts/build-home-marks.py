@@ -1,3 +1,4 @@
+# Retired: drew the programme marks of the former homepage. The current homepage (scripts/build-home.py) does not use them.
 """Draws the two programme marks of the homepages (/ and /en/) from the site's own data.
 
 - BenchMedTrav: one tick per response pattern of BenchMedTrav Employeur — 50 scenarios (columns)
