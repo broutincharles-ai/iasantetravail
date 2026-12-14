@@ -402,6 +402,10 @@ body.observatory-page .safety-intro p.obs-crumb { margin: 0 auto 16px; font: 600
 @media (min-width: 801px) {
   .obs-doors.obs-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 1001px) {
+  .obs-doors.obs-four.obs-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .obs-four.obs-three .obs-screen { min-height: 200px; }
+}
 @media (max-width: 800px) {
   .obs-doors.obs-four { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .obs-four .obs-screen { min-height: 132px; padding: 20px 16px; }
