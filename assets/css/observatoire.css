@@ -387,6 +387,7 @@ body.observatory-page .safety-intro p.obs-crumb { margin: 0 auto 16px; font: 600
 .obs-four .obs-screen:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--terra-interactive, #87301f); }
 .obs-four .obs-door-text { padding: 20px 24px 6px; font-size: 15.5px; color: var(--ink-soft, #3f443f); }
 .obs-four .obs-door-links { margin: 0; padding: 8px 24px 16px; }
+.obs-four .obs-door > .obs-door-text:last-child { padding-bottom: 24px; }
 .obs-four .obs-door-links li { border-top: 0; }
 .obs-four .obs-door-links li + li { border-top: 1px solid var(--line); }
 .obs-four .obs-door-links a {
