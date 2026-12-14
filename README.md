@@ -96,3 +96,5 @@ Codage CIM-11 (`/benchmark/codage-cim11/`, en français seulement) : trois modè
 
 Tailles de texte : `assets/css/readability.css`, chargé après les styles de chaque page, fixe un minimum de lisibilité (introductions 17 px, texte courant 16 px, cartes et tableaux 15 px, notes 14 px, étiquettes 11 px). Pour agrandir ou réduire le texte de tout le site, modifier les variables en tête de ce fichier ; l’outil Préconisations a son équivalent dans `assets/css/preconisations-shell.css`.
 
+Guides : le bandeau, les encadrés et la fin de page communs aux guides (pages liées depuis « Guides et ressources » de Prévenir) suivent les conventions décrites dans `docs/revue-guides-2026-12-14.md`. Leurs styles sont dans `assets/css/interior.css` (bandeau, « Pour aller plus loin ») et `assets/css/interior-guides.css` (réponse courte, notes, journal replié, questions fréquentes).
+
