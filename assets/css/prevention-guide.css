@@ -360,6 +360,11 @@
 }
 .ai-safety-pathway main a.section-link:hover { color: var(--ink); text-decoration-color: currentColor; }
 
+/* Carte du déploiement placée juste sous le bandeau, ouverte d'emblée. */
+.ai-safety-pathway .map-lead > section { border-top: 0; padding-block: clamp(44px, 5vw, 72px) clamp(28px, 3vw, 44px); }
+.ai-safety-pathway .map-lead + .tool-cards { border-top: 1px solid var(--line); }
+.ai-safety-pathway .map-lead .safety-map h2 { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.1; }
+
 /* Outils : même encart que les rubriques de l'Observatoire (vignette claire, pictogramme, nom de l'outil),
    puis ce que l'outil permet de faire. */
 .ai-safety-pathway .tool-cards ul {
