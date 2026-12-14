@@ -1,0 +1,26 @@
+[
+ {
+  "modele": "GPT-6.1 Sol",
+  "debut": "2026-12-13",
+  "effort": "high",
+  "limite_sortie": 2048,
+  "cout_appels_usd": 2.47,
+  "reponses_relancees": 0
+ },
+ {
+  "modele": "DeepSeek V4.1 Flash",
+  "debut": "2026-12-13",
+  "effort": "high",
+  "limite_sortie": 2048,
+  "cout_appels_usd": 0.218,
+  "reponses_relancees": 31
+ },
+ {
+  "modele": "Mistral Small 4",
+  "debut": "2026-12-13",
+  "effort": "max",
+  "limite_sortie": 2048,
+  "cout_appels_usd": 0.311,
+  "reponses_relancees": 1
+ }
+]

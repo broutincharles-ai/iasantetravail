@@ -1,6 +1,6 @@
 export const INDEXABLE_PAIRS = [
   { fr: "index.html", en: "en/index.html", lastmod: "2026-12-11" },
-  { fr: "benchmark/index.html", en: "en/benchmark/index.html", lastmod: "2026-12-13" },
+  { fr: "benchmark/index.html", en: "en/benchmark/index.html", lastmod: "2026-12-14" },
   { fr: "benchmark/medecin-du-travail/index.html", en: "en/benchmark/occupational-physician/index.html", lastmod: "2026-12-11" },
   { fr: "benchmark/employeur/index.html", en: "en/benchmark/employer/index.html", lastmod: "2026-12-11" },
   { fr: "benchmark/droit-lean/index.html", en: "en/benchmark/law-lean/index.html", lastmod: "2026-12-13" },
@@ -62,6 +62,7 @@ export const INDEXABLE_SINGLETONS = [
   { file: "outils/claude-skills/index.html", lang: "fr", lastmod: "2026-11-27" },
   { file: "outils/preconisations/index.html", lang: "fr", lastmod: "2026-11-27" },
   { file: "observatoire/remontees-du-terrain/index.html", lang: "fr", lastmod: "2026-11-27" },
+  { file: "benchmark/codage-cim11/index.html", lang: "fr", lastmod: "2026-12-14" },
   { file: "ia-en-spst/strategie/index.html", lang: "fr", lastmod: "2026-12-11" },
   { file: "ia-en-spst/formation/index.html", lang: "fr", lastmod: "2026-12-11" }
 ];

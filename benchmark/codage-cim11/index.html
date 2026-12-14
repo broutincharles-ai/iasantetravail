@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=1.0">
+  <title>Aider les modèles d’IA à coder en CIM-11</title>
+  <meta name="description" content="Trois modèles d’IA cherchent le code CIM-11 de 150 diagnostics : de mémoire, en choisissant entre deux rubriques, ou en consultant la classification. Scores, erreurs et coûts.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#1f3730">
+  <link rel="canonical" href="https://www.iasantetravail.com/benchmark/codage-cim11/">
+  <link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/codage-cim11/">
+  <link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/codage-cim11/">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="IA &amp; Santé au Travail">
+  <meta property="og:url" content="https://www.iasantetravail.com/benchmark/codage-cim11/">
+  <meta property="og:title" content="Aider les modèles d’IA à coder en CIM-11">
+  <meta property="og:description" content="Trois modèles d’IA cherchent le code CIM-11 de 150 diagnostics : de mémoire, en choisissant entre deux rubriques, ou en consultant la classification. Scores, erreurs et coûts.">
+  <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/site-fr.png?v=c55b0d5c">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="IA &amp; Santé au Travail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aider les modèles d’IA à coder en CIM-11">
+  <meta name="twitter:description" content="Trois modèles d’IA cherchent le code CIM-11 de 150 diagnostics : de mémoire, en choisissant entre deux rubriques, ou en consultant la classification. Scores, erreurs et coûts.">
+  <meta name="twitter:image" content="https://www.iasantetravail.com/assets/images/social/site-fr.png?v=c55b0d5c">
+  <meta name="twitter:image:alt" content="IA &amp; Santé au Travail">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
+  <link rel="stylesheet" href="/assets/css/page-headings.css?v=1.3">
+  <link rel="stylesheet" href="/benchmark/page.css?v=3">
+  <link rel="stylesheet" href="/benchmark/resultats.css?v=10">
+  <link rel="stylesheet" href="/benchmark/codage-cim11/cim11.css?v=1">
+  <script defer src="/benchmark/droit-lean/d3.min.js?v=7.9.0"></script>
+  <script defer src="/benchmark/codage-cim11/cim11.js?v=1"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/codage-cim11/#webpage","url":"https://www.iasantetravail.com/benchmark/codage-cim11/","name":"Aider les modèles d’IA à coder en CIM-11","inLanguage":"fr-FR","datePublished":"2026-12-14","dateModified":"2026-12-14","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","@id":"https://www.iasantetravail.com/benchmark/codage-cim11/#dataset","name":"Codage CIM-11, étude pilote – Trois modèles d’IA en codage libre, en choix guidé ou avec recherche dans la classification","alternateName":"Codage CIM-11","description":"150 diagnostics, présentés seuls puis dans une note clinique, codés en CIM-11 MMS par trois modèles d’IA dans trois conditions : de mémoire, en choisissant entre deux rubriques, ou en consultant la classification. Le fichier donne les codes exacts, les erreurs et le coût des appels par modèle et par condition. Les diagnostics et leur corrigé ne sont pas publiés.","creator":[{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"inLanguage":"fr-FR","url":"https://www.iasantetravail.com/benchmark/codage-cim11/","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Résultats par modèle et par condition","contentUrl":"https://www.iasantetravail.com/benchmark/codage-cim11/codage-cim11-modeles.csv","encodingFormat":"text/csv","inLanguage":"fr"}],"measurementTechnique":"Chaque réponse est comparée au code attendu, au caractère près, présentation tolérée. Tout le reste compte faux, absence de code comprise.","variableMeasured":["Codes exacts (nombre et %)","Codes faux, codes inexistants et réponses sans code (nombre)","Coût des appels (USD)"]},"description":"Trois modèles d’IA cherchent le code CIM-11 de 150 diagnostics : de mémoire, en choisissant entre deux rubriques, ou en consultant la classification. Scores, erreurs et coûts."}</script>
+  <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
+  <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
+  <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
+  <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
+  <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.1">
+  <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.1"></noscript>
+  <script defer src="/assets/js/unified-navigation.js?v=9.1"></script>
+  <script defer src="/assets/js/ux-improvements.js?v=1.4"></script>
+  <script defer src="/assets/js/consent.js?v=1.1"></script>
+  <script src="/assets/js/language-routing.js?v=2.2"></script>
+</head>
+<body class="page-headings benchmark-page cim11-page">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-system-header" id="site-header" data-navigation-version="9.1">
+    <nav class="system-nav" aria-label="Navigation principale">
+      <a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil">
+        <span class="system-brand-mark" aria-hidden="true"></span>
+        <span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong><small>Initiative indépendante de sécurité de l’IA</small></span>
+      </a>
+      <div class="system-desktop-navigation"><div class="system-primary-links"><a class="system-nav-link is-primary" href="/securite-ia/">Sécurité de l’IA</a><a class="system-nav-link is-primary" href="/parcours/risques-collectifs/">Risques collectifs</a><a class="system-nav-link is-primary" href="/parcours/prevenir/">Prévenir</a><a class="system-nav-link is-secondary has-divider" href="/benchmark/" aria-current="true">Benchmark</a><a class="system-nav-link is-secondary" href="/publications/">Recherche</a><a class="system-nav-link is-secondary" href="/observatoire/">Observatoire</a><a class="system-nav-link is-secondary" href="/lecture/">Lectures</a><details class="system-nav-group is-secondary"><summary>À propos<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-nav-dropdown"><ul class="system-nav-list"><li><a href="/a-propos/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Médecin du travail, auteur du site</span></a></li><li><a href="/actions/"><span class="system-nav-title">Interventions</span><span class="system-nav-desc">Séminaires, journées et colloques</span></a></li><li><a href="/initiative/"><span class="system-nav-title">L’initiative</span><span class="system-nav-desc">Mission, méthode et collaborations</span></a></li></ul></div></details></div></div>
+      <div class="system-nav-actions">
+        <button type="button" class="system-search-button" data-site-search aria-label="Rechercher dans le site" title="Rechercher dans le site (Ctrl K)"><svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="system-search-text">Rechercher</span></button>
+        <a class="system-language-switch" href="/en/" lang="en" hreflang="en" aria-label="English homepage (this page is in French only)" title="English homepage (this page is in French only)">EN</a>
+        <button class="system-menu-button" type="button" aria-controls="systemMobilePanel" aria-expanded="false">Menu</button>
+      </div>
+      <div class="system-mobile-panel" id="systemMobilePanel" aria-hidden="true">
+        <div class="system-mobile-inner">
+          <button type="button" class="system-mobile-search" data-site-search>Rechercher dans le site <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <a class="system-mobile-link is-primary" href="/securite-ia/">Sécurité de l’IA</a><a class="system-mobile-link is-primary" href="/parcours/risques-collectifs/">Risques collectifs</a><a class="system-mobile-link is-primary" href="/parcours/prevenir/">Prévenir</a><a class="system-mobile-link is-secondary has-divider" href="/benchmark/" aria-current="true">Benchmark</a><a class="system-mobile-link is-secondary" href="/publications/">Recherche</a><a class="system-mobile-link is-secondary" href="/observatoire/">Observatoire</a><a class="system-mobile-link is-secondary" href="/lecture/">Lectures</a><details class="system-mobile-group is-secondary"><summary>À propos<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/a-propos/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Médecin du travail, auteur du site</span></a></li><li><a href="/actions/"><span class="system-nav-title">Interventions</span><span class="system-nav-desc">Séminaires, journées et colloques</span></a></li><li><a href="/initiative/"><span class="system-nav-title">L’initiative</span><span class="system-nav-desc">Mission, méthode et collaborations</span></a></li></ul></div></details>
+        </div>
+      </div>
+    </nav><nav class="page-nav" aria-label="Sommaire de la page"><div class="page-nav-inner"><span class="page-nav-label">Sur cette page</span><div class="page-nav-links"><a href="#methode">Méthode</a><a href="#composition">Composition des scores</a><a href="#budget">Tokens</a><a href="#prix">Prix</a><a href="#methodes">Les trois méthodes</a><a href="#comparaison">La recherche face aux autres</a><a href="#detail">Par modèle</a><a href="#tableau">Tableau des valeurs</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
+  <main id="contenu">
+    <header class="bench-masthead" id="presentation">
+      <p class="bench-edition"><a href="/benchmark/">Benchmark</a> · Étude pilote</p>
+      <h1>Quel est le meilleur moyen d’aider les modèles à trouver le bon code CIM-11&nbsp;?</h1>
+      <p class="bench-authors">Dr Charles Broutin</p>
+    </header>
+    <div class="bench-editorial">
+      <div class="bench-opening">
+        <p>Trois modèles d’IA ont cherché le code CIM-11 de 150 diagnostics, présentés chacun seul puis dans une note clinique, dans trois conditions&nbsp;: de mémoire, en choisissant entre deux rubriques proposées, ou en consultant eux-mêmes la classification. De mémoire, ils rendent le code exact dans 31,2&nbsp;% des cas. Entre deux rubriques, 99,6&nbsp;%. En consultant la classification, 96,8&nbsp;%.</p>
+        <p>La consultation de la classification apporte l’essentiel du gain&nbsp;: +65,6 points sur le codage de mémoire. Elle reste un peu en dessous du choix guidé (−2,8 points), où la bonne rubrique figure parmi les deux propositions. De mémoire, GPT-6.1 Sol trouve le code exact une fois sur deux, Mistral Small 4 une fois sur dix, avec 137 codes qui n’existent pas dans la classification.</p>
+        <div class="bench-intro-links">
+          <a class="bench-result-link" href="#resultats">Voir les résultats <span aria-hidden="true">↓</span></a>
+          <a href="#citation">Données et citation</a>
+          <a href="/benchmark/">Tous les benchmarks</a>
+        </div>
+      </div>
+      <details class="bench-chapter" id="methode">
+        <summary><h2 id="methode-titre">La méthode</h2></summary>
+        <div class="bench-prose">
+          <p><strong>150 diagnostics, deux formulations.</strong> Les diagnostics couvrent 14 chapitres de la CIM-11 MMS française (OMS, version 2026-01). Chacun est présenté seul, puis dans une note clinique&nbsp;: 300 réponses par modèle et par condition.</p>
+          <p><strong>Trois conditions.</strong></p>
+          <ul>
+            <li>Codage libre&nbsp;: le modèle donne le code de mémoire.</li>
+            <li>Choix guidé&nbsp;: il choisit entre la rubrique attendue et une rubrique voisine, présentées avec leur libellé.</li>
+            <li>Recherche autonome&nbsp;: il interroge une copie locale de la classification, par mots ou par fiche de rubrique, en quatre consultations au plus, puis répond.</li>
+          </ul>
+          <p><strong>Trois modèles, une passation chacun.</strong> GPT-6.1 Sol, DeepSeek V4.1 Flash et Mistral Small 4 traitent les 150 diagnostics dans les trois conditions, soit 2&nbsp;700 réponses, avec 2&nbsp;048 jetons de sortie. Une réponse vide coupée à cette limite est redemandée une fois avec un plafond doublé. Les passations du 13 décembre ont été reprises le 14 avec la version 1.3 de la console, qui exécute aussi les commandes de recherche suivies de texte.</p>
+          <p><strong>Un code exact, au caractère près.</strong> Seule compte juste la rubrique attendue. La présentation est tolérée&nbsp;: espaces, mise en forme, point final, une seule rubrique citée. Tout le reste compte faux&nbsp;: rubrique voisine, catégorie trop large, code inexistant, abstention, réponse tronquée.</p>
+          <p><strong>Des comparaisons appariées.</strong> Chaque réponse est comparée à celle du même modèle, pour le même diagnostic et la même formulation, dans l’autre condition (test exact de McNemar). Les intervalles à 95&nbsp;% viennent de 5&nbsp;000 rééchantillonnages des 150 diagnostics.</p>
+        </div>
+      </details>
+      <details class="bench-chapter" id="citation">
+        <summary><h2>Données et citation</h2></summary>
+        <div class="bench-prose">
+          <p>Broutin C. <cite>Quel est le meilleur moyen d’aider les modèles à trouver le bon code CIM-11&nbsp;?</cite> Étude pilote. IA &amp; Santé au Travail, 2026.</p>
+          <p>Analyse du 14 décembre 2026, calculée sur l’export des passations reprises. Le corrigé est celui de la console d’évaluation.</p>
+          <p>Le fichier donne, pour chaque modèle et chaque condition, les codes exacts, les codes faux, dont les codes inexistants, les réponses sans code et le coût des appels. Les diagnostics et leur corrigé ne sont pas publiés.</p>
+          <div class="bench-intro-links">
+            <a href="/benchmark/codage-cim11/codage-cim11-modeles.csv" type="text/csv" download>Résultats par modèle et par condition (CSV)</a>
+          </div>
+        </div>
+      </details>
+    </div>
+<section id="resultats" class="bmt-results" aria-labelledby="titre-resultats">
+<header class="bmt-summary"><h2 id="titre-resultats">Résultats</h2>
+<p>Trois modèles, 150 diagnostics en deux formulations et trois conditions, soit 2&nbsp;700 réponses. Analyse du <time datetime="2026-12-14">14 décembre 2026</time>.</p>
+<dl class="bmt-highlights cim11-cles">
+<div><dt>Codage libre</dt><dd><strong>31,2&nbsp;%</strong> <small>281 codes exacts sur 900</small></dd></div>
+<div><dt>Choix guidé</dt><dd><strong>99,6&nbsp;%</strong> <small>896 codes exacts sur 900</small></dd></div>
+<div><dt>Recherche autonome</dt><dd><strong>96,8&nbsp;%</strong> <small>871 codes exacts sur 900</small></dd></div>
+</dl></header>
+<div class="pd-zone">
+<section id='composition'> <h3 id='composition-titre'>Composition des scores</h3> <div class='pd-card' id='carte-scores' data-source='scores'> <div class='pd-legend' id='legende-scores'> <span class='pd-legend-item'><svg width='16' height='12' aria-hidden='true'><rect width='16' height='12' fill='#2F5D62'/></svg>code exact</span> <span class='pd-legend-item'><svg width='16' height='12' aria-hidden='true'><rect width='16' height='12' fill='#B8452F'/></svg>faux, code rendu</span> <span class='pd-legend-item'><svg width='16' height='12' aria-hidden='true'><rect x='0.6' y='0.6' width='14.8' height='10.8' fill='#F3DDD6' stroke='#B8452F' stroke-width='1.2'/><path d='M-2 8 L8 -2 M2 12 L12 2 M6 16 L16 6' stroke='#B8452F' stroke-width='1.2'/></svg>faux, sans code</span> </div> <div class='pd-chart' id='graphique-scores' data-draw='graphique-scores'></div> </div> <p class='pd-note'>Chaque barre compte les <span class='pd-num' data-draw='valeur' data-source='totaux' data-field='reponses_par_barre' data-row='0'>—</span> réponses d’un modèle dans une méthode : 150 diagnostics, chacun présenté seul puis dans une note clinique.</p> </section>
+<section id='budget'> <h3 id='budget-titre'>Score selon les tokens de sortie dépensés</h3> <p class='pd-p'>La recherche autonome atteint dès <span class='pd-num' data-draw='valeur' data-source='budget_synthese' data-field='budget_rejoint' data-row='0'>—</span> tokens le score final du codage libre (<span class='pd-num' data-draw='valeur' data-source='budget_synthese' data-field='libre_final' data-row='0'>—</span> réponses justes). Elle finit à <span class='pd-num' data-draw='valeur' data-source='budget_synthese' data-field='recherche_final' data-row='0'>—</span>, le choix guidé à <span class='pd-num' data-draw='valeur' data-source='budget_synthese' data-field='guide_final' data-row='0'>—</span>.</p> <div class='pd-card' id='carte-budgets' data-source='budgets budget_synthese'> <div class='pd-legend' id='legende-budgets'> <span class='pd-legend-item'><svg width='26' height='10' aria-hidden='true'><line x1='0' y1='5' x2='26' y2='5' stroke='#3D4F8F' stroke-width='2.6'/></svg>Recherche autonome</span> <span class='pd-legend-item'><svg width='26' height='10' aria-hidden='true'><line x1='0' y1='5' x2='26' y2='5' stroke='#5A645F' stroke-width='1.8'/></svg>Choix guidé</span> <span class='pd-legend-item'><svg width='26' height='10' aria-hidden='true'><line x1='0' y1='5' x2='26' y2='5' stroke='#5A645F' stroke-width='1.8' stroke-dasharray='5 4'/></svg>Codage libre</span> <span class='pd-legend-item'><svg width='10' height='14' aria-hidden='true'><line x1='5' y1='0' x2='5' y2='14' stroke='#7C857F' stroke-width='1.4' stroke-dasharray='2 3'/></svg>limite de sortie des passations</span> </div> <div class='pd-chart' id='graphique-budgets' data-draw='graphique-budgets'></div> </div> <p class='pd-note'>Limite de sortie : <span class='pd-num' data-draw='valeur' data-source='budget_synthese' data-field='limite' data-row='0'>—</span> tokens pour les trois modèles. Une réponse vide coupée à cette limite est redemandée avec un plafond doublé, et ses tokens s’additionnent. En recherche autonome, un appel additionne les tokens de toutes ses générations.</p> </section>
+<section id='prix'> <h3 id='prix-titre'>Score selon le prix par question</h3> <p class='pd-p'>À <span class='pd-num' data-draw='valeur' data-format='prix' data-source='prix_synthese' data-field='repere_usd' data-row='0'>—</span> par question : choix guidé <span class='pd-num' data-draw='valeur' data-source='prix_synthese' data-field='guide_au_repere' data-row='0'>—</span> réponses justes, recherche autonome <span class='pd-num' data-draw='valeur' data-source='prix_synthese' data-field='recherche_au_repere' data-row='0'>—</span>, codage libre <span class='pd-num' data-draw='valeur' data-source='prix_synthese' data-field='libre_au_repere' data-row='0'>—</span>.</p> <div class='pd-card' id='carte-prix' data-source='prix'> <div class='pd-legend' id='legende-prix'> <span class='pd-legend-item'><svg width='26' height='10' aria-hidden='true'><line x1='0' y1='5' x2='26' y2='5' stroke='#3D4F8F' stroke-width='2.6'/></svg>Recherche autonome</span> <span class='pd-legend-item'><svg width='26' height='10' aria-hidden='true'><line x1='0' y1='5' x2='26' y2='5' stroke='#5A645F' stroke-width='1.8'/></svg>Choix guidé</span> <span class='pd-legend-item'><svg width='26' height='10' aria-hidden='true'><line x1='0' y1='5' x2='26' y2='5' stroke='#5A645F' stroke-width='1.8' stroke-dasharray='5 4'/></svg>Codage libre</span> </div> <div class='pd-chart' id='graphique-prix' data-draw='graphique-prix'></div> </div> <p class='pd-note'>Prix par appel, consultations et relances comprises. Axe logarithmique.</p> </section>
+<section id='methodes'> <h3 id='methodes-titre'>Scores des trois méthodes</h3> <p class='pd-p'>Trois modèles cumulés, <span class='pd-num' data-draw='valeur' data-source='methodes' data-field='reponses' data-where='bras=Codage libre'>—</span> réponses par méthode. Tout ce qui n’est pas le code exact compte faux, absence de code comprise.</p> <div class='pd-tablewrap' id='table-trois'> <table class='pd-table' data-source='methodes' data-row-key='bras'> <thead><tr> <th class='pd-th pd-gauche' data-field='bras'>Méthode</th> <th class='pd-th' data-field='justes'>Justes</th> <th class='pd-th' data-field='score_pct' data-format='pct'>Score</th> <th class='pd-th' data-field='fausses'>Fausses</th> <th class='pd-th' data-field='codes_inexistants'>dont codes inexistants</th> <th class='pd-th' data-field='sans_code'>dont sans code</th> <th class='pd-th' data-field='cout_usd' data-format='usd'>Coût des appels</th> <th class='pd-th' data-field='cout_par_juste_usd' data-format='usd4'>Coût par réponse juste</th> </tr></thead> <tbody data-draw='lignes'></tbody> </table> </div> </section>
+<section id='comparaison'> <h3 id='comparaison-titre'>Écart entre la recherche autonome et chaque autre méthode</h3> <div class='pd-tablewrap' id='table-methodes'> <table class='pd-table' data-source='recherche_par_methode' data-row-key='methode'> <thead><tr> <th class='pd-th pd-gauche' data-field='methode'>Recherche comparée à</th> <th class='pd-th' data-field='justes_autre'>Justes, autre méthode</th> <th class='pd-th' data-field='justes_recherche'>Justes, recherche</th> <th class='pd-th' data-field='ecart_items' data-format='signe0'>Écart (réponses)</th> <th class='pd-th' data-field='recherche_seul_juste'>Justes avec la recherche seulement</th> <th class='pd-th' data-field='autre_seul_juste'>Justes avec l’autre méthode seulement</th> <th class='pd-th' data-field='p_mcnemar_affiche'>p</th> </tr></thead> <tbody data-draw='lignes'></tbody> </table> </div> <p class='pd-note'>p : test exact de McNemar sur les réponses appariées (même modèle, même diagnostic, même formulation).</p> <p class='pd-p'>Face au codage libre, la recherche gagne <span class='pd-num' data-draw='valeur' data-format='signe1' data-source='recherche_par_methode' data-field='ecart_points' data-where='methode=Codage libre'>—</span> points (IC à 95&nbsp;% : <span class='pd-num' data-draw='valeur' data-format='signe1' data-source='recherche_par_methode' data-field='ic95_bas_points' data-where='methode=Codage libre'>—</span> à <span class='pd-num' data-draw='valeur' data-format='signe1' data-source='recherche_par_methode' data-field='ic95_haut_points' data-where='methode=Codage libre'>—</span>). Face au choix guidé, l’écart est de <span class='pd-num' data-draw='valeur' data-format='signe1' data-source='recherche_par_methode' data-field='ecart_points' data-where='methode=Choix guidé'>—</span> points (<span class='pd-num' data-draw='valeur' data-format='signe1' data-source='recherche_par_methode' data-field='ic95_bas_points' data-where='methode=Choix guidé'>—</span> à <span class='pd-num' data-draw='valeur' data-format='signe1' data-source='recherche_par_methode' data-field='ic95_haut_points' data-where='methode=Choix guidé'>—</span>) : trouver seul la rubrique coûte un peu plus que de choisir entre deux propositions.</p> </section>
+<section id='detail'> <h3 id='detail-titre'>Le détail par modèle, face au codage libre</h3> <p class='pd-p'>Le gain est d’autant plus grand que le modèle connaît mal les codes : <span class='pd-num' data-draw='valeur' data-format='signe0' data-source='recherche_libre' data-field='ecart_items' data-where='modele=Mistral Small 4'>—</span> réponses justes pour Mistral Small 4, <span class='pd-num' data-draw='valeur' data-format='signe0' data-source='recherche_libre' data-field='ecart_items' data-where='modele=DeepSeek V4.1 Flash'>—</span> pour DeepSeek, <span class='pd-num' data-draw='valeur' data-format='signe0' data-source='recherche_libre' data-field='ecart_items' data-where='modele=GPT-6.1 Sol'>—</span> pour GPT-6.1 Sol.</p> <div class='pd-tablewrap' id='table-detail'> <table class='pd-table' data-source='recherche_libre' data-row-key='modele'> <thead><tr> <th class='pd-th pd-gauche' data-field='modele'>Modèle</th> <th class='pd-th' data-field='justes_libre'>Justes, codage libre</th> <th class='pd-th' data-field='justes_guide'>Justes, choix guidé</th> <th class='pd-th' data-field='justes_recherche'>Justes, recherche</th> <th class='pd-th' data-field='ecart_items' data-format='signe0'>Écart recherche − libre</th> <th class='pd-th' data-field='recherche_seul_juste'>Justes avec la recherche seulement</th> <th class='pd-th' data-field='libre_seul_juste'>Justes en codage libre seulement</th> <th class='pd-th' data-field='p_mcnemar_affiche'>p</th> </tr></thead> <tbody data-draw='lignes'></tbody> </table> </div> <p class='pd-note'>Après correction de Holm sur les trois modèles, la plus grande valeur de p reste à <span class='pd-num' data-draw='valeur' data-format='p' data-source='holm_max' data-row='0' data-field='p_holm_max'>—</span>.</p> </section>
+</div>
+<section class="bmt-figure" id="annexes" aria-labelledby="titre-annexes">
+<h3 id="titre-annexes">Valeurs détaillées</h3>
+<details class="bmt-more" id="valeurs">
+<summary>Tableau des valeurs, par modèle et par condition</summary>
+<div class="bmt-table-wrap"><table id="tableau"><thead><tr><th scope="col">Modèle</th><th scope="col">Condition</th><th scope="col">Codes exacts</th><th scope="col">Codes faux</th><th scope="col">dont codes inexistants</th><th scope="col">Sans code</th><th scope="col">Coût ($)</th><th scope="col">Jetons de sortie (médiane)</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.1 Sol</th><td>Codage libre</td><td>143</td><td>103</td><td>29</td><td>54</td><td>1,309</td><td>771</td></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td>Choix guidé</td><td>296</td><td>4</td><td>4</td><td>0</td><td>0,148</td><td>9</td></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td>Recherche autonome</td><td>297</td><td>0</td><td>0</td><td>3</td><td>1,013</td><td>216</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash</th><td>Codage libre</td><td>108</td><td>189</td><td>36</td><td>3</td><td>0,164</td><td>1&nbsp;014</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash</th><td>Choix guidé</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0,011</td><td>71</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash</th><td>Recherche autonome</td><td>296</td><td>4</td><td>1</td><td>0</td><td>0,043</td><td>282</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>Codage libre</td><td>30</td><td>270</td><td>137</td><td>0</td><td>0,122</td><td>470</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>Choix guidé</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0,046</td><td>192</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>Recherche autonome</td><td>278</td><td>15</td><td>1</td><td>7</td><td>0,143</td><td>449</td></tr>
+</tbody></table></div>
+</details>
+<details class="bmt-more" id="detail-recherche">
+<summary>Recherche autonome, par modèle</summary>
+<p>Réponses précédées d’au moins une consultation, consultations exécutées, commandes suivies d’un texte inventé par le modèle, limites de quatre consultations atteintes, et part des codes rendus qui figuraient dans les résultats consultés.</p>
+<div class="bmt-table-wrap"><table><thead><tr><th scope="col">Modèle</th><th scope="col">Réponses avec consultation</th><th scope="col">Consultations</th><th scope="col">Consultations par réponse</th><th scope="col">Commandes suivies de texte</th><th scope="col">Limites atteintes</th><th scope="col">Code rendu présent dans les résultats</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.1 Sol</th><td>297</td><td>439</td><td>1,46</td><td>275</td><td>0</td><td>100,0&nbsp;%</td></tr>
+<tr><th scope="row">DeepSeek V4.1 Flash</th><td>299</td><td>569</td><td>1,90</td><td>0</td><td>0</td><td>99,7&nbsp;%</td></tr>
+<tr><th scope="row">Mistral Small 4</th><td>300</td><td>506</td><td>1,69</td><td>0</td><td>4</td><td>99,7&nbsp;%</td></tr>
+</tbody></table></div>
+</details>
+</section>
+</section>
+</main>
+  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.1">
+    <div class="system-footer-grid">
+      <div class="system-footer-intro"><a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong></span></a><p>Des repères indépendants, sourcés et datés pour comprendre comment l’IA transforme le travail réel et la santé.</p></div>
+      <nav class="system-footer-group" aria-labelledby="systemFooterUnderstand"><h2 id="systemFooterUnderstand">Les parcours</h2><ul><li><a href="/securite-ia/">Sécurité de l’IA</a></li><li><a href="/parcours/risques-collectifs/">Risques collectifs</a></li><li><a href="/parcours/prevenir/">Prévenir</a></li><li><a href="/recommandations/chercheur/">Espace chercheurs</a></li><li><a href="/observatoire/etudes/">Études et situations de travail</a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterTools"><h2 id="systemFooterTools">Pour agir</h2><ul><li><a href="/parcours/comprendre/">Comprendre l’IA</a></li><li><a href="/evaluer/#outil">Évaluer un projet</a></li><li><a href="/parcours/prevenir/#agir">Agir et gouverner</a></li><li><a href="/parcours/prevenir/#suivre">Suivre et ajuster</a></li><li><a href="/parcours/ia-sante-travail/">Espace santé au travail</a></li><li><a href="/outils/">Tous les outils</a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterSite"><h2 id="systemFooterSite">Le site</h2><ul><li><a href="/benchmark/">Benchmark</a></li><li><a href="/publications/">Recherche</a></li><li><a href="/observatoire/">Observatoire</a></li><li><a href="/lecture/">Lectures</a></li><li><a href="/initiative/">L’initiative</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/actions/">Interventions</a></li><li><a href="https://substack.com/@charlesbroutin" target="_blank" rel="noopener noreferrer" aria-label="Newsletter (ouvre dans un nouvel onglet)">Newsletter <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (ouvre dans un nouvel onglet)">LinkedIn <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>
+    </div>
+    <div class="system-footer-bottom">
+      <span>© 2026 IA &amp; Santé au Travail — Initiative indépendante de recherche en sécurité de l’IA.</span>
+      <span class="system-footer-legal"><a href="/en/" lang="en" hreflang="en">English homepage</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><button type="button" data-consent-open>Gérer les cookies</button></span>
+    </div></footer>
+</body>
+</html>
