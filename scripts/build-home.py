@@ -99,15 +99,7 @@ FR = {
         ("Lille", "Un cours sur l’IA pour les internes de médecine du travail", "Octobre 2026 · Faculté de médecine", "/actions/#cours-internes-lille"),
     ],
     "talks_more": ("Toutes les interventions", "/actions/"),
-    "init_kicker": "L’initiative",
-    "init_h2": "Une recherche ancrée dans le travail réel",
-    "init_p": 'Le <a class="hv-under" href="/a-propos/">Dr Charles Broutin</a>, médecin du travail à Lille et référent IA de la Société française de santé au travail, a fondé cette initiative indépendante, sans publicité. Vous souhaitez reproduire une étude, adapter un outil ou partager vos observations de terrain ?',
-    "init_buttons": [("Proposer une collaboration", "mailto:santetravailia@gmail.com?subject=Collaboration%20scientifique")],
-    "init_mail": "santetravailia@gmail.com",
-    "letter_h": "La lettre d’information",
-    "letter_p": "Les études et les analyses sur l’IA et la santé au travail, dans la lettre de Charles Broutin.",
-    "letter_btn": ("Suivre la lettre sur Substack", "https://substack.com/@charlesbroutin"),
-    "sections": [("Programmes de recherche", "programmes"), ("Dernières évaluations de modèles", "evaluations"), ("Observatoire", "observatoire"), ("Publications scientifiques et interventions", "recherche"), ("L’initiative", "initiative")],
+    "sections": [("Programmes de recherche", "programmes"), ("Dernières évaluations de modèles", "evaluations"), ("Observatoire", "observatoire"), ("Publications scientifiques et interventions", "recherche")],
     "about": ["Intelligence artificielle au travail", "Santé au travail", "Risques psychosociaux", "Sécurité de l’IA", "Évaluation des modèles de langage"],
     "audience": ["Professionnels de santé au travail et de la prévention", "Employeurs, équipes RH et représentants du personnel", "Chercheurs en sécurité de l’IA"],
     "in_lang": "fr-FR",
@@ -189,15 +181,7 @@ EN = {
         ("Lille", "A course on AI for occupational medicine residents", "October 2026 · Faculty of Medicine", "/en/actions/#cours-internes-lille"),
     ],
     "talks_more": ("All talks", "/en/actions/"),
-    "init_kicker": "The initiative",
-    "init_h2": "Research grounded in real work",
-    "init_p": '<a class="hv-under" href="/en/about/">Dr Charles Broutin</a>, an occupational physician in Lille and AI lead at the French Society of Occupational Health, founded this independent, ad-free initiative. Would you like to replicate a study, adapt a tool or share observations from the field?',
-    "init_buttons": [("Propose a collaboration", "mailto:santetravailia@gmail.com?subject=Research%20collaboration")],
-    "init_mail": "santetravailia@gmail.com",
-    "letter_h": "The newsletter",
-    "letter_p": "Studies and analyses on AI and occupational health, in Charles Broutin’s newsletter.",
-    "letter_btn": ("Follow on Substack", "https://substack.com/@charlesbroutin"),
-    "sections": [("Research programmes", "programmes"), ("Latest model evaluations", "evaluations"), ("Observatory", "observatoire"), ("Scientific publications and talks", "recherche"), ("The initiative", "initiative")],
+    "sections": [("Research programmes", "programmes"), ("Latest model evaluations", "evaluations"), ("Observatory", "observatoire"), ("Scientific publications and talks", "recherche")],
     "about": ["Artificial intelligence at work", "Occupational health", "Psychosocial risks", "AI safety", "Evaluation of language models"],
     "audience": ["Occupational health and prevention professionals", "Employers, HR teams and employee representatives", "AI safety researchers"],
     "in_lang": "en-GB",
@@ -305,30 +289,9 @@ def main_html(d):
     for kind, title, meta, href in d["talks"]:
         out.append(f'''
         <a class="hv-item" href="{href}"><span class="hv-type">{e(kind)}</span><span><strong>{e(title)}</strong><span class="hv-meta">{e(meta)}</span></span></a>''')
-    init_buttons = "\n".join(
-        f'        <a class="hv-btn {"hv-dark" if i == 0 else "hv-outline"}" href="{href}">{e(label)}</a>'
-        for i, (label, href) in enumerate(d["init_buttons"]))
     out.append(f'''
         <a class="hv-under" href="{d["talks_more"][1]}">{e(d["talks_more"][0])}</a>
       </div>
-    </div>
-  </div>
-</section>
-<section class="hv-section hv-init" id="initiative" aria-labelledby="initiative-title">
-  <div class="hv-wrap">
-    <div>
-      <p class="hv-kicker">{e(d["init_kicker"])}</p>
-      <h2 id="initiative-title">{e(d["init_h2"])}</h2>
-      <p>{d["init_p"]}</p>
-      <div class="hv-pair">
-{init_buttons}
-      </div>
-      <p class="hv-meta">{d["init_mail"]}</p>
-    </div>
-    <div class="hv-letter">
-      <h3>{e(d["letter_h"])}</h3>
-      <p>{e(d["letter_p"])}</p>
-      <div class="hv-pair"><a class="hv-btn hv-dark" href="{d["letter_btn"][1]}">{e(d["letter_btn"][0])}</a></div>
     </div>
   </div>
 </section>
@@ -404,7 +367,7 @@ def build(d):
     # Page assets: the new stylesheet replaces the former chart's stylesheet and scripts.
     html = re.sub(r'[ \t]*<script defer src="/assets/js/(?:chart-png|research-home)\.js[^"]*"></script>\n?', "", html)
     html = re.sub(r'<link rel="stylesheet" href="/assets/css/(?:research-home|home-v5)\.css[^"]*">',
-                  '<link rel="stylesheet" href="/assets/css/home-v5.css?v=1.0">', html)
+                  '<link rel="stylesheet" href="/assets/css/home-v5.css?v=1.1">', html)
     html = re.sub(r'<body class="[^"]*"', '<body class="ai-safety-home research-home home-v5"', html, count=1)
     main = main_html(d)
     if d["lang"] == "fr":

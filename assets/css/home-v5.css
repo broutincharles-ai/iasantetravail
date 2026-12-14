@@ -99,14 +99,5 @@ a.hv-screen:hover{background:#1a302a}
 @media(max-width:560px){.hv-item{grid-template-columns:1fr;gap:4px}.hv-item .hv-type{padding-top:0}}
 
 /* Initiative */
-.hv-init{background:var(--linen);border-top:1px solid var(--line)}
-.hv-init .hv-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,6vw,96px);align-items:start}
-.hv-init p{margin:17px 0 0;color:var(--body);font-size:clamp(1rem,1.21vw,1.16rem);line-height:1.65;max-width:36em}
-.hv-init .hv-pair{margin-top:24px}
-.hv-init .hv-meta{margin-top:12px}
-.hv-letter{background:var(--paper);border-top:2px solid var(--green);padding:26px 0 0}
-.home-v5 .hv-letter h3{font-size:clamp(1.5rem,2vw,1.9rem)}
-.hv-letter p{font-size:1rem}
-@media(max-width:860px){.hv-init .hv-wrap{grid-template-columns:1fr}.hv-letter{background:transparent}}
 
 @media (prefers-reduced-motion:reduce){.hv-radar:before{animation:none}.hv-btn,.hv-screen{transition:none}}
