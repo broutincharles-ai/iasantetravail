@@ -1,4 +1,5 @@
-/* Page d'accueil Benchmark : les portes de l'Observatoire, une colonne par étude. */
+/* Page d'accueil Benchmark : les portes de l'Observatoire. Jusqu'à trois études, une colonne chacune ;
+   à partir de quatre, deux par ligne. */
 .benchmark-hub #bancs { border-top: 0; padding-top: 44px; }
 .benchmark-hub .obs-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .benchmark-hub .insecable { white-space: nowrap; }
@@ -7,6 +8,11 @@
 @media (min-width: 1001px) {
   .benchmark-hub .obs-doors { grid-template-rows: auto 1fr auto; }
   .benchmark-hub .obs-door { grid-row: span 3; grid-template-rows: subgrid; }
+  /* Quatre études (page française) : la troisième et la quatrième passent sous les deux premières,
+     comme les quatre portes de l'accueil de l'Observatoire. La règle compte les cartes elle-même. */
+  .benchmark-hub .obs-doors:has(> .obs-door:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benchmark-hub .obs-doors:has(> .obs-door:nth-child(4)) > .obs-door:nth-child(odd) { border-left: 0; }
+  .benchmark-hub .obs-doors:has(> .obs-door:nth-child(4)) > .obs-door:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 1000px) {
   .benchmark-hub .obs-doors { grid-template-columns: minmax(0, 1fr); }
