@@ -1,0 +1,165 @@
+/* Page IA et risques psychosociaux : mise en forme alignée sur les pages refaites en décembre 2026
+   (Sécurité de l’IA, Prévenir, Observatoire). Colonne de 1 120 px, fond uni, filets fins entre les sections,
+   titres en Newsreader, encarts à vignette claire, libellés en sans-serif et en casse normale,
+   aucun filet coloré à gauche. Chargée en dernier, sur /risques-prevention/psychosociaux/ seulement. */
+
+html body.risk-resource-page {
+  --rps-gutter: max(32px, calc(50% - 560px));
+  --resource-wrap: min(1120px, calc(100% - 64px));
+  --rps-label: 600 14px/1.4 var(--sans);
+  background-color: #f7f3ea;
+}
+
+/* ---------- Bandeau : titre, chapeau, signature, comme sur les autres pages ---------- */
+html body.risk-resource-page main .psychosocial-breadcrumb { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html body.risk-resource-page main .artwork-free-hero h1 { margin: 0 auto 30px; }
+html body.risk-resource-page.resource-page main .artwork-free-hero .hero-lede { max-width: 860px; margin: 0 auto; font: 400 17px/1.8 var(--sans); }
+html body.risk-resource-page.resource-page main .artwork-free-hero .article-meta { max-width: none; margin: 28px auto 0; font: 400 14px/1.6 var(--sans); letter-spacing: 0; text-wrap: balance; }
+html body.risk-resource-page main .article-meta :is(a, time) { color: inherit; font: inherit; }
+
+/* ---------- Sections : même colonne, fond uni, filet fin au-dessus ---------- */
+html body.risk-resource-page.resource-page main > :is(.psychosocial-essential, .resource-section, .deploy-cta) { position: relative; padding: clamp(44px, 5vw, 64px) var(--rps-gutter); border: 0; background: transparent; }
+html body.risk-resource-page main > .page-faq { position: relative; padding-block: clamp(44px, 5vw, 64px); border: 0; background: transparent; }
+html body.risk-resource-page main > :is(.resource-section, .page-faq)::before { position: absolute; top: 0; right: var(--rps-gutter); left: var(--rps-gutter); border-top: 1px solid var(--line-strong); content: ""; }
+html body.risk-resource-page main > .deploy-cta + .resource-section::before { content: none; }
+html body.risk-resource-page main .page-answers-inner { width: var(--resource-wrap); }
+html body.risk-resource-page main .page-faq-list { max-width: none; }
+
+/* Titres de section et texte d’introduction, l’un sous l’autre. */
+html body.risk-resource-page main :is(.kicker, .page-answers-kicker) { display: none; }
+html body.risk-resource-page main h2 { max-width: 900px; margin: 0; color: var(--ink); font: 400 clamp(29px, 3vw, 40px)/1.18 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+html body.risk-resource-page main .resource-heading { display: block; }
+html body.risk-resource-page main .resource-heading > p,
+html body.risk-resource-page main .rps-lead,
+html body.risk-resource-page main .page-answers-head h2 + p { max-width: 840px; margin: 20px 0 0; padding: 0; color: var(--ink); font-size: 17px; line-height: 1.6; }
+html body.risk-resource-page main .rps-lead { margin-top: 12px; }
+
+/* Libellés : sans-serif, casse normale. */
+html body.risk-resource-page main :is(
+  .axis-duerp span, .axis-fig-label, .prev-col header span, .level > span, .deploy-step > span,
+  .health-column > span, .axis-tab span, .axis-link-num, h4
+) { color: var(--terra-interactive); font: var(--rps-label); letter-spacing: 0; text-transform: none; }
+html body.risk-resource-page main dt { color: var(--terra-interactive); font: 600 14px/1.4 var(--sans); letter-spacing: 0; }
+
+/* ---------- L’essentiel ---------- */
+html body.risk-resource-page main .psychosocial-essential-layout { grid-template-columns: minmax(180px, .34fr) minmax(0, 1.66fr); gap: clamp(28px, 5vw, 64px); }
+html body.risk-resource-page main .page-essentiel-answer { max-width: none; color: var(--ink); font-size: 19px; line-height: 1.65; }
+html body.risk-resource-page main .psychosocial-essential-points { margin-top: 28px; border-top-color: var(--line-strong); }
+html body.risk-resource-page main .psychosocial-essential-points li { min-height: 0; grid-template-columns: 30px minmax(0, 1fr); gap: 18px; padding: 18px 0; font-size: 16px; line-height: 1.6; }
+html body.risk-resource-page main .psychosocial-essential-points li > span { display: grid; place-items: center; width: 30px; height: 30px; color: var(--interior-paper, #f3efe6); background: var(--interior-forest, #1f3730); font: 600 14px/1 var(--sans); }
+
+/* ---------- Six axes ---------- */
+html body.risk-resource-page main .axis-map { margin-top: 40px; }
+html body.risk-resource-page main .axis-explorer { margin-top: 52px; }
+html body.risk-resource-page main .axis-panel { padding-bottom: 0; }
+html body.risk-resource-page main .axis-title { display: block; }
+html body.risk-resource-page main .axis-num { display: none; }
+html body.risk-resource-page main .axis-title h3 { margin: 0 0 10px; font: 400 clamp(26px, 2.4vw, 34px)/1.15 var(--serif); letter-spacing: -.02em; }
+html body.risk-resource-page main .axis-duerp { border: 1px solid rgba(143, 87, 71, .22); border-left-width: 1px; background: var(--terracotta-wash); }
+html body.risk-resource-page main :is(.axis-fig-note, .axis-refs) { font-size: 15px; line-height: 1.6; }
+html body.risk-resource-page main .axis-signals li { font-size: 15px; }
+html body.risk-resource-page main .prev-col header small { font-size: 14px; }
+
+/* ---------- Bandeau vers l’outil d’évaluation ---------- */
+html body.risk-resource-page.resource-page main > .deploy-cta { padding-block: clamp(40px, 5vw, 60px); color: var(--interior-paper, #f3efe6); background: var(--interior-forest, #1f3730); }
+html body.risk-resource-page main .rps-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px clamp(32px, 5vw, 72px); }
+html body.risk-resource-page main .rps-cta h2 { max-width: 20ch; color: inherit; }
+html body.risk-resource-page main .rps-cta p { max-width: 62ch; margin: 16px 0 0; color: inherit; font-size: 16px; line-height: 1.65; }
+html body.risk-resource-page main .rps-cta-button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 46px; padding: 14px 23px; color: var(--interior-forest, #1f3730); background: #f7f3ea; font-size: 15px; font-weight: 650; line-height: 1.4; text-decoration: none; }
+html body.risk-resource-page main .rps-cta-button span { font: 400 22px/1 var(--sans); }
+html body.risk-resource-page main .rps-cta-button:hover { background: var(--sand); }
+html body.risk-resource-page main .rps-cta-button:focus-visible { outline: 3px solid #faf7f0; outline-offset: 3px; }
+
+/* ---------- Repères chiffrés : quatre encarts ---------- */
+html body.risk-resource-page main .cause-grid { margin-top: 32px; border: 0; gap: 24px; }
+html body.risk-resource-page main .cause-card { min-height: 0; padding: 22px 24px 20px; border: 1px solid var(--line); background: var(--white); }
+html body.risk-resource-page main #epidemiologie .cause-card > span { color: var(--ink); font: 400 clamp(30px, 2.7vw, 38px)/1.1 var(--serif); letter-spacing: -.02em; }
+html body.risk-resource-page main #epidemiologie .cause-card h3 { margin: 16px 0 10px; font: 600 17px/1.3 var(--sans); letter-spacing: -.01em; }
+html body.risk-resource-page main .cause-card p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; }
+html body.risk-resource-page main .cause-card small { padding-top: 18px; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.5; }
+
+/* ---------- Études : trois encarts ---------- */
+html body.risk-resource-page main .health-grid { margin-top: 32px; border: 0; gap: 24px; }
+html body.risk-resource-page main .health-column { min-height: 0; padding: 22px 24px 10px; border: 1px solid var(--line); background: var(--white); }
+html body.risk-resource-page main .health-column h3 { margin: 10px 0 14px; font: 400 clamp(22px, 1.9vw, 25px)/1.2 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+html body.risk-resource-page main .health-column li { padding: 11px 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.55; }
+html body.risk-resource-page main .health-column li a { color: var(--terra-interactive); }
+
+/* État des preuves : trois colonnes ouvertes, filet foncé au-dessus. */
+html body.risk-resource-page main .rps-evidence { margin-top: clamp(44px, 5vw, 64px); }
+html body.risk-resource-page main .rps-evidence > h3 { max-width: 900px; margin: 0; color: var(--ink); font: 400 clamp(26px, 2.4vw, 34px)/1.15 var(--serif); letter-spacing: -.02em; }
+html body.risk-resource-page main .rps-evidence > p:not(.health-note) { max-width: 840px; margin: 14px 0 0; color: var(--ink); font-size: 17px; line-height: 1.6; }
+html body.risk-resource-page main .deploy-steps { gap: 0 32px; }
+html body.risk-resource-page main .rps-evidence .deploy-steps { margin-top: 30px; }
+html body.risk-resource-page main .deploy-step { padding-top: 20px; }
+html body.risk-resource-page main .deploy-steps .deploy-step :is(h3, h4) { margin: 10px 0 10px; color: var(--ink); font: 600 clamp(19px, 1.6vw, 21px)/1.25 var(--sans); letter-spacing: -.02em; text-transform: none; }
+html body.risk-resource-page main .deploy-step p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+
+/* Encadré de mise en garde : fond clair, sans barre. */
+html body.risk-resource-page main .health-note { max-width: none; margin-top: 30px; padding: 24px 28px; border: 0; color: var(--ink); background: var(--interior-wash, #eae3d6); font-size: 16px; line-height: 1.65; }
+
+/* ---------- Aller plus loin : encarts à vignette, comme les outils de la page Prévenir ---------- */
+html body.risk-resource-page main .rps-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+html body.risk-resource-page main .rps-cards li { display: grid; }
+html body.risk-resource-page main a.rps-card { display: flex; flex-direction: column; border: 1px solid var(--line); color: var(--ink); background: var(--white); text-decoration: none; }
+html body.risk-resource-page main .rps-card-screen { display: grid; place-items: center; align-content: center; gap: 14px; min-height: 168px; padding: 24px 16px; background: var(--interior-wash, #eae3d6); text-align: center; transition: background .15s ease; }
+html body.risk-resource-page main .rps-card-screen svg { width: 52px; height: 52px; overflow: visible; fill: none; stroke: var(--terracotta-deep, #8f5747); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+html body.risk-resource-page main .rps-card-name { font: 400 clamp(23px, 2vw, 28px)/1.15 var(--serif); letter-spacing: -.015em; }
+html body.risk-resource-page main .rps-card-text { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 16px 20px 18px; font-size: 15.5px; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+html body.risk-resource-page main .rps-card-text::after { flex: none; color: var(--terra-bright, #c85a3a); content: "→"; content: "→" / ""; transition: transform .15s ease; }
+html body.risk-resource-page main a.rps-card:hover .rps-card-screen { background: var(--terracotta-wash, #ead8d1); }
+html body.risk-resource-page main a.rps-card:hover .rps-card-text { color: var(--terra-interactive); }
+html body.risk-resource-page main a.rps-card:hover .rps-card-text::after { transform: translateX(3px); }
+html body.risk-resource-page main a.rps-card:focus-visible { outline: 3px solid var(--terra-interactive); outline-offset: 3px; }
+
+/* Blocs repliés : même accordéon que les questions fréquentes. */
+html body.risk-resource-page main .rps-folds { margin-top: clamp(36px, 4vw, 52px); border-top: 1px solid var(--line); }
+html body.risk-resource-page main .rps-fold { border-bottom: 1px solid var(--line); }
+html body.risk-resource-page main .rps-fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 21px 0; list-style: none; cursor: pointer; }
+html body.risk-resource-page main .rps-fold > summary::-webkit-details-marker { display: none; }
+html body.risk-resource-page main .rps-fold > summary::after { color: var(--terra-interactive); font: 400 26px/1 var(--sans); content: "+"; }
+html body.risk-resource-page main .rps-fold[open] > summary::after { content: "−"; }
+html body.risk-resource-page main .rps-fold > summary > span { display: grid; gap: 4px; min-width: 0; }
+html body.risk-resource-page main .rps-fold > summary h2 { max-width: none; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.3; letter-spacing: -.015em; }
+html body.risk-resource-page main .rps-fold > summary > span > span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+html body.risk-resource-page main .rps-fold > summary:hover h2 { color: var(--terra-interactive); }
+html body.risk-resource-page main .rps-fold-body { padding: 6px 0 34px; }
+html body.risk-resource-page main .rps-fold-intro { max-width: 840px; margin: 0 0 24px; color: var(--ink-soft); font-size: 16px; line-height: 1.65; }
+html body.risk-resource-page main .rps-fold-body > :is(.level-grid, .law-grid) { margin-top: 0; background: var(--white); }
+html body.risk-resource-page main .rps-fold-body > .deploy-steps { margin-top: 34px; }
+html body.risk-resource-page main .rps-fold-body > .source-panel { margin-top: 20px; background: var(--white); }
+html body.risk-resource-page main .rps-fold-body > .source-panel:first-child { margin-top: 0; }
+html body.risk-resource-page main .rps-fold-body :is(.level, .law-col, .source-panel) h3 { font: 400 clamp(21px, 1.8vw, 24px)/1.2 var(--serif); letter-spacing: -.015em; }
+html body.risk-resource-page main .rps-date { margin: 26px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- Écrans moyens et petits ---------- */
+@media (max-width: 980px) {
+  html body.risk-resource-page main .psychosocial-essential-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  html body.risk-resource-page main .rps-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body.risk-resource-page main .rps-cta { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 760px) {
+  html body.risk-resource-page { --rps-gutter: 20px; --resource-wrap: calc(100% - 40px); }
+  html body.risk-resource-page.resource-page main .artwork-free-hero .hero-lede { font-size: 16px; line-height: 1.75; }
+  html body.risk-resource-page main .page-essentiel-answer { font-size: 17px; }
+  html body.risk-resource-page main :is(.cause-card, .health-column) { padding-inline: 20px; }
+  html body.risk-resource-page main :is(.cause-grid, .health-grid) { gap: 14px; }
+  html body.risk-resource-page main .deploy-steps { gap: 26px; }
+  html body.risk-resource-page main .health-note { padding: 20px; }
+}
+@media (max-width: 620px) {
+  html body.risk-resource-page main .rps-cards { gap: 14px; }
+  html body.risk-resource-page main .rps-card-screen { min-height: 126px; padding: 18px 10px; gap: 10px; }
+  html body.risk-resource-page main .rps-card-screen svg { width: 42px; height: 42px; }
+  html body.risk-resource-page main .rps-card-name { font-size: 21px; }
+  html body.risk-resource-page main .rps-card-text { gap: 8px; padding: 12px 14px 14px; font-size: 15px; }
+  html body.risk-resource-page main .rps-cta-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.risk-resource-page main .rps-card-screen,
+  html body.risk-resource-page main .rps-card-text::after { transition: none; }
+}
+@media print {
+  html body.risk-resource-page.resource-page main > .deploy-cta { color: var(--ink); background: none; }
+  html body.risk-resource-page main .rps-card-screen { min-height: 0; background: none; }
+}
