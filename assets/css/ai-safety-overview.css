@@ -80,3 +80,124 @@ body.safety-overview {
   .safety-next a { position: relative; padding: 22px 32px 22px 0; border-bottom: 1px solid var(--line); }
   .safety-next span[aria-hidden] { position: absolute; right: 0; top: 22px; padding: 0; }
 }
+
+/* Page refondue en décembre 2026 : une définition de la sécurité de l’IA, puis deux parties.
+   Première partie : la thèse de l’éditorial du JOEM. Deuxième partie : l’étude sur les laboratoires d’IA. */
+.safety-intro + .safety-section { border-top: 0; }
+
+/* Liens de renvoi : vers une partie de la page ou vers une autre page du site. */
+.safety-more { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 18px; max-width: 900px; margin-top: 30px; padding: 18px 22px; background: var(--white); border: 1px solid var(--line); text-decoration: none; }
+.safety-main a.safety-more,
+.safety-main a.safety-more:hover { color: var(--ink); }
+.safety-more > span:first-child { display: grid; gap: 4px; min-width: 0; }
+.safety-more strong { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.safety-more > span:first-child > span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.safety-more > span[aria-hidden] { color: var(--terra-interactive); font-size: 26px; line-height: 1; }
+.safety-more:hover { border-color: var(--line-strong); }
+.safety-more:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.safety-parts-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin-top: 20px; }
+.safety-parts-nav .safety-more { max-width: none; margin-top: 0; }
+
+/* Ouverture de chaque partie : bandeau pleine largeur, avec la publication résumée. */
+.safety-part { margin-top: 10px; }
+.safety-part-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px clamp(32px, 5vw, 72px);
+  padding-block: clamp(44px, 5vw, 68px);
+  background: var(--interior-forest, #1f3730);
+  box-shadow: 0 0 0 100vmax var(--interior-forest, #1f3730);
+  clip-path: inset(0 -100vmax);
+  color: var(--interior-paper, #f3efe6);
+}
+.safety-part-head + .safety-section { border-top: 0; }
+.safety-part-label { margin: 0 0 14px; color: var(--sand); font-size: 15px; font-weight: 600; }
+.safety-overview .safety-part-head h2 { margin: 0; color: inherit; font: 400 clamp(30px, 3.2vw, 46px)/1.12 var(--interior-serif, var(--serif)); letter-spacing: -.025em; text-wrap: balance; }
+.safety-part-lede { max-width: 54ch; margin: 18px 0 0; font-size: 17px; line-height: 1.7; }
+.safety-work { min-width: 0; padding: 24px 26px 22px; background: var(--white); color: var(--ink); }
+.safety-work-meta { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.safety-work-title { margin: 10px 0 6px; font: 400 clamp(22px, 2vw, 26px)/1.2 var(--interior-serif, var(--serif)); letter-spacing: -.015em; }
+.safety-work-authors { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.safety-work-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 16px 0 0; font-size: 15px; }
+.safety-main .safety-work-links a { color: var(--terra-interactive); font-weight: 600; }
+.safety-work-links .safety-doi { color: var(--muted); overflow-wrap: anywhere; }
+
+/* Titres : h2 pour la définition et les parties, h3 pour les sections d’une partie, h4 en dessous. */
+.safety-overview .safety-part .safety-section > h3 { max-width: 900px; margin: 0 0 20px; font: 400 clamp(32px, 3.4vw, 48px)/1.1 var(--interior-serif, var(--serif)); letter-spacing: -.025em; text-wrap: balance; }
+.safety-main h4 { margin: 0 0 12px; }
+.safety-main .safety-risk-list h4 { margin: 0; }
+/* Titres de sous-parties : sans-serif gras, filet foncé au-dessus, pour trancher avec le texte courant. */
+.safety-overview .safety-section :is(.safety-grid, .safety-risk-list) :is(h3, h4) { font: 600 clamp(20px, 1.7vw, 23px)/1.25 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+.safety-overview .safety-section .safety-grid article { padding-top: 22px; border-top: 2px solid var(--ink); }
+.safety-overview .safety-section .safety-risk-list article { border-top-color: var(--line-strong); }
+.safety-overview .safety-section .safety-grid :is(h3, h4) { margin-bottom: 14px; }
+.safety-overview .safety-example h4 { font: 600 20px/1.3 var(--interior-serif, var(--serif)); letter-spacing: -.01em; }
+
+/* Deux colonnes et texte courant dans les sections. */
+.safety-grid.safety-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.safety-grid-2 p + p { margin-top: 14px; }
+.safety-after-list { margin-top: 40px; }
+.safety-prose { max-width: 840px; }
+.safety-prose p { margin: 0 0 18px; }
+.safety-prose + .safety-grid { margin-top: 8px; }
+.safety-after-grid { margin: 28px 0 0; }
+
+/* Les six exigences de l’éditorial. */
+.safety-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.safety-steps li { min-width: 0; padding-top: 18px; border-top: 1px solid var(--interior-line, var(--line)); counter-increment: step; }
+.safety-overview .safety-steps h4 { margin: 0 0 10px; font: 400 clamp(21px, 1.8vw, 25px)/1.2 var(--interior-serif, var(--serif)); letter-spacing: -.015em; }
+.safety-steps h4::before { content: counter(step) ". "; }
+.safety-steps p { margin: 0; font-size: 16px; line-height: 1.65; }
+
+/* Graphique : axes du rapport Gollac codés dans les 39 témoignages. */
+.safety-figure { max-width: 900px; margin: 6px 0 34px; padding: 24px 28px 20px; background: var(--white); border: 1px solid var(--line); }
+.safety-figure-title { margin: 0 0 14px; font-size: 16px; font-weight: 600; }
+.safety-meters { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.safety-meters li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 2.2em; align-items: center; gap: 14px; margin-inline: -8px; padding: 8px; border-radius: 2px; }
+.safety-meters li:hover, .safety-meters li:focus-visible { background: rgba(23, 26, 24, .05); }
+.safety-meter-label { font-size: 15px; line-height: 1.35; }
+.safety-meter-track { display: block; height: 12px; background: var(--terracotta-wash); border-radius: 0 4px 4px 0; }
+.safety-meter-track span { display: block; height: 100%; background: var(--terra-bright); border-radius: 0 4px 4px 0; }
+.safety-meter-value { font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.safety-figure figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.safety-data { margin-top: 10px; font-size: 14px; }
+.safety-data summary { width: max-content; max-width: 100%; color: var(--terra-interactive); cursor: pointer; }
+.safety-data .safety-table { overflow-x: auto; }
+.safety-data table { margin-top: 10px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.safety-data :is(th, td) { padding: 5px 16px 5px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.safety-data .n { text-align: right; }
+.safety-tip { position: fixed; z-index: 60; display: grid; gap: 2px; max-width: 260px; padding: 8px 11px; background: var(--white); border: 1px solid var(--line-strong); box-shadow: 0 6px 20px rgba(23, 26, 24, .12); color: var(--ink); font-size: 14px; line-height: 1.4; pointer-events: none; }
+.safety-tip strong { font-size: 15px; }
+.safety-tip span:last-child { color: var(--muted); }
+
+/* Leviers : la liste existante, avec un indicateur sous chaque proposition. */
+.safety-levers p + p { margin-top: 10px; }
+.safety-levers + .safety-example { margin-top: 30px; }
+
+/* Références numérotées. */
+.safety-references ol { max-width: 900px; margin: 0; padding-left: 24px; font-size: 15px; }
+.safety-references ol li + li { margin-top: 10px; }
+.safety-references ol a { overflow-wrap: anywhere; }
+
+@media (max-width: 980px) {
+  .safety-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .safety-part-head,
+  .safety-grid.safety-grid-2 { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (max-width: 600px) {
+  .safety-parts-nav { grid-template-columns: 1fr; }
+  .safety-more { padding: 16px 18px; }
+  .safety-part-head { padding-block: 34px 36px; }
+  .safety-work { padding: 20px 20px 18px; }
+  .safety-steps { grid-template-columns: 1fr; gap: 24px; }
+  .safety-figure { padding: 20px 16px 16px; }
+  .safety-meters li { grid-template-columns: minmax(0, 1fr) 2.2em; row-gap: 6px; }
+  .safety-meter-label { grid-column: 1 / -1; }
+}
+
+.safety-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin-top: 30px; }
+.safety-links .safety-more { max-width: none; margin-top: 0; }
+@media (max-width: 850px) { .safety-links { grid-template-columns: 1fr; } }
