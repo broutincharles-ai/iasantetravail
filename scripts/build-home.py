@@ -102,7 +102,7 @@ FR = {
     "init_kicker": "L’initiative",
     "init_h2": "Une recherche ancrée dans le travail réel",
     "init_p": 'Le <a class="hv-under" href="/a-propos/">Dr Charles Broutin</a>, médecin du travail à Lille et référent IA de la Société française de santé au travail, a fondé cette initiative indépendante, sans publicité. Vous souhaitez reproduire une étude, adapter un outil ou partager vos observations de terrain ?',
-    "init_buttons": [("Proposer une collaboration", "mailto:santetravailia@gmail.com?subject=Collaboration%20scientifique"), ("Mission et méthode", "/initiative/")],
+    "init_buttons": [("Proposer une collaboration", "mailto:santetravailia@gmail.com?subject=Collaboration%20scientifique")],
     "init_mail": "santetravailia@gmail.com",
     "letter_h": "La lettre d’information",
     "letter_p": "Les études et les analyses sur l’IA et la santé au travail, dans la lettre de Charles Broutin.",
@@ -192,7 +192,7 @@ EN = {
     "init_kicker": "The initiative",
     "init_h2": "Research grounded in real work",
     "init_p": '<a class="hv-under" href="/en/about/">Dr Charles Broutin</a>, an occupational physician in Lille and AI lead at the French Society of Occupational Health, founded this independent, ad-free initiative. Would you like to replicate a study, adapt a tool or share observations from the field?',
-    "init_buttons": [("Propose a collaboration", "mailto:santetravailia@gmail.com?subject=Research%20collaboration"), ("Our mission and methods", "/en/initiative/")],
+    "init_buttons": [("Propose a collaboration", "mailto:santetravailia@gmail.com?subject=Research%20collaboration")],
     "init_mail": "santetravailia@gmail.com",
     "letter_h": "The newsletter",
     "letter_p": "Studies and analyses on AI and occupational health, in Charles Broutin’s newsletter.",
@@ -305,7 +305,9 @@ def main_html(d):
     for kind, title, meta, href in d["talks"]:
         out.append(f'''
         <a class="hv-item" href="{href}"><span class="hv-type">{e(kind)}</span><span><strong>{e(title)}</strong><span class="hv-meta">{e(meta)}</span></span></a>''')
-    b1, b2 = d["init_buttons"]
+    init_buttons = "\n".join(
+        f'        <a class="hv-btn {"hv-dark" if i == 0 else "hv-outline"}" href="{href}">{e(label)}</a>'
+        for i, (label, href) in enumerate(d["init_buttons"]))
     out.append(f'''
         <a class="hv-under" href="{d["talks_more"][1]}">{e(d["talks_more"][0])}</a>
       </div>
@@ -319,8 +321,7 @@ def main_html(d):
       <h2 id="initiative-title">{e(d["init_h2"])}</h2>
       <p>{d["init_p"]}</p>
       <div class="hv-pair">
-        <a class="hv-btn hv-dark" href="{b1[1]}">{e(b1[0])}</a>
-        <a class="hv-btn hv-outline" href="{b2[1]}">{e(b2[0])}</a>
+{init_buttons}
       </div>
       <p class="hv-meta">{d["init_mail"]}</p>
     </div>

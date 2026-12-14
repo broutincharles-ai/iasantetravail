@@ -23,8 +23,6 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 
 ## Recherche et données / Research and data
 
-- [IA & Santé au Travail | L’initiative de recherche](https://www.iasantetravail.com/initiative/) — Mission, programme scientifique et méthode éditoriale de l’initiative indépendante IA & Santé au Travail. Découvrir les travaux, contribuer et signaler une erreur.
-- [AI & Occupational Health | Research initiative](https://www.iasantetravail.com/en/initiative/) — Explore the mission, research programme and editorial methods of AI & Occupational Health, an independent AI safety initiative. Collaborate or report an error.
 - [Dr Charles Broutin — Santé au travail et sécurité de l’IA](https://www.iasantetravail.com/a-propos/) — Médecin du travail et référent IA de la SFST, Charles Broutin relie prévention, pouvoir d’agir et sécurité de l’IA. Démarche, travaux et parcours.
 - [Dr Charles Broutin — Occupational health and AI safety](https://www.iasantetravail.com/en/about/) — Occupational physician and SFST AI lead, Charles Broutin connects prevention, human agency and AI safety. Approach, research and background.
 - [Recherche et publications — Dr Charles Broutin](https://www.iasantetravail.com/publications/) — Publications de Charles Broutin sur l’IA et la santé au travail, dont son intervention dans le Bulletin Joly Travail sur les risques psychosociaux.

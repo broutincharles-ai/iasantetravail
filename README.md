@@ -38,7 +38,7 @@ Les deux accueils (`index.html`, `en/index.html`) présentent, sous un bandeau u
 - **Observatoire** réunit quatre rubriques décrites ci-dessous.
 - **Comprendre** regroupe sécurité de l’IA, risques collectifs et fonctionnement des modèles.
 - **Outils et prévention** accueille la matrice interactive et le parcours de prévention. Les anciens liens vers la matrice et les trois phases ont été conservés. Les ancres `#outil` et `#exemple` des pages d’évaluation ouvrent respectivement le questionnaire et le rapport fictif.
-- **Analyses** et **L’initiative** donnent accès aux lectures, à la méthode éditoriale, à l’auteur et aux interventions.
+- **Lectures** et **À propos** donnent accès aux analyses, à l’auteur et aux interventions. L’ancienne page « L’initiative » (`/initiative/`, `/en/initiative/`) a été retirée en décembre 2026 ; ses adresses redirigent vers « À propos ».
 
 ### Observatoire
 

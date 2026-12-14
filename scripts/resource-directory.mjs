@@ -8,7 +8,7 @@ const sections = [
     "securite-ia", "parcours/prevenir", "risques-prevention/duerp"
   ]],
   ["Recherche et données / Research and data", [
-    "initiative", "a-propos", "publications", "benchmark", "observatoire", "actions"
+    "a-propos", "publications", "benchmark", "observatoire", "actions"
   ]],
   ["Services de santé au travail / Occupational health practice", [
     "parcours/ia-sante-travail", "ia-en-spst", "ia-en-spst/strategie", "ia-en-spst/formation"
