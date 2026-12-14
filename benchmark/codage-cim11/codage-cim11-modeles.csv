@@ -1,0 +1,10 @@
+modele,condition,limite_sortie_jetons,effort,reponses,codes_exacts,codes_faux,dont_codes_inexistants,sans_code,cout_usd,jetons_sortie_medians
+GPT-6.1 Sol,Codage libre,2048,high,300,143,103,29,54,1.3089,771
+GPT-6.1 Sol,Choix guidé,2048,high,300,296,4,4,0,0.1478,9
+GPT-6.1 Sol,Recherche autonome,2048,high,300,297,0,0,3,1.0131,216
+DeepSeek V4.1 Flash,Codage libre,2048,high,300,108,189,36,3,0.1638,1014
+DeepSeek V4.1 Flash,Choix guidé,2048,high,300,300,0,0,0,0.0112,71
+DeepSeek V4.1 Flash,Recherche autonome,2048,high,300,296,4,1,0,0.0434,282
+Mistral Small 4,Codage libre,2048,max,300,30,270,137,0,0.1223,470
+Mistral Small 4,Choix guidé,2048,max,300,300,0,0,0,0.0459,192
+Mistral Small 4,Recherche autonome,2048,max,300,278,15,1,7,0.1432,449

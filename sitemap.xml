@@ -16,14 +16,14 @@
   </url>
   <url>
     <loc>https://www.iasantetravail.com/benchmark/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/en/benchmark/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.iasantetravail.com/en/benchmark/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/"/>
@@ -791,6 +791,12 @@
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/observatoire/remontees-du-terrain/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/observatoire/remontees-du-terrain/"/>
+  </url>
+  <url>
+    <loc>https://www.iasantetravail.com/benchmark/codage-cim11/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/codage-cim11/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/codage-cim11/"/>
   </url>
   <url>
     <loc>https://www.iasantetravail.com/ia-en-spst/strategie/</loc>

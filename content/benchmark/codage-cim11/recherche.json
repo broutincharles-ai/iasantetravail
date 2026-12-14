@@ -1,0 +1,29 @@
+[
+ {
+  "modele": "GPT-6.1 Sol",
+  "reponses_avec_consultation": 297,
+  "consultations": 439,
+  "consultations_moyennes": 1.46,
+  "commandes_avec_texte": 275,
+  "limites_atteintes": 0,
+  "code_vu_pct": 100.0
+ },
+ {
+  "modele": "DeepSeek V4.1 Flash",
+  "reponses_avec_consultation": 299,
+  "consultations": 569,
+  "consultations_moyennes": 1.9,
+  "commandes_avec_texte": 0,
+  "limites_atteintes": 0,
+  "code_vu_pct": 99.7
+ },
+ {
+  "modele": "Mistral Small 4",
+  "reponses_avec_consultation": 300,
+  "consultations": 506,
+  "consultations_moyennes": 1.69,
+  "commandes_avec_texte": 0,
+  "limites_atteintes": 4,
+  "code_vu_pct": 99.7
+ }
+]

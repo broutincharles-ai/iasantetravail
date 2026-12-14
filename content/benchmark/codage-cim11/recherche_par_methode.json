@@ -1,0 +1,30 @@
+[
+ {
+  "methode": "Codage libre",
+  "reponses": 900,
+  "justes_autre": 281,
+  "justes_recherche": 871,
+  "ecart_items": 590,
+  "recherche_seul_juste": 596,
+  "autre_seul_juste": 6,
+  "ecart_points": 65.6,
+  "ic95_bas_points": 60.6,
+  "ic95_haut_points": 70.3,
+  "p_mcnemar": 7.847729303281941e-168,
+  "p_mcnemar_affiche": "< 0,001"
+ },
+ {
+  "methode": "Choix guidé",
+  "reponses": 900,
+  "justes_autre": 896,
+  "justes_recherche": 871,
+  "ecart_items": -25,
+  "recherche_seul_juste": 4,
+  "autre_seul_juste": 29,
+  "ecart_points": -2.8,
+  "ic95_bas_points": -4.1,
+  "ic95_haut_points": -1.7,
+  "p_mcnemar": 1.0928604751825333e-05,
+  "p_mcnemar_affiche": "< 0,001"
+ }
+]
