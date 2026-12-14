@@ -338,3 +338,76 @@ body.observatory-page .safety-intro p.obs-crumb { margin: 0 auto 16px; font: 600
 @media print {
   .obs-zoom, .obs-search, .obs-hint { display: none !important; }
 }
+
+/* Observatory landing page: one card per section, with a light panel and a pictogram
+   (same drawing style as the programme cards on the home page). */
+.obs-doors.obs-four { gap: 24px; border: 0; background: none; }
+.obs-four .obs-door,
+.obs-four .obs-door + .obs-door,
+.obs-four .obs-door:nth-child(n) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--white, #faf7f0);
+}
+.obs-four .obs-screen {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 176px;
+  padding: 26px 20px;
+  background: var(--cream, #eee8dc);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.obs-four .obs-screen svg {
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--terracotta-deep, #8f5747);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.safety-overview .safety-section .obs-four .obs-screen h2 {
+  margin: 0;
+  max-width: none;
+  color: var(--ink);
+  font: 400 clamp(24px, 2.1vw, 30px)/1.15 var(--serif);
+  letter-spacing: -.015em;
+  font-variation-settings: normal;
+}
+.obs-four .obs-screen:hover { background: var(--terracotta-wash, #ead8d1); }
+.obs-four .obs-screen:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--terra-interactive, #87301f); }
+.obs-four .obs-door-text { padding: 20px 24px 6px; font-size: 15.5px; color: var(--ink-soft, #3f443f); }
+.obs-four .obs-door-links { margin: 0; padding: 8px 24px 16px; }
+.obs-four .obs-door-links li { border-top: 0; }
+.obs-four .obs-door-links li + li { border-top: 1px solid var(--line); }
+.obs-four .obs-door-links a {
+  align-items: center;
+  padding: 10px 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.obs-four .obs-door-links a span { color: var(--terra-bright, #c85a3a); transition: transform .15s ease; }
+.obs-four .obs-door-links a:hover { color: var(--terra-interactive, #87301f); text-decoration: none; }
+.obs-four .obs-door-links a:hover span { transform: translateX(3px); }
+@media (min-width: 801px) {
+  .obs-doors.obs-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .obs-doors.obs-four { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .obs-four .obs-screen { min-height: 132px; padding: 20px 16px; }
+  .obs-four .obs-door-text { padding: 18px 18px 4px; }
+  .obs-four .obs-door-links { padding: 6px 18px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obs-four .obs-screen, .obs-four .obs-door-links a span { transition: none; }
+}
