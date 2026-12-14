@@ -67,6 +67,22 @@ body.ai-safety-pathway{margin:0;background:var(--paper,#f3efe6);color:var(--ink,
 .ai-safety-pathway .risk-example-grid h3{font-size:26px;line-height:1.2;margin-bottom:14px}
 .ai-safety-pathway .risk-example-grid p{font-size:15px;color:var(--muted)}
 .ai-safety-pathway .risk-evidence{font-size:14px;color:var(--muted);margin-top:32px}
+/* Risques collectifs : un encart par risque. En tête, la tuile verte des programmes de l'accueil (repère, titre, dimensions) ; dessous, la question à examiner et les liens. Les deux encarts partagent leurs rangées : tuiles, questions et liens restent alignés. */
+.ai-safety-pathway .risk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.4vw,44px);margin-top:64px}
+.ai-safety-pathway .risk-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;border:1px solid var(--line-strong,rgba(23,26,24,.34));background:var(--white,#faf7f0)}
+.ai-safety-pathway main a.risk-card-screen{display:grid;place-items:center;align-content:center;gap:12px;min-height:270px;margin:-1px -1px 0;padding:36px 24px;background:var(--prevention,#1f3730);color:var(--paper,#f3efe6);text-align:center;text-decoration:none;transition:background .15s}
+.ai-safety-pathway main a.risk-card-screen:hover{background:#1a302a}
+.ai-safety-pathway main a.risk-card-screen:focus-visible{outline:3px solid #efb497;outline-offset:-9px}
+.ai-safety-pathway .risk-card-screen svg{width:88px;height:88px;overflow:visible;fill:none;stroke:#efb497;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.ai-safety-pathway main .risk-card-screen h2{color:var(--paper,#f3efe6);font-size:clamp(28px,2.7vw,36px);line-height:1.1;text-wrap:balance}
+.ai-safety-pathway .risk-card-screen span{font-size:14px;font-weight:500;color:#f3efe6b8;text-wrap:balance}
+.ai-safety-pathway .risk-card>p{padding:26px 32px 0;font-size:16px;line-height:1.6;color:var(--ink-soft,#3f443f);text-wrap:balance}
+.ai-safety-pathway .risk-card .journey-links{align-content:start;margin:0 32px 30px;padding-top:18px}
+.ai-safety-pathway main .risk-card .journey-links a{font-weight:600;color:var(--terra-interactive,#87301f);text-decoration-thickness:1px;text-decoration-color:#87301f72}
+.ai-safety-pathway main .risk-card .journey-links a:hover{color:var(--ink,#171a18);text-decoration-color:currentColor}
+@media(max-width:800px){.ai-safety-pathway .risk-cards{grid-template-columns:1fr;margin-top:36px}.ai-safety-pathway .risk-card+.risk-card{margin-top:28px}.ai-safety-pathway main a.risk-card-screen{min-height:220px;padding:30px 20px}.ai-safety-pathway .risk-card-screen svg{width:72px;height:72px}.ai-safety-pathway .risk-card>p{padding:22px 22px 0}.ai-safety-pathway .risk-card .journey-links{margin:0 22px 24px}}
+@media(prefers-reduced-motion:reduce){.ai-safety-pathway main a.risk-card-screen{transition:none}}
+@media print{.ai-safety-pathway .risk-card{break-inside:avoid;background:none}.ai-safety-pathway main a.risk-card-screen{min-height:0;margin:0;padding:20px 24px 4px;background:none;color:var(--ink,#171a18)}.ai-safety-pathway main .risk-card-screen h2{color:var(--ink,#171a18)}.ai-safety-pathway .risk-card-screen span{color:var(--muted,#5b615b)}.ai-safety-pathway .risk-card-screen svg{width:44px;height:44px;stroke:var(--prevention,#1f3730)}}
 @media(max-width:800px){.ai-safety-pathway .journey-nav{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;margin-bottom:30px}.ai-safety-pathway .journey-grid,.ai-safety-pathway .risk-example-grid{grid-template-columns:1fr;gap:30px}.ai-safety-pathway .journey-resources{margin-top:30px}.ai-safety-pathway .pathway-hub .risk-branches{gap:30px}.ai-safety-pathway .journey-stage h2{font-size:30px}.ai-safety-pathway .risk-examples>h2{font-size:29px}}
 @media print{.ai-safety-pathway .journey-nav{display:none}.ai-safety-pathway .journey-stage{break-inside:avoid}.ai-safety-pathway .journey-grid{gap:25px}.ai-safety-pathway .journey-stage h2{font-size:25px}}
 @media(max-width:1050px){.ai-safety-pathway .chapter-hero,.ai-safety-pathway .chapter-grid{grid-template-columns:150px 1fr;gap:28px}.ai-safety-pathway .chapter-hero h1{font-size:54px}.ai-safety-pathway .pathway-wrap{width:calc(100% - 64px)}}
