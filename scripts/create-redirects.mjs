@@ -49,6 +49,9 @@ const redirects = {
   // December 2026: the WorkplaceBench protocol page is withdrawn.
   "benchmark/workplacebench/index.html": "/benchmark/",
   "en/benchmark/workplacebench/index.html": "/en/benchmark/",
+  // December 2026: the initiative page is withdrawn; its address leads to the About page.
+  "initiative/index.html": "/a-propos/",
+  "en/initiative/index.html": "/en/about/",
   // October 2026: one assessment tool instead of two (same 18 questions).
   "evaluer/impact/index.html": "/evaluer/",
   "evaluer/impact/suivi.html": "/evaluer/",

@@ -4,7 +4,7 @@
   // One source of truth for the site shell (header, menus, footer).
   // Node uses it to write the static markup into every page (scripts/render-static-navigation.mjs);
   // the browser only re-renders a page whose static markup is older than this version.
-  const NAVIGATION_VERSION = "9.1";
+  const NAVIGATION_VERSION = "9.2";
 
   // French page -> English equivalent. Used by the language switch and the footer link.
   const PAIRS = {
@@ -14,7 +14,6 @@
     "/benchmark/employeur/": "/en/benchmark/employer/",
     "/benchmark/droit-lean/": "/en/benchmark/law-lean/",
     "/observatoire/etudes/": "/en/observatory/evidence/",
-    "/initiative/": "/en/initiative/",
     "/securite-ia/": "/en/ai-safety/",
     "/parcours/comprendre/": "/en/pathways/understand/",
     "/parcours/risques-collectifs/": "/en/pathways/collective-risks/",
@@ -85,8 +84,7 @@
         { key: "reading", label: "Lectures", href: "/lecture/", secondary: true },
         { key: "about-group", label: "À propos", secondary: true, children: [
           { key: "about", label: "Charles Broutin", href: "/a-propos/", desc: "Médecin du travail, auteur du site" },
-          { key: "actions", label: "Interventions", href: "/actions/", desc: "Séminaires, journées et colloques" },
-          { key: "initiative", label: "L’initiative", href: "/initiative/", desc: "Mission, méthode et collaborations" }
+          { key: "actions", label: "Interventions", href: "/actions/", desc: "Séminaires, journées et colloques" }
         ] }
       ],
       footer: {
@@ -101,7 +99,7 @@
             ["Suivre et ajuster", "/parcours/prevenir/#suivre"], ["Espace santé au travail", "/parcours/ia-sante-travail/"], ["Tous les outils", "/outils/"]
           ] },
           { id: "systemFooterSite", title: "Le site", links: [
-            ["Benchmark", "/benchmark/"], ["Recherche", "/publications/"], ["Observatoire", "/observatoire/"], ["Lectures", "/lecture/"], ["L’initiative", "/initiative/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
+            ["Benchmark", "/benchmark/"], ["Recherche", "/publications/"], ["Observatoire", "/observatoire/"], ["Lectures", "/lecture/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -130,8 +128,7 @@
         { key: "reading", label: "Reading", href: "/en/reading/", secondary: true },
         { key: "about-group", label: "About", secondary: true, children: [
           { key: "about", label: "Charles Broutin", href: "/en/about/", desc: "Occupational physician, author of the site" },
-          { key: "actions", label: "Talks", href: "/en/actions/", desc: "Seminars, study days and conferences" },
-          { key: "initiative", label: "The initiative", href: "/en/initiative/", desc: "Mission, methods and collaboration" }
+          { key: "actions", label: "Talks", href: "/en/actions/", desc: "Seminars, study days and conferences" }
         ] }
       ],
       footer: {
@@ -146,7 +143,7 @@
             ["Monitor and adjust", "/en/pathways/prevent/#suivre"], ["Occupational health space", "/en/pathways/ai-in-occupational-health/"], ["Prevention fact sheets", "/en/tools/prevention-fact-sheets/"]
           ] },
           { id: "systemFooterSite", title: "The site", links: [
-            ["Benchmark", "/en/benchmark/"], ["Research", "/en/publications/"], ["Observatory", "/en/observatory/"], ["Reading", "/en/reading/"], ["The initiative", "/en/initiative/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
+            ["Benchmark", "/en/benchmark/"], ["Research", "/en/publications/"], ["Observatory", "/en/observatory/"], ["Reading", "/en/reading/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -172,7 +169,6 @@
   function activeKeyFor(path) {
     const rules = [
       [/^\/(?:en\/)?benchmark\//, "benchmark"],
-      [/^\/(?:en\/)?initiative\//, "initiative"],
       [/^\/(?:securite-ia|en\/ai-safety)\//, "safety"],
       [/^\/(?:parcours\/comprendre|en\/pathways\/understand|en\/understand|comprendre)\//, "prevent"],
       [/^\/risques-prevention\/duerp\//, "prevent"],
