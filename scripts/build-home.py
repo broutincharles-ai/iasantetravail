@@ -99,15 +99,27 @@ FR = {
         ("Lille", "Un cours sur l’IA pour les internes de médecine du travail", "Octobre 2026 · Faculté de médecine", "/actions/#cours-internes-lille"),
     ],
     "talks_more": ("Toutes les interventions", "/actions/"),
-    "init_kicker": "L’initiative",
-    "init_h2": "Une recherche ancrée dans le travail réel",
-    "init_p": 'Le <a class="hv-under" href="/a-propos/">Dr Charles Broutin</a>, médecin du travail à Lille et référent IA de la Société française de santé au travail, a fondé cette initiative indépendante, sans publicité. Vous souhaitez reproduire une étude, adapter un outil ou partager vos observations de terrain ?',
-    "init_buttons": [("Proposer une collaboration", "mailto:santetravailia@gmail.com?subject=Collaboration%20scientifique")],
-    "init_mail": "santetravailia@gmail.com",
-    "letter_h": "La lettre d’information",
-    "letter_p": "Les études et les analyses sur l’IA et la santé au travail, dans la lettre de Charles Broutin.",
-    "letter_btn": ("Suivre la lettre sur Substack", "https://substack.com/@charlesbroutin"),
-    "sections": [("Programmes de recherche", "programmes"), ("Dernières évaluations de modèles", "evaluations"), ("Observatoire", "observatoire"), ("Publications scientifiques et interventions", "recherche"), ("L’initiative", "initiative")],
+    "about_kicker": "À propos",
+    "about_name": "Dr Charles Broutin",
+    "about_tagline": "Santé au travail et sécurité de l’IA.",
+    "about_img_alt": "Portrait du Dr Charles Broutin",
+    "about_p": [
+        "Je suis médecin du travail, référent IA de la Société française de santé au travail et responsable de la cellule Formation &amp; Méthodes du SPSTN.",
+        "J’étudie ce qui change pour les personnes qui utilisent l’IA ou qui la testent. De combien de temps disposent-elles pour vérifier une réponse ? Peuvent-elles faire corriger une erreur ou demander l’arrêt d’un outil ?",
+    ],
+    "about_axes_label": "Mes axes de travail",
+    "about_axes": [
+        ("Prévenir les risques liés à l’IA", "Évaluer les effets des usages de l’IA sur la charge de travail, l’autonomie et les compétences, avec les personnes concernées."),
+        ("Préserver le pouvoir d’agir", "Étudier les pertes de capacité à comprendre, décider et contester, signaux possibles d’un affaiblissement plus large du pouvoir humain."),
+        ("Examiner le travail de sécurité", "Comprendre dans quelles conditions les équipes développent, évaluent et supervisent l’IA : moyens, charge de vérification, possibilité de signaler un problème."),
+    ],
+    "about_buttons": [("Parcours et travaux", "/a-propos/"), ("Me contacter sur LinkedIn ↗", "https://www.linkedin.com/in/charles-broutin-a03932201")],
+    "follow_h": "Suivre mes analyses",
+    "follow_links": [
+        ("Mes notes sur Substack", "https://substack.com/@charlesbroutin", "Les études et les analyses sur l’IA et la santé au travail."),
+        ("La newsletter IA de la SFST", "https://www.societefrancaisedesanteautravail.fr/page-93/ia-en-sante-au-travail", "Coécrite avec le Dr Sara Trinh."),
+    ],
+    "sections": [("Programmes de recherche", "programmes"), ("Dernières évaluations de modèles", "evaluations"), ("Observatoire", "observatoire"), ("Publications scientifiques et interventions", "recherche"), ("À propos", "a-propos")],
     "about": ["Intelligence artificielle au travail", "Santé au travail", "Risques psychosociaux", "Sécurité de l’IA", "Évaluation des modèles de langage"],
     "audience": ["Professionnels de santé au travail et de la prévention", "Employeurs, équipes RH et représentants du personnel", "Chercheurs en sécurité de l’IA"],
     "in_lang": "fr-FR",
@@ -189,15 +201,27 @@ EN = {
         ("Lille", "A course on AI for occupational medicine residents", "October 2026 · Faculty of Medicine", "/en/actions/#cours-internes-lille"),
     ],
     "talks_more": ("All talks", "/en/actions/"),
-    "init_kicker": "The initiative",
-    "init_h2": "Research grounded in real work",
-    "init_p": '<a class="hv-under" href="/en/about/">Dr Charles Broutin</a>, an occupational physician in Lille and AI lead at the French Society of Occupational Health, founded this independent, ad-free initiative. Would you like to replicate a study, adapt a tool or share observations from the field?',
-    "init_buttons": [("Propose a collaboration", "mailto:santetravailia@gmail.com?subject=Research%20collaboration")],
-    "init_mail": "santetravailia@gmail.com",
-    "letter_h": "The newsletter",
-    "letter_p": "Studies and analyses on AI and occupational health, in Charles Broutin’s newsletter.",
-    "letter_btn": ("Follow on Substack", "https://substack.com/@charlesbroutin"),
-    "sections": [("Research programmes", "programmes"), ("Latest model evaluations", "evaluations"), ("Observatory", "observatoire"), ("Scientific publications and talks", "recherche"), ("The initiative", "initiative")],
+    "about_kicker": "About",
+    "about_name": "Dr Charles Broutin",
+    "about_tagline": "Occupational health and AI safety.",
+    "about_img_alt": "Portrait of Dr Charles Broutin",
+    "about_p": [
+        "I am an occupational physician, AI lead for the French Society of Occupational Health and head of the Training &amp; Methods Unit at SPSTN.",
+        "I study what changes for people who use AI or test it. How much time do they have to check an answer? Can they get an error corrected or ask for a tool to be taken out of use?",
+    ],
+    "about_axes_label": "What I work on",
+    "about_axes": [
+        ("Prevent AI-related risks", "Assess how AI use affects workload, autonomy and skills, with the people concerned."),
+        ("Preserve human agency", "Study losses in the ability to understand, decide and challenge, as possible early signs of broader human disempowerment."),
+        ("Examine safety work", "Understand the conditions in which teams develop, evaluate and oversee AI: resources, verification workload and the ability to raise concerns."),
+    ],
+    "about_buttons": [("Background and work", "/en/about/"), ("Contact me on LinkedIn ↗", "https://www.linkedin.com/in/charles-broutin-a03932201")],
+    "follow_h": "Follow my analyses",
+    "follow_links": [
+        ("My notes on Substack", "https://substack.com/@charlesbroutin", "Studies and analyses on AI and occupational health."),
+        ("The SFST AI newsletter (in French)", "https://www.societefrancaisedesanteautravail.fr/page-93/ia-en-sante-au-travail", "Co-written with Dr Sara Trinh."),
+    ],
+    "sections": [("Research programmes", "programmes"), ("Latest model evaluations", "evaluations"), ("Observatory", "observatoire"), ("Scientific publications and talks", "recherche"), ("About", "a-propos")],
     "about": ["Artificial intelligence at work", "Occupational health", "Psychosocial risks", "AI safety", "Evaluation of language models"],
     "audience": ["Occupational health and prevention professionals", "Employers, HR teams and employee representatives", "AI safety researchers"],
     "in_lang": "en-GB",
@@ -305,30 +329,48 @@ def main_html(d):
     for kind, title, meta, href in d["talks"]:
         out.append(f'''
         <a class="hv-item" href="{href}"><span class="hv-type">{e(kind)}</span><span><strong>{e(title)}</strong><span class="hv-meta">{e(meta)}</span></span></a>''')
-    init_buttons = "\n".join(
-        f'        <a class="hv-btn {"hv-dark" if i == 0 else "hv-outline"}" href="{href}">{e(label)}</a>'
-        for i, (label, href) in enumerate(d["init_buttons"]))
+    about_buttons = "\n".join(
+        f'        <a class="hv-btn {"hv-dark" if i == 0 else "hv-outline"}" href="{href}"'
+        + (' target="_blank" rel="noopener noreferrer"' if href.startswith("http") else "")
+        + f'>{e(label)}</a>'
+        for i, (label, href) in enumerate(d["about_buttons"]))
+    about_paras = "\n".join(f'      <p>{text}</p>' for text in d["about_p"])
+    about_axes = "\n".join(
+        f'        <li><h3>{e(title)}</h3><p>{e(text)}</p></li>' for title, text in d["about_axes"])
+    follow = "\n".join(
+        f'        <li><a href="{href}" target="_blank" rel="noopener noreferrer">{e(label)} <span aria-hidden="true">↗</span></a><p>{e(note)}</p></li>'
+        for label, href, note in d["follow_links"])
     out.append(f'''
         <a class="hv-under" href="{d["talks_more"][1]}">{e(d["talks_more"][0])}</a>
       </div>
     </div>
   </div>
 </section>
-<section class="hv-section hv-init" id="initiative" aria-labelledby="initiative-title">
+<section class="hv-section hv-init" id="a-propos" aria-labelledby="a-propos-title">
   <div class="hv-wrap">
-    <div>
-      <p class="hv-kicker">{e(d["init_kicker"])}</p>
-      <h2 id="initiative-title">{e(d["init_h2"])}</h2>
-      <p>{d["init_p"]}</p>
-      <div class="hv-pair">
-{init_buttons}
+    <div class="hv-about">
+      <div class="hv-about-head">
+        <img src="/assets/images/charles-broutin-linkedin-800.webp" width="800" height="800" alt="{e(d["about_img_alt"])}" loading="lazy" decoding="async">
+        <div>
+          <p class="hv-kicker">{e(d["about_kicker"])}</p>
+          <h2 id="a-propos-title">{e(d["about_name"])}</h2>
+          <p class="hv-about-tagline">{e(d["about_tagline"])}</p>
+        </div>
       </div>
-      <p class="hv-meta">{d["init_mail"]}</p>
+{about_paras}
+      <h3 class="hv-about-axes-label">{e(d["about_axes_label"])}</h3>
+      <ul class="hv-about-axes">
+{about_axes}
+      </ul>
+      <div class="hv-pair">
+{about_buttons}
+      </div>
     </div>
     <div class="hv-letter">
-      <h3>{e(d["letter_h"])}</h3>
-      <p>{e(d["letter_p"])}</p>
-      <div class="hv-pair"><a class="hv-btn hv-dark" href="{d["letter_btn"][1]}">{e(d["letter_btn"][0])}</a></div>
+      <h3>{e(d["follow_h"])}</h3>
+      <ul class="hv-follow">
+{follow}
+      </ul>
     </div>
   </div>
 </section>
@@ -404,7 +446,7 @@ def build(d):
     # Page assets: the new stylesheet replaces the former chart's stylesheet and scripts.
     html = re.sub(r'[ \t]*<script defer src="/assets/js/(?:chart-png|research-home)\.js[^"]*"></script>\n?', "", html)
     html = re.sub(r'<link rel="stylesheet" href="/assets/css/(?:research-home|home-v5)\.css[^"]*">',
-                  '<link rel="stylesheet" href="/assets/css/home-v5.css?v=1.0">', html)
+                  '<link rel="stylesheet" href="/assets/css/home-v5.css?v=1.1">', html)
     html = re.sub(r'<body class="[^"]*"', '<body class="ai-safety-home research-home home-v5"', html, count=1)
     main = main_html(d)
     if d["lang"] == "fr":
