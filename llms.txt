@@ -53,8 +53,8 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 - [Métriques macroéconomiques de l’IA au travail : carte et emploi](https://www.iasantetravail.com/observatoire/metriques-macroeconomiques/) — Carte de l’usage de l’IA au travail par pays, selon trois sources, puis entreprises, emplois exposés, licenciements, effets perçus et prévention, avec sources et limites.
 - [Macroeconomic metrics of AI at work: map and jobs](https://www.iasantetravail.com/en/observatory/macroeconomic-metrics/) — Map of AI use at work by country, from three sources, then firms, exposed jobs, layoffs, perceived effects and prevention: sourced measures, with their limits.
 - [Remontées du terrain : enquête sur les effets de l’IA au travail](https://www.iasantetravail.com/observatoire/remontees-du-terrain/) — Enquête ouverte à tous en France sur les situations où l’IA a pu dégrader les conditions de travail ou menacer l’emploi : questionnaire, notice d’information et données.
-- [Séminaires sur l’IA et la santé au travail | Charles Broutin](https://www.iasantetravail.com/actions/) — Séminaires et interventions du Dr Charles Broutin : Journée de la SFST, cours aux internes de Lille, Montpellier, Journée Marcel Marchand, DGAFP, presse et revues.
-- [Seminars on AI and occupational health | Charles Broutin](https://www.iasantetravail.com/en/actions/) — Seminars and presentations by Dr Charles Broutin: SFST Scientific Day, course for Lille residents, Montpellier, Marcel Marchand Day, DGAFP, press and journals.
+- [Séminaires sur l’IA et la santé au travail | Charles Broutin](https://www.iasantetravail.com/actions/) — Interventions du Dr Charles Broutin : Journées des SPST d’EDF, Journée de la SFST, cours aux internes de Lille, Montpellier, Journée Marcel Marchand, DGAFP, presse et revues.
+- [Seminars on AI and occupational health | Charles Broutin](https://www.iasantetravail.com/en/actions/) — Talks by Dr Charles Broutin: EDF occupational health days, SFST Scientific Day, course for Lille residents, Montpellier, Marcel Marchand Day, DGAFP, press and journals.
 
 ## Services de santé au travail / Occupational health practice
 
