@@ -7,8 +7,8 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 
 ## Prévention et santé au travail / Occupational health and prevention
 
-- [IA et santé au travail | Recherche et prévention des risques](https://www.iasantetravail.com/) — Comment l’intelligence artificielle transforme-t-elle le travail ? Études, guides et outil en 18 questions pour évaluer et prévenir les risques professionnels.
-- [AI & Occupational Health | Research and workplace AI safety](https://www.iasantetravail.com/en/) — How does AI change work? Explore occupational health research, compare BenchMedTrav results and assess workplace risks with an 18-question tool.
+- [IA et santé au travail | Recherche et prévention des risques](https://www.iasantetravail.com/) — Initiative indépendante de sécurité de l’IA : évaluations de modèles, observatoire de l’IA au travail et questionnaire gratuit pour prévenir les risques.
+- [AI & Occupational Health | Research and workplace AI safety](https://www.iasantetravail.com/en/) — Independent AI safety initiative: model evaluations in occupational health, an observatory of AI at work and a free 18-question workplace risk assessment.
 - [Intelligence artificielle et prévention des risques professionnels](https://www.iasantetravail.com/recommandations/preventeur/) — Comment utiliser l’IA en prévention et évaluer ses risques au travail ? Trois cas pratiques, un calculateur du temps de correction et des exemples pour le DUERP.
 - [AI and occupational risk prevention | A practical guide](https://www.iasantetravail.com/en/recommendations/prevention-specialist/) — Use AI to identify workplace risks and assess how it changes work. Explore three examples and calculate time spent reviewing and correcting AI output.
 - [Intelligence artificielle et risques psychosociaux au travail](https://www.iasantetravail.com/risques-prevention/psychosociaux/) — Comment prévenir les risques psychosociaux (RPS) liés à l’IA ? Six axes de Gollac, exemples de terrain, signaux d’alerte et mesures à tester avec les salariés.
