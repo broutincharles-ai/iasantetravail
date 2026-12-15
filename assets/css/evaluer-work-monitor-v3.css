@@ -1063,3 +1063,40 @@
 @media (prefers-reduced-motion: reduce) {
   .evaluer-work-monitor-v3 .progress-track i { transition: none; }
 }
+
+/* ── Sections autour de l’outil : même gabarit que la page française (décembre 2026) ──
+   « Démarche » reprend le bloc « Pour qui » de /evaluer/ ; « Suivre, décider, méthode »
+   tient en quatre rubriques repliées. Règles reprises telles quelles de /evaluer/. */
+.eval-audience { width: var(--eval-wrap); margin: 0 auto; padding: 0 0 clamp(44px, 5vw, 70px); }
+.eval-audience-head { max-width: 980px; }
+.eval-audience-head h2 { margin: 16px 0 16px; font-family: var(--serif); font-size: clamp(30px, 3vw, 44px); font-weight: 500; letter-spacing: -.035em; line-height: 1.06; }
+.eval-audience-head > p:last-child { max-width: 820px; margin: 0; color: var(--eval-muted); font-size: 16px; line-height: 1.62; }
+.eval-audience .phase-timeline { margin-top: 30px; }
+.eval-audience .phase-card h3 { margin-top: 22px; }
+.eval-audience .phase-card a:hover { color: var(--eval-ink); }
+.eval-tool-section.is-compact { padding-top: clamp(28px, 3vw, 44px); }
+
+.fold-list { margin-top: 38px; border-bottom: 1px solid var(--eval-line-strong); }
+.fold-list details { border-top: 1px solid var(--eval-line-strong); }
+.fold-list summary { min-height: 74px; padding: 18px 3px; display: flex; justify-content: space-between; gap: 20px; align-items: center; list-style: none; cursor: pointer; font-family: var(--serif); font-size: clamp(24px, 2.2vw, 31px); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+.fold-list summary::-webkit-details-marker { display: none; }
+.fold-list summary::after { color: var(--eval-brick); content: "+"; font-family: var(--sans); font-size: 24px; font-weight: 400; }
+.fold-list details[open] summary::after { content: "−"; }
+.fold-list summary span { color: var(--eval-brick); font: 750 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-right: 16px; }
+.fold-body { padding: 0 3px 26px; display: grid; gap: 12px; max-width: 900px; color: var(--eval-muted); font-size: 15px; line-height: 1.6; }
+.fold-body ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.fold-body strong { color: var(--eval-ink); }
+.dim-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--eval-line); border-left: 1px solid var(--eval-line); }
+.dim-list li { padding: 12px 14px; border-right: 1px solid var(--eval-line); border-bottom: 1px solid var(--eval-line); color: var(--eval-ink); font-size: 13px; }
+.dim-list li b { display: block; color: var(--eval-brick); font: 750 9px/1.4 var(--mono); }
+@media (max-width: 900px) {
+  .dim-list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .dim-list { grid-template-columns: 1fr; }
+}
+/* À l’impression, seul le compte rendu de l’outil sort, comme avant. */
+@media print {
+  .evaluer-work-monitor-v3 .eval-audience,
+  .evaluer-work-monitor-v3 main > .eval-section { display: none !important; }
+}
