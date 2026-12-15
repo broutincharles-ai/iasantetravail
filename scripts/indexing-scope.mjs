@@ -5,7 +5,7 @@ export const INDEXABLE_PAIRS = [
   { fr: "benchmark/employeur/index.html", en: "en/benchmark/employer/index.html", lastmod: "2026-12-11" },
   { fr: "benchmark/droit-lean/index.html", en: "en/benchmark/law-lean/index.html", lastmod: "2026-12-13" },
   { fr: "observatoire/etudes/index.html", en: "en/observatory/evidence/index.html", lastmod: "2026-12-11" },
-  { fr: "securite-ia/index.html", en: "en/ai-safety/index.html", lastmod: "2026-12-11" },
+  { fr: "securite-ia/index.html", en: "en/ai-safety/index.html", lastmod: "2026-12-11", frLastmod: "2026-12-14" },
   { fr: "parcours/comprendre/index.html", en: "en/pathways/understand/index.html", lastmod: "2026-11-27", frLastmod: "2026-12-14" },
   { fr: "parcours/risques-collectifs/index.html", en: "en/pathways/collective-risks/index.html", lastmod: "2026-11-27", frLastmod: "2026-12-14" },
   { fr: "parcours/prevenir/index.html", en: "en/pathways/prevent/index.html", lastmod: "2026-12-12", frLastmod: "2026-12-14" },

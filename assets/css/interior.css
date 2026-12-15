@@ -140,8 +140,9 @@ html body.error-refresh main.legal-hero .btn:hover,
 }
 
 /* ── Bandeau commun des pages intérieures (décembre 2026) ─────────────────────────────
-   Même ordre de lecture et mêmes tailles, quel que soit le gabarit : rubrique parente
-   (facultative), titre, chapeau, signature, action. Les classes d'origine sont conservées. */
+   Même ordre de lecture et mêmes mesures que Sécurité de l'IA, quel que soit le gabarit :
+   rubrique parente (facultative), titre, chapeau, signature, action. Les classes d'origine
+   sont conservées. */
 html body main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead, .chapter-hero) {
   padding-block: var(--interior-hero-top) var(--interior-hero-bottom);
 }
@@ -173,18 +174,18 @@ main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .artic
 main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
 :is(.hero-lede, .cse-lede, .formation-hero-lede, .rc-lede, .eval-hero-lede, .article-deck),
 main:is(#content, #contenu) .chapter-hero p:not(.eyebrow) {
-  max-width: 800px;
-  margin: 22px auto 0;
+  max-width: 860px;
+  margin: 30px auto 0;
   color: var(--interior-paper);
-  font: 400 17px/1.75 var(--interior-sans);
+  font: 400 17px/1.8 var(--interior-sans);
   letter-spacing: 0;
   text-align: center;
   text-wrap: pretty;
 }
 main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
 :is(.cse-meta, .article-meta, .rc-byline, .article-byline) {
-  max-width: 800px;
-  margin: 22px auto 0;
+  max-width: 860px;
+  margin: 28px auto 0;
   padding: 0;
   border: 0;
   color: var(--interior-paper);
@@ -203,9 +204,9 @@ main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero)
 @media (max-width: 760px) {
   main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
   :is(.hero-lede, .cse-lede, .formation-hero-lede, .rc-lede, .eval-hero-lede, .article-deck),
-  main:is(#content, #contenu) .chapter-hero p:not(.eyebrow) { margin-top: 16px; font-size: 16px; line-height: 1.7; }
+  main:is(#content, #contenu) .chapter-hero p:not(.eyebrow) { margin-top: 18px; font-size: 16px; line-height: 1.75; }
   main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
-  :is(.cse-meta, .article-meta, .rc-byline, .article-byline) { margin-top: 16px; font-size: 13px; }
+  :is(.cse-meta, .article-meta, .rc-byline, .article-byline) { margin-top: 18px; font-size: 13px; }
   main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero)
   :is(.hero-actions, .cse-actions, .eval-hero-actions) { margin-top: 22px; }
 }
