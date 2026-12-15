@@ -47,8 +47,8 @@
   <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
   <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
-  <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.2">
-  <link rel="stylesheet" media="screen" href="/assets/css/interior-guides.css?v=1.2">
+  <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.3">
+  <link rel="stylesheet" media="screen" href="/assets/css/interior-guides.css?v=1.3">
   <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.1"></noscript>
   <script defer src="/assets/js/unified-navigation.js?v=9.2"></script>
   <script defer src="/assets/js/ux-improvements.js?v=1.4"></script>
@@ -76,22 +76,22 @@
           <a class="system-mobile-link is-primary" href="/en/ai-safety/">AI safety</a><a class="system-mobile-link is-primary" href="/en/pathways/collective-risks/">Collective risks</a><a class="system-mobile-link is-primary" href="/en/pathways/prevent/" aria-current="true">Prevent</a><a class="system-mobile-link is-secondary has-divider" href="/en/benchmark/">Benchmark</a><a class="system-mobile-link is-secondary" href="/en/publications/">Research</a><a class="system-mobile-link is-secondary" href="/en/observatory/">Observatory</a><a class="system-mobile-link is-secondary" href="/en/reading/">Reading</a><details class="system-mobile-group is-secondary"><summary>About<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/en/about/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Occupational physician, author of the site</span></a></li><li><a href="/en/actions/"><span class="system-nav-title">Talks</span><span class="system-nav-desc">Seminars, study days and conferences</span></a></li></ul></div></details>
         </div>
       </div>
-    </nav><nav class="page-nav" aria-label="On this page"><div class="page-nav-inner"><span class="page-nav-label">On this page</span><div class="page-nav-links"><a href="#essentials">Essentials</a><a href="#how-it-works">How it works</a><a href="#training">Training</a><a href="#at-work">At work</a><a href="#faq">Questions</a><a href="#related">Resources</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
+    </nav><nav class="page-nav" aria-label="On this page"><div class="page-nav-inner"><span class="page-nav-label">On this page</span><div class="page-nav-links"><a href="#essentials">Essentials</a><a href="#how-it-works">How it works</a><a href="#training">Training</a><a href="#at-work">At work</a><a href="#faq">Frequently asked questions</a><a href="#related">Going further</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
 
   <main id="contenu">
     <section class="artwork-free-hero cse-hero" aria-labelledby="hero-title">
       <div class="cse-hero-copy">
-        <p class="ref-crumb"><a href="/en/understand/">Understanding AI at work</a> / Short page</p>
+        <p class="ref-crumb"><a href="/en/understand/">Understanding AI at work</a></p>
         <h1 id="hero-title">What is an LLM?</h1>
         <p class="cse-lede">A large language model (LLM) writes text by predicting what comes next. It can draft meeting minutes. Before using them, someone still needs to check each name, number and decision against the original notes.</p>
         <p class="cse-meta">By <a href="/en/about/">Dr Charles Broutin</a>, occupational physician · Updated on <time datetime="2026-11-27">27 November 2026</time></p>
-        <div class="cse-actions"><a class="cse-button primary" href="/en/understand/#llm">Read the full chapter <span>→</span></a><a class="cse-button secondary" href="/en/understand/#contents">Guide contents <span>→</span></a></div>
+        <div class="cse-actions"><a class="cse-button primary" href="/en/understand/#llm">Read the guide chapter <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
     <section class="cse-section" id="essentials" aria-labelledby="essentials-title">
-      <div class="cse-heading"><div><p class="cse-kicker">The essentials</p><h2 id="essentials-title">A prediction machine.</h2></div></div>
-      <div class="ref-prose"><div class="ref-answer"><span>Direct answer</span>
+      <div class="cse-heading"><div><p class="cse-kicker is-essentiel">The essentials</p><h2 id="essentials-title">A prediction machine.</h2></div></div>
+      <div class="ref-prose"><div class="ref-answer">
         <p>A large language model, or LLM, is a neural network trained to predict what comes next in a text. It does not look up a ready-made answer in a database: it composes one, unit by unit.</p>
         <p>If the notes mention a meeting on Thursday without giving a time, the model may supply a plausible time. Check the draft against the notes before sending it.</p>
       </div>
@@ -129,28 +129,25 @@
     </section>
 
     <section class="cse-section cse-faq" id="faq" aria-labelledby="faq-title">
-      <div class="cse-heading"><div><p class="cse-kicker">Key answers</p><h2 id="faq-title">Frequently asked questions</h2></div></div>
+      <div class="cse-heading"><div><h2 id="faq-title">Frequently asked questions</h2></div></div>
       <div class="faq-list">
-        <details open><summary>Does an LLM fetch its answers from a database?</summary><div><p>Not by itself: it composes its answer from what it has learned and from what is in its context window. A tool can, however, supply it with extracts retrieved from a document base (RAG) or from the web. What does not enter that window does not exist for it.</p></div></details><details><summary>Why does the same question give different answers?</summary><div><p>Generation is probabilistic and sensitive to wording, to the order of documents and to the model version. At a low temperature, answers are stable, sometimes repetitive; at a high temperature, they vary more. Hence the value of testing several times, dating the trials and recording the version used.</p></div></details><details><summary>What is the difference between a closed model and an open-weight model?</summary><div><p>A closed model can only be used remotely, on the provider’s infrastructure. An open-weight model can be installed on servers you control, which gives you control over where the data travels. The largest ones nevertheless require data-centre infrastructure.</p></div></details>
+        <details><summary>Does an LLM fetch its answers from a database?</summary><div><p>Not by itself: it composes its answer from what it has learned and from what is in its context window. A tool can, however, supply it with extracts retrieved from a document base (RAG) or from the web. What does not enter that window does not exist for it.</p></div></details><details><summary>Why does the same question give different answers?</summary><div><p>Generation is probabilistic and sensitive to wording, to the order of documents and to the model version. At a low temperature, answers are stable, sometimes repetitive; at a high temperature, they vary more. Hence the value of testing several times, dating the trials and recording the version used.</p></div></details><details><summary>What is the difference between a closed model and an open-weight model?</summary><div><p>A closed model can only be used remotely, on the provider’s infrastructure. An open-weight model can be installed on servers you control, which gives you control over where the data travels. The largest ones nevertheless require data-centre infrastructure.</p></div></details>
       </div>
       <div class="ref-note"><strong>Where this page comes from</strong><p>It summarises one chapter of the guide <a href="/en/understand/">Understanding AI at work</a>, which gives the source, date and limits of every figure. The November 2026 figures will go out of date: the full version is kept current.</p></div>
-      <div class="update-log" id="updates"><h3>Update log</h3><ol>
+      <details class="update-log" id="updates"><summary>Update log</summary><ol>
         <li><time datetime="2026-11-13">13 November 2026</time><span>First version.</span></li>
-      </ol></div>
+      </ol></details>
     </section>
 
     <section class="cse-section cse-related" id="related" aria-labelledby="related-title">
-      <div class="cse-heading"><div><p class="cse-kicker">On the same pathway</p><h2 id="related-title">Going further.</h2></div></div>
+      <div class="cse-heading"><div><h2 id="related-title">Going further</h2></div></div>
       <div class="ref-links">
         <a href="/en/understand/agentic-ai/"><strong>Agentic AI</strong><span>What sets an agent apart, what is measured and which controls to plan.</span></a>
         <a href="/en/understand/ai-hallucinations/"><strong>AI hallucinations</strong><span>Six persistent model errors and where to place the checks.</span></a>
         <a href="/en/understand/ai-benchmarks/"><strong>AI benchmarks</strong><span>Reading a model leaderboard without making it say more than it does.</span></a>
         <a href="/en/understand/agi/"><strong>AGI</strong><span>Definitions, measurements and what is at stake for work.</span></a>
         <a href="/en/understand/"><strong>The full guide</strong><span>Eleven chapters, from AI systems to professional use, with their sources.</span></a>
-        <a href="/en/evaluate/"><strong>Assess an AI project</strong><span>The eighteen-question grid, before the pilot and during follow-up.</span></a>
-        <a href="/en/risks-prevention/"><strong>AI and psychosocial risks</strong><span>What AI changes in work organisation and health.</span></a>
         <a href="/en/recommendations/"><strong>Recommendations by audience</strong><span>Pointers for action, according to your role.</span></a>
-        <a href="/en/reading/"><strong>Annotated readings</strong><span>Articles, studies and field reports read through psychosocial risk factors.</span></a>
       </div>
     </section>
   </main>

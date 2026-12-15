@@ -332,9 +332,10 @@
   .prevention-topics details::details-content { content-visibility: visible; display: block; }
 }
 
-/* Prévenir, mise en page de décembre 2026 (page française) : outils en encarts, les trois temps de l'essai
-   côte à côte, guides en groupes visibles, carte en encart qui s'ouvre sur toute la largeur.
-   Les règles au-dessus restent en service pour la page anglaise. */
+/* Prévenir, mise en page de décembre 2026 (pages française et anglaise) : outils en encarts, les trois temps
+   de l'essai côte à côte, guides en groupes visibles, carte du déploiement sous le bandeau.
+   Au-dessus, les règles de l'ancienne mise en page (liste d'outils, onglets de l'essai, guides en accordéon)
+   ne servent plus à aucune page depuis le 15 décembre 2026. */
 .ai-safety-pathway :is(.tool-cards, .trial, .guides) { padding-block: clamp(44px, 5vw, 72px); }
 .ai-safety-pathway .guides { padding-bottom: clamp(28px, 3vw, 44px); }
 .ai-safety-pathway .section-head {

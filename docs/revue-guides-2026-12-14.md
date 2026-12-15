@@ -1,6 +1,6 @@
 # Revue des guides de « Prévenir » — 14 et 15 décembre 2026
 
-Périmètre : les pages liées depuis la section « Guides et ressources » de `/parcours/prevenir/`, en français, et les pages du même gabarit (fiches courtes de Comprendre, pages CSE, DUERP, repères du médecin du travail). Cette passe porte sur les redites, la présentation et la clarté ; elle ne remplace pas une vérification des sources.
+Périmètre : les pages liées depuis la section « Guides et ressources » de `/parcours/prevenir/` et les pages du même gabarit (fiches courtes de Comprendre, pages CSE, DUERP, repères du médecin du travail), en français puis dans leur version anglaise. Cette passe porte sur les redites, la présentation et la clarté ; elle ne remplace pas une vérification des sources.
 
 ## Forme commune
 
@@ -18,7 +18,9 @@ Les guides reprennent la forme des pages refaites en décembre 2026 (Sécurité 
 
 **Questions fréquentes.** Elles sont conservées avec leur balisage `FAQPage`. Une question déjà posée en titre dans la même page est retirée de la liste ; l’entrée JSON-LD reprend alors le texte visible sous ce titre.
 
-**Dates.** « Mis à jour le » et `dateModified` passent au 15 décembre 2026 sur les pages dont le contenu a changé ; `scripts/indexing-scope.mjs` porte la même date pour le sitemap.
+**Dates.** « Mis à jour le » et `dateModified` passent au 15 décembre 2026 sur les pages dont le contenu a changé ; `scripts/indexing-scope.mjs` porte la même date pour le sitemap. Un simple retrait de liens en fin de page ne change pas la date.
+
+**En anglais.** Mêmes blocs, sous les intitulés « The essentials », « Frequently asked questions », « Scope of this page » (ou « Scope of these pointers »), « Update log » et « Going further ». La signature devient « By Dr Charles Broutin, occupational physician · Updated on … ». Sur `/en/legal-governance/` et `/en/risks-prevention/`, la colonne du titre s’élargit pour que « The essentials » tienne sur une ligne ; la mise en page française ne bouge pas.
 
 ### Où sont les règles
 
@@ -26,10 +28,11 @@ Les guides reprennent la forme des pages refaites en décembre 2026 (Sécurité 
 | --- | --- |
 | `assets/css/interior.css` | Bandeau commun, grille « Pour aller plus loin ». Toutes les pages intérieures, français et anglais. |
 | `assets/css/interior-guides.css` | Réponse courte, notes, journal replié, questions fréquentes, puis le bloc « Forme des pages refaites » (entre les repères `FORME-DEBUT` et `FORME-FIN`). |
-| `assets/css/interior-tools.css` | Même bloc pour `/evaluer/` : surtitres retirés et libellés en casse normale autour de l’outil. |
+| `assets/css/interior-tools.css` | Même bloc pour `/evaluer/` et `/en/evaluate/` : surtitres retirés et libellés en casse normale autour de l’outil. |
+| `assets/css/evaluer-work-monitor-v3.css` | Feuille de la page anglaise `/en/evaluate/` (la page française porte ses styles en ligne). Elle reçoit, reprises telles quelles de `/evaluer/`, les règles du bloc « Pour qui » et des rubriques repliées. |
 | `assets/css/rps-refresh.css` | IA et risques psychosociaux (page refaite à part, non modifiée ici). |
 
-Le bloc « Forme des pages refaites » est limité à `body:lang(fr)`. Les pages anglaises gardent leur présentation ; elles ne reçoivent que le bandeau commun et les encadrés sans barre latérale.
+Le bloc « Forme des pages refaites » vaut pour les deux langues : ses sélecteurs commencent par `:root body.<gabarit>`.
 
 ## Relevé page par page
 
@@ -49,12 +52,41 @@ Le bloc « Forme des pages refaites » est limité à `body:lang(fr)`. Les pages
 | `/parcours/comprendre/`, `/parcours/ia-sante-travail/` | Fil d’Ariane et surtitre remplacés par le lien « Prévenir ». Même gabarit que Prévenir : présentation inchangée. |
 | Lectures | Citation en exergue sans barre latérale (feuille commune à toutes les lectures) ; textes inchangés. |
 
-Non traités : le guide `/comprendre/` et l’accueil `/risques-prevention/` gardent leur présentation (ils ne sont pas liés depuis « Guides et ressources ») ; les pages anglaises.
+Compléments du 15 décembre, relevés en préparant les pages anglaises :
+
+| Page | Intervention |
+| --- | --- |
+| `/cse/jurisprudence/`, `/cse/courrier-medecin-du-travail/`, `/risques-prevention/duerp/` | « Pour aller plus loin » ramené de huit à six liens, comme sur `/cse/` (« Recommandations par profil » et « Comprendre l’IA » retirés). |
+| `/recommandations/`, `/recommandations/salarie/` | Source « Accueil · rubrique Salarié·e » retirée du dernier repère du parcours : l’accueil n’a plus de rubrique par profil. |
+| `/evaluer/` | Un lien vers « Calendrier de suivi » ou « Six décisions à rendre traçables » ouvre la rubrique repliée ; sur mobile, les libellés du tableau des neuf axes passent en casse normale. |
+
+### Pages anglaises
+
+Chaque page anglaise reçoit les interventions de sa page française. Les titres, les introductions et les liens gardent leur contenu propre quand une ressource n’existe qu’en français.
+
+| Page | Intervention |
+| --- | --- |
+| `/en/recommendations/` | Surtitre et sources périmées des principes retirés ; signature et titre des questions fréquentes alignés. |
+| `/en/recommendations/employer/`, `employee/`, `researcher/`, `occupational-physician/`, `prevention-specialist/` | « To do whatever the situation » résumé en une phrase ; outils et liens réunis en six liens sous « Going further » ; un seul bouton ; note « Scope of these pointers » identique sur les cinq pages. Page du préventeur : la mention « fictional » passe du surtitre au texte. |
+| `/en/recommendations/ai-charter/` | Question « What is shadow AI? » retirée des questions fréquentes (elle sert de titre à « The essentials ») ; six liens ; le titre des réflexes nomme les salariés. |
+| `/en/cse/` | « In brief » devient « The essentials », une seule date ; note de jurisprudence retirée ; question déjà posée en titre retirée ; six liens. |
+| `/en/cse/case-law/` | Rubrique parente « French CSE and AI » ; six liens. |
+| `/en/legal-governance/` | « The essentials » ; date de vérification des sources unique ; phrase répétée sur la marque du logiciel retirée ; carte d’auteur remplacée par « Going further » ; libellés saisis en capitales remis en casse normale. |
+| `/en/uses-and-field/occupational-health-example/` | Quatre titres de section reformulés en questions ; trois introductions nomment leur objet ; questions fréquentes en accordéon ; « Going further » ajouté. |
+| `/en/understand/llm/` et les quatre autres fiches | « / Short page » retiré du surtitre ; un bouton vers le chapitre du guide ; six liens. |
+| `/en/risks-prevention/` | Reprise de la page française refaite le 14 décembre, section par section : l’essentiel, les six axes, les repères, les études, les questions fréquentes, puis « Going further » avec ses trois rubriques repliées. |
+| `/en/evaluate/` | Rubrique parente « Prevent » dans le bandeau ; tuiles de chiffres retirées (elles redisaient le bandeau) ; « Démarche » au gabarit du bloc « Pour qui » ; les sections Décider, Suivi et Méthode réunies en quatre rubriques repliées, comme sur `/evaluer/`. Le journal de suivi, les étapes du pilote, la réserve sur l’usage RH partagé, l’instrument long et les sources y sont conservés. L’outil est inchangé. |
+| `/en/pathways/prevent/` | Mise en page de la page française : carte du déploiement sous le bandeau, outils en encarts, les trois temps de l’essai côte à côte, guides en groupes visibles. Encart « DUERP » ajouté (exemples en français) ; lien vers le guide de l’IA en service de santé au travail ajouté ; légendes des encarts raccourcies. Les anciennes règles de `assets/css/prevention-guide.css` (liste d’outils, onglets, accordéon) ne servent plus à aucune page. |
+| `/en/pathways/understand/`, `/en/pathways/ai-in-occupational-health/` | Fil d’Ariane et surtitre remplacés par le lien « Prevent » ; flèche ajoutée aux cinq fiches courtes, comme sur la page française. |
+
+Non traités : le guide `/comprendre/` et l’accueil `/risques-prevention/` gardent leur présentation, comme leurs versions anglaises `/en/understand/` et `/en/risks/` (ils ne sont pas liés depuis « Guides et ressources »). L’outil d’évaluation en anglais reste dans sa version précédente, sans fiche pour le DUERP ni parcours en trois étapes : son portage est un chantier à part. Hors du parcours Prévenir, trois pages anglaises gardent la présentation d’avant la refonte de leur page française : `/en/ai-safety/`, `/en/pathways/collective-risks/` et `/en/risks/economic-social/`.
 
 ## Contrôles
 
-- 120 pages capturées à 1440 px sur `main` et sur la branche : 50 pages identiques, dont l’accueil, Sécurité de l’IA, Prévenir, IA et emploi, Benchmark et Observatoire. Les autres pages hors périmètre (lectures, pages anglaises) ne changent que par le bandeau commun.
-- 26 pages du périmètre vérifiées à 1440, 1100, 820, 390 et 320 px : aucun débordement, aucune erreur en console.
-- Aucun libellé en capitales ou à chasse fixe ne reste visible dans les guides en français, hors rubrique parente du bandeau et écrans de l’outil d’évaluation.
-- Onglets, checklist, calculateur, matrice et questionnaire testés.
+- 120 pages capturées à 1440 px sur `main` et sur la branche, à chaque passe. Passe française : 50 pages identiques, dont l’accueil, Sécurité de l’IA, Prévenir, IA et emploi, Benchmark et Observatoire. Passe anglaise : 95 pages identiques, dont toutes les pages hors périmètre ; côté français, seules changent les trois pages ramenées à six liens et `/recommandations/salarie/`.
+- 26 pages françaises et 22 pages anglaises vérifiées à 1440, 1100, 820, 390 et 320 px : aucun débordement, aucune erreur en console.
+- Aucun libellé en capitales ou à chasse fixe ne reste visible dans les guides, en français comme en anglais, hors rubrique parente du bandeau et écrans de l’outil d’évaluation.
+- Chaque page anglaise comparée à sa page française, section par section (titres, encarts, questions, liens) : les écarts restants tiennent à des ressources qui n’existent qu’en français.
+- Onglets, checklist, calculateur, matrice et rubriques repliées testés dans les deux langues. Questionnaire anglais déroulé du cadrage au compte rendu sur `main` et sur la branche : même résultat.
+- Les questions du balisage `FAQPage` correspondent aux questions visibles sur toutes les pages du périmètre.
 - `node scripts/validate-site.mjs` sans erreur.
