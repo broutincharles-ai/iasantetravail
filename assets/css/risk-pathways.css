@@ -361,3 +361,352 @@
   .economic-risk-page .economic-conclusion p { font-size: 16px; }
   .economic-risk-page .economic-content-section blockquote p { font-size: 25px; }
 }
+
+/* IA et emploi, mise en page de décembre 2026 (page française), dans la forme de la page Risques psychosociaux
+   et des pages refaites ce mois-ci : colonne de 1 120 px, fond uni, filets fins entre les sections, titres de
+   même taille, encarts à bord fin, libellés en casse normale, aucun filet coloré à gauche.
+   Chaque règle est limitée à body.economic-refresh : la page anglaise garde les règles qui précèdent.
+   #contenu figure dans les sélecteurs pour passer devant les feuilles communes chargées ensuite. */
+html body.economic-refresh {
+  --eco-gutter: 32px;
+  --eco-wide: min(1120px, calc(100% - 2 * var(--eco-gutter)));
+  --eco-text: 680px;
+  --eco-accent: var(--terra-interactive, #87301f);
+  --eco-card: var(--white, #faf7f0);
+  --eco-rule: var(--line, rgba(23, 26, 24, 0.17));
+  --eco-rule-strong: var(--line-strong, rgba(23, 26, 24, 0.34));
+  --eco-peach: #efb497;
+  background-color: #f7f3ea;
+}
+.economic-refresh #contenu { background: none; }
+
+/* Petits libellés : Précaution, Point de départ, Point de lecture, Question de prévention. */
+.economic-refresh #contenu :is(.economic-scenario-note > span, .economic-section-number, .economic-aside > span, .economic-stages p > strong) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--eco-label, var(--eco-accent));
+  font: 600 14px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Bandeau comme sur les autres pages refaites : le titre, le chapeau, puis la note de précaution, sans encadré.
+   Le lien de retour (la rubrique est déjà dans le menu) et les surtitres ne sont plus affichés. */
+.economic-refresh #contenu :is(.economic-back, .economic-kicker, .page-answers-kicker) { display: none; }
+.economic-refresh #contenu .economic-hero h1 { margin: 0 auto 30px; }
+.economic-refresh #contenu .economic-hero-bottom { max-width: 860px; }
+.economic-refresh #contenu .economic-hero-bottom > p { font-size: 17px; line-height: 1.8; text-wrap: balance; }
+.economic-refresh #contenu .economic-scenario-note {
+  max-width: 620px;
+  margin: 28px auto 0;
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 1px solid var(--eco-rule);
+  color: var(--ink-soft, #3f443f);
+  background: none;
+  text-align: center;
+}
+.economic-refresh #contenu .economic-scenario-note p { margin: 6px 0 0; color: inherit; font-size: 15px; line-height: 1.6; }
+.economic-refresh #contenu .economic-source-link { margin-top: 10px; color: var(--eco-accent); font-size: 15px; font-weight: 600; }
+
+/* À l'écran, le bandeau est sur l'aplat vert du site : textes clairs, libellé pêche. */
+@media screen {
+  .economic-refresh #contenu .economic-hero { padding-inline: calc((100% - var(--eco-wide)) / 2); }
+  .economic-refresh #contenu .economic-scenario-note {
+    border-top-color: rgba(243, 239, 230, 0.26);
+    color: rgba(243, 239, 230, 0.86);
+    --eco-label: var(--eco-peach);
+  }
+  .economic-refresh #contenu .economic-source-link { color: var(--interior-paper, #f3efe6); text-decoration-color: rgba(243, 239, 230, 0.5); }
+  .economic-refresh #contenu .economic-source-link:hover { color: var(--eco-peach); text-decoration-color: currentColor; }
+  .economic-refresh #contenu .economic-hero .economic-scenario-note a:focus-visible { outline-color: var(--interior-light, #faf7f0); }
+}
+
+/* Progression en quatre niveaux : la légende à gauche, les niveaux à droite. */
+.economic-refresh #contenu .economic-scale {
+  width: var(--eco-wide);
+  margin: 0 auto;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--eco-rule-strong);
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  column-gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.economic-refresh #contenu .economic-scale figcaption {
+  color: var(--muted, #5b615b);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.economic-refresh #contenu .economic-progression {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px clamp(18px, 3vw, 36px);
+  background: none;
+  list-style: none;
+}
+.economic-refresh #contenu .economic-progression > li {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  color: var(--ink, #171a18);
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.7vw, 22px);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+/* Jauge commune à la progression et aux quatre étapes : n carrés pleins sur quatre. */
+.economic-refresh #contenu :is(.economic-progression, .economic-stages) > li { --eco-level: 1; }
+.economic-refresh #contenu :is(.economic-progression, .economic-stages) > li:nth-child(2) { --eco-level: 2; }
+.economic-refresh #contenu :is(.economic-progression, .economic-stages) > li:nth-child(3) { --eco-level: 3; }
+.economic-refresh #contenu :is(.economic-progression, .economic-stages) > li:nth-child(4) { --eco-level: 4; }
+.economic-refresh #contenu :is(.economic-progression, .economic-stages) > li::before {
+  position: static;
+  width: 52px;
+  height: 10px;
+  background: linear-gradient(to right, var(--eco-accent) calc(var(--eco-level) * 14px), rgba(23, 26, 24, 0.16) 0);
+  content: "";
+  -webkit-mask: repeating-linear-gradient(to right, #000 0 10px, transparent 10px 14px);
+  mask: repeating-linear-gradient(to right, #000 0 10px, transparent 10px 14px);
+}
+
+/* « En bref » et questions fréquentes : même colonne et mêmes titres que l'article. */
+.economic-refresh #contenu .page-answers-inner { width: var(--eco-wide); }
+.economic-refresh #contenu :is(.page-brief, .page-faq) { padding-block: clamp(44px, 5vw, 64px); border-top: 0; }
+.economic-refresh #contenu .page-brief { padding-bottom: 0; }
+.economic-refresh #contenu :is(.economic-content-section, .page-answers-head) h2 {
+  max-width: 900px;
+  margin: 0;
+  font: 400 clamp(29px, 3vw, 40px)/1.18 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.economic-refresh #contenu .page-answers-head h2 + p { max-width: 840px; margin: 20px 0 0; color: var(--ink, #171a18); font-size: 17px; line-height: 1.6; }
+.economic-refresh #contenu .page-faq-list { max-width: none; }
+.economic-refresh #contenu .page-brief-points > li { padding-left: 48px; }
+.economic-refresh #contenu .page-brief-points > li::before {
+  top: 13px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--interior-paper, #f3efe6);
+  background: var(--interior-forest, #1f3730);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0;
+  content: counter(brief);
+}
+.economic-refresh #contenu .page-brief-points > li:first-child::before { top: 0; }
+
+/* Article : une colonne de lecture, les points de lecture en marge. */
+.economic-refresh #contenu :is(.economic-opening, .economic-content-section) {
+  width: var(--eco-wide);
+  padding-block: clamp(44px, 5vw, 64px);
+  border-bottom: 1px solid var(--eco-rule-strong);
+  display: grid;
+  grid-template-columns: minmax(0, var(--eco-text)) minmax(200px, 320px);
+  justify-content: space-between;
+  gap: 0 clamp(36px, 5vw, 80px);
+  align-items: start;
+}
+.economic-refresh #contenu .economic-opening { display: block; }
+.economic-refresh #contenu :is(.economic-opening, .economic-content-section) > div {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  max-width: none;
+}
+.economic-refresh #contenu :is(.economic-opening, .economic-content-section) p {
+  color: var(--ink, #171a18);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.economic-refresh #contenu :is(.economic-opening, .economic-content-section) p + p { margin-top: 16px; }
+.economic-refresh #contenu :is(.economic-opening, .economic-content-section) strong { color: var(--ink, #171a18); font-weight: 600; }
+.economic-refresh #contenu :is(.economic-opening, .economic-content-section) em { color: inherit; }
+
+.economic-refresh #contenu .economic-opening > .economic-section-number { margin-bottom: 12px; }
+.economic-refresh #contenu .economic-opening > div > p { max-width: var(--eco-text); }
+.economic-refresh #contenu .economic-opening > div > p:first-child {
+  max-width: 26em;
+  margin-bottom: 26px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.5vw, 31px);
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.economic-refresh #contenu .economic-opening > div > p:first-child strong { font-weight: inherit; }
+
+.economic-refresh #contenu .economic-content-section h2 { margin-bottom: 22px; }
+.economic-refresh #contenu .economic-content-section h3 {
+  margin: 38px 0 12px;
+  color: var(--ink, #171a18);
+  font-size: clamp(22px, 1.9vw, 25px);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.economic-refresh #contenu .risk-action-link { margin-bottom: 20px; color: var(--muted, #5b615b); font-size: 15px; line-height: 1.6; }
+.economic-refresh #contenu .risk-action-link a { color: var(--ink, #171a18); font-weight: 600; text-decoration-color: var(--terra-bright, #c85a3a); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.economic-refresh #contenu .risk-action-link a:hover { color: var(--eco-accent); }
+
+/* Listes : deux colonnes, un petit carré devant chaque élément. */
+.economic-refresh #contenu .economic-content-section > div > ul {
+  margin: 22px 0 14px;
+  padding: 0;
+  border: 0;
+  columns: 2;
+  column-gap: 44px;
+  list-style: none;
+}
+.economic-refresh #contenu .economic-content-section > div > ul > li {
+  position: relative;
+  padding: 0 0 12px 22px;
+  border: 0;
+  break-inside: avoid;
+  color: var(--ink, #171a18);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.economic-refresh #contenu .economic-content-section > div > ul > li::before {
+  position: absolute;
+  top: 0.52em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--eco-accent);
+  content: "";
+}
+
+/* Les sept questions à suivre : une par ligne, en caractères de titre. */
+.economic-refresh #contenu .economic-content-section > div > ul.economic-questions {
+  margin: 22px 0 28px;
+  border-top: 1px solid var(--eco-rule);
+  columns: auto;
+}
+.economic-refresh #contenu .economic-content-section > div > ul.economic-questions > li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--eco-rule);
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.75vw, 22px);
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.economic-refresh #contenu .economic-content-section > div > ul.economic-questions > li::before { content: none; }
+.economic-refresh #contenu .economic-content-section > div > ul.economic-questions strong { font-weight: 400; }
+
+/* Les deux questions mises en avant : même encart que la question pour le DUERP de la page Risques psychosociaux. */
+.economic-refresh #contenu .economic-content-section blockquote {
+  margin: 30px 0 0;
+  padding: clamp(20px, 2.6vw, 28px) clamp(22px, 3vw, 32px);
+  border: 1px solid rgba(143, 87, 71, 0.22);
+  color: var(--ink, #171a18);
+  background: var(--terracotta-wash, #ead8d1);
+}
+.economic-refresh #contenu .economic-content-section blockquote + p { margin-top: 26px; }
+.economic-refresh #contenu .economic-content-section blockquote p {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.1vw, 26px);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.economic-refresh #contenu .economic-content-section blockquote strong { font-weight: 400; }
+
+/* Points de lecture : en marge de leur section. */
+.economic-refresh #contenu .economic-aside {
+  grid-column: 2;
+  grid-row: 1;
+  position: static;
+  display: block;
+  margin: 8px 0 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--eco-rule-strong);
+  background: none;
+}
+.economic-refresh #contenu .economic-aside p {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: -0.012em;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+/* Le point de lecture reste visible pendant la lecture de sa section, sauf dans celle des quatre étapes,
+   dont les encarts occupent aussi la marge. */
+@media (min-width: 1000px) {
+  .economic-refresh #contenu .economic-content-section:not(:has(.economic-stages)) > .economic-aside {
+    position: sticky;
+    top: calc(var(--ux-anchor-offset, 140px) + 8px);
+  }
+}
+
+/* Les quatre étapes à suivre : quatre encarts alignés, la question de prévention en pied. */
+.economic-refresh #contenu .economic-stages {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  gap: 20px;
+  list-style: none;
+}
+.economic-refresh #contenu .economic-stages > li {
+  grid-row: span 4;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--eco-rule);
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  background: var(--eco-card);
+}
+.economic-refresh #contenu .economic-stages > li::before { margin-bottom: 18px; }
+.economic-refresh #contenu .economic-stages h3 { margin: 0 0 8px; }
+.economic-refresh #contenu .economic-stages p { color: var(--ink-soft, #3f443f); font-size: 16px; line-height: 1.55; }
+.economic-refresh #contenu .economic-stages p + p { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--eco-rule); }
+.economic-refresh #contenu .economic-stages p > strong { margin-bottom: 4px; }
+
+@media (max-width: 1099px) {
+  .economic-refresh #contenu .economic-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); }
+}
+
+@media (max-width: 999px) {
+  .economic-refresh #contenu .economic-content-section { grid-template-columns: minmax(0, 1fr); }
+  .economic-refresh #contenu .economic-content-section > :is(div, .economic-aside, .economic-stages) { grid-column: 1; grid-row: auto; }
+  .economic-refresh #contenu .economic-content-section > div { max-width: var(--eco-text); }
+  .economic-refresh #contenu .economic-aside { max-width: var(--eco-text); margin-top: 34px; }
+  .economic-refresh #contenu .economic-scale { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+}
+
+@media (max-width: 760px) {
+  html body.economic-refresh { --eco-gutter: 20px; }
+  .economic-refresh #contenu .economic-hero-bottom > p { font-size: 16px; line-height: 1.75; }
+}
+
+@media (max-width: 620px) {
+  .economic-refresh #contenu .economic-progression { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .economic-refresh #contenu .economic-content-section > div > ul { columns: auto; }
+  .economic-refresh #contenu .economic-stages { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; }
+  .economic-refresh #contenu .economic-stages > li { grid-row: auto; grid-template-rows: none; padding-inline: 20px; }
+}
+
+@media print {
+  .economic-refresh #contenu .economic-content-section > .economic-aside { position: static; }
+  .economic-refresh #contenu :is(.economic-stages > li, .economic-content-section blockquote, .economic-aside) { break-inside: avoid; }
+  .economic-refresh #contenu .economic-content-section h2,
+  .economic-refresh #contenu .economic-content-section h3 { break-after: avoid; }
+  .economic-refresh #contenu :is(.economic-progression, .economic-stages) > li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
