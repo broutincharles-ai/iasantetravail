@@ -138,3 +138,103 @@ html body.error-refresh main.legal-hero .btn:hover,
   .ai-safety-pathway main .chapter-hero p:not(.eyebrow),
   .safety-overview .safety-intro p:not(.safety-byline) { font-size: 16px; line-height: 1.75; }
 }
+
+/* ── Bandeau commun des pages intérieures (décembre 2026) ─────────────────────────────
+   Même ordre de lecture et mêmes mesures que Sécurité de l'IA, quel que soit le gabarit :
+   rubrique parente (facultative), titre, chapeau, signature, action. Les classes d'origine
+   sont conservées. */
+html body main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead, .chapter-hero) {
+  padding-block: var(--interior-hero-top) var(--interior-hero-bottom);
+}
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead, .chapter-hero)
+:is(.ref-crumb, .kicker, .cse-kicker, .formation-kicker, .rc-kicker, .eval-kicker, .article-kicker, .eyebrow) {
+  display: block;
+  margin: 0 0 18px;
+  padding: 0;
+  color: var(--interior-paper);
+  font: 600 11px/1.5 var(--interior-sans);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead, .chapter-hero)
+:is(.ref-crumb, .kicker, .cse-kicker, .formation-kicker, .rc-kicker, .eval-kicker, .article-kicker, .eyebrow)::before { content: none; }
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead, .chapter-hero)
+:is(.ref-crumb, .kicker, .eyebrow, .eval-kicker) a {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(243 239 230 / .5);
+  text-underline-offset: .36em;
+}
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead, .chapter-hero)
+:is(.ref-crumb, .kicker, .eyebrow, .eval-kicker) a:hover { text-decoration-color: currentColor; }
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead, .chapter-hero) h1 { margin-block: 0; }
+
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
+:is(.hero-lede, .cse-lede, .formation-hero-lede, .rc-lede, .eval-hero-lede, .article-deck),
+main:is(#content, #contenu) .chapter-hero p:not(.eyebrow) {
+  max-width: 860px;
+  margin: 30px auto 0;
+  color: var(--interior-paper);
+  font: 400 17px/1.8 var(--interior-sans);
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
+:is(.cse-meta, .article-meta, .rc-byline, .article-byline) {
+  max-width: 860px;
+  margin: 28px auto 0;
+  padding: 0;
+  border: 0;
+  color: var(--interior-paper);
+  font: 400 14px/1.6 var(--interior-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
+:is(.cse-meta, .article-meta, .rc-byline, .article-byline) :is(a, strong, time) { color: inherit; font-weight: inherit; }
+main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero)
+:is(.hero-actions, .cse-actions, .eval-hero-actions) {
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+@media (max-width: 760px) {
+  main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
+  :is(.hero-lede, .cse-lede, .formation-hero-lede, .rc-lede, .eval-hero-lede, .article-deck),
+  main:is(#content, #contenu) .chapter-hero p:not(.eyebrow) { margin-top: 18px; font-size: 16px; line-height: 1.75; }
+  main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero, .article-masthead)
+  :is(.cse-meta, .article-meta, .rc-byline, .article-byline) { margin-top: 18px; font-size: 13px; }
+  main:is(#content, #contenu) :is(.artwork-free-hero, .rc-hero, .eval-hero)
+  :is(.hero-actions, .cse-actions, .eval-hero-actions) { margin-top: 22px; }
+}
+
+/* ── Fin de page commune : « Pour aller plus loin » ──────────────────────────────────
+   Six liens au plus, dans la même grille quel que soit le gabarit. La section reprend
+   la classe de section de sa page (largeur et marges), ce bloc ne dessine que la grille. */
+.page-next-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+  border-top: 1px solid var(--interior-line);
+  border-left: 1px solid var(--interior-line);
+}
+.page-next-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px 24px;
+  border-right: 1px solid var(--interior-line);
+  border-bottom: 1px solid var(--interior-line);
+  color: var(--interior-ink);
+  background: var(--interior-light);
+  text-decoration: none;
+}
+.page-next-links a strong { color: inherit; font: 500 21px/1.2 var(--interior-serif); letter-spacing: -.01em; }
+.page-next-links a span { color: var(--interior-muted); font: 400 14px/1.5 var(--interior-sans); }
+.page-next-links a:hover { background: #ede5d8; }
+.page-next-links a:hover strong { color: var(--interior-brick); }
+@media (max-width: 900px) { .page-next-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .page-next-links { grid-template-columns: 1fr; margin-top: 24px; } }

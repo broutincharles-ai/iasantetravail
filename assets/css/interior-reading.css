@@ -152,3 +152,21 @@
     .reading-redesign .article-source-inner a { white-space: normal; }
   }
 }
+
+/* Citation en exergue dans les lectures : deux filets fins, sans barre latérale. */
+@media screen {
+  .reading-redesign .article-prose blockquote {
+    margin: 30px 0;
+    padding: 20px 0;
+    border: 0;
+    border-top: 1px solid var(--interior-line);
+    border-bottom: 1px solid var(--interior-line);
+    background: none;
+  }
+  .reading-redesign .article-prose blockquote p {
+    margin: 0;
+    color: var(--interior-ink);
+    font: 400 clamp(21px, 1.7vw, 25px)/1.4 var(--interior-serif);
+    letter-spacing: -.01em;
+  }
+}

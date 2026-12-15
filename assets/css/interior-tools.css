@@ -140,3 +140,35 @@
   #root .hero > p,
   .skills-detail-page .skills-explain .skills-definition { font-size: 16px; line-height: 1.75; }
 }
+
+/* Titres et surtitres de section alignés sur ceux des guides (décembre 2026). */
+@media screen {
+  html body.evaluer-work-monitor-v3 main :is(.eval-audience-head, .eval-section-head, .page-answers-head) h2 {
+    font: 400 clamp(30px, 2.8vw, 40px)/1.15 var(--interior-serif);
+    letter-spacing: -.025em;
+  }
+  html body.evaluer-work-monitor-v3 main :is(.eval-audience-head, .eval-section-head, .page-answers-head) :is(.eval-kicker, .page-answers-kicker) {
+    color: var(--interior-brick);
+    font: 600 11px/1.5 var(--mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+}
+
+/* ══ FORME-DEBUT ══ */
+/* ── Évaluer (page française) : même forme que les guides ─────────────────────────────
+   Surtitres de section retirés, libellés en sans-serif et en casse normale autour de
+   l'outil. Les écrans de l'outil gardent leurs repères, en sans-serif. */
+body:lang(fr).evaluer-work-monitor-v3 { --mono: var(--interior-sans); }
+body:lang(fr).evaluer-work-monitor-v3 main > :is(.eval-audience, .page-axes, .eval-section) :is(.eval-kicker, .page-answers-kicker) { display: none; }
+body:lang(fr).evaluer-work-monitor-v3 main > :is(.eval-audience, .page-axes, .eval-section) :is(
+  .phase-meta span, .approach-rule span, .page-axes-table thead th, .page-axes-table tbody th span, .dim-list li b
+) {
+  font: 600 14px/1.4 var(--interior-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+body:lang(fr).evaluer-work-monitor-v3 main > .eval-audience .phase-meta b { font: 500 13px/1.4 var(--interior-sans); letter-spacing: 0; text-transform: none; }
+body:lang(fr).evaluer-work-monitor-v3 main > .eval-section .fold-list summary span { font: 600 16px/1.35 var(--interior-sans); letter-spacing: 0; text-transform: none; }
+body:lang(fr).evaluer-work-monitor-v3 main > .eval-section .fold-list summary span span { font: 600 14px/1.35 var(--interior-sans); }
+/* ══ FORME-FIN ══ */
