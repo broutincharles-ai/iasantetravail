@@ -10,12 +10,12 @@
 .bmt-results .carte-cadre :is(table, thead, tbody) { display: block; }
 .bmt-results .carte-cadre table {
   width: 100%;
-  min-width: calc(var(--label-width) + 22 * 37px);
+  min-width: calc(var(--label-width) + 25 * 32px);
   font-size: 13px;
 }
 .bmt-results .carte-cadre tr {
   display: grid;
-  grid-template-columns: var(--label-width) repeat(22, minmax(0, 1fr));
+  grid-template-columns: var(--label-width) repeat(25, minmax(0, 1fr));
 }
 #dossiers .carte-cadre tbody tr { grid-auto-flow: column; grid-template-rows: repeat(2, 1fr); }
 #dossiers .carte-cadre tbody th { grid-row: span 2; }
