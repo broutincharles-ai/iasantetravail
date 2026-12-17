@@ -1,7 +1,7 @@
 export const INDEXABLE_PAIRS = [
   { fr: "index.html", en: "en/index.html", lastmod: "2026-12-14" },
   { fr: "benchmark/index.html", en: "en/benchmark/index.html", lastmod: "2026-12-14" },
-  { fr: "benchmark/medecin-du-travail/index.html", en: "en/benchmark/occupational-physician/index.html", lastmod: "2026-12-11" },
+  { fr: "benchmark/medecin-du-travail/index.html", en: "en/benchmark/occupational-physician/index.html", lastmod: "2026-12-17" },
   { fr: "benchmark/employeur/index.html", en: "en/benchmark/employer/index.html", lastmod: "2026-12-11" },
   { fr: "benchmark/droit-lean/index.html", en: "en/benchmark/law-lean/index.html", lastmod: "2026-12-13" },
   { fr: "observatoire/etudes/index.html", en: "en/observatory/evidence/index.html", lastmod: "2026-12-11" },
