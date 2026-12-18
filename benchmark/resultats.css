@@ -281,5 +281,4 @@
   .bmt-results .bmt-overflow { overflow: visible; }
   .bmt-results table, .bmt-results #tableau { min-width: 0; }
 }
-.bmt-results .bmt-highlights .bmt-model { display: inline-flex; align-items: center; gap: .45rem; }
-.bmt-results .bmt-highlights .bmt-model-logo { flex: none; width: 1.3rem; height: 1.3rem; }
+.bmt-results .bmt-highlights .bmt-model-logo { flex: none; align-self: center; width: 2.6rem; height: 2.6rem; }

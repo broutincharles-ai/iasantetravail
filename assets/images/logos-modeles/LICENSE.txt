@@ -1,4 +1,4 @@
-Logos monochromes des modèles, repris de @lobehub/icons-static-svg 1.107.0 (licence MIT), couleur passée à l’encre du site (#171a18).
+Logos des modèles en couleur, repris de @lobehub/icons-static-svg 1.107.0 (licence MIT).
 Les marques et logos restent la propriété de leurs titulaires (Anthropic, Moonshot AI, Mistral AI).
 
 MIT License
