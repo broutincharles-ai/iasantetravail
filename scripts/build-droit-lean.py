@@ -676,7 +676,7 @@ def tete(T, json_ld):
   <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
   <link rel="stylesheet" href="/assets/css/page-headings.css?v=1.3">
   <link rel="stylesheet" href="/benchmark/page.css?v=3">
-  <link rel="stylesheet" href="/benchmark/resultats.css?v=10">
+  <link rel="stylesheet" href="/benchmark/resultats.css?v=11">
   <link rel="stylesheet" href="/benchmark/droit-lean/droit.css?v=1">
   <script defer src="/assets/js/chart-png.js?v=1.0"></script>
   <script defer src="/benchmark/droit-lean/droit.js?v=1"></script>
