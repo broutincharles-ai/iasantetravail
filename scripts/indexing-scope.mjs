@@ -4,13 +4,13 @@ export const INDEXABLE_PAIRS = [
   { fr: "benchmark/medecin-du-travail/index.html", en: "en/benchmark/occupational-physician/index.html", lastmod: "2026-12-17" },
   { fr: "benchmark/employeur/index.html", en: "en/benchmark/employer/index.html", lastmod: "2026-12-11" },
   { fr: "benchmark/droit-lean/index.html", en: "en/benchmark/law-lean/index.html", lastmod: "2026-12-13" },
-  { fr: "observatoire/etudes/index.html", en: "en/observatory/evidence/index.html", lastmod: "2026-12-11" },
+  { fr: "observatoire/etudes/index.html", en: "en/observatory/evidence/index.html", lastmod: "2026-12-23" },
   { fr: "securite-ia/index.html", en: "en/ai-safety/index.html", lastmod: "2026-12-11", frLastmod: "2026-12-14" },
   { fr: "parcours/comprendre/index.html", en: "en/pathways/understand/index.html", lastmod: "2026-12-15" },
   { fr: "parcours/risques-collectifs/index.html", en: "en/pathways/collective-risks/index.html", lastmod: "2026-11-27", frLastmod: "2026-12-14" },
   { fr: "parcours/prevenir/index.html", en: "en/pathways/prevent/index.html", lastmod: "2026-12-15", frLastmod: "2026-12-14" },
   { fr: "parcours/ia-sante-travail/index.html", en: "en/pathways/ai-in-occupational-health/index.html", lastmod: "2026-12-15" },
-  { fr: "comprendre/index.html", en: "en/understand/index.html", lastmod: "2026-11-27" },
+  { fr: "comprendre/index.html", en: "en/understand/index.html", lastmod: "2026-12-23" },
   { fr: "risques-prevention/index.html", en: "en/risks/index.html", lastmod: "2026-11-27" },
   { fr: "risques-prevention/psychosociaux/index.html", en: "en/risks-prevention/index.html", lastmod: "2026-12-15", frLastmod: "2026-12-14" },
   { fr: "risques-prevention/economique-social/index.html", en: "en/risks/economic-social/index.html", lastmod: "2026-11-27", frLastmod: "2026-12-15" },
@@ -38,10 +38,10 @@ export const INDEXABLE_PAIRS = [
   { fr: "publications/sante-travail-securite-modeles-frontieres/index.html", en: "en/publications/occupational-health-frontier-ai-safety/index.html", lastmod: "2026-12-11" },
   { fr: "publications/sante-au-travail-enjeu-securite-ia/index.html", en: "en/publications/occupational-health-ai-safety-issue/index.html", lastmod: "2026-11-27" },
   { fr: "comprendre/llm/index.html", en: "en/understand/llm/index.html", lastmod: "2026-11-27" },
-  { fr: "comprendre/ia-agentique/index.html", en: "en/understand/agentic-ai/index.html", lastmod: "2026-11-27" },
+  { fr: "comprendre/ia-agentique/index.html", en: "en/understand/agentic-ai/index.html", lastmod: "2026-12-23" },
   { fr: "comprendre/hallucinations-ia/index.html", en: "en/understand/ai-hallucinations/index.html", lastmod: "2026-12-15" },
-  { fr: "comprendre/benchmarks-ia/index.html", en: "en/understand/ai-benchmarks/index.html", lastmod: "2026-11-27" },
-  { fr: "comprendre/agi/index.html", en: "en/understand/agi/index.html", lastmod: "2026-11-27" },
+  { fr: "comprendre/benchmarks-ia/index.html", en: "en/understand/ai-benchmarks/index.html", lastmod: "2026-12-23" },
+  { fr: "comprendre/agi/index.html", en: "en/understand/agi/index.html", lastmod: "2026-12-23" },
   { fr: "recommandations/medecin-du-travail/index.html", en: "en/recommendations/occupational-physician/index.html", lastmod: "2026-12-15" },
   { fr: "recommandations/employeur/index.html", en: "en/recommendations/employer/index.html", lastmod: "2026-12-15" },
   { fr: "recommandations/preventeur/index.html", en: "en/recommendations/prevention-specialist/index.html", lastmod: "2026-12-15" },
@@ -49,9 +49,9 @@ export const INDEXABLE_PAIRS = [
   { fr: "recommandations/chercheur/index.html", en: "en/recommendations/researcher/index.html", lastmod: "2026-12-15" },
   { fr: "recommandations/charte-ia/index.html", en: "en/recommendations/ai-charter/index.html", lastmod: "2026-12-15" },
   { fr: "actions/index.html", en: "en/actions/index.html", lastmod: "2026-12-18" },
-  { fr: "observatoire/index.html", en: "en/observatory/index.html", lastmod: "2026-12-11" },
-  { fr: "observatoire/capacites-modeles/index.html", en: "en/observatory/model-capabilities/index.html", lastmod: "2026-12-11" },
-  { fr: "observatoire/metriques-macroeconomiques/index.html", en: "en/observatory/macroeconomic-metrics/index.html", lastmod: "2026-12-11" }
+  { fr: "observatoire/index.html", en: "en/observatory/index.html", lastmod: "2026-12-23" },
+  { fr: "observatoire/capacites-modeles/index.html", en: "en/observatory/model-capabilities/index.html", lastmod: "2026-12-23" },
+  { fr: "observatoire/metriques-macroeconomiques/index.html", en: "en/observatory/macroeconomic-metrics/index.html", lastmod: "2026-12-23" }
 ];
 
 export const INDEXABLE_SINGLETONS = [
