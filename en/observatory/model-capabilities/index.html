@@ -35,12 +35,14 @@
 <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
 <link rel="stylesheet" href="/assets/css/page-headings.css?v=1.3">
 <link rel="stylesheet" href="/assets/css/ai-safety-overview.css?v=1.0">
-<link rel="stylesheet" href="/assets/css/observatoire.css?v=2.0">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#webpage","url":"https://www.iasantetravail.com/en/observatory/model-capabilities/","name":"AI model capabilities: projects completed and task length","description":"Share of freelance projects AI completes on its own: from 2.5% in October 2025 to 53% in December 2026. Task length according to METR, latest models and limits.","inLanguage":"en","datePublished":"2026-11-22","dateModified":"2026-12-23","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#article"}},{"@type":"Article","@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#article","headline":"How model capabilities are evolving","description":"Share of freelance projects AI completes on its own: from 2.5% in October 2025 to 53% in December 2026. Task length according to METR, latest models and limits.","inLanguage":"en","datePublished":"2026-11-22","dateModified":"2026-12-23","author":{"@type":"Person","name":"Charles Broutin","honorificPrefix":"Dr","url":"https://www.iasantetravail.com/a-propos/","@id":"https://www.iasantetravail.com/a-propos/#person"},"publisher":{"@type":"Organization","name":"AI & Occupational Health","url":"https://www.iasantetravail.com/","@id":"https://www.iasantetravail.com/#organization"},"mainEntityOfPage":{"@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#webpage"},"image":"https://www.iasantetravail.com/assets/images/social/site-en.png","citation":["https://labs.scale.com/leaderboard/rli","https://www.remotelabor.ai/","https://arxiv.org/abs/2510.26787","https://epoch.ai/eci","https://artificialanalysis.ai/evaluations/gdpval-aa","https://metr.org/blog/2026-11-20-q4-2026-capability-update/","https://metr.org/time-horizons/"]}]}</script>
+<link rel="stylesheet" href="/assets/css/observatoire.css?v=2.1">
+<link rel="stylesheet" href="/assets/css/observatory-figures.css?v=1.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#webpage","url":"https://www.iasantetravail.com/en/observatory/model-capabilities/","name":"AI model capabilities: projects completed and task length","description":"Share of freelance projects AI completes on its own: from 2.5% in October 2025 to 53% in December 2026. Task length according to METR, latest models and limits.","inLanguage":"en","datePublished":"2026-11-22","dateModified":"2026-12-23","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#article"}},{"@type":"Article","@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#article","headline":"How model capabilities are evolving","description":"Share of freelance projects AI completes on its own: from 2.5% in October 2025 to 53% in December 2026. Task length according to METR, latest models and limits.","inLanguage":"en","datePublished":"2026-11-22","dateModified":"2026-12-23","author":{"@type":"Person","name":"Charles Broutin","honorificPrefix":"Dr","url":"https://www.iasantetravail.com/a-propos/","@id":"https://www.iasantetravail.com/a-propos/#person"},"publisher":{"@type":"Organization","name":"AI & Occupational Health","url":"https://www.iasantetravail.com/","@id":"https://www.iasantetravail.com/#organization"},"mainEntityOfPage":{"@id":"https://www.iasantetravail.com/en/observatory/model-capabilities/#webpage"},"image":"https://www.iasantetravail.com/assets/images/social/site-en.png","citation":["https://epoch.ai/benchmarks/eci","https://artificialanalysis.ai/evaluations/gdpval-aa","https://arcprize.org/leaderboard","https://openai.com/index/introducing-gpt-5-5/","https://labs.scale.com/leaderboard/rli","https://metr.org/blog/2026-11-20-q4-2026-capability-update/","https://metr.org/time-horizons/"]}]}</script>
 <script defer src="/assets/js/observatoire.js?v=1.2"></script>
 <link rel="stylesheet" href="/assets/css/observatory-export.css?v=1.0">
 <script defer src="/assets/js/chart-png.js?v=1.0"></script>
-<script defer src="/assets/js/observatory-export.js?v=1.1"></script>
+<script defer src="/assets/js/observatory-export.js?v=1.2"></script>
+<script defer src="/assets/js/observatory-figures.js?v=1.0"></script>
   <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
   <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
@@ -77,121 +79,36 @@
   <header class="safety-intro">
     <p class="obs-crumb"><a href="/en/observatory/">AI at Work Observatory</a></p>
     <h1>How model capabilities are evolving.</h1>
-    <p class="safety-lede">AI models are given 240 projects that freelancers have already completed. In December 2026, the best model delivers 53% of them at least as well as the professional, up from 2.5% in October 2025.</p>
-    <p>This page tracks two measures. The Remote Labor Index counts the projects completed. METR’s time horizon gives the length of the tasks a model completes on its own half the time; its latest values cover models released up to September 2026.</p>
+    <p class="safety-lede">Who leads, how fast AI is improving, and what each test leaves out. For occupational medicine, see <a href="/en/benchmark/occupational-physician/">BenchMedTrav</a>.</p>
     <p class="safety-byline">By <a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer">Dr Charles Broutin</a>, occupational physician · <time datetime="2026-12-23">23 December 2026</time></p>
   </header>
 
-  <section class="safety-section" id="projets" aria-labelledby="projets-title">
-    <h2 id="projets-title">Real projects: from 2.5% to 53% in fourteen months.</h2>
-    <p class="safety-section-intro">Each model receives the brief and files of a project already completed by a freelancer on the Upwork platform. Three evaluators compare its deliverable with the professional’s.</p>
-    <div class="obs-cap">
-      <div class="obs-cap-keys">
-        <div class="obs-cap-key">
-          <p class="obs-label">October 2025</p>
-          <p class="obs-cap-val">2.5%</p>
-          <p class="obs-cap-text">Best agent when the test was launched: 6 projects completed out of 240.</p>
-        </div>
-        <div class="obs-cap-key">
-          <p class="obs-label">December 2026</p>
-          <p class="obs-cap-val">53%</p>
-          <p class="obs-cap-text">Claude Opus&nbsp;5.6, released on 21&nbsp;December: 127 projects out of 240. The previous record, 41%, dated from November.</p>
-        </div>
-        <div class="obs-cap-key">
-          <p class="obs-label">Trend</p>
-          <p class="obs-cap-val">×2 in 2.8&nbsp;months</p>
-          <p class="obs-cap-text">Rate over the past twelve months, according to the test’s authors. One more doubling would exceed 100%: this rate cannot last.</p>
-        </div>
-      </div>
-      <figure class="obs-cap-fig" aria-labelledby="obs-projets-title">
-        <div class="obs-cap-box obs-cap-box-bars">
-          <p class="obs-cap-title" id="obs-projets-title">Projects delivered at least as well as by the professional, in order of model release</p>
-          <ul class="obs-bars" aria-labelledby="obs-projets-title">
-            <!-- obs:projets-bars:start -->
-            <li><span class="obs-bar-label">Best agent when the test was launched<small>October 2025</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:2.5%"></i></span><span class="obs-bar-val">2.5%</span></li>
-            <li><span class="obs-bar-label">Claude Opus 4.5<small>November 2025</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:3.75%"></i></span><span class="obs-bar-val">3.8%</span></li>
-            <li><span class="obs-bar-label">GPT-5.5<small>April 2026</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:6.25%"></i></span><span class="obs-bar-val">6.3%</span></li>
-            <li><span class="obs-bar-label">Claude Fable 5<small>June 2026</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:15.83%"></i></span><span class="obs-bar-val">15.8%</span></li>
-            <li><span class="obs-bar-label">GPT-6 Astra<small>September 2026</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:20.83%"></i></span><span class="obs-bar-val">20.8%</span></li>
-            <li><span class="obs-bar-label">Claude Opus 5.5<small>September 2026</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:21.25%"></i></span><span class="obs-bar-val">21.3%</span></li>
-            <li><span class="obs-bar-label">Claude Fable 5.2<small>November 2026</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:41.25%"></i></span><span class="obs-bar-val">41.3%</span></li>
-            <li><span class="obs-bar-label">Gemini 4 Neon<small>November 2026</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:23.33%"></i></span><span class="obs-bar-val">23.3%</span></li>
-            <li><span class="obs-bar-label">Claude Opus 5.6<small>December 2026</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:52.92%"></i></span><span class="obs-bar-val">52.9%</span></li>
-            <!-- obs:projets-bars:end -->
-          </ul>
-        </div>
-        <div class="obs-under"><span class="obs-cap-scale">Scale from 0 to 100%. GPT-6.3 Astra, released on 11&nbsp;December, is not ranked yet.</span></div>
+  <section class="safety-section obs-figs" aria-label="Four figures on model capabilities">
+      <!-- obs:fig-classement:start -->
+      <figure class="fig" id="derniers-modeles">
+        <div class="fig-head"><span>Figure 1 · Dated snapshot</span><h2>Who leads? It depends on the test.</h2></div>
+        <div class="fig-legend"><span><b class="db-dot is-a"></b>Claude Opus 5.6 (Anthropic, 21 Dec. 2026)</span><span><b class="db-dot is-b"></b>GPT-6.3 Astra (OpenAI, 11 Dec. 2026)</span></div><div class="ld"><div class="ld-col"><h3><a href="https://epoch.ai/benchmarks/eci" target="_blank" rel="noreferrer">Capability index (ECI) ↗</a></h3><p class="ld-sub">Epoch AI · combines several dozen tests</p><ol><li class=""><span class="ld-rank">1</span><b class="ld-dot"></b><span class="ld-name">GPT-Ada</span><span class="ld-score">177</span></li><li class="is-a"><span class="ld-rank">2</span><b class="ld-dot"></b><span class="ld-name">Claude Opus 5.6</span><span class="ld-score">175</span></li><li class="is-b"><span class="ld-rank">2</span><b class="ld-dot"></b><span class="ld-name">GPT-6.3 Astra</span><span class="ld-score">175</span></li><li class=""><span class="ld-rank">4</span><b class="ld-dot"></b><span class="ld-name">Claude Fable 5.2</span><span class="ld-score">172</span></li><li class=""><span class="ld-rank">5</span><b class="ld-dot"></b><span class="ld-name">GPT-6.2 Astra</span><span class="ld-score">171</span></li></ol><p class="ld-missing">GPT-Ada: access by invitation. Credible interval for the leader: 173 to 183</p></div><div class="ld-col"><h3><a href="https://artificialanalysis.ai/evaluations/gdpval-aa" target="_blank" rel="noreferrer">Professional tasks (GDPval-AA) ↗</a></h3><p class="ld-sub">Artificial Analysis · v2.1, Elo score from pairwise comparisons</p><ol><li class=""><span class="ld-rank">1</span><b class="ld-dot"></b><span class="ld-name">Claude Opus 5.5</span><span class="ld-score">1,866</span></li><li class=""><span class="ld-rank">2</span><b class="ld-dot"></b><span class="ld-name">Muse Wonder Full</span><span class="ld-score">1,857</span></li><li class=""><span class="ld-rank">3</span><b class="ld-dot"></b><span class="ld-name">Kimi K3.1 Pro</span><span class="ld-score">1,857</span></li><li class=""><span class="ld-rank">6</span><b class="ld-dot"></b><span class="ld-name">Claude Fable 5.2</span><span class="ld-score">1,833</span></li><li class="is-a"><span class="ld-rank">11</span><b class="ld-dot"></b><span class="ld-name">Claude Opus 5.6</span><span class="ld-score">1,769</span></li></ol><p class="ld-missing">GPT-6.3 Astra: not ranked</p></div><div class="ld-col"><h3><a href="https://arcprize.org/leaderboard" target="_blank" rel="noreferrer">Adapting to the unfamiliar (ARC-AGI-3) ↗</a></h3><p class="ld-sub">ARC Prize · verified scores, standard protocol</p><ol><li class="is-a"><span class="ld-rank">1</span><b class="ld-dot"></b><span class="ld-name">Claude Opus 5.6</span><span class="ld-score">86.6%</span></li><li class="is-b"><span class="ld-rank">2</span><b class="ld-dot"></b><span class="ld-name">GPT-6.3 Astra</span><span class="ld-score">83.0%</span></li><li class=""><span class="ld-rank">3</span><b class="ld-dot"></b><span class="ld-name">Claude Fable 5.2</span><span class="ld-score">81.2%</span></li><li class=""><span class="ld-rank">4</span><b class="ld-dot"></b><span class="ld-name">Claude Sonnet 5.6</span><span class="ld-score">70.7%</span></li><li class=""><span class="ld-rank">5</span><b class="ld-dot"></b><span class="ld-name">GPT-6.2 Astra</span><span class="ld-score">70.3%</span></li></ol><p class="ld-missing">With the provider’s own setup: 100% for Claude Opus 5.6, GPT-6.3 Astra and GPT-6.2 Astra</p></div></div>
+        <figcaption>Snapshot as of 23 December 2026, soon outdated: follow the links for today’s results. The two highlighted models were released on 11 and 21 December. Gaps between the leaders are often smaller than the measurement uncertainty. ARC-AGI-2, the previous version of the test, is now saturated: the top three score above 95%. None of these tests tells you which model suits your use: that must be checked on your own tasks.</figcaption>
       </figure>
-    </div>
-    <p class="obs-synth-foot">After the <a href="https://labs.scale.com/leaderboard/rli" target="_blank" rel="noopener noreferrer">Remote Labor Index</a> (Center for AI Safety and Scale AI), leaderboard consulted on 23&nbsp;December 2026. The authors publish no confidence interval.</p>
-    <details class="obs-tables obs-cap-details" id="valeurs-projets">
-      <summary>See the projects completed by model</summary>
-      <table class="obs-cap-table">
-        <caption>Projects whose deliverable is at least as good as the professional’s, out of 240 (Remote Labor Index, December 2026)</caption>
-        <thead><tr><th scope="col">Model and release date</th><th scope="col">Projects completed</th><th scope="col">Share</th></tr></thead>
-        <!-- obs:projets-rows:start -->
-        <tbody>
-        <tr><th scope="row">Gemini 2.5 Pro<small>June 2025</small></th><td>2</td><td>0.8%</td></tr>
-        <tr><th scope="row">Grok 4<small>July 2025</small></th><td>5</td><td>2.1%</td></tr>
-        <tr><th scope="row">Manus 1.0<small>when the test was launched, October 2025</small></th><td>6</td><td>2.5%</td></tr>
-        <tr><th scope="row">Claude Opus 4.5<small>November 2025</small></th><td>9</td><td>3.8%</td></tr>
-        <tr><th scope="row">Claude Opus 4.6<small>February 2026</small></th><td>10</td><td>4.2%</td></tr>
-        <tr><th scope="row">GPT-5.5<small>April 2026</small></th><td>15</td><td>6.3%</td></tr>
-        <tr><th scope="row">Claude Opus 4.8<small>May 2026</small></th><td>20</td><td>8.3%</td></tr>
-        <tr><th scope="row">Claude Fable 5<small>June 2026</small></th><td>38</td><td>15.8%</td></tr>
-        <tr><th scope="row">Claude Fable 5.1<small>September 2026</small></th><td>43</td><td>17.9%</td></tr>
-        <tr><th scope="row">GPT-6 Astra<small>September 2026</small></th><td>50</td><td>20.8%</td></tr>
-        <tr><th scope="row">Claude Opus 5.5<small>September 2026</small></th><td>51</td><td>21.3%</td></tr>
-        <tr><th scope="row">Claude Fable 5.2<small>November 2026</small></th><td>99</td><td>41.3%</td></tr>
-        <tr><th scope="row">Gemini 4 Neon<small>November 2026</small></th><td>56</td><td>23.3%</td></tr>
-        <tr><th scope="row">Claude Opus 5.6<small>December 2026</small></th><td>127</td><td>52.9%</td></tr>
-        </tbody>
-        <!-- obs:projets-rows:end -->
-      </table>
-      <p class="obs-cap-sources">Models selected by the test’s authors, plus the best agent at launch. The full leaderboard includes others, such as Gemini&nbsp;4 Carbon (20%). Sources: <a href="https://labs.scale.com/leaderboard/rli" target="_blank" rel="noopener noreferrer">Scale AI leaderboard</a> · <a href="https://www.remotelabor.ai/" target="_blank" rel="noopener noreferrer">Release dates and trend, Remote Labor Index website</a> · <a href="https://arxiv.org/abs/2510.26787" target="_blank" rel="noopener noreferrer">Original paper, 2025</a></p>
-    </details>
-  </section>
-
-  <section class="safety-section" id="derniers-modeles" aria-labelledby="derniers-title">
-    <h2 id="derniers-title">The latest models do not improve everywhere.</h2>
-    <p class="safety-section-intro">GPT-6.3 Astra and Claude Opus&nbsp;5.6 were released in December. Epoch AI’s general index places them ahead of the September models. On office deliverables, however, Claude Opus&nbsp;5.6 scores below Claude Opus&nbsp;5.5.</p>
-    <table class="obs-cap-table obs-recent">
-      <caption class="obs-visually-hidden">Scores of the models released in December 2026, compared with the best model released in September</caption>
-      <thead><tr><th scope="col">Measure</th><th scope="col">Best model released in September</th><th scope="col">GPT-6.3 Astra</th><th scope="col">Claude Opus&nbsp;5.6</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Freelance projects<small>Remote Labor Index, share completed</small></th><td>21.3%<small>Claude Opus&nbsp;5.5</small></td><td class="is-empty">Not ranked</td><td>52.9%</td></tr>
-        <tr><th scope="row">General level<small>Epoch AI’s ECI index</small></th><td>169<small>GPT-6 Astra</small></td><td>175</td><td>175</td></tr>
-        <tr><th scope="row">Office deliverables<small>GDPval-AA, Elo score</small></th><td>1,866<small>Claude Opus&nbsp;5.5</small></td><td class="is-empty">Not ranked</td><td>1,769</td></tr>
-        <tr><th scope="row">Occupational medicine<small>BenchMedTrav, overall score</small></th><td>98.0%<small>Claude Opus&nbsp;5.5</small></td><td>96.5%</td><td class="is-empty">Not tested</td></tr>
-      </tbody>
-    </table>
-    <p class="obs-synth-foot">Values taken on 23&nbsp;December 2026; compare them along a row. At the top of the ECI index with 177, GPT-Ada (OpenAI) is available by invitation only. Sources: <a href="https://labs.scale.com/leaderboard/rli" target="_blank" rel="noopener noreferrer">Remote Labor Index</a> · <a href="https://epoch.ai/eci" target="_blank" rel="noopener noreferrer">Epoch AI</a> · <a href="https://artificialanalysis.ai/evaluations/gdpval-aa" target="_blank" rel="noopener noreferrer">GDPval-AA, Artificial Analysis</a> · <a href="/en/benchmark/occupational-physician/">BenchMedTrav, our pilot study</a></p>
-  </section>
-
-  <section class="safety-section" id="tendance" aria-labelledby="tendance-title">
-    <h2 id="tendance-title">Task length according to METR: from 7 minutes to 40 hours.</h2>
-    <p class="safety-section-intro">METR estimates the time an expert human would spend on the tasks a model completes on its own half the time. The higher the point, the longer these tasks. The organisation stopped updating its historical curve on 8&nbsp;September 2026; the values below come from its report of 20&nbsp;November, on fifteen models from OpenAI and Anthropic.</p>
-    <div class="obs-cap">
-      <div class="obs-cap-keys">
-        <div class="obs-cap-key">
-          <p class="obs-label">May 2024</p>
-          <p class="obs-cap-val">7 minutes</p>
-          <p class="obs-cap-text">GPT-4o, the oldest of the models tested, completed tasks of this length half the time.</p>
-        </div>
-        <div class="obs-cap-key">
-          <p class="obs-label">Latest measure · September 2026</p>
-          <p class="obs-cap-val">≈&nbsp;40 hours</p>
-          <p class="obs-cap-text">The length measured for GPT-6 Astra and Claude Opus&nbsp;5.5: about 340&nbsp;times that of May 2024. The uncertainty is great: from 13 to 2,645&nbsp;hours for GPT-6 Astra.</p>
-        </div>
-        <div class="obs-cap-key">
-          <p class="obs-label">Trend</p>
-          <p class="obs-cap-val">×2 in 3.6&nbsp;months</p>
-          <p class="obs-cap-text">Doubling rate measured from May 2024 to September 2026. Models released since then, including GPT-6.3 Astra and Claude Opus&nbsp;5.6, are not covered.</p>
-        </div>
-      </div>
-      <figure class="obs-cap-fig" aria-labelledby="obs-cap-title">
+      <!-- obs:fig-classement:end -->
+      <!-- obs:fig-bonds:start -->
+      <figure class="fig" id="tests">
+        <div class="fig-head"><span>Figure 2 · Data</span><h2>Two tests considered difficult, surpassed in a matter of months.</h2></div>
+        <div class="fig-pair"><div><svg class="fig-svg" viewBox="0 0 380 262" role="img" aria-label="GDPval, share of deliverables rated at least equivalent to experts’ work: 47.6% in September 2025, 70.9% in December 2025, 83% in March 2026, 84.9% in April 2026."><text class="dg-strong" x="0" y="16" text-anchor="start">GDPval · professional tasks</text><text class="dg-small" x="0" y="34" text-anchor="start">deliverable rated equal to or better than an expert’s</text><line class="fx-grid" x1="40" x2="364" y1="222.0" y2="222.0"/><text class="fx-tick" x="34" y="226.0" text-anchor="end">0%</text><line class="fx-grid" x1="40" x2="364" y1="179.0" y2="179.0"/><text class="fx-tick" x="34" y="183.0" text-anchor="end">25%</text><line class="fx-grid" x1="40" x2="364" y1="136.0" y2="136.0"/><text class="fx-tick" x="34" y="140.0" text-anchor="end">50%</text><line class="fx-grid" x1="40" x2="364" y1="93.0" y2="93.0"/><text class="fx-tick" x="34" y="97.0" text-anchor="end">75%</text><line class="fx-grid" x1="40" x2="364" y1="50.0" y2="50.0"/><text class="fx-tick" x="34" y="54.0" text-anchor="end">100%</text><line class="fx-threshold" x1="40" x2="364" y1="136.0" y2="136.0"/><text class="fx-note-muted" x="364" y="131.0" text-anchor="end">parity with the expert</text><text class="fx-tick" x="56.0" y="240" text-anchor="middle">Sept. 2025</text><text class="fx-tick" x="179.0" y="240" text-anchor="middle">Mar. 2026</text><text class="fx-tick" x="302.0" y="240" text-anchor="middle">Sept. 2026</text><line class="fx-axis" x1="40" x2="364" y1="222" y2="222"/><polyline class="fx-line" points="58.1,140.1 119.6,100.1 181.1,79.2 201.6,76.0"/><g class="fx-point" tabindex="0" data-tip="Claude Opus 4.1 · Sept. 2025 · 47.6%"><circle class="fx-hit" cx="58.1" cy="140.1" r="11"/><circle class="fx-dot" cx="58.1" cy="140.1" r="4.5"/></g><text class="fx-label" x="66.1" y="156.1" text-anchor="start">Claude Opus 4.1 · 47.6%</text><g class="fx-point" tabindex="0" data-tip="GPT-5.2 Thinking · Dec. 2025 · 70.9%"><circle class="fx-hit" cx="119.6" cy="100.1" r="11"/><circle class="fx-dot" cx="119.6" cy="100.1" r="4.5"/></g><text class="fx-label" x="127.6" y="118.1" text-anchor="start">GPT-5.2 Thinking · 70.9%</text><g class="fx-point" tabindex="0" data-tip="GPT-5.4 · Mar. 2026 · 83.0%"><circle class="fx-hit" cx="181.1" cy="79.2" r="11"/><circle class="fx-dot" cx="181.1" cy="79.2" r="4.5"/></g><g class="fx-point" tabindex="0" data-tip="GPT-5.5 · Apr. 2026 · 84.9%"><circle class="fx-hit" cx="201.6" cy="76.0" r="11"/><circle class="fx-dot" cx="201.6" cy="76.0" r="4.5"/></g><text class="fx-label" x="197.6" y="64.0" text-anchor="end">GPT-5.5 · 84.9%</text></svg></div><div><svg class="fig-svg" viewBox="0 0 380 262" role="img" aria-label="ARC-AGI-3, best verified score under the standard protocol: 0.51% at launch in March 2026, 30.2% for Claude Opus 5 in July, 62.7% for GPT-6 Astra in September, 81.2% for Claude Fable 5.2 in November, 86.6% for Claude Opus 5.6 in December 2026."><text class="dg-strong" x="0" y="16" text-anchor="start">ARC-AGI-3 · adapting to the unfamiliar</text><text class="dg-small" x="0" y="34" text-anchor="start">levels solved, standard protocol (humans: 100%)</text><line class="fx-grid" x1="40" x2="364" y1="222.0" y2="222.0"/><text class="fx-tick" x="34" y="226.0" text-anchor="end">0%</text><line class="fx-grid" x1="40" x2="364" y1="179.0" y2="179.0"/><text class="fx-tick" x="34" y="183.0" text-anchor="end">25%</text><line class="fx-grid" x1="40" x2="364" y1="136.0" y2="136.0"/><text class="fx-tick" x="34" y="140.0" text-anchor="end">50%</text><line class="fx-grid" x1="40" x2="364" y1="93.0" y2="93.0"/><text class="fx-tick" x="34" y="97.0" text-anchor="end">75%</text><line class="fx-grid" x1="40" x2="364" y1="50.0" y2="50.0"/><text class="fx-tick" x="34" y="54.0" text-anchor="end">100%</text><line class="fx-threshold" x1="40" x2="364" y1="50.0" y2="50.0"/><text class="fx-note-muted" x="364" y="45.0" text-anchor="end">humans</text><text class="fx-tick" x="56.0" y="240" text-anchor="middle">Sept. 2025</text><text class="fx-tick" x="179.0" y="240" text-anchor="middle">Mar. 2026</text><text class="fx-tick" x="302.0" y="240" text-anchor="middle">Sept. 2026</text><line class="fx-axis" x1="40" x2="364" y1="222" y2="222"/><polyline class="fx-line" points="181.1,221.1 263.1,170.1 304.1,114.2 345.1,82.3 365.6,73.0"/><g class="fx-point" tabindex="0" data-tip="GPT-5.6 · July 2026 · 7.8%"><circle class="fx-hit" cx="263.1" cy="208.6" r="11"/><circle class="fx-dot is-out" cx="263.1" cy="208.6" r="4.5"/></g><g class="fx-point" tabindex="0" data-tip="Gemini 3.8 Flash · Sept. 2026 · 10.4%"><circle class="fx-hit" cx="304.1" cy="204.1" r="11"/><circle class="fx-dot is-out" cx="304.1" cy="204.1" r="4.5"/></g><g class="fx-point" tabindex="0" data-tip="GPT-6.1 Sol · Sept. 2026 · 52.7%"><circle class="fx-hit" cx="304.1" cy="131.4" r="11"/><circle class="fx-dot is-out" cx="304.1" cy="131.4" r="4.5"/></g><g class="fx-point" tabindex="0" data-tip="Gemini 4 Argon · Oct. 2026 · 49.8%"><circle class="fx-hit" cx="324.6" cy="136.3" r="11"/><circle class="fx-dot is-out" cx="324.6" cy="136.3" r="4.5"/></g><g class="fx-point" tabindex="0" data-tip="Gemini 4 Carbon · Nov. 2026 · 65.1%"><circle class="fx-hit" cx="345.1" cy="110.0" r="11"/><circle class="fx-dot is-out" cx="345.1" cy="110.0" r="4.5"/></g><g class="fx-point" tabindex="0" data-tip="Best system at launch · Mar. 2026 · 0.5%"><circle class="fx-hit" cx="181.1" cy="221.1" r="11"/><circle class="fx-dot" cx="181.1" cy="221.1" r="4.5"/></g><text class="fx-label" x="172.1" y="225.1" text-anchor="end">at launch · 0.5%</text><g class="fx-point" tabindex="0" data-tip="Claude Opus 5 · July 2026 · 30.2%"><circle class="fx-hit" cx="263.1" cy="170.1" r="11"/><circle class="fx-dot" cx="263.1" cy="170.1" r="4.5"/></g><text class="fx-label" x="255.1" y="162.1" text-anchor="end">Claude Opus 5 · 30.2%</text><g class="fx-point" tabindex="0" data-tip="GPT-6 Astra · Sept. 2026 · 62.7%"><circle class="fx-hit" cx="304.1" cy="114.2" r="11"/><circle class="fx-dot" cx="304.1" cy="114.2" r="4.5"/></g><text class="fx-label" x="296.1" y="104.2" text-anchor="end">GPT-6 Astra · 62.7%</text><g class="fx-point" tabindex="0" data-tip="Claude Fable 5.2 · Nov. 2026 · 81.2%"><circle class="fx-hit" cx="345.1" cy="82.3" r="11"/><circle class="fx-dot" cx="345.1" cy="82.3" r="4.5"/></g><text class="fx-label" x="334.6" y="80.0" text-anchor="end">Claude Fable 5.2 · 81.2%</text><g class="fx-point" tabindex="0" data-tip="Claude Opus 5.6 · Dec. 2026 · 86.6%"><circle class="fx-hit" cx="365.6" cy="73.0" r="11"/><circle class="fx-dot" cx="365.6" cy="73.0" r="4.5"/></g><text class="fx-label" x="357.6" y="61.0" text-anchor="end">Claude Opus 5.6 · 86.6%</text></svg></div></div>
+        <figcaption>Sources: GDPval, figures published by <a href="https://openai.com/index/introducing-gpt-5-5/" target="_blank" rel="noreferrer">OpenAI</a>, the test’s designer (September 2025 to April 2026); as of late September 2026, no comparable figures had been published for GPT-6 Astra or Claude Opus 5.5. <a href="https://arcprize.org/leaderboard" target="_blank" rel="noreferrer">ARC-AGI-3, scores verified by ARC Prize</a>, December 2026; with a setup that retains the model’s reasoning between moves, three models reach 100%: the score depends on the protocol. Red line: best score to date; grey points: other models.</figcaption>
+      </figure>
+      <!-- obs:fig-bonds:end -->
+      <!-- obs:fig-rli:start -->
+      <figure class="fig" id="projets">
+        <div class="fig-head"><span>Figure 3 · Data</span><h2>Freelance projects completed end to end: from 2.5% to 53% in fourteen months.</h2></div>
+        <div class="hb" role="img" aria-label="Remote Labor Index, share of projects whose deliverable is as good as the professional’s: 2.5% for the best agent at launch in October 2025, 8% for Claude Opus 4.8 in May 2026, 16% for Claude Fable 5 in June, 21% for GPT-6 Astra and for Claude Opus 5.5 in September, 17% for Gemini 4 Argon in October, 41% for Claude Fable 5.2 in November, 53% for Claude Opus 5.6 in December 2026."><div class="hb-row"><span class="hb-label">Best agent at launch <small>Oct. 2025</small></span><span class="hb-track"><i style="width:2.50%"></i></span><span class="hb-value">2.5%</span></div><div class="hb-row"><span class="hb-label">Claude Opus 4.8 <small>May 2026</small></span><span class="hb-track"><i style="width:8.33%"></i></span><span class="hb-value">8%</span></div><div class="hb-row"><span class="hb-label">Claude Fable 5 <small>June 2026</small></span><span class="hb-track"><i style="width:15.83%"></i></span><span class="hb-value">16%</span></div><div class="hb-row"><span class="hb-label">GPT-6 Astra <small>Sept. 2026</small></span><span class="hb-track"><i style="width:20.83%"></i></span><span class="hb-value">21%</span></div><div class="hb-row"><span class="hb-label">Claude Opus 5.5 <small>Sept. 2026</small></span><span class="hb-track"><i style="width:21.25%"></i></span><span class="hb-value">21%</span></div><div class="hb-row"><span class="hb-label">Gemini 4 Argon <small>Oct. 2026</small></span><span class="hb-track"><i style="width:17.08%"></i></span><span class="hb-value">17%</span></div><div class="hb-row"><span class="hb-label">Claude Fable 5.2 <small>Nov. 2026</small></span><span class="hb-track"><i style="width:41.25%"></i></span><span class="hb-value">41%</span></div><div class="hb-row is-key"><span class="hb-label">Claude Opus 5.6 <small>Dec. 2026</small></span><span class="hb-track"><i style="width:52.92%"></i></span><span class="hb-value">53%</span></div><div class="hb-axis" aria-hidden="true"><span></span><span class="hb-scale"><em>0%</em><em>50%</em><em>100%</em></span><span></span></div></div>
+        <figcaption>Source: <a href="https://labs.scale.com/leaderboard/rli" target="_blank" rel="noreferrer">Remote Labor Index</a>, Center for AI Safety and Scale AI, leaderboard consulted on 23 December 2026; dates are model release dates. Share of the 240 projects (23 Upwork categories, 29 hours of work on average) whose deliverable is rated at least as good as the professional’s by a majority of three evaluators. Nearly half of the projects remain out of reach of the best model, and the test excludes client relations, physical work and long-running projects.</figcaption>
+      </figure>
+      <!-- obs:fig-rli:end -->
+      <figure class="fig" id="tendance">
+        <div class="fig-head"><span>Figure 4 · Data</span><h2>Length of tasks completed: from 7 minutes to 40 hours in twenty-eight months.</h2></div>
+        <p class="obs-cap-title" id="obs-cap-title">Tasks completed half the time, in working time of a human expert</p>
         <div class="obs-cap-box">
-          <p class="obs-cap-title" id="obs-cap-title">Length of the tasks completed half the time, by model release date</p>
           <!-- obs:capacites-plot:start -->
           <div class="obs-cap-plot" id="obs-cap-plot" role="img" aria-label="Chart: length of the tasks completed half the time by 15 models, from 7 min for GPT-4o (May 2024) to 40 h for GPT-6 Astra (September 2026), on a logarithmic scale. The values are in the folded table under the chart.">
             <span class="obs-cap-y" style="top:88.36%"><b>10 min</b></span>
@@ -243,10 +160,7 @@
           <!-- obs:capacites-plot:end -->
         </div>
         <div class="obs-under"><span class="obs-cap-scale">Logarithmic scale. Vertical lines: 80% confidence interval.</span><span class="obs-hint" id="obs-cap-hint" hidden>Hover over or tap a point to read its value.</span></div>
-      </figure>
-    </div>
-    <p class="obs-synth-foot">After <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener noreferrer">METR, November 2026 update</a> (CC&nbsp;BY): data and findings from METR, adapted and translated. Figures taken on 22&nbsp;November 2026.</p>
-    <details class="obs-tables obs-cap-details" id="valeurs">
+        <details class="fig-data" id="valeurs">
       <summary>See the task lengths by model</summary>
       <table class="obs-cap-table">
         <caption>50% time horizon on the TH1.1 and TH2 task suites combined (METR, November 2026)</caption>
@@ -271,27 +185,9 @@
         </tbody>
         <!-- obs:capacites-rows:end -->
       </table>
-      <p class="obs-cap-sources"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener noreferrer">METR, report of 20 November 2026</a> · <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">METR, historical curve and definition of the time horizon</a></p>
     </details>
-  </section>
-
-  <section class="safety-section" id="forces" aria-labelledby="forces-title">
-    <h2 id="forces-title">Strengths and weaknesses according to METR.</h2>
-    <div class="safety-grid">
-      <article><h3>Strong at coding.</h3><p>On programming and optimisation tasks, models usually match or outperform skilled humans.</p></article>
-      <article><h3>Performance drops when tasks are costly to reproduce for training.</h3><p>On these tasks, the human working time corresponding to a one-in-two success rate was 2.9 times shorter. Cost here refers to building the training exercise.</p></article>
-      <article><h3>Weaker at judging.</h3><p>People did better in METR’s tests when the model had no way to check whether its answer was correct.</p></article>
-    </div>
-  </section>
-
-  <section class="safety-section" id="limites" aria-labelledby="limites-title">
-    <h2 id="limites-title">What these measures do not say.</h2>
-    <p class="safety-section-intro">Before citing one of these measures for an occupation, check the task tested, how success is judged and the uncertainty around the estimate.</p>
-    <div class="safety-grid">
-      <article><h3>Projects without client relations.</h3><p>The Remote Labor Index excludes physical work, contact with the client and long-running projects. It covers 23 of Upwork’s 64 categories, including architecture, data analysis and video animation. Completing an isolated project says little about the rest of the job.</p></article>
-      <article><h3>Human durations, software tasks.</h3><p>METR’s horizon gives the time an expert would spend on the task; the model is usually faster on those it completes. Programming, optimisation and machine learning dominate the series, far from the variety of occupations.</p></article>
-      <article><h3>Increasingly fragile measures.</h3><p>Within a year, METR’s first set of tasks became too easy to distinguish the strongest models. In the new one, human time is usually estimated, and the confidence intervals of the latest models are very wide.</p></article>
-    </div>
+        <figcaption>Source: <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noreferrer">METR, November 2026 update</a> (CC&nbsp;BY), data adapted. Uncertainty is high for the latest models: from 13 to 2,645&nbsp;hours for GPT-6 Astra (95% interval). These are mostly software tasks: METR rates the models as strong at coding, and weaker when they cannot check their own answer. The series stops at the September 2026 models, and METR no longer updates <a href="https://metr.org/time-horizons/" target="_blank" rel="noreferrer">its historical curve</a>.</figcaption>
+      </figure>
   </section>
 
   <nav class="safety-next" aria-label="Continue reading">
