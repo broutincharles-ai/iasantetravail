@@ -26,38 +26,13 @@
       label(50, bottom + 33, source, 18, ink) + label(50, bottom + 62, url, 17, muted) + '</svg>';
   }
 
-  function projects() {
-    const section = one('#projets');
-    const source = one('.obs-synth-foot a', section);
-    const table = one('.obs-cap-table', section);
-    const csv = [[t('Modèle', 'Model'), t('Sortie', 'Release'), t('Projets réussis', 'Projects completed'),
-      t('Part (%)', 'Share (%)'), t('Définition', 'Definition'), 'Source', 'URL']];
-    for (const tr of all('tbody tr', table)) {
-      const [model, count, share] = tr.cells;
-      csv.push([model.firstChild.textContent.trim(), read('small', model), count.textContent.trim(),
-        share.textContent.replace('%', '').trim(), table.caption.textContent, source.textContent, source.href]);
-    }
-    const body = [label(50, 134, read('#obs-projets-title'), 19, muted),
-      label(50, 162, read('.obs-cap-scale', section), 17, muted)];
-    let cy = 212;
-    for (const row of all('.obs-bars li', section)) {
-      const name = one('.obs-bar-label', row);
-      body.push(label(50, cy, name.firstChild.textContent.trim(), 21, ink, true),
-        label(1225, cy, read('.obs-bar-val', row), 21, brick, true, 'end'),
-        label(50, cy + 27, read('small', name), 17, muted), rect(50, cy + 43, 1170, 13, '#e0ded5'),
-        rect(50, cy + 43, 11.7 * parseFloat(one('i', row).style.width), 13, brick));
-      cy += 99;
-    }
-    return { name: 'Remote-Labor-Index', csv, svg: frame(read('#projets-title'), body.join(''), cy - 6,
-      source.textContent + '  ·  Center for AI Safety, Scale AI  ·  ' + read('.safety-byline time'), source.href) };
-  }
-
   function horizon() {
     const section = one('#tendance');
-    const source = one('.obs-synth-foot a', section);
+    const source = one('figcaption a', section);
     const x = pct => 138 + parseFloat(pct) * 10.85;
     const y = pct => 187 + parseFloat(pct) * 4.65;
-    const body = [label(50, 134, read('.obs-cap-scale', section) + '   ·   ' + read('.obs-cap-rate', section), 19, muted)];
+    const body = [label(50, 130, read('#obs-cap-title'), 19, muted),
+      label(50, 158, read('.obs-cap-scale', section) + '   ·   ' + read('.obs-cap-rate', section), 17, muted)];
     const zone = x(one('.obs-cap-zone').style.left);
     body.push(rect(zone, y(0), x(100) - zone, 465, '#ede7db'),
       label(zone + 7, y(80), read('.obs-cap-zone'), 16, muted));
@@ -90,7 +65,7 @@
       body.push(label(x(el.style.left) + (left ? -18 : 15), y(el.style.top) + (left ? -15 : 23),
         el.textContent, 18, ink, true, left ? 'end' : 'start'));
     }
-    return { name: 'METR', csv, svg: frame(read('#obs-cap-title'), body.join(''), 712,
+    return { name: 'METR', csv, svg: frame(read('h2', section), body.join(''), 712,
       source.textContent + '  ·  TH1.1 + TH2  ·  CC BY  ·  ' + t('Adaptation', 'Adapted chart'), source.href) };
   }
 
@@ -212,10 +187,8 @@
     controls.append(status);
     host.after(controls);
   }
-  for (const [id, build] of [['#projets', projects], ['#tendance', horizon]]) {
-    const figure = one(id + ' .obs-cap-fig');
-    if (figure) attach(figure.lastElementChild, build);
-  }
+  const trend = one('#tendance .fig-data');
+  if (trend) attach(trend, horizon);
   const map = one('.obs-fig');
   if (map) attach(map, world);
   for (const section of all('.obs-synth-block,.obs-compare')) attach(section, () => bars(section));
