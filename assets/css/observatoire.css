@@ -252,6 +252,18 @@ body.observatory-page .safety-intro p.obs-crumb { margin: 0 auto 16px; font: 600
 .obs-cap-table :is(th, td):last-child { padding-right: 0; }
 .obs-cap-table thead th { border-bottom-color: var(--line-strong); color: var(--muted, #5b615b); font: 600 13px/1.4 var(--sans); }
 .obs-cap-table tbody th { font-weight: 500; }
+/* Derniers modèles : une ligne par mesure, une colonne par modèle ; les barres des projets réels reprennent .obs-bars */
+.obs-cap-box .obs-bars { margin: 0; }
+.obs-cap-box-bars { padding-bottom: 22px; }
+.obs-recent { max-width: 940px; margin-bottom: 0; table-layout: fixed; }
+.obs-recent :is(th, td) { padding-block: 13px 14px; white-space: normal; }
+.obs-recent thead th { vertical-align: bottom; }
+.obs-recent :is(thead th, tbody th):first-child { width: 34%; }
+.obs-recent tbody th { font-size: 16px; font-weight: 600; }
+.obs-recent td { color: var(--ink); font-size: 18px; font-weight: 600; }
+.obs-recent td small { display: block; color: var(--muted, #5b615b); font-size: 13px; font-weight: 400; }
+.obs-recent td.is-empty { color: var(--muted, #5b615b); font-size: 15px; font-weight: 400; }
+.obs-recent + .obs-synth-foot a { white-space: nowrap; }
 @media (max-width: 940px) {
   .obs-cap { grid-template-columns: minmax(0, 1fr); }
   .obs-cap-fig { margin-top: 26px; }
@@ -261,6 +273,9 @@ body.observatory-page .safety-intro p.obs-crumb { margin: 0 auto 16px; font: 600
   .obs-cap-plot { min-height: 290px; margin-left: 38px; }
   .obs-cap-table :is(th, td) { padding-right: 10px; }
   .obs-cap-table thead th { white-space: normal; }
+  .obs-recent :is(thead th, tbody th):first-child { width: 31%; }
+  .obs-recent :is(tbody th, td) { font-size: 15px; }
+  .obs-recent td.is-empty { font-size: 13px; }
 }
 @media print { .obs-cap-box, .obs-cap-pt, .obs-cap-zone { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 

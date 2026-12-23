@@ -1,8 +1,9 @@
 // Rebuilds the generated parts of the Observatory, in French and in English:
 // - the three data tables of the map (/observatoire/metriques-macroeconomiques/ and
 //   /en/observatory/macroeconomic-metrics/), from content/observatoire/usage-ia.json;
-// - the trend plot and the table of model capabilities (/observatoire/capacites-modeles/ and
-//   /en/observatory/model-capabilities/), from content/observatoire/capacites-modeles.json.
+// - the bars and the table of completed projects, then the trend plot and the table of METR time
+//   horizons (/observatoire/capacites-modeles/ and /en/observatory/model-capabilities/), from
+//   content/observatoire/remote-labor-index.json and content/observatoire/capacites-modeles.json.
 //
 //   node scripts/build-observatoire.mjs
 //
@@ -153,6 +154,24 @@ function capabilitiesFor({ locale, index }) {
   };
 }
 
+// ---------------------------------------------------------------------------------------------
+// Remote Labor Index: share of real freelance projects a model delivers at least as well as the
+// professional. Bars and table rows follow the release dates; the figures are counts of projects.
+const labor = JSON.parse(await readFile(path.join(root, "content/observatoire/remote-labor-index.json"), "utf8"));
+
+function laborFor({ locale, index }) {
+  const percent = value => `${value.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${index === 0 ? "&nbsp;%" : "%"}`;
+  const monthOf = iso => new Date(utc(iso)).toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+  const models = [...labor.models].sort((a, b) => utc(a.released) - utc(b.released))
+    .map(model => ({ ...model, share: (model.passed / labor.projects) * 100 }));
+  return {
+    bars: models.filter(model => model.chart).map(model =>
+      `<li><span class="obs-bar-label">${escapeHtml(model.chartName ? model.chartName[index] : model.name)}<small>${escapeHtml(monthOf(model.released))}</small></span><span class="obs-bar-track" aria-hidden="true"><i style="width:${Math.round(model.share * 100) / 100}%"></i></span><span class="obs-bar-val">${percent(model.share)}</span></li>`),
+    rows: models.map(model =>
+      `<tr><th scope="row">${escapeHtml(model.name)}<small>${escapeHtml(model.note ? model.note[index] : monthOf(model.released))}</small></th><td>${model.passed}</td><td>${percent(model.share)}</td></tr>`)
+  };
+}
+
 for (const page of PAGES) {
   const pageFile = path.join(root, page.file);
   const tables = tablesFor(page);
@@ -170,12 +189,15 @@ for (const page of CAPABILITY_PAGES) {
   const pageFile = path.join(root, page.file);
   let html = await readFile(pageFile, "utf8");
   const capability = capabilitiesFor(page);
-  for (const [key, content] of [["capacites-plot", `          ${capability.plot}`], ["capacites-rows", `        <tbody>\n        ${capability.rows.join("\n        ")}\n        </tbody>`]]) {
+  const projects = laborFor(page);
+  const bars = `            ${projects.bars.join("\n            ")}`;
+  const projectRows = `        <tbody>\n        ${projects.rows.join("\n        ")}\n        </tbody>`;
+  for (const [key, content] of [["projets-bars", bars], ["projets-rows", projectRows], ["capacites-plot", `          ${capability.plot}`], ["capacites-rows", `        <tbody>\n        ${capability.rows.join("\n        ")}\n        </tbody>`]]) {
     const block = new RegExp(`([ ]*<!-- obs:${key}:start -->)[\\s\\S]*?\\n([ ]*<!-- obs:${key}:end -->)`);
     if (!block.test(html)) throw new Error(`${page.file}: markers “${key}” are missing`);
     html = html.replace(block, (match, begin, finish) => `${begin}\n${content}\n${finish}`);
   }
   await writeFile(pageFile, html, "utf8");
-  console.log(`${page.file}: ${capability.rows.length} models plotted.`);
+  console.log(`${page.file}: ${projects.rows.length} models ranked on projects, ${capability.rows.length} plotted on time horizons.`);
 }
 console.log(`${Object.keys(pooledSize).length} pooled estimates flagged.`);
