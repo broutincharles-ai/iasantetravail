@@ -1,7 +1,10 @@
-/* Page « Capacités des modèles » : les mêmes cartes de figures que dans le guide Comprendre.
-   Les trois premières sont recopiées du guide par scripts/build-observatoire.mjs ; leurs règles reprennent
-   ici celles du guide (bloc understand-figures.css de /comprendre/), avec les tailles de readability.css.
-   La quatrième carte contient le graphique METR (.obs-cap-plot, dans observatoire.css). */
+/* Observatoire : les cartes de figures des pages « Capacités des modèles » et « Métriques macroéconomiques »,
+   sur le modèle du guide Comprendre.
+   Capacités : les trois premières cartes sont recopiées du guide par scripts/build-observatoire.mjs ; leurs
+   règles reprennent celles du guide (bloc understand-figures.css de /comprendre/), avec les tailles de
+   readability.css. La quatrième contient le graphique METR (.obs-cap-plot, dans observatoire.css).
+   Métriques : la carte du monde (observatoire.css), puis trois figures écrites dans les deux pages ;
+   seule la courbe des entreprises est générée. */
 .obs-figs {
   --fig-accent: #87301f;
   --fig-compare: #3f72a8;
@@ -87,9 +90,78 @@
 .obs-figs .fig-data summary { cursor: pointer; color: var(--ink); font-weight: 600; }
 .obs-figs .fig-data .obs-cap-table { margin: 14px 0 4px; }
 
+/* Métriques macroéconomiques : un titre et une unité au-dessus de chaque graphique */
+.obs-figs.is-macro figcaption { text-wrap: pretty; }
+.obs-figs .fig-panel { min-width: 0; scroll-margin-top: 130px; }
+.safety-overview .obs-figs .fig-panel h3 { margin: 0; color: var(--ink); font: 650 16px/1.3 var(--sans); letter-spacing: normal; }
+.obs-figs .fig-sub { margin: 3px 0 16px; color: var(--fig-muted); font-size: 13.5px; line-height: 1.45; }
+.obs-figs .fig-note { margin: 20px 0 0; color: var(--fig-muted); font-size: 13.5px; line-height: 1.5; text-wrap: pretty; }
+
+/* Barres dans une demi-carte : le libellé passe au-dessus de sa barre */
+.obs-figs .hb.is-stacked { gap: 13px; }
+.obs-figs .hb.is-stacked .hb-row { grid-template-columns: minmax(0, 1fr) 52px; gap: 5px 12px; }
+.obs-figs .hb.is-stacked .hb-label { grid-column: 1 / -1; text-align: left; }
+.obs-figs .hb.is-stacked .hb-value { text-align: right; }
+
+/* Courbe des entreprises : même construction que le graphique METR */
+.obs-figs .obs-line-plot { flex: none; min-height: 0; height: 206px; margin: 6px 58px 34px 40px; border-bottom: 0; }
+.obs-figs .obs-line-plot .obs-cap-y { border-top-color: var(--fig-grid); }
+.obs-figs .obs-line-plot .obs-cap-y.is-zero { border-top-color: var(--fig-line-strong); }
+.obs-figs .obs-line-plot .obs-cap-x { height: 0; border: 0; }
+.obs-figs .obs-line-plot polyline { fill: none; stroke: var(--fig-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.obs-figs .obs-line-plot polyline.is-fr { stroke: var(--fig-compare); }
+.obs-line-pt { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--fig-accent); box-shadow: 0 0 0 2px var(--fig-panel); outline: none; }
+.obs-line-pt.is-fr { background: var(--fig-compare); }
+.obs-line-pt::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.obs-line-pt:is(:hover, :focus-visible) { z-index: 1; box-shadow: 0 0 0 2px var(--fig-panel), 0 0 0 4px var(--ink); }
+.obs-line-start { position: absolute; color: var(--fig-soft); font: 600 13px/1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; transform: translate(-50%, calc(-100% - 11px)); }
+.obs-line-start.is-under { transform: translate(-50%, 11px); }
+.obs-line-end { position: absolute; left: calc(100% + 13px); color: var(--ink); font: 650 14px/1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateY(-50%); }
+
+/* Colonnes : un recul descend sous la ligne de zéro, une part monte au-dessus
+   (--v : la valeur, en points ; --max : la plus grande du graphique) */
+.obs-figs .ld.is-charts .ld-sub { min-height: 2.8em; margin-bottom: 0; font-size: 12.5px; }
+.obs-figs .cg { --unit: 4.6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 14px; margin-top: 18px; }
+.obs-figs .cg.is-down { grid-template-rows: auto auto; }
+.obs-figs .cg-col { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
+.obs-figs .cg-label { padding: 0 2px 8px; color: var(--fig-soft); font-size: 13px; line-height: 1.3; text-align: center; text-wrap: balance; }
+.obs-figs .is-down .cg-label { display: grid; align-items: end; min-height: calc(2.6em + 8px); }
+.obs-figs .cg-plot { position: relative; display: flex; flex-direction: column; align-items: center; height: calc(var(--max) * var(--unit) + 28px); }
+.obs-figs .cg-plot::before { content: ""; position: absolute; left: -7px; right: -7px; border-top: 1px solid var(--ink); }
+.obs-figs .is-down .cg-plot::before { top: 0; }
+.obs-figs .cg-plot i { flex: none; width: 34px; height: calc(var(--v) * var(--unit)); border-radius: 0 0 4px 4px; background: var(--fig-context); opacity: .6; }
+.obs-figs .cg-plot b { padding: 7px 0; color: var(--fig-soft); font: 600 14px/1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.obs-figs .is-up .cg-plot { flex-direction: column-reverse; }
+.obs-figs .is-up .cg-plot::before { bottom: 0; }
+.obs-figs .is-up .cg-plot i { border-radius: 4px 4px 0 0; }
+.obs-figs .is-up .cg-label { order: 2; padding: 8px 2px 0; }
+.obs-figs .cg-col.is-key i { background: var(--fig-accent); opacity: 1; }
+.obs-figs .cg-col.is-key :is(b, .cg-label) { color: var(--ink); font-weight: 700; }
+
+/* Avant et après : 2019 en gris, 2024 en couleur */
+.obs-figs .db { display: grid; gap: 4px; }
+.obs-figs .db-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 5px 12px; align-items: center; padding: 7px 0 10px; }
+.obs-figs .db-row + .db-row { border-top: 1px solid var(--fig-grid); }
+.obs-figs .db-label { grid-column: 1 / -1; color: var(--fig-soft); font-size: 13.5px; line-height: 1.3; }
+.obs-figs .db-track { position: relative; height: 16px; margin: 0 8px 0 0; background: linear-gradient(var(--fig-line), var(--fig-line)) center / 100% 1px no-repeat; }
+.obs-figs .db-span { position: absolute; top: 7px; height: 2px; background: var(--fig-accent); }
+.obs-figs .db-track .db-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.obs-figs .db-dot.is-past { background: #a79f93; }
+.obs-figs .db-value { color: var(--fig-soft); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.obs-figs .db-row.is-key :is(.db-label, .db-value) { color: var(--ink); font-weight: 700; }
+
+/* Tableaux et sources repliés dans une carte */
+.obs-figs .fig-data + .fig-data { margin-top: 10px; }
+.obs-figs .fig-data .obs-table { margin: 18px 0 26px; font-size: 14px; }
+.obs-figs .fig-data .obs-measures { margin: 18px 0 6px; font-size: 14px; }
+.obs-figs .fig-data .obs-measures tbody th { font-size: 14.5px; }
+
 @media (max-width: 820px) {
+  .obs-figs .fig-head h2 br { display: none; }
   .obs-figs .fig-pair { grid-template-columns: 1fr; gap: 24px; }
+  .obs-figs .fig-panel + .fig-panel { padding-top: 22px; border-top: 1px solid var(--fig-line); }
   .obs-figs .ld { grid-template-columns: 1fr; }
+  .obs-figs .ld.is-charts .ld-sub, .obs-figs .is-down .cg-label { min-height: 0; }
 }
 @media (max-width: 600px) {
   .obs-figs { gap: 18px; }
@@ -97,8 +169,9 @@
   .obs-figs :is(.hb-row, .hb-axis) { grid-template-columns: minmax(0, 1fr) 52px; gap: 5px 10px; }
   .obs-figs .hb-label { grid-column: 1 / -1; text-align: left; }
   .obs-figs .hb-axis > span:first-child { display: none; }
+  .obs-figs .obs-line-plot { height: 196px; margin-right: 54px; margin-left: 36px; }
 }
 @media print {
   .obs-figs .fig { break-inside: avoid; }
-  .obs-figs :is(.hb-track, .hb-track i, .ld-dot, .db-dot) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .obs-figs :is(.hb-track, .hb-track i, .ld-dot, .db-dot, .db-span, .db-track, .cg-plot i, .obs-line-pt) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

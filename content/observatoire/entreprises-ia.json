@@ -1,0 +1,10 @@
+{
+ "//": "Courbe des entreprises qui utilisent l’IA (figure 2 de /observatoire/metriques-macroeconomiques/ et de /en/observatory/macroeconomic-metrics/). Eurostat, isoc_e_aits : entreprises de 10 salariés ou plus utilisant au moins une technologie d’IA, en %. Après modification : node scripts/build-observatoire.mjs. Noms : [français, anglais].",
+ "notes": "Pas d’enquête en 2022. La série commence en 2023 : Eurostat signale une rupture pour la France cette année-là. UE 2025 : 20,0 % dans le communiqué du 15 décembre 2026, 19,9 % dans la base, recalculée avec la NACE Rév. 2.1.",
+ "compiled": "2026-12-24",
+ "years": [2023, 2024, 2025, 2026],
+ "series": [
+  { "id": "EU", "name": ["Union européenne", "European Union"], "values": [8.1, 13.5, 20.0, 32.5] },
+  { "id": "FR", "name": ["France", "France"], "values": [5.9, 9.9, 18.2, 31.3] }
+ ]
+}
