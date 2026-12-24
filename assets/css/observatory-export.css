@@ -1,17 +1,29 @@
 .obs-file-tools {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
   margin-top: 16px; font: 500 14px/1.4 var(--sans); color: var(--muted);
 }
-.obs-file-tools > span:first-child { margin-right: 5px; }
+.obs-file-tools > span:not([role]) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.obs-file-tools > span:not([role]) > span { margin-right: 5px; }
 .obs-file-tools button {
   cursor: pointer; padding: 6px 12px; min-height: 36px;
   font: 600 14px/1.4 var(--sans); color: var(--terra-interactive);
   border: 1px solid var(--line-strong); background: var(--white);
 }
 .obs-file-tools button:hover { color: var(--white); background: var(--green); }
+/* Sur la même ligne que le bloc replié : flottant à droite, le contenu déplié passe dessous */
+@media (min-width: 821px) {
+  .obs-file-tools.is-beside { float: right; margin-top: 10px; }
+  .obs-file-tools.is-beside ~ .fig-data > :not(summary) { clear: both; }
+}
 .obs-file-tools [role=status]:empty { display: none; }
 .obs-file-tools [role=status] { width: 100%; color: var(--terra-interactive); }
-.obs-mapcol > .obs-file-tools { margin-top: -10px; }
-.obs-synth > .obs-file-tools { margin: -1px 0 0; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
-.obs-synth .obs-synth-block:has(+ .obs-file-tools) { padding-bottom: 17px; border-bottom: 0; }
+@media (max-width: 480px) {
+  .obs-file-tools.is-beside { gap: 8px 22px; font-size: 13px; }
+  .obs-file-tools.is-beside > span:not([role]) { gap: 6px; }
+  .obs-file-tools.is-beside > span:not([role]) > span { margin-right: 2px; }
+  .obs-file-tools.is-beside button { padding-inline: 8px; font-size: 13px; }
+}
+@media (max-width: 359px) {
+  .obs-file-tools.is-beside > span:not([role]) > span { flex-basis: 100%; }
+}
 @media print { .obs-file-tools { display: none; } }

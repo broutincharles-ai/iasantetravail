@@ -16,13 +16,37 @@
     '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + color + '"/>';
   const line = (x, y, x2, y2, color = '#cec9be', width = 1) =>
     '<line x1="' + x + '" y1="' + y + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + width + '"/>';
+  // Coupe un texte en lignes de largeur voisine, mesurées dans la police de l’image.
+  const ruler = document.createElement('canvas').getContext('2d');
+  const measure = (text, size, bold) => {
+    ruler.font = (bold ? 'bold ' : '') + size + 'px Arial,sans-serif';
+    return ruler.measureText(text).width;
+  };
+  const lay = (text, width, size, bold) => text.split(' ').reduce((lines, word) => {
+    const joined = lines.length ? lines[lines.length - 1] + ' ' + word : word;
+    if (lines.length && measure(joined, size, bold) <= width) lines[lines.length - 1] = joined;
+    else lines.push(word);
+    return lines;
+  }, []);
+  const wrap = (text, width, size, bold) => {
+    let best = lay(text, width, size, bold);
+    if (best.length > 1) {
+      for (let w = width - 10; w > width / 2; w -= 10) {
+        const next = lay(text, w, size, bold);
+        if (next.length > best.length) break;
+        best = next;
+      }
+    }
+    return best;
+  };
+  // « title » : une ligne, ou un tableau de lignes
   function frame(title, body, bottom, source, url) {
     const height = bottom + 90;
     return '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="' + height +
-      '" viewBox="0 0 1280 ' + height + '" font-family="Arial,sans-serif"><title>' + esc(title) + '</title>' +
+      '" viewBox="0 0 1280 ' + height + '" font-family="Arial,sans-serif"><title>' + esc([].concat(title).join(' ')) + '</title>' +
       rect(0, 0, 1280, height, paper) +
       label(50, 42, t('IA & Santé au Travail  /  Observatoire', 'AI & Occupational Health  /  Observatory'), 18, brick, true) +
-      label(50, 92, title, 30, ink, true) + body + line(50, bottom, 1230, bottom) +
+      [].concat(title).map((text, i) => label(50, 92 + 38 * i, text, 30, ink, true)).join('') + body + line(50, bottom, 1230, bottom) +
       label(50, bottom + 33, source, 18, ink) + label(50, bottom + 62, url, 17, muted) + '</svg>';
   }
 
@@ -106,90 +130,186 @@
     return result;
   }
 
-  function bars(section) {
-    const compare = section.classList.contains('obs-compare');
-    const title = compare ? read('#obs-cmp-name') : read('h3', section);
-    const name = compare ? 'comparison' : section.id;
-    const url = page + '#' + (compare ? 'sources' : name);
-    const csv = [[t('Rubrique', 'Section'), t('Indicateur', 'Indicator'), t('Valeur', 'Value'),
-      '%', t('Contexte et source', 'Context and source'), 'URL']];
+  const decimal = value => t(String(value).replace('.', ','), value);
+  const percent = value => decimal(value) + t('\u00a0%', '%');
+
+  // Le pays choisi dans les trois sources
+  function country() {
+    const title = read('#obs-cmp-name');
+    const csv = [[t('Pays', 'Country'), 'Source', t('Valeur', 'Value'), '%', t('Qui est compté', 'Who is counted'), 'URL']];
     const body = [];
-    let context = '';
     let cy = 146;
-    all(compare ? '.obs-cmp' : '.obs-bars li', section).forEach((row, i) => {
-      const text = one(compare ? '.obs-cmp-label' : '.obs-bar-label', row).firstChild.textContent.trim();
-      const value = read(compare ? '.obs-cmp-val' : '.obs-bar-val', row);
-      const missing = one('.is-none', row);
-      const pct = parseFloat(one('i', row).style.width);
-      const previous = row.classList.contains('is-prev');
-      if (compare) {
-        context = read('.obs-cmp-cap', row) + ' · ' + read('.obs-seg-s', all('#obs-seg button')[i]);
-      } else {
-        context = read('small', row) || context;
-      }
-      const note = previous ? context.split('·').pop().trim() : context;
-      const link = compare ? one('a', all('.obs-sources article')[i]).href : url;
-      csv.push([title, text, value, missing ? '' : t(String(pct).replace('.', ','), pct), note, link]);
-      body.push(label(50, cy, text, 21, ink, true), label(1225, cy, value, 21, brick, true, 'end'),
-        label(50, cy + 27, note, 17, muted));
-      if (!missing) {
-        body.push(rect(50, cy + 43, 1170, 13, '#e0ded5'), rect(50, cy + 43, 11.7 * pct, 13, brick));
-        if (previous) body.push(rect(52, cy + 45, 11.7 * pct - 4, 9, paper));
-      }
+    all('#obs-seg .obs-seg-btn').forEach((tab, i) => {
+      const value = read('.obs-seg-v', tab), missing = one('.obs-seg-v.is-none', tab);
+      const pct = parseFloat(one('i', tab).style.width);
+      const context = read('.obs-seg-c', tab) + ' · ' + read('.obs-seg-s', tab);
+      csv.push([title, read('.obs-seg-t', tab), value, missing ? '' : decimal(pct), context, one('a', all('.obs-sources article')[i]).href]);
+      body.push(label(50, cy, read('.obs-seg-t', tab), 21, ink, true), label(1225, cy, value, 21, brick, true, 'end'),
+        label(50, cy + 27, context, 17, muted));
+      if (!missing) body.push(rect(50, cy + 43, 1170, 13, '#e0ded5'), rect(50, cy + 43, 11.7 * pct, 13, brick));
       cy += 99;
     });
-    const caveat = compare ? t('Mesures distinctes de Melbourne/KPMG, Eurostat et Microsoft. Ne pas additionner.', 'Different measures by Melbourne/KPMG, Eurostat and Microsoft. Do not combine.')
-      : t('Échelle de 0 à 100 %. Populations et périodes propres à chaque indicateur.', 'Scale from 0 to 100%. Each indicator has its own population and reference period.');
-    const note = compare ? read('#obs-cmp-note') : '';
-    if (note) { body.push(label(50, cy - 14, note, 16, muted)); cy += 20; }
-    return { name, csv, svg: frame(title, body.join(''), cy - 6, caveat, url) };
+    if (!one('#obs-note').hidden) { body.push(label(50, cy - 14, read('#obs-note'), 16, muted)); cy += 20; }
+    return { name: 'comparison', csv, svg: frame(title, body.join(''), cy - 6,
+      t('Mesures distinctes de Melbourne/KPMG, Eurostat et Microsoft. Ne pas additionner.', 'Different measures by Melbourne/KPMG, Eurostat and Microsoft. Do not combine.'), page + '#sources') };
   }
 
-  function attach(host, build) {
+  // Figures 2 à 4 : chaque panneau est redessiné à partir des valeurs écrites dans la page.
+  const gray = '#b4aea4', track = '#eae3d6', blue = '#3f72a8', past = '#a79f93';
+  const dot = (x, y, color, r = 7) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '" stroke="' + paper + '" stroke-width="2.5"/>';
+  const PAINT = {
+    // une barre par ligne, le libellé au-dessus
+    bars(panel, x, y, w) {
+      const body = [], rows = [];
+      for (const row of all('.hb-row', panel)) {
+        const key = row.classList.contains('is-key'), pct = parseFloat(one('i', row).style.width);
+        body.push(label(x, y + 18, read('.hb-label', row), 18, ink, key), label(x + w, y + 41, read('.hb-value', row), 18, ink, true, 'end'),
+          rect(x, y + 27, w - 70, 17, track), rect(x, y + 27, (w - 70) * pct / 100, 17, key ? brick : gray));
+        rows.push([read('.hb-label', row), read('.hb-value', row), decimal(pct)]);
+        y += 64;
+      }
+      return { body, rows, bottom: y };
+    },
+    // 2019 et 2024 sur la même ligne
+    pairs(panel, x, y, w) {
+      const body = [dot(x + 7, y + 4, past), label(x + 22, y + 10, '2019', 17), dot(x + 87, y + 4, brick), label(x + 102, y + 10, '2024', 17)], rows = [];
+      y += 30;
+      for (const row of all('.db-row', panel)) {
+        const key = row.classList.contains('is-key'), at = pct => x + (w - 110) * pct / 100;
+        const [before, after] = ['.is-past', '.is-b'].map(name => { const el = one(name, row); return el && parseFloat(el.style.left); });
+        const names = wrap(read('.db-label', row), w, 18, key);
+        body.push(...names.map((text, i) => label(x, y + 18 + 22 * i, text, 18, ink, key)));
+        y += 22 * (names.length - 1);
+        body.push(
+          line(x, y + 38, x + w - 110, y + 38),
+          label(x + w, y + 44, read('.db-value', row), 18, ink, true, 'end'));
+        if (before != null) { body.push(line(at(before), y + 38, at(after), y + 38, brick, 3), dot(at(before), y + 38, past)); rows.push([read('.db-label', row) + ', 2019', percent(before), decimal(before)]); }
+        body.push(dot(at(after), y + 38, brick));
+        rows.push([read('.db-label', row) + ', 2024', percent(after), decimal(after)]);
+        y += 74;
+      }
+      return { body, rows, bottom: y };
+    },
+    // colonnes sous la ligne de zéro (recul) ou au-dessus (part)
+    columns(panel, x, y, w) {
+      const chart = one('.cg', panel), down = chart.classList.contains('is-down'), body = [], rows = [];
+      const cols = all('.cg-col', chart), step = w / cols.length, unit = 6, zero = down ? y + 46 : y + 28 * unit + 26;
+      cols.forEach((col, i) => {
+        const key = col.classList.contains('is-key'), v = parseFloat(col.style.getPropertyValue('--v')), cx = x + step * (i + .5);
+        const names = wrap(read('.cg-label', col), step - 14, 16, key), value = read('b', col);
+        body.push(rect(cx - 21, down ? zero : zero - v * unit, 42, v * unit, key ? brick : gray),
+          label(cx, down ? zero + v * unit + 24 : zero - v * unit - 9, value, 18, ink, true, 'middle'),
+          ...names.map((text, n) => label(cx, down ? zero - 12 - 20 * (names.length - 1 - n) : zero + 24 + 20 * n, text, 16, ink, key, 'middle')));
+        rows.push([read('.cg-label', col), value, value.startsWith('<') ? '' : decimal(down ? -v : v)]);
+      });
+      body.push(line(x, zero, x + w, zero, ink, 1.5));
+      return { body, rows, bottom: y + 28 * unit + 80 };
+    },
+    // courbes : mêmes positions, en pourcentages, que dans la page
+    lines(panel, x, y, w) {
+      const plot = one('.obs-line-plot', panel), body = [], rows = [], colors = { 'is-eu': brick, 'is-fr': blue };
+      const left = x + 58, width = w - 58 - 84, top = y + 30, height = 270;
+      const px = value => left + width * parseFloat(value) / 100, py = value => top + height * parseFloat(value) / 100;
+      const series = {};
+      for (const point of all('.obs-line-pt', plot)) {
+        const [name, year, value] = point.dataset.tip.split(' · '), kind = point.classList[1];
+        (series[kind] ||= { name, points: [] }).points.push([px(point.style.left), py(point.style.top)]);
+        rows.push([name + ', ' + year, value, value.replace(/[^\d.,]/g, '')]);
+      }
+      let lx = x + 7;
+      for (const [kind, { name }] of Object.entries(series)) { body.push(dot(lx, y + 4, colors[kind]), label(lx + 15, y + 10, name, 17)); lx += 45 + measure(name, 17); }
+      for (const tick of all('.obs-cap-y', plot)) body.push(line(left, py(tick.style.top), px(100), py(tick.style.top)), label(left - 12, py(tick.style.top) + 6, read('b', tick), 16, muted, false, 'end'));
+      for (const tick of all('.obs-cap-x', plot)) body.push(label(px(tick.style.left), top + height + 26, tick.textContent.trim(), 16, muted, false, 'middle'));
+      for (const [kind, { points }] of Object.entries(series)) {
+        points.slice(1).forEach((to, i) => body.push(line(...points[i], ...to, colors[kind], 2.5)));
+        points.forEach(at => body.push(dot(...at, colors[kind])));
+      }
+      for (const el of all('.obs-line-start', plot)) body.push(label(px(el.style.left), py(el.style.top) + (el.classList.contains('is-under') ? 28 : -16), el.textContent, 16, ink, true, 'middle'));
+      for (const el of all('.obs-line-end', plot)) body.push(label(px(100) + 14, py(el.style.top) + 6, el.textContent, 18, ink, true));
+      return { body, rows, bottom: top + height + 44 };
+    }
+  };
+  function figure(section) {
+    // espaces insécables gardées ; un <br> du titre reste une coupure de ligne
+    const plain = text => text.trim().replace(/[ \n\t]+/g, ' ');
+    const title = Array.from(one('h2', section).childNodes, node => plain(node.textContent)).filter(Boolean).flatMap(text => wrap(text, 1180, 30, true));
+    const panels = all('.fig-panel,.ld-col', section), gap = 50, w = (1180 - gap * (panels.length - 1)) / panels.length;
+    const csv = [[t('Graphique', 'Chart'), t('Indicateur', 'Indicator'), t('Valeur', 'Value'), '%', t('Ce qui est mesuré', 'What is measured'), 'Source', 'URL']];
+    const url = page + '#' + section.id, top = 146 + 38 * (title.length - 1), body = [];
+    const subs = panels.map(panel => wrap(read('.fig-sub,.ld-sub', panel), w, 16));
+    const start = top + 18 + 21 * Math.max(...subs.map(lines => lines.length)) + 22;
+    let bottom = 0;
+    panels.forEach((panel, i) => {
+      const x = 50 + i * (w + gap), name = read('h3', panel).replace(/\s*↗$/, '');
+      body.push(label(x, top, name, 21, ink, true), ...subs[i].map((text, n) => label(x, top + 26 + 21 * n, text, 16, muted)));
+      const kind = one('.obs-line-plot', panel) ? 'lines' : one('.cg', panel) ? 'columns' : one('.db', panel) ? 'pairs' : 'bars';
+      const drawn = PAINT[kind](panel, x, start, w);
+      const note = one('.fig-note', panel);
+      const notes = note ? wrap(plain(note.textContent), w, 16) : [];
+      body.push(...drawn.body, ...notes.map((text, n) => label(x, drawn.bottom + 20 + 22 * n, text, 16, muted)));
+      bottom = Math.max(bottom, drawn.bottom + 22 * notes.length);
+      for (const row of drawn.rows) csv.push([name, ...row, read('.fig-sub,.ld-sub', panel), panel.dataset.source, url]);
+    });
+    return { name: section.id, csv, svg: frame(title, body.join(''), bottom + 8, section.dataset.source, url) };
+  }
+
+  // La ligne « Télécharger » d’une figure. « items » : ce qu’on peut y prendre, avec un nom s’il y a plusieurs choix.
+  function tools(...items) {
     const controls = document.createElement('div');
     controls.className = 'obs-file-tools';
-    const intro = document.createElement('span');
-    intro.textContent = t('Télécharger', 'Download');
     const status = document.createElement('span');
     status.setAttribute('role', 'status');
-    controls.append(intro);
-    for (const format of ['png', 'svg', 'csv']) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = format.toUpperCase();
-      button.addEventListener('click', async () => {
-        status.textContent = '';
-        try {
-          const result = build(format);
-          let blob;
-          if (format === 'csv') {
-            const quote = value => '"' + String(value).replaceAll('"', '""') + '"';
-            const csv = result.csv.map(row => row.map(quote).join(t(';', ','))).join('\r\n');
-            blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
-          } else {
-            blob = new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' });
-            if (format === 'png') blob = await window.iastChartPng(blob);
+    items.forEach(({ build, name }, position) => {
+      const group = document.createElement('span');
+      const intro = document.createElement('span');
+      intro.textContent = [position ? '' : t('Télécharger', 'Download'), name].filter(Boolean).join(' ');
+      group.append(intro);
+      for (const format of ['png', 'svg', 'csv']) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = format.toUpperCase();
+        if (name) button.setAttribute('aria-label', t('Télécharger ', 'Download ') + name + ' (' + format.toUpperCase() + ')');
+        button.addEventListener('click', async () => {
+          status.textContent = '';
+          try {
+            const result = build(format);
+            let blob;
+            if (format === 'csv') {
+              const quote = value => '"' + String(value).replaceAll('"', '""') + '"';
+              const csv = result.csv.map(row => row.map(quote).join(t(';', ','))).join('\r\n');
+              blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
+            } else {
+              blob = new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' });
+              if (format === 'png') blob = await window.iastChartPng(blob);
+            }
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Observatoire-' + result.name + '-' + lang + '.' + format;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+          } catch (error) {
+            status.textContent = error.message === 'map' ? t('Carte indisponible. Le CSV reste accessible.', 'Map unavailable. CSV is still available.') :
+              t('Export impossible. Essayez un autre format.', 'Download failed. Try another format.');
           }
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(blob);
-          link.download = 'Observatoire-' + result.name + '-' + lang + '.' + format;
-          document.body.append(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-        } catch (error) {
-          status.textContent = error.message === 'map' ? t('Carte indisponible. Le CSV reste accessible.', 'Map unavailable. CSV is still available.') :
-            t('Export impossible. Essayez un autre format.', 'Download failed. Try another format.');
-        }
-      });
-      controls.append(button);
-    }
+        });
+        group.append(button);
+      }
+      controls.append(group);
+    });
     controls.append(status);
-    host.after(controls);
+    return controls;
   }
   const trend = one('#tendance .fig-data');
-  if (trend) attach(trend, horizon);
-  const map = one('.obs-fig');
-  if (map) attach(map, world);
-  for (const section of all('.obs-synth-block,.obs-compare')) attach(section, () => bars(section));
+  if (trend) trend.after(tools({ build: horizon }));
+  // Métriques macroéconomiques : à droite de la ligne « Voir le détail », donc placé avant elle dans la page
+  const beside = (section, ...items) => {
+    const controls = tools(...items);
+    controls.classList.add('is-beside');
+    one('.fig-data', section).before(controls);
+  };
+  const map = one('#carte');
+  if (map) beside(map, { build: world, name: t('la carte', 'the map') }, { build: country, name: t('le pays choisi', 'the selected country') });
+  for (const section of all('.fig[data-source]')) beside(section, { build: () => figure(section) });
 })();

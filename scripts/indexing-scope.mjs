@@ -49,9 +49,9 @@ export const INDEXABLE_PAIRS = [
   { fr: "recommandations/chercheur/index.html", en: "en/recommendations/researcher/index.html", lastmod: "2026-12-15" },
   { fr: "recommandations/charte-ia/index.html", en: "en/recommendations/ai-charter/index.html", lastmod: "2026-12-15" },
   { fr: "actions/index.html", en: "en/actions/index.html", lastmod: "2026-12-18" },
-  { fr: "observatoire/index.html", en: "en/observatory/index.html", lastmod: "2026-12-23" },
+  { fr: "observatoire/index.html", en: "en/observatory/index.html", lastmod: "2026-12-24" },
   { fr: "observatoire/capacites-modeles/index.html", en: "en/observatory/model-capabilities/index.html", lastmod: "2026-12-23" },
-  { fr: "observatoire/metriques-macroeconomiques/index.html", en: "en/observatory/macroeconomic-metrics/index.html", lastmod: "2026-12-23" }
+  { fr: "observatoire/metriques-macroeconomiques/index.html", en: "en/observatory/macroeconomic-metrics/index.html", lastmod: "2026-12-24" }
 ];
 
 export const INDEXABLE_SINGLETONS = [

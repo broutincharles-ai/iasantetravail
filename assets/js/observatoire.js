@@ -1,5 +1,7 @@
-/* Observatoire de l’IA au travail (/observatoire/ et /en/observatory/) : carte, classement et
-   comparaison entre sources.
+/* Observatoire de l’IA au travail, figure 1 des métriques macroéconomiques (FR et EN) : carte, classement
+   et valeur du pays choisi dans chacune des trois sources.
+   - Les trois sources sont des boutons radio écrits dans la page ; ce script y place la valeur du pays
+     choisi et change la carte quand on en sélectionne une autre.
    - Les chiffres sont lus dans les trois tableaux de la page, écrits par scripts/build-observatoire.mjs.
    - Les contours viennent de /assets/data/observatoire-monde.json : Natural Earth 1:50m, projection
      Equal Earth, déjà projetés dans un cadre de 1000 × 459 unités ; « n » et « e » : nom français et anglais.
@@ -24,23 +26,22 @@
     locale: 'en',
     percent: (v, digits) => v.toFixed(digits) + '%',
     layers: {
-      employees: { title: 'Worker survey', noun: 'countries',
+      employees: { noun: 'countries',
         def: 'Share of people in work who say they use AI tools at work at least every few months. Online survey by the University of Melbourne and KPMG, November 2024 to January 2025.',
-        who: 'of workers use AI at work', cap: 'Workers, any AI tool, at least every few months',
+        who: 'of workers use AI at work',
         foot: '* Read from the report’s ranked chart: see the sources.' },
-      workers: { title: 'Official statistics', noun: 'countries',
+      workers: { noun: 'countries',
         def: 'Share of people in work, aged 16 to 74, who used generative AI for their job in the previous three months. Surveys by national statistical offices, published by Eurostat.',
-        who: 'of people in work used generative AI for their job', cap: 'People in work, generative AI for the job, last three months', foot: '' },
-      adults: { title: 'Usage estimates', noun: 'economies',
+        who: 'of people in work used generative AI for their job', foot: '' },
+      adults: { noun: 'economies',
         def: 'Share of people aged 15 to 64 who used a generative AI product, for any purpose, at work or not. Estimated by Microsoft from its own usage data, June 2026.',
-        who: 'of people aged 15 to 64 used generative AI', cap: 'Ages 15 to 64, generative AI, any purpose',
+        who: 'of people aged 15 to 64 used generative AI',
         foot: '† Same series as neighbouring economies in the source.' }
     },
     from: 'From ', to: ' to ',
     median: (count, noun, value) => 'Median of the ' + count + ' ' + noun + ': ' + value + '.',
     total: (label, value) => label + ': ' + value + '.',
     rank: (rank, count) => { const s = ['th', 'st', 'nd', 'rd'], v = rank % 100; return rank + (s[(v - 20) % 10] || s[v] || s[0]) + ' of ' + count; },
-    early: value => 'First half of 2025: ' + value,
     noData: 'No data', noDataHere: 'No data in this source',
     noteChart: 'Read from the report’s ranked chart: see the sources.',
     notePooled: count => 'The source gives the same series to ' + count + ' economies in this region, which suggests a regional estimate.',
@@ -50,23 +51,22 @@
     locale: 'fr',
     percent: (v, digits) => v.toFixed(digits).replace('.', ',') + NBSP + '%',
     layers: {
-      employees: { title: 'Enquête auprès des travailleurs', noun: 'pays',
+      employees: { noun: 'pays',
         def: 'Part des personnes en emploi qui déclarent utiliser des outils d’IA au travail au moins tous les quelques mois. Enquête en ligne de l’Université de Melbourne et de KPMG, de novembre 2024 à janvier 2025.',
-        who: 'des travailleurs utilisent l’IA au travail', cap: 'Travailleurs, tout outil d’IA, au moins tous les quelques mois',
+        who: 'des travailleurs utilisent l’IA au travail',
         foot: '* Valeur lue sur le graphique du rapport' + NBSP + ': voir les sources.' },
-      workers: { title: 'Statistique publique', noun: 'pays',
+      workers: { noun: 'pays',
         def: 'Part des personnes en emploi de 16 à 74 ans ayant utilisé une IA générative pour leur travail au cours des trois derniers mois. Enquêtes des instituts statistiques nationaux, publiées par Eurostat.',
-        who: 'des personnes en emploi ont utilisé une IA générative pour leur travail', cap: 'Personnes en emploi, IA générative pour le travail, trois derniers mois', foot: '' },
-      adults: { title: 'Estimations d’usage', noun: 'économies',
+        who: 'des personnes en emploi ont utilisé une IA générative pour leur travail', foot: '' },
+      adults: { noun: 'économies',
         def: 'Part des 15-64 ans ayant utilisé un produit d’IA générative, quel que soit l’usage, professionnel ou non. Estimation de Microsoft à partir de ses propres données d’utilisation, juin 2026.',
-        who: 'des 15-64 ans ont utilisé une IA générative', cap: '15-64 ans, IA générative, tous usages',
+        who: 'des 15-64 ans ont utilisé une IA générative',
         foot: '† Même série que des économies voisines dans la source.' }
     },
     from: 'De ', to: ' à ',
     median: (count, noun, value) => 'Médiane des ' + count + ' ' + noun + NBSP + ': ' + value + '.',
     total: (label, value) => label + NBSP + ': ' + value + '.',
     rank: (rank, count) => (rank === 1 ? '1er' : rank + 'e') + ' sur ' + count,
-    early: value => '1er semestre 2025' + NBSP + ': ' + value,
     noData: 'Pas de donnée', noDataHere: 'Pas de donnée dans cette source',
     noteChart: 'Valeur lue sur le graphique classé du rapport' + NBSP + ': voir les sources.',
     notePooled: count => 'La source donne la même série à ' + count + ' économies de cette région, ce qui suggère une estimation régionale.',
@@ -98,7 +98,6 @@
       const v = parseFloat(tr.dataset.v), th = tr.querySelector('th');
       if (!tr.dataset.iso || !th || !isFinite(v)) continue;
       rows.push({ id: tr.dataset.iso, v, name: th.textContent.trim(), rank: 0,
-        early: tr.dataset.early ? parseFloat(tr.dataset.early) : null,
         pooled: tr.dataset.pooled ? parseInt(tr.dataset.pooled, 10) : 0, chart: tr.dataset.flag === 'chart' });
     }
     if (!rows.length) return;   // tableaux absents : la page reste lisible sans la carte
@@ -139,27 +138,24 @@
       + TEXT.median(L.rows.length, L.noun, fmt(L.median, L.digits)) + (L.total ? ' ' + TEXT.total(L.total.label, fmt(L.total.v, L.digits)) : ''));
     for (const key of ORDER) { const button = $('seg-' + key), on = key === state.layer; button.setAttribute('aria-checked', String(on)); button.tabIndex = on ? 0 : -1; }
     $('rank-count').textContent = L.rows.length + ' ' + L.noun;
-    $('foot').textContent = L.foot; $('foot').hidden = !L.foot;
   }
 
+  // le pays choisi : sa valeur et sa barre dans chacune des trois sources, puis les renvois utiles
   function renderCompare() {
-    const id = state.sel, box = $('cmp-rows'); box.textContent = '';
+    const id = state.sel, notes = [];
     $('cmp-name').textContent = nameOf.get(id) || id;
-    const notes = [];
     for (const key of ORDER) {
-      const L = LAYERS[key], r = L.byId.get(id);
-      const row = el('div', 'obs-cmp' + (key === state.layer ? ' is-active' : ''));
-      const top = el('div', 'obs-cmp-top');
-      top.append(el('span', 'obs-cmp-label', L.title), r ? el('span', 'obs-cmp-val', fmt(r.v, L.digits) + mark(r)) : el('span', 'obs-cmp-val is-none', TEXT.noData));
-      const bar = el('div', 'obs-cmp-bar'), fill = document.createElement('i');
-      fill.style.width = (r ? r.v : 0) + '%'; fill.style.background = r ? colorOf(r.v) : 'transparent'; bar.appendChild(fill);
-      let cap = L.cap;
-      if (r && r.early != null) cap += '. ' + TEXT.early(fmt(r.early, 1));
-      row.append(top, bar, el('span', 'obs-cmp-cap', cap));
-      box.appendChild(row);
+      const L = LAYERS[key], r = L.byId.get(id), button = $('seg-' + key);
+      const value = button.querySelector('.obs-seg-v'), fill = button.querySelector('.obs-seg-bar i');
+      value.textContent = r ? fmt(r.v, L.digits) + mark(r) : TEXT.noData;
+      value.classList.toggle('is-none', !r);
+      fill.style.width = (r ? r.v : 0) + '%'; fill.style.background = r ? colorOf(r.v) : 'transparent';
       if (r && mark(r)) notes.push(mark(r) + ' ' + noteOf(r));
     }
-    $('cmp-note').textContent = notes.join(' '); $('cmp-note').hidden = !notes.length;
+    // le classement affiché peut porter un renvoi que le pays choisi n’explique pas
+    const foot = LAYERS[state.layer].foot;
+    if (foot && !notes.some(note => note[0] === foot[0])) notes.push(foot);
+    $('note').textContent = notes.join(' '); $('note').hidden = !notes.length;
   }
 
   function renderList() {
@@ -260,7 +256,7 @@
         sizeDots(); if (ev.sourceEvent) hideTip();
       });
     zoomSel.call(zoom);
-    $('zoom').hidden = false; $('hint').hidden = false;
+    $('zoom').hidden = false;
     $('zin').addEventListener('click', () => ease(zoomSel).call(zoom.scaleBy, 1.8));
     $('zout').addEventListener('click', () => ease(zoomSel).call(zoom.scaleBy, 1 / 1.8));
     $('zreset').addEventListener('click', () => home(true));

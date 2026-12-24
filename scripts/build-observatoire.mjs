@@ -1,6 +1,7 @@
 // Rebuilds the generated parts of the Observatory, in French and in English:
 // - the three data tables of the map (/observatoire/metriques-macroeconomiques/ and
-//   /en/observatory/macroeconomic-metrics/), from content/observatoire/usage-ia.json;
+//   /en/observatory/macroeconomic-metrics/), from content/observatoire/usage-ia.json, and the
+//   curve of firms that use AI (figure 2 of the same pages), from content/observatoire/entreprises-ia.json;
 // - the four figures of the model capabilities pages (/observatoire/capacites-modeles/ and
 //   /en/observatory/model-capabilities/): three are copied from the guide (/comprendre/ and
 //   /en/understand/, between fig: markers); the trend plot and the table of METR time horizons
@@ -156,6 +157,41 @@ function capabilitiesFor({ locale, index }) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Firms that use AI (Eurostat), one line per series: plain HTML placed in percentages of the plot,
+// as for the METR plot. The tooltips come from assets/js/observatory-figures.js (data-tip).
+const firms = JSON.parse(await readFile(path.join(root, "content/observatoire/entreprises-ia.json"), "utf8"));
+const FIRMS_TOP = 35;    // top of the vertical scale, in %
+const FIRMS_LEFT = 7;    // first year, in % of the width; the last year sits on the right edge
+const FIRMS_LABEL_GAP = 9;   // smallest distance between two end values, in % of the height
+
+function firmsPlot({ locale, index }) {
+  const percent = (value, digits = 1) => value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + (index ? "%" : "\u00a0%");
+  const pct = value => `${Math.round(value * 100) / 100}%`;
+  const { years, series } = firms;
+  const xOf = position => FIRMS_LEFT + (position / (years.length - 1)) * (100 - FIRMS_LEFT);
+  const yOf = value => (1 - value / FIRMS_TOP) * 100;
+  if (Math.max(...series.flatMap(one => one.values)) > FIRMS_TOP) throw new Error("content/observatoire/entreprises-ia.json: raise FIRMS_TOP");
+  const parts = [];
+  for (let tick = 10; tick < FIRMS_TOP; tick += 10) parts.push(`<span class="obs-cap-y" style="top:${pct(yOf(tick))}"><b>${percent(tick, 0)}</b></span>`);
+  parts.push(`<span class="obs-cap-y is-zero" style="top:100%"><b>${percent(0, 0)}</b></span>`);
+  years.forEach((year, position) => parts.push(`<span class="obs-cap-x" style="left:${pct(xOf(position))}"><b>${year}</b></span>`));
+  const lines = series.map(one => `<polyline class="is-${one.id.toLowerCase()}" points="${one.values.map((value, position) => `${xOf(position).toFixed(2)},${yOf(value).toFixed(2)}`).join(" ")}"/>`);
+  parts.push(`<svg class="obs-cap-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${lines.join("")}</svg>`);
+  // End values: highest first, pushed apart when the lines finish close together.
+  const ends = series.map(one => ({ one, top: yOf(last(one.values)) })).sort((a, b) => a.top - b.top);
+  for (let i = 1; i < ends.length; i += 1) {
+    const missing = FIRMS_LABEL_GAP - (ends[i].top - ends[i - 1].top);
+    if (missing > 0) { ends[i - 1].top -= missing / 2; ends[i].top += missing / 2; }
+  }
+  const highestFirst = [...series].sort((a, b) => b.values[0] - a.values[0]);
+  highestFirst.forEach((one, order) => parts.push(`<span class="obs-line-start${order ? " is-under" : ""}" style="left:${pct(xOf(0))};top:${pct(yOf(one.values[0]))}">${percent(one.values[0])}</span>`));
+  for (const { one, top } of ends) parts.push(`<b class="obs-line-end" style="top:${pct(top)}">${percent(last(one.values))}</b>`);
+  for (const one of series) one.values.forEach((value, position) => parts.push(`<i class="obs-line-pt is-${one.id.toLowerCase()}" style="left:${pct(xOf(position))};top:${pct(yOf(value))}" tabindex="0" data-tip="${escapeHtml(`${one.name[index]} · ${years[position]} · ${percent(value)}`)}"></i>`));
+  const summary = series.map(one => `${one.name[index]}${index ? "" : "\u00a0"}: ${one.values.map((value, position) => index ? `${percent(value)} in ${years[position]}` : `${percent(value)} en ${years[position]}`).join(", ")}`).join(index ? "; " : "\u00a0; ");
+  return `<div class="obs-cap-plot obs-line-plot" role="img" aria-label="${escapeHtml(summary)}.">\n            ${parts.join("\n            ")}\n          </div>`;
+}
+
+// ---------------------------------------------------------------------------------------------
 // Figures shared with the guide. They are written by hand there; here they get their own number,
 // anchor and heading level (the guide sets them under h3 titles, this page right under its h1).
 const SHARED_FIGURES = [
@@ -184,8 +220,11 @@ for (const page of PAGES) {
     const body = `<tbody>\n        ${table.rows.join("\n        ")}\n        </tbody>\n        <tfoot>${table.total}</tfoot>`;
     html = html.replace(block, (match, start, end) => `${start}\n        ${body}\n        ${end}`);
   }
+  const curve = /([ ]*<!-- obs:entreprises-plot:start -->)[\s\S]*?\n([ ]*<!-- obs:entreprises-plot:end -->)/;
+  if (!curve.test(html)) throw new Error(`${page.file}: markers “entreprises-plot” are missing`);
+  html = html.replace(curve, (match, start, end) => `${start}\n          ${firmsPlot(page)}\n${end}`);
   await writeFile(pageFile, html, "utf8");
-  console.log(`${page.file}: ${tables.employees.rows.length} + ${tables.workers.rows.length} + ${tables.adults.rows.length} rows written.`);
+  console.log(`${page.file}: ${tables.employees.rows.length} + ${tables.workers.rows.length} + ${tables.adults.rows.length} rows and ${firms.series.length} curves written.`);
 }
 for (const page of CAPABILITY_PAGES) {
   const pageFile = path.join(root, page.file);
