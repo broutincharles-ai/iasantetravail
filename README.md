@@ -90,7 +90,7 @@ Une nouvelle page doit être ajoutée à `scripts/indexing-scope.mjs` (avec sa t
 
 Observatoire : les chiffres de la carte sont dans `content/observatoire/usage-ia.json` et la courbe des entreprises dans `content/observatoire/entreprises-ia.json`. Après une mise à jour, `node scripts/build-observatoire.mjs` réécrit les trois tableaux et la courbe des pages des métriques macroéconomiques, en français et en anglais ; le script commun (`assets/js/observatoire.js`, textes dans les deux langues) lit ces tableaux pour dessiner la carte, le classement et la valeur du pays choisi dans chaque source. Les contours des pays (`assets/data/observatoire-monde.json`, Natural Earth) et le zoom (`assets/js/observatoire-zoom.js`, modules d3 regroupés, licences dans le fichier voisin) sont hébergés sur le site : la page n’appelle aucun service tiers. Le reste des figures 2 à 4 et leurs tableaux repliés, une ligne par source, sont saisis à la main dans les deux pages : à chaque mise à jour, reporter le chiffre, la taille de la barre (`width`, `--v` pour les colonnes, `left` pour les points 2019 et 2024), le texte `aria-label` du graphique, la date et le lien dans les deux langues, puis vérifier que le titre de la figure reste exact. Les exports PNG, SVG et CSV (`assets/js/observatory-export.js`) sont redessinés à partir des valeurs de la page. Sur la page des capacités des modèles, les trois premières figures sont recopiées par le même script depuis les figures 10, 12 et 13 de Comprendre (entre les marqueurs `fig:`) : les modifier seulement dans le guide, en français et en anglais, puis relancer le script. Le graphique METR et son tableau replié viennent de `content/observatoire/capacites-modeles.json` ; sa légende est saisie à la main dans les deux pages. Le style des cartes des deux pages est dans `assets/css/observatory-figures.css`.
 
-Droit & santé au travail : la page française présente la deuxième campagne (cinq modèles, quatre conditions). Ses données agrégées sont dans `content/benchmark/droit-lean-campagne-2/` ; `python3 scripts/build-droit-lean-campagne-2.py` réécrit `/benchmark/droit-lean/`, son CSV, `campagne-2.js` et `campagne-2.css`. Les graphiques et tableaux de résultats reprennent tels quels ceux du tableau de bord d’analyse (`tableau-de-bord.txt`), dessinés avec d3, hébergé sur le site (`benchmark/droit-lean/d3.min.js`, licence dans le fichier voisin). La page anglaise présente encore la première campagne : ses chiffres sont dans `content/benchmark/droit-lean.json` et ses textes dans `scripts/build-droit-lean.py`, qui la réécrit avec les fichiers de données de la première campagne. Relancer ensuite la chaîne ci-dessus, qui remet l’en-tête et le pied de page.
+Les deux versions du pilote juridique présentent les deux campagnes. Les graphiques détaillés de la première sont en anglais et ceux de la seconde en français. Après un changement des données, relancer les générateurs juridiques concernés puis la séquence ci-dessous. Le registre de référence est dans `scripts/benchmark_registry.py`.
 
 Codage CIM-11 (`/benchmark/codage-cim11/`, en français seulement) : trois modèles, 150 diagnostics en deux formulations, trois conditions (codage libre, choix guidé, recherche autonome dans la classification). Les données agrégées des réponses, sans diagnostic ni corrigé, sont dans `content/benchmark/codage-cim11/` ; `python3 scripts/build-codage-cim11.py` réécrit la page, son CSV, `cim11.js` et `cim11.css`. Les graphiques et tableaux de résultats reprennent tels quels ceux du tableau de bord d’analyse (`tableau-de-bord.txt`), avec le d3 hébergé dans `benchmark/droit-lean/`. Relancer ensuite la chaîne ci-dessus.
 
@@ -98,3 +98,33 @@ Tailles de texte : `assets/css/readability.css`, chargé après les styles de ch
 
 Guides : les pages liées depuis « Guides et ressources » de Prévenir, en français et en anglais, suivent la forme des pages refaites en décembre 2026 (fond uni, filets fins, libellés en casse normale, fin de page commune). Les conventions sont décrites dans `docs/revue-guides-2026-12-14.md`. Les styles sont dans `assets/css/interior.css` (bandeau, « Pour aller plus loin ») et `assets/css/interior-guides.css` (réponse courte, notes, journal replié, questions fréquentes, puis le bloc « Forme des pages refaites », commun aux pages françaises et anglaises) ; `assets/css/interior-tools.css` porte le même bloc pour `/evaluer/` et `/en/evaluate/`.
 
+
+## Research and reproducibility
+
+- [Research programme](https://www.iasantetravail.com/en/research/) and [public data](https://www.iasantetravail.com/en/datasets/).
+- [WorkplaceBench](https://www.iasantetravail.com/en/benchmark/workplacebench/) is an exploratory evaluation protocol. No results are claimed. Use the language-specific JSONL for model input. Keep the rubric separate. Human raters can use [the local scoring script](datasets/workplacebench/score_workplacebench.py).
+- [Frontier lab working conditions](https://www.iasantetravail.com/en/research/ai-lab-working-conditions/) uses a selected set of public accounts. The [codebook](datasets/frontier-ai-safety/codebook-v1.md) describes the scope, variables and limitations.
+- [Verify the published counts](datasets/verify.py) offline with Python 3.10+ from the repository root. This checks aggregate data and file hashes. It does not rerun proprietary models.
+
+### Rebuild the bilingual site
+
+Use Python 3.10+ with Pillow for the social cards and Node 18 or newer. Keep the shared navigation and indexing steps after the individual page generators.
+
+```sh
+python3 -B scripts/build-benchmarks.py
+python3 -B scripts/build-home.py
+python3 -B scripts/build-preprint-appendices.py
+python3 -B scripts/build-workplacebench.py
+python3 -B scripts/build-research.py
+node scripts/render-static-navigation.mjs
+node scripts/enforce-indexing-scope.mjs
+python3 -B scripts/build-social-cards.py
+node scripts/update-social-metadata.mjs
+node scripts/build-search-index.mjs
+python3 -B datasets/verify.py
+python3 -B datasets/workplacebench/score_workplacebench.py --self-test
+python3 -B scripts/build-preprint-appendices.py --check
+python3 -B scripts/build-benchmarks.py --check
+node scripts/check-featured-study.mjs
+node scripts/validate-site.mjs
+```

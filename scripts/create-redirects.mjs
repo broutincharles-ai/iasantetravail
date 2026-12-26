@@ -13,6 +13,7 @@ const researchNotes = [
 ];
 // Research notes whose subject now has its own reading.
 const researchToReading = {
+  "hidden-work-created-by-ai": ["/recherche/travail-invisible/", "/en/research/hidden-work/"],
   "ai-managers-work": ["/lecture/management-agentique/", "/en/reading/agentic-management/"],
   "ai-expands-the-job": ["/lecture/frontieres-metiers-ia/", "/en/reading/ai-occupational-boundaries/"]
 };
@@ -46,9 +47,6 @@ const redirects = {
   "ia-santé-au-travail/index.html": "/",
   "ai-safety-agi/index.html": "/comprendre/",
   "en/ai-safety-agi/index.html": "/en/understand/",
-  // December 2026: the WorkplaceBench protocol page is withdrawn.
-  "benchmark/workplacebench/index.html": "/benchmark/",
-  "en/benchmark/workplacebench/index.html": "/en/benchmark/",
   // December 2026: the initiative page is withdrawn; its address leads to the About page.
   "initiative/index.html": "/a-propos/",
   "en/initiative/index.html": "/en/about/",
@@ -63,8 +61,7 @@ const redirects = {
   "en/uses-and-field/index.html": "/en/evaluate/",
   "en/uses-and-field/before-deployment/index.html": "/en/evaluate/",
   "en/uses-and-field/after-deployment/index.html": "/en/evaluate/",
-  "research/index.html": "/lecture/",
-  "en/research/index.html": "/en/reading/",
+  "research/index.html": "/recherche/",
   ...Object.fromEntries(researchNotes.flatMap(note => [
     [`research/${note}/index.html`, researchToReading[note]?.[0] || "/lecture/"],
     [`en/research/${note}/index.html`, researchToReading[note]?.[1] || "/en/reading/"]

@@ -3,7 +3,7 @@
 > Initiative indépendante de recherche du Dr Charles Broutin, médecin du travail. Études, guides et outils sur les effets de l’intelligence artificielle sur le travail, la santé et l’autonomie.
 > Independent research initiative led by Dr Charles Broutin, occupational physician. French and English resources on AI safety, work organisation and occupational health.
 
-BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.
+WorkplaceBench is an exploratory protocol with paired fictional scenarios and no model results. BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.
 
 ## Prévention et santé au travail / Occupational health and prevention
 
@@ -23,6 +23,20 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 
 ## Recherche et données / Research and data
 
+- [Recherche en sécurité de l’IA et santé au travail](https://www.iasantetravail.com/recherche/) — Comment évaluer la supervision humaine, la charge de travail et les décisions des agents IA ? Études, protocoles et données du Dr Charles Broutin.
+- [AI safety research on human oversight and working conditions](https://www.iasantetravail.com/en/research/) — Explore human oversight, AI agents at work and conditions in frontier labs. Find public data, pilot evaluations and study protocols from Dr Charles Broutin.
+- [Supervision humaine des agents IA et erreurs de validation](https://www.iasantetravail.com/recherche/supervision-humaine/) — Protocole pour mesurer les erreurs manquées, les refus injustifiés et le temps de vérification quand le nombre de demandes de validation augmente.
+- [Human oversight of AI agents and approval fatigue](https://www.iasantetravail.com/en/research/human-oversight/) — A proposed study of how request volume and time pressure affect missed AI errors, false alarms and the time reviewers need. Includes a blank recording sheet.
+- [Évaluer les décisions d’un agent IA qui encadre une équipe](https://www.iasantetravail.com/recherche/management-agentique/) — Comment dissocier l’objectif confié à un agent IA, la faisabilité de sa décision et ses effets possibles sur la charge, les horaires et le droit de recours ?
+- [How to evaluate an AI manager for psychosocial risks](https://www.iasantetravail.com/en/research/agentic-management/) — A paired test for AI managers. Assess task completion, workload, feasible schedules and the ability to challenge a decision using fictional cases.
+- [IA au travail et temps de vérification après déploiement](https://www.iasantetravail.com/recherche/travail-invisible/) — Mesurer le temps de contrôle, de correction et de coordination, métier par métier, avant et après le déploiement d’une IA. Exemple chiffré et grille CSV.
+- [Who absorbs the work AI saves? Measuring review workload](https://www.iasantetravail.com/en/research/hidden-work/) — Measure how AI redistributes checking, correction and coordination across roles. A before-and-after protocol with a worked example and a CSV template.
+- [Conditions de travail et sécurité dans les laboratoires d’IA](https://www.iasantetravail.com/recherche/conditions-travail-laboratoires-ia/) — Comment les contraintes de temps et le traitement des alertes affectent-ils les évaluations de sécurité ? Analyse exploratoire de 39 témoignages et grille de réplication.
+- [Working conditions and safety evaluations in frontier AI labs](https://www.iasantetravail.com/en/research/ai-lab-working-conditions/) — Explore 39 public accounts of work in AI labs, the limits of the sample and a proposed study of time pressure, escalation and pre-release AI safety evaluations.
+- [Données de recherche sur l’IA et la santé au travail](https://www.iasantetravail.com/donnees/) — Télécharger les résultats de BenchMedTrav, la matrice des 39 témoignages, les deux campagnes juridiques et les scénarios de WorkplaceBench avec leur corrigé.
+- [Research datasets for occupational health and AI safety](https://www.iasantetravail.com/en/datasets/) — Download BenchMedTrav data, the coding for 39 accounts of work at AI labs, both occupational health law studies and the WorkplaceBench scenarios and rubric.
+- [Collaborer à une étude sur la sécurité de l’IA au travail](https://www.iasantetravail.com/collaborer/) — Proposer une réplication, une étude sur la supervision des agents IA ou une analyse des conditions de travail des évaluateurs avec le Dr Charles Broutin.
+- [Collaborate on workplace AI safety research](https://www.iasantetravail.com/en/collaborate/) — Propose an independent replication, a study of human oversight or a field study of safety evaluation teams with Dr Charles Broutin.
 - [Dr Charles Broutin — Santé au travail et sécurité de l’IA](https://www.iasantetravail.com/a-propos/) — Médecin du travail et référent IA de la SFST, Charles Broutin relie prévention, pouvoir d’agir et sécurité de l’IA. Démarche, travaux et parcours.
 - [Dr Charles Broutin — Occupational health and AI safety](https://www.iasantetravail.com/en/about/) — Occupational physician and SFST AI lead, Charles Broutin connects prevention, human agency and AI safety. Approach, research and background.
 - [Recherche et publications — Dr Charles Broutin](https://www.iasantetravail.com/publications/) — Publications de Charles Broutin sur l’IA et la santé au travail, dont son intervention dans le Bulletin Joly Travail sur les risques psychosociaux.
@@ -35,14 +49,16 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 - [Frontier AI safety and working conditions | Preprint](https://www.iasantetravail.com/en/publications/occupational-health-frontier-ai-safety/) — Can AI testers raise concerns before release? This occupational health preprint examines 39 accounts from AI labs and 10 incidents at OpenAI and Anthropic.
 - [Occupational Health Is an AI Safety Issue — JOEM, Broutin et Faghri](https://www.iasantetravail.com/publications/sante-au-travail-enjeu-securite-ia/) — Résumé de l’éditorial de Broutin et Faghri : risques pour la santé des populations, perte de pouvoir d’agir et six exigences pour prévenir les effets de l’IA au travail.
 - [Occupational Health Is an AI Safety Issue — JOEM, Broutin & Faghri](https://www.iasantetravail.com/en/publications/occupational-health-ai-safety-issue/) — Abstract of Broutin and Faghri’s editorial: population health risks, human disempowerment and six requirements for preventing harm from AI at work.
-- [Benchmarks : l’IA à l’épreuve de la santé au travail](https://www.iasantetravail.com/benchmark/) — BenchMedTrav évalue les modèles d’IA en santé au travail : dossiers cliniques, conseils aux employeurs, et deux études pilotes, droit (Légifrance ou Lean) et codage CIM-11.
-- [AI benchmarks in occupational health](https://www.iasantetravail.com/en/benchmark/) — Explore three pilot studies on AI in French occupational health: clinical cases, employer advice, and law with Légifrance or Lean.
+- [WorkplaceBench | Évaluer les décisions d’un agent IA au travail](https://www.iasantetravail.com/benchmark/workplacebench/) — Testez un agent IA sur six situations fictives de management. Modifiez une seule contrainte de planning, de charge ou de recours. Protocole et corrigé à télécharger.
+- [WorkplaceBench | Testing AI management decisions at work](https://www.iasantetravail.com/en/benchmark/workplacebench/) — Test an AI manager on six fictional workplace decisions. Change one scheduling, workload or appeal constraint at a time. Download prompts and scoring guidance.
+- [Benchmarks : l’IA à l’épreuve de la santé au travail](https://www.iasantetravail.com/benchmark/) — Quatre études pilotes en santé au travail, dont BenchMedTrav, et un protocole pour étudier les décisions de management des agents d’IA avec WorkplaceBench.
+- [AI benchmarks in occupational health](https://www.iasantetravail.com/en/benchmark/) — Explore four occupational health AI pilots in France, including BenchMedTrav, and the proposed WorkplaceBench protocol for AI managers.
 - [BenchMedTrav | Évaluation de l’IA en médecine du travail](https://www.iasantetravail.com/benchmark/medecin-du-travail/) — BenchMedTrav évalue 24 modèles d’IA sur 10 cas fictifs de médecine du travail en France. Comparez leurs scores aux QCM et aux questions ouvertes.
 - [BenchMedTrav | AI in French occupational medicine](https://www.iasantetravail.com/en/benchmark/occupational-physician/) — Compare 24 AI models on ten fictional French occupational medicine cases. Explore multiple-choice and free-text scores, costs, methods and limits.
-- [BenchMedTrav Employeur | IA et recours à la médecine du travail](https://www.iasantetravail.com/benchmark/employeur/) — Sur 750 réponses à 50 demandes fictives d’employeurs, combien de fois les cinq modèles d’IA conseillent-ils de contacter la médecine du travail ?
-- [BenchMedTrav Employeur | AI advice on occupational health referrals](https://www.iasantetravail.com/en/benchmark/employer/) — How often did five AI models advise employers to contact occupational health services? See the results for 750 responses to 50 fictional scenarios in France.
-- [Améliorer les modèles d’IA en réglementation de santé au travail](https://www.iasantetravail.com/benchmark/droit-lean/) — Cinq modèles d’IA face à 72 cas de droit de la santé au travail : seuls, avec les articles en contexte, avec leur formalisation en Lean ou avec Légifrance. Scores et coûts.
-- [Does formalising occupational health law in Lean help LLMs?](https://www.iasantetravail.com/en/benchmark/law-lean/) — Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.
+- [BenchMedTrav Employeur | IA et recours à la médecine du travail](https://www.iasantetravail.com/benchmark/employeur/) — Sur 750 réponses de 5 modèles à 50 demandes fictives d’employeurs, 664 conseillent de consulter la médecine du travail.
+- [BenchMedTrav Employeur | AI advice on occupational health referrals](https://www.iasantetravail.com/en/benchmark/employer/) — In 664 of 750 responses to 50 fictional employer requests, the 5 models recommended contacting occupational health services.
+- [IA et droit de la santé au travail | Deux campagnes pilotes](https://www.iasantetravail.com/benchmark/droit-lean/) — Deux campagnes sur 72 cas de droit de la santé au travail. La seconde compare cinq modèles avec ou sans textes de loi, règles en Lean et accès à Légifrance.
+- [AI and French occupational health law | Two pilot studies](https://www.iasantetravail.com/en/benchmark/law-lean/) — Compare two pilots on 72 French occupational health law cases. Five models in the second study used legal texts, Lean rules or Légifrance. Download scores by model.
 - [Aider les modèles d’IA à coder en CIM-11](https://www.iasantetravail.com/benchmark/codage-cim11/) — Trois modèles d’IA cherchent le code CIM-11 de 150 diagnostics : de mémoire, en choisissant entre deux rubriques, ou en consultant la classification. Scores, erreurs et coûts.
 - [Études sur l’IA au travail | Santé et risques psychosociaux](https://www.iasantetravail.com/observatoire/etudes/) — Explorez les études sur l’IA et les conditions de travail par métier, pays, méthode et risque psychosocial. Sources, situations de travail et export CSV.
 - [AI & Work Evidence Tracker | Occupational health](https://www.iasantetravail.com/en/observatory/evidence/) — Explore research on AI and working conditions by occupation, country, study design and psychosocial risk. Includes sources, workplace examples and CSV export.
@@ -147,6 +163,16 @@ BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Pu
 - [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv)
 - [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by area of law (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv)
 - [ICD-11 coding pilot (free coding, guided choice, autonomous search in the classification), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/codage-cim11/codage-cim11-modeles.csv)
+
+## Protocoles et fichiers de recherche / Research downloads
+
+- [Research files and study pages (JSON)](https://www.iasantetravail.com/datasets/catalog.json)
+- [Coding matrix, 39 public accounts (CSV)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.csv)
+- [Coding matrix (JSON)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.json)
+- [Codebook and limitations (FR/EN)](https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v1.md)
+- [WorkplaceBench v0.1.0, paired scenarios and rubrics (JSON)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0.json)
+- [WorkplaceBench test inputs (English, JSONL)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-en.jsonl)
+- [WorkplaceBench test inputs (French, JSONL)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-fr.jsonl)
 
 ## Ressources pour agents / AI-agent resources
 
