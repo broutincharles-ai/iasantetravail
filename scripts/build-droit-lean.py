@@ -1,7 +1,7 @@
-"""Builds the two pages of the occupational health law pilot ("Droit & santé au travail": unaided,
-Légifrance or Lean), in French and in English, with their data files.
+"""Builds the English detail page and files for campaign 1 of the occupational health law pilot.
+Run build-benchmarks.py next to add both campaigns, public tables and versioned citations to both languages.
 
-- /benchmark/droit-lean/ and /en/benchmark/law-lean/ : masthead, opening text, method, limitations,
+- /en/benchmark/law-lean/ : masthead, opening text, method, limitations,
   five figures (paired differences, by model, responses returned, by area of law, cost) and the
   detailed tables. Every figure is plain HTML styled by benchmark/droit-lean/droit.css; the page
   script (droit.js) only adds the hover details and the PNG / SVG / CSV downloads.
@@ -14,6 +14,7 @@ checks that the figures agree with each other (sums, differences, percentages).
 Run from the repository root after changing the data or the texts:
 
     python3 scripts/build-droit-lean.py
+    python3 -B scripts/build-benchmarks.py
 
 The pages are written without the site header and footer: run the README checks next
 (render-static-navigation, enforce-indexing-scope, build-search-index, validate-site). After a

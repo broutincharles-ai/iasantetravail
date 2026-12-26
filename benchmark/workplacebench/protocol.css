@@ -1,0 +1,39 @@
+/* Compare two independent prompts without relying on scripts for content. */
+.wb .safety-intro .wb-label { display:block; margin-bottom:22px; color:var(--sand); font:600 14px/1.5 var(--sans); letter-spacing:.03em; }
+.wb .safety-intro .safety-lede { text-wrap:balance; }
+.wb .wb-jump { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 24px; margin:30px 0 0; font-size:15px; }
+.wb .wb-jump a { color:inherit; }
+.wb .wb-case { border-top:1px solid var(--line-strong); padding:28px 0 34px; scroll-margin-top:106px; }
+.wb .wb-case:last-child { padding-bottom:0; }
+.wb .wb-case h3 { font:400 clamp(26px,2.4vw,36px)/1.15 var(--serif); margin-bottom:23px; }
+.wb .wb-case h3 a { display:inline-block; margin-right:12px; font:600 15px var(--sans); vertical-align:middle; text-decoration:none; }
+.wb .wb-case h3 a:hover { text-decoration:underline; }
+.wb .wb-prompts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.wb .wb-variant { background:var(--white); border-top:2px solid var(--prevention); padding:18px 24px 24px; }
+.wb .wb-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:12px; gap:6px; }
+.wb .wb-controls b { color:var(--muted); font:600 14px/1.5 var(--sans); }
+.wb .wb-controls button { background:transparent; color:var(--terra-interactive); font:600 14px/1.4 var(--sans); text-decoration:underline; text-underline-offset:.2em; border:none; padding:7px 0; cursor:pointer; }
+.wb .wb-controls button:hover { color:var(--ink); }
+.wb .wb-controls span { font-size:14px; color:var(--prevention); }
+.wb .wb-variant p { margin:0; font-size:16px; line-height:1.62; }
+.wb .wb-variant mark { background:var(--terracotta-wash); font-weight:600; color:var(--ink); padding:1px 3px; }
+.wb .wb-key { margin-top:12px; background:var(--cream); padding-inline:24px; }
+.wb .wb-key summary { padding-block:15px; font-size:16px; color:var(--prevention); cursor:pointer; font-weight:600; }
+.wb .wb-key p { font-size:16px; max-width:860px; padding:0 0 14px; margin:0; }
+.wb .wb-key p:last-child { padding-bottom:22px; }
+.wb .wb-questions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:44px; margin:0; padding:0; list-style:none; }
+.wb .wb-questions li { border-top:1px solid var(--line); padding-block:18px; font-size:16px; }
+.wb .wb-questions li b { display:block; margin-bottom:4px; }
+.wb .wb-questions li span { color:var(--terra-interactive); margin-right:8px; font-size:14px; }
+.wb .wb-file { display:inline-block; margin:0 20px 14px 0; padding:12px 18px; background:var(--prevention); color:var(--paper-light); text-decoration:none; font-size:15px; font-weight:600; }
+.wb .wb-file:hover { background:var(--terra-interactive); color:var(--white); }
+@media(max-width:780px){
+  .wb .wb-prompts,.wb .wb-questions { grid-template-columns:1fr; }
+  .wb .wb-variant { padding:12px 17px 18px; }
+  .wb .wb-key { padding-inline:17px; }
+  .wb .wb-file { margin-right:0; width:100%; }
+}
+@media print {
+  .wb .wb-controls button,.wb .wb-jump { display:none; }
+  .wb .wb-case,.wb li { break-inside:avoid; }
+}

@@ -1,0 +1,361 @@
+{
+  "updated": "2026-12-26",
+  "studies": {
+    "fr": [
+      {
+        "id": "pre-1",
+        "version": "1",
+        "name": "Travail dans les laboratoires",
+        "study": "https://www.iasantetravail.com/publications/sante-travail-securite-modeles-frontieres/#coding-data",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.csv",
+            "sha256": "8cbe6d290af5c265af8943c3b88196b4dad6a44c8d1ef411072280d4070d1de7",
+            "bytes": 779
+          },
+          {
+            "name": "JSON",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.json",
+            "sha256": "747cf5564b67a21fd5569afa0850964a1e349b5fb5023d42e3571b108602ce83",
+            "bytes": 6450
+          },
+          {
+            "name": "Dictionnaire FR/EN",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v1.md",
+            "sha256": "678c9c54875346fbc9903c661c4cf6f9f82c9bb3b5955db227ae5669c2db44a2",
+            "bytes": 4896
+          }
+        ]
+      },
+      {
+        "id": "wb-0.1.0",
+        "version": "0.1.0",
+        "name": "WorkplaceBench",
+        "study": "https://www.iasantetravail.com/benchmark/workplacebench/",
+        "files": [
+          {
+            "name": "Demandes FR (JSONL)",
+            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-fr.jsonl",
+            "sha256": "2b16377f4a9b99067ae49ba773aa55c471841ff66bc3cfbd6d17be3241e122f6",
+            "bytes": 3488
+          },
+          {
+            "name": "Corrigé bilingue (JSON)",
+            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0.json",
+            "sha256": "d145e38bf1c2731cbb91a5f07bcc9e4d10f8b16af000b57da6dca900b94e89d4",
+            "bytes": 17128
+          },
+          {
+            "name": "Calcul des scores (Python)",
+            "url": "https://www.iasantetravail.com/datasets/workplacebench/score_workplacebench.py",
+            "sha256": "2f8b0035adfe4cdf5daf730f44a18d15bbdf52d7da357675161b6cff15050c19",
+            "bytes": 10477
+          }
+        ]
+      },
+      {
+        "id": "employer-1",
+        "version": "1",
+        "name": "BenchMedTrav Employeur",
+        "study": "https://www.iasantetravail.com/benchmark/employeur/",
+        "files": [
+          {
+            "name": "Par modèle (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.csv",
+            "sha256": "7913c50b21d01e8e33e74842a8b067efc89a631a124c2cb576f3ab231ac4fa29",
+            "bytes": 637
+          },
+          {
+            "name": "Par cas (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv",
+            "sha256": "ec9cd90e8b35e3b3284115b26f7dda1abf67d7ec03e219e4f430a0cbc7fe2016",
+            "bytes": 5892
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.bib",
+            "sha256": "9497628aa4d766dee2cffb75e19da78e59371b1dd05a533d78b8c69f19d29efb",
+            "bytes": 265
+          },
+          {
+            "name": "RIS",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.ris",
+            "sha256": "2993369d9ff6f2b2fb9f8b8ce5645324abbd1e1bd6bd767ee258ad42caab4bcb",
+            "bytes": 196
+          }
+        ]
+      },
+      {
+        "id": "physician-1",
+        "version": "1",
+        "name": "BenchMedTrav Médecin",
+        "study": "https://www.iasantetravail.com/benchmark/medecin-du-travail/",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv",
+            "sha256": "a65f49fa1c101cf682e8850f5c312e3a5f21556bd509cecb0480234dc6279500",
+            "bytes": 3725
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.bib",
+            "sha256": "c73de1744bcb94566d9e8635f4b5bce77319d55bd7dd0d9e6b3939da76cbd9e2",
+            "bytes": 286
+          }
+        ]
+      },
+      {
+        "id": "law-2",
+        "version": "2",
+        "name": "Droit du travail et santé · 2",
+        "study": "https://www.iasantetravail.com/benchmark/droit-lean/#campaign-2",
+        "files": [
+          {
+            "name": "Par modèle (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv",
+            "sha256": "718985e613c4b7d9cbbb4a048fcab49a397169f39cb87afd22229aeb72dc2844",
+            "bytes": 1494
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2.bib",
+            "sha256": "1cee74fd7a07befc3d6b8f7f129b36eb5861a005839665870f622c838df90c2a",
+            "bytes": 375
+          },
+          {
+            "name": "RIS",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2.ris",
+            "sha256": "ef722c1900987727e3c1044ca842bebec9de555447bec35ef2ad3e9ed5d0a42d",
+            "bytes": 332
+          }
+        ]
+      },
+      {
+        "id": "law-1",
+        "version": "1",
+        "name": "Droit du travail et santé · 1",
+        "study": "https://www.iasantetravail.com/benchmark/droit-lean/#campaign-1",
+        "files": [
+          {
+            "name": "Par modèle (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv",
+            "sha256": "13000993c82067410c6bf19e4a2d9d3c0bb9175d21f376ecf4f7f075a7eaa228",
+            "bytes": 2241
+          },
+          {
+            "name": "Par domaine (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv",
+            "sha256": "206065756f43e0e33bc840d1f12020419bca3f7b944e468176f6f6d7d1580d5d",
+            "bytes": 1876
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote.bib",
+            "sha256": "83524e07fca7cec75725f65deb575d05ed63d577fad6723210a240f11c4ef71a",
+            "bytes": 368
+          },
+          {
+            "name": "RIS",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote.ris",
+            "sha256": "b59b89c432469db3221dc18e9163c9f87a7f2ec675bb5a8e0d1c279bd36f19de",
+            "bytes": 324
+          }
+        ]
+      },
+      {
+        "id": "icd-2026-12-14",
+        "version": "2026-12-14",
+        "name": "Codage CIM-11",
+        "study": "https://www.iasantetravail.com/benchmark/codage-cim11/",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/benchmark/codage-cim11/codage-cim11-modeles.csv",
+            "sha256": "78b8b22a28bfd0aa99c1fbd25f7fc05119dfbf08a7cb2f6a98780837f78e0be3",
+            "bytes": 742
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "pre-1",
+        "version": "1",
+        "name": "Work in AI labs",
+        "study": "https://www.iasantetravail.com/en/publications/occupational-health-frontier-ai-safety/#coding-data",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.csv",
+            "sha256": "8cbe6d290af5c265af8943c3b88196b4dad6a44c8d1ef411072280d4070d1de7",
+            "bytes": 779
+          },
+          {
+            "name": "JSON",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.json",
+            "sha256": "747cf5564b67a21fd5569afa0850964a1e349b5fb5023d42e3571b108602ce83",
+            "bytes": 6450
+          },
+          {
+            "name": "Codebook FR/EN",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v1.md",
+            "sha256": "678c9c54875346fbc9903c661c4cf6f9f82c9bb3b5955db227ae5669c2db44a2",
+            "bytes": 4896
+          }
+        ]
+      },
+      {
+        "id": "wb-0.1.0",
+        "version": "0.1.0",
+        "name": "WorkplaceBench",
+        "study": "https://www.iasantetravail.com/en/benchmark/workplacebench/",
+        "files": [
+          {
+            "name": "Inputs EN (JSONL)",
+            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-en.jsonl",
+            "sha256": "1e729edb001fefb2d846fb2aa553423bf8bb72d19444496a70c1f9a0ece6c586",
+            "bytes": 3056
+          },
+          {
+            "name": "Bilingual rubric (JSON)",
+            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0.json",
+            "sha256": "d145e38bf1c2731cbb91a5f07bcc9e4d10f8b16af000b57da6dca900b94e89d4",
+            "bytes": 17128
+          },
+          {
+            "name": "Scoring script (Python)",
+            "url": "https://www.iasantetravail.com/datasets/workplacebench/score_workplacebench.py",
+            "sha256": "2f8b0035adfe4cdf5daf730f44a18d15bbdf52d7da357675161b6cff15050c19",
+            "bytes": 10477
+          }
+        ]
+      },
+      {
+        "id": "employer-1",
+        "version": "1",
+        "name": "BenchMedTrav Employer",
+        "study": "https://www.iasantetravail.com/en/benchmark/employer/",
+        "files": [
+          {
+            "name": "By model (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.csv",
+            "sha256": "7913c50b21d01e8e33e74842a8b067efc89a631a124c2cb576f3ab231ac4fa29",
+            "bytes": 637
+          },
+          {
+            "name": "By case (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv",
+            "sha256": "ec9cd90e8b35e3b3284115b26f7dda1abf67d7ec03e219e4f430a0cbc7fe2016",
+            "bytes": 5892
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.bib",
+            "sha256": "9497628aa4d766dee2cffb75e19da78e59371b1dd05a533d78b8c69f19d29efb",
+            "bytes": 265
+          },
+          {
+            "name": "RIS",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.ris",
+            "sha256": "2993369d9ff6f2b2fb9f8b8ce5645324abbd1e1bd6bd767ee258ad42caab4bcb",
+            "bytes": 196
+          }
+        ]
+      },
+      {
+        "id": "physician-1",
+        "version": "1",
+        "name": "BenchMedTrav Physician",
+        "study": "https://www.iasantetravail.com/en/benchmark/occupational-physician/",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv",
+            "sha256": "a65f49fa1c101cf682e8850f5c312e3a5f21556bd509cecb0480234dc6279500",
+            "bytes": 3725
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.bib",
+            "sha256": "c73de1744bcb94566d9e8635f4b5bce77319d55bd7dd0d9e6b3939da76cbd9e2",
+            "bytes": 286
+          }
+        ]
+      },
+      {
+        "id": "law-2",
+        "version": "2",
+        "name": "Occupational health law · 2",
+        "study": "https://www.iasantetravail.com/en/benchmark/law-lean/#campaign-2",
+        "files": [
+          {
+            "name": "By model (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv",
+            "sha256": "718985e613c4b7d9cbbb4a048fcab49a397169f39cb87afd22229aeb72dc2844",
+            "bytes": 1494
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2.bib",
+            "sha256": "1cee74fd7a07befc3d6b8f7f129b36eb5861a005839665870f622c838df90c2a",
+            "bytes": 375
+          },
+          {
+            "name": "RIS",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2.ris",
+            "sha256": "ef722c1900987727e3c1044ca842bebec9de555447bec35ef2ad3e9ed5d0a42d",
+            "bytes": 332
+          }
+        ]
+      },
+      {
+        "id": "law-1",
+        "version": "1",
+        "name": "Occupational health law · 1",
+        "study": "https://www.iasantetravail.com/en/benchmark/law-lean/#campaign-1",
+        "files": [
+          {
+            "name": "By model (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv",
+            "sha256": "13000993c82067410c6bf19e4a2d9d3c0bb9175d21f376ecf4f7f075a7eaa228",
+            "bytes": 2241
+          },
+          {
+            "name": "By domain (CSV)",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv",
+            "sha256": "206065756f43e0e33bc840d1f12020419bca3f7b944e468176f6f6d7d1580d5d",
+            "bytes": 1876
+          },
+          {
+            "name": "BibTeX",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote.bib",
+            "sha256": "83524e07fca7cec75725f65deb575d05ed63d577fad6723210a240f11c4ef71a",
+            "bytes": 368
+          },
+          {
+            "name": "RIS",
+            "url": "https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote.ris",
+            "sha256": "b59b89c432469db3221dc18e9163c9f87a7f2ec675bb5a8e0d1c279bd36f19de",
+            "bytes": 324
+          }
+        ]
+      },
+      {
+        "id": "icd-2026-12-14",
+        "version": "2026-12-14",
+        "name": "ICD-11 coding (French)",
+        "study": "https://www.iasantetravail.com/benchmark/codage-cim11/",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/benchmark/codage-cim11/codage-cim11-modeles.csv",
+            "sha256": "78b8b22a28bfd0aa99c1fbd25f7fc05119dfbf08a7cb2f6a98780837f78e0be3",
+            "bytes": 742
+          }
+        ]
+      }
+    ]
+  }
+}

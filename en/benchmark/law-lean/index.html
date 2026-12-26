@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/assets/css/fonts.css?v=1.0">
-  <title>Does formalising occupational health law in Lean help LLMs?</title>
-  <meta name="description" content="Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.">
+  <title>AI and French occupational health law | Two pilot studies</title>
+  <meta name="description" content="Compare two pilots on 72 French occupational health law cases. Five models in the second study used legal texts, Lean rules or Légifrance. Download scores by model.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#1f3730">
   <link rel="canonical" href="https://www.iasantetravail.com/en/benchmark/law-lean/">
@@ -17,18 +17,11 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="AI &amp; Occupational Health">
   <meta property="og:url" content="https://www.iasantetravail.com/en/benchmark/law-lean/">
-  <meta property="og:title" content="Does formalising occupational health law in Lean help LLMs?">
-  <meta property="og:description" content="Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.">
-  <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/site-en.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="AI &amp; Occupational Health">
+  <meta property="og:title" content="AI and French occupational health law | Two pilot studies">
+  <meta property="og:description" content="Compare two pilots on 72 French occupational health law cases. Five models in the second study used legal texts, Lean rules or Légifrance. Download scores by model.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Does formalising occupational health law in Lean help LLMs?">
-  <meta name="twitter:description" content="Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations.">
-  <meta name="twitter:image" content="https://www.iasantetravail.com/assets/images/social/site-en.png">
-  <meta name="twitter:image:alt" content="AI &amp; Occupational Health">
+  <meta name="twitter:title" content="AI and French occupational health law | Two pilot studies">
+  <meta name="twitter:description" content="Compare two pilots on 72 French occupational health law cases. Five models in the second study used legal texts, Lean rules or Légifrance. Download scores by model.">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
   <link rel="stylesheet" href="/assets/css/page-headings.css?v=1.3">
   <link rel="stylesheet" href="/benchmark/page.css?v=3">
@@ -36,27 +29,45 @@
   <link rel="stylesheet" href="/benchmark/droit-lean/droit.css?v=1">
   <script defer src="/assets/js/chart-png.js?v=1.0"></script>
   <script defer src="/benchmark/droit-lean/droit.js?v=1"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/en/benchmark/law-lean/#webpage","url":"https://www.iasantetravail.com/en/benchmark/law-lean/","name":"Does formalising occupational health law in Lean help LLMs?","inLanguage":"en-GB","datePublished":"2026-12-12","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","name":"Occupational health law pilot – Six AI models unaided, with Légifrance search or with Lean modules","description":"This French-language pilot covers 72 occupational health law cases, arranged in 36 pairs and put to six AI models under three conditions: unaided, with a Légifrance search or with six Lean modules supplied as text. Files report correct answers by model, condition and area of law, and the cost of the calls. The cases and their answer key are not published.","creator":[{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"inLanguage":"en-GB","url":"https://www.iasantetravail.com/en/benchmark/law-lean/","distribution":[{"@type":"DataDownload","name":"Results by model and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv","encodingFormat":"text/csv","inLanguage":"en"},{"@type":"DataDownload","name":"Results by area of law and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv","encodingFormat":"text/csv","inLanguage":"en"},{"@type":"DataDownload","name":"Second campaign: results by model and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv","encodingFormat":"text/csv","inLanguage":"fr"}],"@id":"https://www.iasantetravail.com/benchmark/droit-lean/#dataset","alternateName":"Droit & santé au travail","publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"isAccessibleForFree":true,"measurementTechnique":"Each response is compared with the answer key under a strict format: a single letter, A, B, C or D. A secondary reading accepts a letter standing alone on the last line.","variableMeasured":["Correct answers under the strict format (count and %)","Correct answers under the secondary reading (count)","Cost of the calls (USD)"],"sameAs":"https://www.iasantetravail.com/benchmark/droit-lean/"},"dateModified":"2026-12-12","description":"Six AI models answered 72 French occupational health law cases unaided, with Légifrance search or with Lean modules. Pilot scores, costs and limitations."}</script>
+  <style id="campaign-style">
+.law-round { margin-inline:auto; scroll-margin-top:var(--ux-anchor-offset,120px); }
+.law-round h2 { font:500 clamp(1.35rem,3vw,1.9rem)/1.2 var(--serif,Georgia,serif); margin:0 0 .65em; }
+.law-scroll { overflow-x:auto; margin:1em 0; }
+.law-scroll table { font-size:.9rem; width:100%; min-width:540px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.law-scroll :is(td,th) { text-align:right; padding:.55em; border-bottom:1px solid var(--line,#ddd); }
+.law-scroll tr>:first-child,.law-scroll caption { text-align:left; }
+.law-scroll tfoot { font-weight:600; }
+.law-rounds .bench-prose { margin-inline:auto; }
+.law-rounds .bench-intro-links + p { margin-top:1.5em; }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/en/benchmark/law-lean/#webpage","url":"https://www.iasantetravail.com/en/benchmark/law-lean/","name":"AI and French occupational health law | Two pilot studies","inLanguage":"en-GB","datePublished":"2026-12-12","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"mainEntity":{"@type":"Dataset","name":"AI and French occupational health law · Both campaigns","description":"Compare two pilots on 72 French occupational health law cases. Five models in the second study used legal texts, Lean rules or Légifrance. Download scores by model. The cases and answer key are not public. The CSV files support checks of aggregate scores. Campaign 1 used the third export and answer key 0.2.0. Campaign 2 used the second export and the evaluation console’s answer key.","creator":[{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"inLanguage":"en-GB","url":"https://www.iasantetravail.com/en/benchmark/law-lean/","distribution":[{"@type":"DataDownload","name":"Campaign 2 · By model and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv","encodingFormat":"text/csv","inLanguage":"fr"},{"@type":"DataDownload","name":"Campaign 1 · By model and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv","encodingFormat":"text/csv","inLanguage":"en"},{"@type":"DataDownload","name":"Campaign 1 · By area of law","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv","encodingFormat":"text/csv","inLanguage":"en"}],"@id":"https://www.iasantetravail.com/benchmark/droit-lean/#dataset","alternateName":"Droit & santé au travail","publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"isAccessibleForFree":true,"measurementTechnique":"Each answer earns one point for the correct letter alone and zero otherwise.","variableMeasured":["Strict accuracy","Call cost in USD"],"hasPart":[{"@type":"Dataset","@id":"https://www.iasantetravail.com/benchmark/droit-lean/#dataset-2","name":"Occupational health law · Campaign 2","description":"5 models, 72 cases, 4 conditions, 1,440 responses. Five models answered unaided, with statutory texts alone, with these texts and Lean rules, or with these texts and access to Légifrance.","datePublished":"2026-12-13","version":"2","url":"https://www.iasantetravail.com/en/benchmark/law-lean/#campaign-2","distribution":[{"@type":"DataDownload","name":"Campaign 2 · By model and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv","encodingFormat":"text/csv","inLanguage":"fr"}],"creator":{"@type":"Person","@id":"https://www.iasantetravail.com/a-propos/#person","name":"Charles Broutin"}},{"@type":"Dataset","@id":"https://www.iasantetravail.com/benchmark/droit-lean/#dataset-1","name":"Occupational health law · Campaign 1","description":"6 models, 72 cases, 3 conditions, 1,296 responses. Six models answered unaided, with Lean modules or with access to Légifrance. The files give scores by model and by area of law.","datePublished":"2026-12-12","version":"1","url":"https://www.iasantetravail.com/en/benchmark/law-lean/#campaign-1","distribution":[{"@type":"DataDownload","name":"Campaign 1 · By model and condition","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv","encodingFormat":"text/csv","inLanguage":"en"},{"@type":"DataDownload","name":"Campaign 1 · By area of law","contentUrl":"https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv","encodingFormat":"text/csv","inLanguage":"en"}],"creator":{"@type":"Person","@id":"https://www.iasantetravail.com/a-propos/#person","name":"Charles Broutin"}}]},"dateModified":"2026-12-26","description":"Compare two pilots on 72 French occupational health law cases. Five models in the second study used legal texts, Lean rules or Légifrance. Download scores by model."}</script>
   <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
   <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
   <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
   <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.3">
   <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.1"></noscript>
-  <script defer src="/assets/js/unified-navigation.js?v=9.2"></script>
+  <script defer src="/assets/js/unified-navigation.js?v=9.3"></script>
   <script defer src="/assets/js/ux-improvements.js?v=1.4"></script>
   <script defer src="/assets/js/consent.js?v=1.1"></script>
   <script src="/assets/js/language-routing.js?v=2.2"></script>
+  <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/page-6903dc437c6775a4.png?v=a51f3dd6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="AI and French occupational health law | Two pilot studies">
+  <meta name="twitter:image" content="https://www.iasantetravail.com/assets/images/social/page-6903dc437c6775a4.png?v=a51f3dd6">
+  <meta name="twitter:image:alt" content="AI and French occupational health law | Two pilot studies">
 </head>
 <body class="page-headings benchmark-page droit-lean-page">
   <a class="skip-link" href="#contenu">Skip to content</a>
-  <header class="site-system-header" id="site-header" data-navigation-version="9.2">
+  <header class="site-system-header" id="site-header" data-navigation-version="9.3">
     <nav class="system-nav" aria-label="Main navigation">
       <a class="system-brand" href="/en/" aria-label="AI &amp; Occupational Health, home">
         <span class="system-brand-mark" aria-hidden="true"></span>
         <span class="system-brand-copy"><strong>AI &amp; Occupational Health</strong><small>Independent AI safety initiative</small></span>
       </a>
-      <div class="system-desktop-navigation"><div class="system-primary-links"><a class="system-nav-link is-primary" href="/en/ai-safety/">AI safety</a><a class="system-nav-link is-primary" href="/en/pathways/collective-risks/">Collective risks</a><a class="system-nav-link is-primary" href="/en/pathways/prevent/">Prevent</a><a class="system-nav-link is-secondary has-divider" href="/en/benchmark/" aria-current="true">Benchmark</a><a class="system-nav-link is-secondary" href="/en/publications/">Research</a><a class="system-nav-link is-secondary" href="/en/observatory/">Observatory</a><a class="system-nav-link is-secondary" href="/en/reading/">Reading</a><details class="system-nav-group is-secondary"><summary>About<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-nav-dropdown"><ul class="system-nav-list"><li><a href="/en/about/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Occupational physician, author of the site</span></a></li><li><a href="/en/actions/"><span class="system-nav-title">Talks</span><span class="system-nav-desc">Seminars, study days and conferences</span></a></li></ul></div></details></div></div>
+      <div class="system-desktop-navigation"><div class="system-primary-links"><a class="system-nav-link is-primary" href="/en/ai-safety/">AI safety</a><a class="system-nav-link is-primary" href="/en/pathways/collective-risks/">Collective risks</a><a class="system-nav-link is-primary" href="/en/pathways/prevent/">Prevent</a><a class="system-nav-link is-secondary has-divider" href="/en/benchmark/" aria-current="true">Benchmark</a><a class="system-nav-link is-secondary" href="/en/research/">Research</a><a class="system-nav-link is-secondary" href="/en/observatory/">Observatory</a><a class="system-nav-link is-secondary" href="/en/reading/">Reading</a><details class="system-nav-group is-secondary"><summary>About<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-nav-dropdown"><ul class="system-nav-list"><li><a href="/en/about/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Occupational physician, author of the site</span></a></li><li><a href="/en/actions/"><span class="system-nav-title">Talks</span><span class="system-nav-desc">Seminars, study days and conferences</span></a></li></ul></div></details></div></div>
       <div class="system-nav-actions">
         <button type="button" class="system-search-button" data-site-search aria-label="Search the site" title="Search the site (Ctrl K)"><svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="system-search-text">Search</span></button>
         <a class="system-language-switch" href="/benchmark/droit-lean/" lang="fr" hreflang="fr" aria-label="Voir cette page en français" title="Voir cette page en français">FR</a>
@@ -65,28 +76,78 @@
       <div class="system-mobile-panel" id="systemMobilePanel" aria-hidden="true">
         <div class="system-mobile-inner">
           <button type="button" class="system-mobile-search" data-site-search>Search the site <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-          <a class="system-mobile-link is-primary" href="/en/ai-safety/">AI safety</a><a class="system-mobile-link is-primary" href="/en/pathways/collective-risks/">Collective risks</a><a class="system-mobile-link is-primary" href="/en/pathways/prevent/">Prevent</a><a class="system-mobile-link is-secondary has-divider" href="/en/benchmark/" aria-current="true">Benchmark</a><a class="system-mobile-link is-secondary" href="/en/publications/">Research</a><a class="system-mobile-link is-secondary" href="/en/observatory/">Observatory</a><a class="system-mobile-link is-secondary" href="/en/reading/">Reading</a><details class="system-mobile-group is-secondary"><summary>About<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/en/about/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Occupational physician, author of the site</span></a></li><li><a href="/en/actions/"><span class="system-nav-title">Talks</span><span class="system-nav-desc">Seminars, study days and conferences</span></a></li></ul></div></details>
+          <a class="system-mobile-link is-primary" href="/en/ai-safety/">AI safety</a><a class="system-mobile-link is-primary" href="/en/pathways/collective-risks/">Collective risks</a><a class="system-mobile-link is-primary" href="/en/pathways/prevent/">Prevent</a><a class="system-mobile-link is-secondary has-divider" href="/en/benchmark/" aria-current="true">Benchmark</a><a class="system-mobile-link is-secondary" href="/en/research/">Research</a><a class="system-mobile-link is-secondary" href="/en/observatory/">Observatory</a><a class="system-mobile-link is-secondary" href="/en/reading/">Reading</a><details class="system-mobile-group is-secondary"><summary>About<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/en/about/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Occupational physician, author of the site</span></a></li><li><a href="/en/actions/"><span class="system-nav-title">Talks</span><span class="system-nav-desc">Seminars, study days and conferences</span></a></li></ul></div></details>
         </div>
       </div>
     </nav><nav class="page-nav" aria-label="Page contents"><div class="page-nav-inner"><span class="page-nav-label">On this page</span><div class="page-nav-links"><a href="#methode">Methods</a><a href="#limites">Limitations</a><a href="#ecarts">Differences</a><a href="#par-modele">By model</a><a href="#sorties">Responses</a><a href="#par-domaine">By area</a><a href="#cout">Cost</a><a href="#tableau">Results table</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
   <main id="contenu">
     <header class="bench-masthead" id="presentation">
-      <p class="bench-edition"><a href="/en/benchmark/">Benchmarks</a> · Pilot study</p>
-      <h1>Does formalising occupational health law in Lean make large language models more accurate at legal reasoning?</h1>
+      <p class="bench-edition"><a href="/en/benchmark/">Benchmarks</a> · Two pilot studies</p>
+      <h1>How well do AI models answer questions on French occupational health law?</h1>
       <p class="bench-authors">Dr Charles Broutin</p>
     </header>
-    <div class="bench-editorial">
+    <div class="bench-editorial law-rounds">
       <div class="bench-opening">
-        <p>Six AI models answered 72 cases in French law under three conditions: unaided, with a Légifrance search, or with six Lean modules supplied as text. Unaided, they returned the correct letter in 41.2% of cases. With the Lean modules, 57.9%. With Légifrance, 70.8%.</p>
-        <p>Légifrance’s lead over Lean comes almost entirely from empty or off-format responses. When both conditions returned a valid letter, the gap was 1.4 points. This pilot cannot yet tell whether Lean’s gain comes from formalisation or simply from having the rules to hand.</p>
+        <p>In the second campaign, five models returned the correct letter in 48.1% of responses unaided and 81.7% when supplied with legal texts. Adding Lean rules brought the score to 88.1%. Adding access to Légifrance instead brought it to 87.8%.</p>
+        <p>Both campaigns used the same 72 cases. A response scored one point only if it contained the correct letter alone. Empty or off-format responses scored zero. Models read Lean as text. No code ran. The models and output budgets differed, so we cannot infer a trend over time by comparing campaigns.</p>
         <div class="bench-intro-links">
-          <a class="bench-result-link" href="#resultats">View pilot results <span aria-hidden="true">↓</span></a>
-          <a href="#citation">Data and citation</a>
+          <a class="bench-result-link" href="#campaign-2">Campaign 2</a>
+          <a href="#campaign-1">Campaign 1</a>
+          <a href="#citation">Data and citations</a>
           <a href="/en/benchmark/">All benchmarks</a>
         </div>
       </div>
+      <section id="campaign-2" class="bench-prose law-round">
+        <h2>Campaign 2 · <time datetime="2026-12-13">13 December 2026</time></h2>
+        <p><strong>5 models, 72 cases, 4 conditions, 1,440 responses.</strong> The same legal texts were supplied in the three assisted conditions. Two of these also offered Lean rules as text or optional access to Légifrance. GPT-6.1 Sol and Mistral Small 4 had an output limit of 2,048 tokens. The other three models had 5,000.</p>
+        <ul><li>Unaided · <strong>48.1%</strong> (173/360)</li><li>Legal texts · <strong>81.7%</strong> (294/360)</li><li>Legal texts + Lean · <strong>88.1%</strong> (317/360)</li><li>Legal texts + Légifrance · <strong>87.8%</strong> (316/360)</li></ul>
+        <p>The Lean and Légifrance conditions yielded 317 and 316 correct answers respectively. Calls cost $0.58 with Lean and $2.36 with Légifrance across all five models. Only GPT-6.1 Sol reached 72/72 with legal texts alone.</p>
+        <details class="bench-topics"><summary>Correct answers out of 72 per model</summary>
+          <div class="law-scroll" role="region" aria-label="Campaign 2 · Correct answers out of 72 per model" tabindex="0">
+            <table><caption>Correct answers under the strict scoring rule</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Unaided</th><th scope="col">Legal texts</th><th scope="col">Legal texts + Lean</th><th scope="col">Legal texts + Légifrance</th></tr></thead>
+              <tbody><tr><th scope="row">GPT-6.1 Sol</th><td>64</td><td>72</td><td>72</td><td>72</td></tr><tr><th scope="row">Amazon Ergo</th><td>33</td><td>64</td><td>68</td><td>68</td></tr><tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>26</td><td>58</td><td>66</td><td>67</td></tr><tr><th scope="row">Qwen4-35B-A3B</th><td>10</td><td>48</td><td>59</td><td>59</td></tr><tr><th scope="row">Mistral Small 4</th><td>40</td><td>52</td><td>52</td><td>50</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>173/360<br>48.1%</td><td>294/360<br>81.7%</td><td>317/360<br>88.1%</td><td>316/360<br>87.8%</td></tr></tfoot>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="campaign-1" class="bench-prose law-round">
+        <h2>Campaign 1 · <time datetime="2026-12-12">12 December 2026</time></h2>
+        <p><strong>6 models, 72 cases, 3 conditions, 1,296 responses.</strong> Here the model could search Légifrance or read six Lean modules, each without the shared legal context of campaign 2. The model exceeded the planned two-search limit in at least 98 cases. Retries and empty outputs affected scores.</p>
+        <ul><li>Unaided · <strong>41.2%</strong> (178/432)</li><li>Lean only · <strong>57.9%</strong> (250/432)</li><li>Légifrance · <strong>70.8%</strong> (306/432)</li></ul>
+        <p>When both Légifrance and Lean returned a valid letter, their scores differed by 1.4 percentage points across 213 paired responses. This comparison excludes empty or off-format responses.</p>
+        <details class="bench-topics"><summary>Correct answers out of 72 per model</summary>
+          <div class="law-scroll" role="region" aria-label="Campaign 1 · Correct answers out of 72 per model" tabindex="0">
+            <table><caption>Correct answers under the strict scoring rule</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Unaided</th><th scope="col">Lean only</th><th scope="col">Légifrance</th></tr></thead>
+              <tbody><tr><th scope="row">GPT-6.1 Sol</th><td>59</td><td>71</td><td>72</td></tr><tr><th scope="row">Claude Sonnet 5.5</th><td>59</td><td>45</td><td>68</td></tr><tr><th scope="row">GLM-5.3</th><td>36</td><td>54</td><td>53</td></tr><tr><th scope="row">Mistral Large 4</th><td>2</td><td>19</td><td>47</td></tr><tr><th scope="row">DeepSeek V4.1 Flash 1017</th><td>15</td><td>28</td><td>42</td></tr><tr><th scope="row">Qwen4-35B-A3B</th><td>7</td><td>33</td><td>24</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>178/432<br>41.2%</td><td>250/432<br>57.9%</td><td>306/432<br>70.8%</td></tr></tfoot>
+            </table>
+          </div>
+        </details>
+      </section>
+      <details class="bench-chapter" id="citation">
+        <summary><h2>Data and citations</h2></summary>
+        <div class="bench-prose">
+          <p>The cases and answer key are not public. The CSV files support checks of aggregate scores. Campaign 1 used the third export and answer key 0.2.0. Campaign 2 used the second export and the evaluation console’s answer key.</p>
+          <p id="dataset-2"><strong>Campaign 2</strong> · Broutin C. <cite lang="fr">Quel est le meilleur moyen d’améliorer la performance des modèles en réglementation de prévention et santé au travail ?</cite> IA &amp; Santé au Travail, 2026.</p>
+          <div class="bench-intro-links"><a href="/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv" type="text/csv" hreflang="fr" download>Campaign 2 · By model and condition (CSV, FR)</a>
+            <a href="/benchmark/droit-lean/droit-lean-campagne-2.bib" download>Campaign 2 · BibTeX</a>
+            <a href="/benchmark/droit-lean/droit-lean-campagne-2.ris" download>Campaign 2 · RIS</a></div>
+          <p id="dataset-1"><strong>Campaign 1</strong> · Broutin C. <cite lang="fr">Formaliser le droit de la santé au travail en Lean améliore-t-il le raisonnement juridique des modèles de langage ?</cite> IA &amp; Santé au Travail, 2026.</p>
+          <div class="bench-intro-links"><a href="/benchmark/droit-lean/droit-lean-pilote-modeles.csv" type="text/csv" hreflang="en" download>Campaign 1 · By model and condition (CSV, EN)</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote-domaines.csv" type="text/csv" hreflang="en" download>Campaign 1 · By area of law (CSV, EN)</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote.bib" download>Campaign 1 · BibTeX</a>
+            <a href="/benchmark/droit-lean/droit-lean-pilote.ris" download>Campaign 1 · RIS</a></div>
+        </div>
+      </details>
+      <div class="bench-prose law-details">
+        <div class="bench-intro-links">
+          <a href="#resultats">Campaign 1 charts</a>
+          <a href="/benchmark/droit-lean/#resultats" hreflang="fr">Campaign 2 charts in French</a>
+        </div>
+      </div>
       <details class="bench-chapter" id="methode">
-        <summary><h2 id="methode-titre">Methods</h2></summary>
+        <summary><h2 id="methode-titre">Campaign 1 · Methods</h2></summary>
         <div class="bench-prose">
           <p><strong>Seventy-two cases in 36 pairs.</strong> Six areas of French occupational health law, with twelve cases each. Within a pair, one fact changes between the two variants. The answer key then expects a different decision in 30 pairs and the same decision in the other six. The options appear in the same order within a pair.</p>
           <details class="bench-topics">
@@ -113,7 +174,7 @@
         </div>
       </details>
       <details class="bench-chapter" id="limites">
-        <summary><h2>Limitations of this pilot</h2></summary>
+        <summary><h2>Campaign 1 · Limitations</h2></summary>
         <div class="bench-prose">
           <p>Each model ran once. The intervals reflect the choice of cases. Run-to-run variability remains unknown.</p>
           <p>The strict score mixes the decision with the form of the response. Of 562 zero scores, 462 were empty outputs cut off by the length limit. Unaided and with Lean, they all reached exactly 2,048 output tokens.</p>
@@ -123,7 +184,7 @@
         </div>
       </details>
       <details class="bench-chapter" id="suite">
-        <summary><h2>The next campaign</h2></summary>
+        <summary><h2>Campaign 1 · Suggested follow-up tests</h2></summary>
         <div class="bench-prose">
           <ol>
             <li><strong>Isolate the quality of the decision.</strong> Set a common rule for reading the final letter in advance. Count format compliance and empty outputs separately. Test a higher output cap on a separate batch before freezing the settings.</li>
@@ -133,24 +194,9 @@
           <p><strong>A hypothesis to test: combining Lean and Légifrance.</strong> Give the model the six Lean modules and let it search for the relevant texts itself. This fourth condition would be compared with the other three on the same cases, at a fixed budget, measuring corrected errors, new errors and extra cost. New cases involving exceptions will help separate configurations already close to 100%.</p>
         </div>
       </details>
-      <details class="bench-chapter" id="citation">
-        <summary><h2>Data and citation</h2></summary>
-        <div class="bench-prose">
-          <p>Broutin C. <cite>Does formalising occupational health law in Lean make large language models more accurate at legal reasoning?</cite> Pilot study. IA &amp; Santé au Travail, 2026.</p>
-          <p>Analysis dated 12 December 2026, computed on the third export of the runs. Answer key from bank 0.2.0.</p>
-          <p>The first file gives, for each model and condition, the correct answers under the strict format, the secondary reading and the cost of the calls. The second gives correct answers by area of law. The cases and their answer key are not published.</p>
-          <div class="bench-intro-links">
-            <a href="/benchmark/droit-lean/droit-lean-pilote-modeles.csv" type="text/csv" download>Results by model and condition (CSV)</a>
-            <a href="/benchmark/droit-lean/droit-lean-pilote-domaines.csv" type="text/csv" download>Results by area of law (CSV)</a>
-            <a href="/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv" type="text/csv" download>Second campaign: results by model and condition (CSV, French labels)</a>
-            <a href="/benchmark/droit-lean/droit-lean-pilote.bib" download>Download citation (BibTeX)</a>
-            <a href="/benchmark/droit-lean/droit-lean-pilote.ris" download>Download citation (RIS)</a>
-          </div>
-        </div>
-      </details>
-    </div>
+      </div>
 <section id="resultats" class="bmt-results" aria-labelledby="titre-resultats">
-<header class="bmt-summary"><h2 id="titre-resultats">Occupational health law pilot results</h2>
+<header class="bmt-summary"><h2 id="titre-resultats">Campaign 1 results</h2>
 <p>Six models, 72 cases and three conditions, giving 1,296 responses. Analysis dated <time datetime="2026-12-12">12 December 2026</time>.</p>
 <dl class="bmt-highlights">
 <div><dt>Unaided</dt><dd><strong>41.2%</strong> <small>178 correct answers out of 432</small></dd></div>
@@ -357,12 +403,12 @@
 </section>
 </section>
   </main>
-  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.2">
+  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.3">
     <div class="system-footer-grid">
       <div class="system-footer-intro"><a class="system-brand" href="/en/" aria-label="AI &amp; Occupational Health, home"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>AI &amp; Occupational Health</strong></span></a><p>Independent, sourced and dated perspectives for understanding how AI transforms real work and worker health.</p></div>
       <nav class="system-footer-group" aria-labelledby="systemFooterUnderstand"><h2 id="systemFooterUnderstand">The pathways</h2><ul><li><a href="/en/ai-safety/">AI safety</a></li><li><a href="/en/pathways/collective-risks/">Collective risks</a></li><li><a href="/en/pathways/prevent/">Prevent</a></li><li><a href="/en/recommendations/researcher/">For researchers</a></li><li><a href="/en/observatory/evidence/">AI &amp; Work Evidence Tracker</a></li></ul></nav>
       <nav class="system-footer-group" aria-labelledby="systemFooterTools"><h2 id="systemFooterTools">Take action</h2><ul><li><a href="/en/pathways/understand/">Understand AI</a></li><li><a href="/en/evaluate/#outil">Assess a project</a></li><li><a href="/en/pathways/prevent/#agir">Act and govern</a></li><li><a href="/en/pathways/prevent/#suivre">Monitor and adjust</a></li><li><a href="/en/pathways/ai-in-occupational-health/">Occupational health space</a></li><li><a href="/en/tools/prevention-fact-sheets/">Prevention fact sheets</a></li></ul></nav>
-      <nav class="system-footer-group" aria-labelledby="systemFooterSite"><h2 id="systemFooterSite">The site</h2><ul><li><a href="/en/benchmark/">Benchmark</a></li><li><a href="/en/publications/">Research</a></li><li><a href="/en/observatory/">Observatory</a></li><li><a href="/en/reading/">Reading</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/actions/">Talks</a></li><li><a href="https://substack.com/@charlesbroutin" target="_blank" rel="noopener noreferrer" aria-label="Newsletter (opens in a new tab)">Newsletter <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterSite"><h2 id="systemFooterSite">The site</h2><ul><li><a href="/en/benchmark/">Benchmark</a></li><li><a href="/en/publications/">Publications</a></li><li><a href="/en/datasets/">Datasets</a></li><li><a href="/en/collaborate/">Collaborate</a></li><li><a href="/en/observatory/">Observatory</a></li><li><a href="/en/reading/">Reading</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/actions/">Talks</a></li><li><a href="https://substack.com/@charlesbroutin" target="_blank" rel="noopener noreferrer" aria-label="Newsletter (opens in a new tab)">Newsletter <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>
     </div>
     <div class="system-footer-bottom">
       <span>© 2026 AI &amp; Occupational Health — Independent AI safety research initiative.</span>

@@ -12,16 +12,20 @@ for (const file of INDEXABLE_FILES) {
   const card = /publications\/(?:ia-preconisations-medicales|ai-medical-recommendations)\//.test(file) ? 'inrs'
     : /publications\/(?:llm-risques-psychosociaux|llm-psychosocial-risks)\//.test(file) ? 'llm'
     : /publications\/(?:sante-travail-securite-modeles-frontieres|occupational-health-frontier-ai-safety)\//.test(file) ? 'preprint' : 'site';
-  const png = `assets/images/social/${card}-${lang}.png`;
+  const unique = card === 'site' && file !== 'index.html' && file !== 'en/index.html';
+  const slug = unique ? 'page-' + createHash('sha256').update(file).digest('hex').slice(0,16) : card+'-'+lang;
+  const png = 'assets/images/social/' + slug + '.png';
   versions[png] ??= createHash('sha256').update(await readFile(png)).digest('hex').slice(0, 8);
   const image = `${origin}/${png}?v=${versions[png]}`;
-  const alt = card === 'inrs' ? (en ? 'INRS study: AI and medical recommendations — Charles Broutin' : 'Étude INRS : IA et préconisations médicales — Charles Broutin')
+  const pageTitle = html.match(/<title>(.*?)<\/title>/i)?.[1]?.replaceAll('&amp;', '&').replaceAll('&quot;', '"');
+  const alt = unique ? pageTitle : card === 'inrs'  ? (en ? 'INRS study: AI and medical recommendations — Charles Broutin' : 'Étude INRS : IA et préconisations médicales — Charles Broutin')
     : card === 'llm' ? (en ? 'LLMs and psychosocial risks at work — Charles Broutin' : 'LLM et risques psychosociaux au travail — Charles Broutin')
     : card === 'preprint' ? (en ? 'Preprint: occupational health and frontier AI safety — Charles Broutin' : 'Preprint : santé au travail et sécurité des modèles d’IA frontières — Charles Broutin')
     : (en ? 'AI & Occupational Health — Dr Charles Broutin' : 'IA & Santé au Travail — Dr Charles Broutin');
   const end = html.indexOf('</head>');
   let head = html.slice(0, end);
   head = head.replace(/\s*<meta\b(?=[^>]*(?:property|name)=["'](?:og:image(?::[^"']+)?|twitter:image(?::[^"']+)?)['"])[^>]*>/gi, '');
+  head = head.trimEnd();
   head += `\n  <meta property="og:image" content="${image}">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:type" content="image/png">\n  <meta property="og:image:alt" content="${escape(alt)}">\n  <meta name="twitter:image" content="${image}">\n  <meta name="twitter:image:alt" content="${escape(alt)}">\n`;
   // Remove references to artwork images removed from the actual pages.
   head = head.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (_, open, raw, close) => {

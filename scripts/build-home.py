@@ -12,7 +12,41 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.iasantetravail.com"
-MODIFIED = "2026-12-14"
+from benchmark_registry import STUDIES, summary, rows
+
+MODIFIED = "2026-12-26"
+
+
+def evaluations(lang):
+    titles = {
+        "fr": [("BenchMedTrav", "Comment les modèles raisonnent-ils sur un dossier de médecine du travail ?"),
+               ("Codage", "Codage CIM-11 des pathologies par les modèles de langage"),
+               ("Droit", "Que changent les textes de loi, Lean ou Légifrance ?"),
+               ("BenchMedTrav", "Quand l’IA conseille-t-elle de consulter la médecine du travail ?")],
+        "en": [("BenchMedTrav", "Can AI reason through a case in French occupational medicine?"),
+               ("Coding", "ICD-11 coding of diseases by language models"),
+               ("Law", "How do legal texts, Lean and Légifrance affect accuracy?"),
+               ("BenchMedTrav", "When does AI advise contacting occupational health services?")],
+    }
+    result = []
+    for key, (kind, title) in zip(("physician", "icd", "law", "employer"), titles[lang]):
+        study = STUDIES[key]
+        date = study["date"]
+        year, month, day = date.split("-")
+        month_names = {"fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+                       "en": "January February March April May June July August September October November December"}
+        display = f"{int(day)} {month_names[lang].split()[int(month) - 1]} {year}"
+        other = "fr" if lang == "en" and not study[lang].startswith("/en/") else None
+        body = summary(key, lang)
+        if key == 'employer':
+            rates = [float(row["referral_pct"]) for row in rows(study["fr"] + "benchmedtrav-employeur-v1.csv")]
+            if lang == "en":
+                body += f" Rates ranged from {min(rates):.1f}% to {max(rates):.1f}% across models."
+            else:
+                body += f" Selon le modèle, cette part varie de {min(rates):.1f} % à {max(rates):.1f} %.".replace(".", ",").rstrip(",") + "."
+        result.append((kind, date, display, title, body, study[lang], other))
+    return sorted(result, key=lambda row: row[1], reverse=True)
+
 
 ICONS = {
     "shield": '<path d="M50 8 86 22v26c0 22-16 38-36 46C30 86 14 70 14 48V22Z"/><circle cx="50" cy="48" r="9"/><path d="M50 57v14M41 48H30M59 48h11"/>',
@@ -33,15 +67,15 @@ FR = {
     "hero": {
         "h1": "La santé au travail est un enjeu de sécurité de l’IA.",
         "p": "Des études et des outils pour comprendre comment l’intelligence artificielle transforme le travail et préserver la santé et l’autonomie des salariés.",
-        "buttons": [("Explorer les recherches", "/publications/"), ("Évaluer un projet d’IA", "/evaluer/#outil")],
+        "buttons": [("Explorer les recherches", "/recherche/"), ("Évaluer un projet d’IA", "/evaluer/#outil")],
         "author": ('<a href="/a-propos/">Dr Charles Broutin</a>, médecin du travail · Référent IA de la Société française de santé au travail'),
     },
     "news_label": "Actualités",
     "news": [
         ("BenchMedTrav", "Étude pilote Employeur : 750 réponses de 5 modèles analysées", "/benchmark/employeur/"),
-        ("Évaluation", "Droit de la santé au travail en Lean : deuxième campagne publiée", "/benchmark/droit-lean/"),
+        ("Protocole", "WorkplaceBench, trois paires de situations de management à tester", "/benchmark/workplacebench/"),
         ("Observatoire", "Usages de l’IA au travail comparés par pays", "/observatoire/metriques-macroeconomiques/"),
-        ("Outil", "Questionnaire gratuit en 18 questions pour le document unique", "/evaluer/#outil"),
+        ("Prévention", "IA et prévention des risques professionnels, trois cas et un calculateur", "/recommandations/preventeur/"),
         ("Enquête", "Remontées du terrain : questionnaire ouvert à tous", "/observatoire/remontees-du-terrain/#questionnaire"),
         ("Presse", "Bulletin Joly Travail : dossier sur les systèmes d’IA", "/actions/#bulletin-joly-travail"),
     ],
@@ -59,12 +93,8 @@ FR = {
     "free": "Gratuit",
     "evals_kicker": "Benchmark",
     "evals_h2": "Dernières évaluations de modèles",
-    "evals_p": "Chaque évaluation est reproductible et publiée avec sa méthode et ses limites.",
-    "evals": [
-        ("Codage", "2026-12-14", "14 décembre 2026", "Codage CIM-11 des pathologies par les modèles de langage", "Trois modèles cherchent le code CIM-11 de 150 diagnostics : de mémoire, en choisissant entre deux rubriques ou en consultant la classification.", "/benchmark/codage-cim11/", None),
-        ("Droit", "2026-12-12", "12 décembre 2026", "Formaliser le droit de la santé au travail en Lean améliore-t-il le raisonnement juridique des modèles ?", "Cinq modèles face à 72 cas : seuls, avec les articles en contexte, avec leur formalisation en Lean ou avec Légifrance.", "/benchmark/droit-lean/", None),
-        ("BenchMedTrav", "2026-12-06", "6 décembre 2026", "Quand l’IA conseille-t-elle de consulter la médecine du travail ?", "Sur 750 réponses à 50 demandes fictives d’employeurs, la part des conseils de recours varie de 75,3 % à 96,7 % selon le modèle.", "/benchmark/employeur/", None),
-    ],
+    "evals_p": "Chaque évaluation détaille sa méthode, ses limites et les données disponibles.",
+    "evals": evaluations("fr"),
     "evals_read": "Lire l’évaluation",
     "evals_more": ("Toutes les évaluations", "/benchmark/"),
     "obs_kicker": "Observatoire",
@@ -114,13 +144,13 @@ EN = {
     "hero": {
         "h1": "Occupational health is an AI safety issue.",
         "p": "Studies and tools to understand how artificial intelligence is changing work and to protect employees’ health and autonomy.",
-        "buttons": [("Explore the research", "/en/publications/"), ("Assess an AI project", "/en/evaluate/#outil")],
+        "buttons": [("Explore the research", "/en/research/"), ("Assess an AI project", "/en/evaluate/#outil")],
         "author": '<a href="/en/about/">Dr Charles Broutin</a>, occupational physician · AI lead, French Society of Occupational Health (SFST)',
     },
     "news_label": "News",
     "news": [
         ("BenchMedTrav", "Employer pilot: 750 responses from 5 models analysed", "/en/benchmark/employer/"),
-        ("Evaluation", "Occupational health law in Lean: pilot study", "/en/benchmark/law-lean/"),
+        ("Protocol", "WorkplaceBench, three pairs of management scenarios to test", "/en/benchmark/workplacebench/"),
         ("Observatory", "AI use at work compared by country", "/en/observatory/macroeconomic-metrics/"),
         ("Tool", "Free 18-question workplace risk assessment", "/en/evaluate/#outil"),
         ("Evidence", "Studies and work situations, filtered by risk", "/en/observatory/evidence/"),
@@ -140,12 +170,8 @@ EN = {
     "free": "Free",
     "evals_kicker": "Benchmark",
     "evals_h2": "Latest model evaluations",
-    "evals_p": "Each evaluation is reproducible and published with its methods and limitations.",
-    "evals": [
-        ("Coding", "2026-12-14", "14 December 2026", "ICD-11 coding of diseases by language models", "Three models look for the ICD-11 code of 150 diagnoses: from memory, by choosing between two categories, or by searching the classification.", "/benchmark/codage-cim11/", "fr"),
-        ("Law", "2026-12-12", "12 December 2026", "Does formalising occupational health law in Lean improve the legal reasoning of language models?", "Models answer 72 French occupational health law cases unaided, with Légifrance search or with Lean modules.", "/en/benchmark/law-lean/", None),
-        ("BenchMedTrav", "2026-12-06", "6 December 2026", "When does AI advise contacting occupational health services?", "Across 750 responses to 50 fictional employer requests, the share advising a referral ranges from 75.3% to 96.7% depending on the model.", "/en/benchmark/employer/", None),
-    ],
+    "evals_p": "Each evaluation describes its methods, limitations and available data.",
+    "evals": evaluations("en"),
     "evals_read": "Read the evaluation",
     "evals_fr": " (in French)",
     "evals_more": ("All evaluations", "/en/benchmark/"),
@@ -317,7 +343,7 @@ def update_jsonld(html, d):
     page["dateModified"] = MODIFIED
     page["about"] = [{"@type": "Thing", "name": a} for a in d["about"]]
     page["audience"] = [{"@type": "Audience", "audienceType": a} for a in d["audience"]]
-    page["significantLink"] = [SITE + p[3] for p in d["programs"]]
+    page["significantLink"] = [SITE + d["hero"]["buttons"][0][1]] + [SITE + p[3] for p in d["programs"]]
     lst = next(n for n in graph if n.get("@type") == "ItemList")
     lst["numberOfItems"] = len(d["sections"])
     lst["itemListElement"] = [

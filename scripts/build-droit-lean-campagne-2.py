@@ -12,13 +12,15 @@ Sorties  : benchmark/droit-lean/index.html, campagne-2.js, campagne-2.css, droit
            Le script garde l’en-tête, la navigation et le pied de la page existante ; d3.min.js (v7.9.0,
            licence ISC dans d3.LICENSE.txt) est hébergé à côté.
 
-La page anglaise (/en/benchmark/law-lean/) présente encore la première campagne ; elle reste écrite par
-scripts/build-droit-lean.py, qui ne touche plus à la page française.
+Le script scripts/build-droit-lean.py produit le détail de la première campagne en anglais.
+Relancer build-benchmarks.py ensuite pour rétablir les tableaux des deux campagnes, les citations
+et les métadonnées communes dans les deux langues.
 
 Depuis la racine du dépôt, puis la chaîne du README (render-static-navigation, enforce-indexing-scope,
 build-search-index, validate-site) :
 
     python3 scripts/build-droit-lean-campagne-2.py
+    python3 -B scripts/build-benchmarks.py
 """
 import csv, html, io, json, pathlib, re
 

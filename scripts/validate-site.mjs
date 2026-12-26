@@ -221,12 +221,15 @@ for (const file of htmlFiles) {
   const staticHeader = html.match(/<header\b[^>]*class=["'][^"']*\bsite-system-header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || "";
   const hasStaticFooter = /<footer\b[^>]*class=["'][^"']*\bsite-system-footer\b/i.test(html);
   const isPreconisationsApp = relative === "outils/preconisations/index.html";
+  const citationLinks = relative.startsWith("en/") ? ["/en/publications/", "/en/datasets/", "/en/collaborate/"] : ["/publications/", "/donnees/", "/collaborer/"];
+  const footer = html.match(/<footer\b[^>]*class="site-system-footer"[^>]*>[\s\S]*?<\/footer>/i)?.[0] || "";
+  for (const link of citationLinks) if (!footer.includes('href="' + link + '"')) errors.push(relative + ": missing footer link " + link);
   if (!staticHeader || !hasStaticFooter) errors.push(`${relative}: indexable pages require static navigation and footer`);
   const english = relative.startsWith("en/");
   if (isPreconisationsApp && (!html.includes('class="site-header"') || !html.includes('class="page-footer"') || !html.includes('href="https://www.iasantetravail.com/outils/"'))) errors.push(`${relative}: application navigation and return to Tools are required`);
   const requiredNavigation = english
-    ? ["/en/ai-safety/", "/en/pathways/collective-risks/", "/en/pathways/prevent/", "/en/benchmark/", "/en/publications/", "/en/observatory/", "/en/reading/", "/en/about/", "/en/actions/"]
-    : ["/securite-ia/", "/parcours/risques-collectifs/", "/parcours/prevenir/", "/benchmark/", "/publications/", "/observatoire/", "/lecture/", "/a-propos/", "/actions/"];
+    ? ["/en/ai-safety/", "/en/pathways/collective-risks/", "/en/pathways/prevent/", "/en/benchmark/", "/en/research/", "/en/observatory/", "/en/reading/", "/en/about/", "/en/actions/"]
+    : ["/securite-ia/", "/parcours/risques-collectifs/", "/parcours/prevenir/", "/benchmark/", "/recherche/", "/observatoire/", "/lecture/", "/a-propos/", "/actions/"];
   for (const href of requiredNavigation) {
     if (!staticHeader.includes(`href="${href}"`)) errors.push(`${relative}: missing static navigation link to ${href}`);
   }
@@ -306,7 +309,7 @@ if (/Disallow:\s*\/$/m.test(robots)) errors.push("robots.txt: site root must not
 // This static site has a simple public policy. A path restriction should be
 // reviewed against the sitemap and the data links before introducing it.
 const publicAgents = new Set(["*", "googlebot", "google-extended", "bingbot", "oai-searchbot",
-  "chatgpt-user", "perplexitybot", "perplexity-user"]);
+  "claude-searchbot", "claude-user", "chatgpt-user", "perplexitybot", "perplexity-user"]);
 let group = [];
 let hasRule = false;
 for (const line of robots.split(/\r?\n/)) {

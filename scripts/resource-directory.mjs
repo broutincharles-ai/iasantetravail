@@ -8,7 +8,7 @@ const sections = [
     "securite-ia", "parcours/prevenir", "risques-prevention/duerp"
   ]],
   ["Recherche et données / Research and data", [
-    "a-propos", "publications", "benchmark", "observatoire", "actions"
+    "recherche", "donnees", "collaborer", "a-propos", "publications", "benchmark", "observatoire", "actions"
   ]],
   ["Services de santé au travail / Occupational health practice", [
     "parcours/ia-sante-travail", "ia-en-spst", "ia-en-spst/strategie", "ia-en-spst/formation"
@@ -23,7 +23,7 @@ const introduction = `# IA & Santé au Travail / AI & Occupational Health
 > Initiative indépendante de recherche du Dr Charles Broutin, médecin du travail. Études, guides et outils sur les effets de l’intelligence artificielle sur le travail, la santé et l’autonomie.
 > Independent research initiative led by Dr Charles Broutin, occupational physician. French and English resources on AI safety, work organisation and occupational health.
 
-BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.`;
+WorkplaceBench is an exploratory protocol with paired fictional scenarios and no model results. BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.`;
 
 const supplements = `## Données publiques / Public data
 
@@ -34,6 +34,16 @@ const supplements = `## Données publiques / Public data
 - [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv)
 - [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by area of law (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv)
 - [ICD-11 coding pilot (free coding, guided choice, autonomous search in the classification), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/codage-cim11/codage-cim11-modeles.csv)
+
+## Protocoles et fichiers de recherche / Research downloads
+
+- [Research files and study pages (JSON)](https://www.iasantetravail.com/datasets/catalog.json)
+- [Coding matrix, 39 public accounts (CSV)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.csv)
+- [Coding matrix (JSON)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.json)
+- [Codebook and limitations (FR/EN)](https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v1.md)
+- [WorkplaceBench v0.1.0, paired scenarios and rubrics (JSON)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0.json)
+- [WorkplaceBench test inputs (English, JSONL)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-en.jsonl)
+- [WorkplaceBench test inputs (French, JSONL)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-fr.jsonl)
 
 ## Ressources pour agents / AI-agent resources
 

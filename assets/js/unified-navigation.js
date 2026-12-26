@@ -4,10 +4,18 @@
   // One source of truth for the site shell (header, menus, footer).
   // Node uses it to write the static markup into every page (scripts/render-static-navigation.mjs);
   // the browser only re-renders a page whose static markup is older than this version.
-  const NAVIGATION_VERSION = "9.2";
+  const NAVIGATION_VERSION = "9.3";
 
   // French page -> English equivalent. Used by the language switch and the footer link.
   const PAIRS = {
+    "/recherche/": "/en/research/",
+    "/recherche/supervision-humaine/": "/en/research/human-oversight/",
+    "/recherche/management-agentique/": "/en/research/agentic-management/",
+    "/recherche/travail-invisible/": "/en/research/hidden-work/",
+    "/recherche/conditions-travail-laboratoires-ia/": "/en/research/ai-lab-working-conditions/",
+    "/donnees/": "/en/datasets/",
+    "/collaborer/": "/en/collaborate/",
+    "/benchmark/workplacebench/": "/en/benchmark/workplacebench/",
     "/": "/en/",
     "/benchmark/": "/en/benchmark/",
     "/benchmark/medecin-du-travail/": "/en/benchmark/occupational-physician/",
@@ -79,7 +87,7 @@
         { key: "risks", label: "Risques collectifs", href: "/parcours/risques-collectifs/" },
         { key: "prevent", label: "Prévenir", href: "/parcours/prevenir/" },
         { key: "benchmark", label: "Benchmark", href: "/benchmark/", secondary: true, divider: true },
-        { key: "publications", label: "Recherche", href: "/publications/", secondary: true },
+        { key: "publications", label: "Recherche", href: "/recherche/", secondary: true },
         { key: "observatory", label: "Observatoire", href: "/observatoire/", secondary: true },
         { key: "reading", label: "Lectures", href: "/lecture/", secondary: true },
         { key: "about-group", label: "À propos", secondary: true, children: [
@@ -99,7 +107,7 @@
             ["Suivre et ajuster", "/parcours/prevenir/#suivre"], ["Espace santé au travail", "/parcours/ia-sante-travail/"], ["Tous les outils", "/outils/"]
           ] },
           { id: "systemFooterSite", title: "Le site", links: [
-            ["Benchmark", "/benchmark/"], ["Recherche", "/publications/"], ["Observatoire", "/observatoire/"], ["Lectures", "/lecture/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
+            ["Benchmark", "/benchmark/"], ["Publications", "/publications/"], ["Données", "/donnees/"], ["Collaborer", "/collaborer/"], ["Observatoire", "/observatoire/"], ["Lectures", "/lecture/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -123,7 +131,7 @@
         { key: "risks", label: "Collective risks", href: "/en/pathways/collective-risks/" },
         { key: "prevent", label: "Prevent", href: "/en/pathways/prevent/" },
         { key: "benchmark", label: "Benchmark", href: "/en/benchmark/", secondary: true, divider: true },
-        { key: "publications", label: "Research", href: "/en/publications/", secondary: true },
+        { key: "publications", label: "Research", href: "/en/research/", secondary: true },
         { key: "observatory", label: "Observatory", href: "/en/observatory/", secondary: true },
         { key: "reading", label: "Reading", href: "/en/reading/", secondary: true },
         { key: "about-group", label: "About", secondary: true, children: [
@@ -143,7 +151,7 @@
             ["Monitor and adjust", "/en/pathways/prevent/#suivre"], ["Occupational health space", "/en/pathways/ai-in-occupational-health/"], ["Prevention fact sheets", "/en/tools/prevention-fact-sheets/"]
           ] },
           { id: "systemFooterSite", title: "The site", links: [
-            ["Benchmark", "/en/benchmark/"], ["Research", "/en/publications/"], ["Observatory", "/en/observatory/"], ["Reading", "/en/reading/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
+            ["Benchmark", "/en/benchmark/"], ["Publications", "/en/publications/"], ["Datasets", "/en/datasets/"], ["Collaborate", "/en/collaborate/"], ["Observatory", "/en/observatory/"], ["Reading", "/en/reading/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -175,7 +183,7 @@
       [/^\/(?:parcours\/risques-collectifs|en\/pathways\/collective-risks|en\/risks(?:-prevention)?|risques-prevention)\//, "risks"],
       [/^\/(?:parcours\/prevenir|en\/pathways\/prevent|en\/recommendations|recommandations|en\/evaluate|evaluer|en\/legal-governance|droit-gouvernance|(?:en\/)?cse)\//, "prevent"],
       [/^\/(?:parcours\/ia-sante-travail|en\/pathways\/ai-in-occupational-health|en\/uses-and-field\/occupational-health-example|ia-en-spst|outils|en\/tools)\//, "prevent"],
-      [/^\/(?:en\/)?publications\//, "publications"],
+      [/^\/(?:(?:en\/)?publications|recherche|donnees|collaborer|en\/(?:research|datasets|collaborate))\//, "publications"],
       [/^\/(?:observatoire|en\/observatory)\//, "observatory"],
       [/^\/(?:en\/reading|lecture)\//, "reading"],
       [/^\/(?:en\/)?actions\//, "actions"],
