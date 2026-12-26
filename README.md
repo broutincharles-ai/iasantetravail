@@ -101,7 +101,7 @@ Guides : les pages liées depuis « Guides et ressources » de Prévenir, en fra
 
 ## Research and reproducibility
 
-- [Research programme](https://www.iasantetravail.com/en/research/) and [public data](https://www.iasantetravail.com/en/datasets/).
+- [Research programme](https://www.iasantetravail.com/en/research/programme/) and [public data](https://www.iasantetravail.com/en/datasets/).
 - [WorkplaceBench](https://www.iasantetravail.com/en/benchmark/workplacebench/) is an exploratory evaluation protocol. No results are claimed. Use the language-specific JSONL for model input. Keep the rubric separate. Human raters can use [the local scoring script](datasets/workplacebench/score_workplacebench.py).
 - [Frontier lab working conditions](https://www.iasantetravail.com/en/research/ai-lab-working-conditions/) uses a selected set of public accounts. The [codebook](datasets/frontier-ai-safety/codebook-v1.md) describes the scope, variables and limitations.
 - [Verify the published counts](datasets/verify.py) offline with Python 3.10+ from the repository root. This checks aggregate data and file hashes. It does not rerun proprietary models.

@@ -62,6 +62,7 @@ const redirects = {
   "en/uses-and-field/before-deployment/index.html": "/en/evaluate/",
   "en/uses-and-field/after-deployment/index.html": "/en/evaluate/",
   "research/index.html": "/recherche/",
+  "en/research/index.html": "/en/publications/",
   ...Object.fromEntries(researchNotes.flatMap(note => [
     [`research/${note}/index.html`, researchToReading[note]?.[0] || "/lecture/"],
     [`en/research/${note}/index.html`, researchToReading[note]?.[1] || "/en/reading/"]
