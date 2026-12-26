@@ -1,6 +1,6 @@
 export const INDEXABLE_PAIRS = [
   { fr: "index.html", en: "en/index.html", lastmod: "2026-12-26" },
-  { fr: "recherche/index.html", en: "en/research/index.html", lastmod: "2026-12-26" },
+  { fr: "recherche/index.html", en: "en/research/programme/index.html", lastmod: "2026-12-26" },
   { fr: "recherche/supervision-humaine/index.html", en: "en/research/human-oversight/index.html", lastmod: "2026-12-26" },
   { fr: "recherche/management-agentique/index.html", en: "en/research/agentic-management/index.html", lastmod: "2026-12-26" },
   { fr: "recherche/travail-invisible/index.html", en: "en/research/hidden-work/index.html", lastmod: "2026-12-26" },

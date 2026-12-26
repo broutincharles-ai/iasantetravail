@@ -24,7 +24,7 @@ WorkplaceBench is an exploratory protocol with paired fictional scenarios and no
 ## Recherche et données / Research and data
 
 - [Recherche en sécurité de l’IA et santé au travail](https://www.iasantetravail.com/recherche/) — Comment évaluer la supervision humaine, la charge de travail et les décisions des agents IA ? Études, protocoles et données du Dr Charles Broutin.
-- [AI safety research on human oversight and working conditions](https://www.iasantetravail.com/en/research/) — Explore human oversight, AI agents at work and conditions in frontier labs. Find public data, pilot evaluations and study protocols from Dr Charles Broutin.
+- [AI safety research on human oversight and working conditions](https://www.iasantetravail.com/en/research/programme/) — Explore human oversight, AI agents at work and conditions in frontier labs. Find public data, pilot evaluations and study protocols from Dr Charles Broutin.
 - [Supervision humaine des agents IA et erreurs de validation](https://www.iasantetravail.com/recherche/supervision-humaine/) — Protocole pour mesurer les erreurs manquées, les refus injustifiés et le temps de vérification quand le nombre de demandes de validation augmente.
 - [Human oversight of AI agents and approval fatigue](https://www.iasantetravail.com/en/research/human-oversight/) — A proposed study of how request volume and time pressure affect missed AI errors, false alarms and the time reviewers need. Includes a blank recording sheet.
 - [Évaluer les décisions d’un agent IA qui encadre une équipe](https://www.iasantetravail.com/recherche/management-agentique/) — Comment dissocier l’objectif confié à un agent IA, la faisabilité de sa décision et ses effets possibles sur la charge, les horaires et le droit de recours ?

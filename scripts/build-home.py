@@ -144,7 +144,7 @@ EN = {
     "hero": {
         "h1": "Occupational health is an AI safety issue.",
         "p": "Studies and tools to understand how artificial intelligence is changing work and to protect employees’ health and autonomy.",
-        "buttons": [("Explore the research", "/en/research/"), ("Assess an AI project", "/en/evaluate/#outil")],
+        "buttons": [("Explore the research", "/en/publications/"), ("Assess an AI project", "/en/evaluate/#outil")],
         "author": '<a href="/en/about/">Dr Charles Broutin</a>, occupational physician · AI lead, French Society of Occupational Health (SFST)',
     },
     "news_label": "News",

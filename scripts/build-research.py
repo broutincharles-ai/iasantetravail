@@ -11,7 +11,7 @@ from benchmark_registry import STUDIES, summary, employer_results, rows
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://www.iasantetravail.com"
 DATE = "2026-12-26"
-ROUTES = dict(zip(("hub","review","agent","work","lab","data","contact","wb"), [["recherche","en/research"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"],["donnees","en/datasets"],["collaborer","en/collaborate"],["benchmark/workplacebench","en/benchmark/workplacebench"]]))
+ROUTES = dict(zip(("hub","review","agent","work","lab","data","contact","wb"), [["recherche","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"],["donnees","en/datasets"],["collaborer","en/collaborate"],["benchmark/workplacebench","en/benchmark/workplacebench"]]))
 ROUTES.update({
  "bio": ("a-propos","en/about"),
  "pub": ("publications","en/publications"),
