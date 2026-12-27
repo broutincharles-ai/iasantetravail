@@ -67,7 +67,7 @@ FR = {
     "hero": {
         "h1": "La santé au travail est un enjeu de sécurité de l’IA.",
         "p": "Des études et des outils pour comprendre comment l’intelligence artificielle transforme le travail et préserver la santé et l’autonomie des salariés.",
-        "buttons": [("Explorer les recherches", "/recherche/"), ("Évaluer un projet d’IA", "/evaluer/#outil")],
+        "buttons": [("Explorer les recherches", "/publications/"), ("Évaluer un projet d’IA", "/evaluer/#outil")],
         "author": ('<a href="/a-propos/">Dr Charles Broutin</a>, médecin du travail · Référent IA de la Société française de santé au travail'),
     },
     "news_label": "Actualités",

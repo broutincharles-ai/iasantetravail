@@ -229,7 +229,7 @@ for (const file of htmlFiles) {
   if (isPreconisationsApp && (!html.includes('class="site-header"') || !html.includes('class="page-footer"') || !html.includes('href="https://www.iasantetravail.com/outils/"'))) errors.push(`${relative}: application navigation and return to Tools are required`);
   const requiredNavigation = english
     ? ["/en/ai-safety/", "/en/pathways/collective-risks/", "/en/pathways/prevent/", "/en/benchmark/", "/en/publications/", "/en/observatory/", "/en/reading/", "/en/about/", "/en/actions/"]
-    : ["/securite-ia/", "/parcours/risques-collectifs/", "/parcours/prevenir/", "/benchmark/", "/recherche/", "/observatoire/", "/lecture/", "/a-propos/", "/actions/"];
+    : ["/securite-ia/", "/parcours/risques-collectifs/", "/parcours/prevenir/", "/benchmark/", "/publications/", "/observatoire/", "/lecture/", "/a-propos/", "/actions/"];
   for (const href of requiredNavigation) {
     if (!staticHeader.includes(`href="${href}"`)) errors.push(`${relative}: missing static navigation link to ${href}`);
   }
@@ -496,6 +496,14 @@ if (INDEXABLE_FILES.has("en/research/index.html") ||
     !researchAlias.includes('http-equiv="refresh" content="0; url=/en/publications/"') ||
     linkHref(researchAlias, "canonical") !== publicUrl("en/publications/index.html")) {
   errors.push("en/research/: expected the publications redirect and canonical URL");
+}
+
+// The French Recherche shortcut and menu must also open the bibliography.
+const rechercheAlias = await readFile(path.join(root, "recherche/index.html"), "utf8");
+if (INDEXABLE_FILES.has("recherche/index.html") ||
+    !rechercheAlias.includes('http-equiv="refresh" content="0; url=/publications/"') ||
+    linkHref(rechercheAlias, "canonical") !== publicUrl("publications/index.html")) {
+  errors.push("recherche/: expected the publications redirect and canonical URL");
 }
 
 // The former T1 questionnaires (evaluer/impact/) now redirect to the single assessment tool (/evaluer/).

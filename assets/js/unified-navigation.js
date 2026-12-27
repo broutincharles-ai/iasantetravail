@@ -4,11 +4,11 @@
   // One source of truth for the site shell (header, menus, footer).
   // Node uses it to write the static markup into every page (scripts/render-static-navigation.mjs);
   // the browser only re-renders a page whose static markup is older than this version.
-  const NAVIGATION_VERSION = "9.4";
+  const NAVIGATION_VERSION = "9.5";
 
   // French page -> English equivalent. Used by the language switch and the footer link.
   const PAIRS = {
-    "/recherche/": "/en/research/programme/",
+    "/recherche/programme/": "/en/research/programme/",
     "/recherche/supervision-humaine/": "/en/research/human-oversight/",
     "/recherche/management-agentique/": "/en/research/agentic-management/",
     "/recherche/travail-invisible/": "/en/research/hidden-work/",
@@ -87,7 +87,7 @@
         { key: "risks", label: "Risques collectifs", href: "/parcours/risques-collectifs/" },
         { key: "prevent", label: "Prévenir", href: "/parcours/prevenir/" },
         { key: "benchmark", label: "Benchmark", href: "/benchmark/", secondary: true, divider: true },
-        { key: "publications", label: "Recherche", href: "/recherche/", secondary: true },
+        { key: "publications", label: "Recherche", href: "/publications/", secondary: true },
         { key: "observatory", label: "Observatoire", href: "/observatoire/", secondary: true },
         { key: "reading", label: "Lectures", href: "/lecture/", secondary: true },
         { key: "about-group", label: "À propos", secondary: true, children: [

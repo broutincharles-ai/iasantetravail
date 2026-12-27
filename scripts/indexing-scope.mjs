@@ -1,6 +1,6 @@
 export const INDEXABLE_PAIRS = [
-  { fr: "index.html", en: "en/index.html", lastmod: "2026-12-26" },
-  { fr: "recherche/index.html", en: "en/research/programme/index.html", lastmod: "2026-12-26" },
+  { fr: "index.html", en: "en/index.html", lastmod: "2026-12-27" },
+  { fr: "recherche/programme/index.html", en: "en/research/programme/index.html", lastmod: "2026-12-27" },
   { fr: "recherche/supervision-humaine/index.html", en: "en/research/human-oversight/index.html", lastmod: "2026-12-26" },
   { fr: "recherche/management-agentique/index.html", en: "en/research/agentic-management/index.html", lastmod: "2026-12-26" },
   { fr: "recherche/travail-invisible/index.html", en: "en/research/hidden-work/index.html", lastmod: "2026-12-26" },
@@ -40,7 +40,7 @@ export const INDEXABLE_PAIRS = [
   { fr: "cse/index.html", en: "en/cse/index.html", lastmod: "2026-12-18" },
   { fr: "cse/jurisprudence/index.html", en: "en/cse/case-law/index.html", lastmod: "2026-12-18" },
   { fr: "a-propos/index.html", en: "en/about/index.html", lastmod: "2026-12-26" },
-  { fr: "publications/index.html", en: "en/publications/index.html", lastmod: "2026-12-26" },
+  { fr: "publications/index.html", en: "en/publications/index.html", lastmod: "2026-12-27" },
   { fr: "publications/ia-preconisations-medicales/index.html", en: "en/publications/ai-medical-recommendations/index.html", lastmod: "2026-11-27" },
   { fr: "publications/llm-risques-psychosociaux/index.html", en: "en/publications/llm-psychosocial-risks/index.html", lastmod: "2026-11-27" },
   { fr: "publications/sante-travail-securite-modeles-frontieres/index.html", en: "en/publications/occupational-health-frontier-ai-safety/index.html", lastmod: "2026-12-26" },
