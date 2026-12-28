@@ -1,11 +1,37 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "studies": {
     "fr": [
       {
+        "id": "pre-2",
+        "version": "2",
+        "name": "Travail dans les laboratoires",
+        "study": "https://www.iasantetravail.com/publications/sante-travail-securite-modeles-frontieres/#coding-data",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v2.csv",
+            "sha256": "28653b4415df82db31640a332909e4f93eac837147b8d11bbb7d4a80950146f6",
+            "bytes": 1548
+          },
+          {
+            "name": "JSON",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v2.json",
+            "sha256": "f3395dbee714d787cde2cdb569fb5bd8e4bdf519453825716afd2f946395d236",
+            "bytes": 14047
+          },
+          {
+            "name": "Dictionnaire FR/EN",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v2.md",
+            "sha256": "6d0d60f9f19e47b634d317e1f342dc19107d8b20d17ad5ecfcf4b487c42c94d5",
+            "bytes": 6334
+          }
+        ]
+      },
+      {
         "id": "pre-1",
         "version": "1",
-        "name": "Travail dans les laboratoires",
+        "name": "Travail dans les laboratoires · version 1",
         "study": "https://www.iasantetravail.com/publications/sante-travail-securite-modeles-frontieres/#coding-data",
         "files": [
           {
@@ -181,9 +207,35 @@
     ],
     "en": [
       {
+        "id": "pre-2",
+        "version": "2",
+        "name": "Work in AI labs",
+        "study": "https://www.iasantetravail.com/en/publications/occupational-health-frontier-ai-safety/#coding-data",
+        "files": [
+          {
+            "name": "CSV",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v2.csv",
+            "sha256": "28653b4415df82db31640a332909e4f93eac837147b8d11bbb7d4a80950146f6",
+            "bytes": 1548
+          },
+          {
+            "name": "JSON",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v2.json",
+            "sha256": "f3395dbee714d787cde2cdb569fb5bd8e4bdf519453825716afd2f946395d236",
+            "bytes": 14047
+          },
+          {
+            "name": "Codebook FR/EN",
+            "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v2.md",
+            "sha256": "6d0d60f9f19e47b634d317e1f342dc19107d8b20d17ad5ecfcf4b487c42c94d5",
+            "bytes": 6334
+          }
+        ]
+      },
+      {
         "id": "pre-1",
         "version": "1",
-        "name": "Work in AI labs",
+        "name": "Work in AI labs · version 1",
         "study": "https://www.iasantetravail.com/en/publications/occupational-health-frontier-ai-safety/#coding-data",
         "files": [
           {

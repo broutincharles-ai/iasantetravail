@@ -26,11 +26,12 @@ def main():
                 check(hashlib.sha256(b).hexdigest()==file['sha256'] and len(b)==file['bytes'],key)
                 files[key]=file['sha256']
     print('Verified files:',len(files))
-    coding=rows('datasets/frontier-ai-safety/coding-v1.csv')
-    check(len(coding)==len({r['id'] for r in coding})==39,'accounts')
-    counts=Counter(r['val'] for r in coding)
-    check(counts['E']==23 and counts['S']==8 and sum(r['family']=='secu' for r in coding)==12,'coding')
-    print('Public accounts: 39. Value conflicts: 23 explicit, 8 suggested. Safety work: 12.')
+    for version,n,explicit,suggested,safety in [(2,73,48,13,29),(1,39,23,8,12)]:
+        coding=rows(f'datasets/frontier-ai-safety/coding-v{version}.csv')
+        check(len(coding)==len({r['id'] for r in coding})==n,f'accounts v{version}')
+        counts=Counter(r['val'] for r in coding)
+        check(counts['E']==explicit and counts['S']==suggested and sum(r['family']=='secu' for r in coding)==safety,f'coding v{version}')
+        print(f'Public accounts, version {version}: {n}. Value conflicts: {explicit} explicit, {suggested} suggested. Safety work: {safety}.')
     scores=rows('benchmark/medecin-du-travail/benchmedtrav-v1.csv')
     models={r['model'].removesuffix(' + system prompt') for r in scores}
     check(len(models)==24 and len(scores)==25,'configurations')
