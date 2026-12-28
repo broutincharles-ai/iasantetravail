@@ -11,6 +11,8 @@ from benchmark_registry import STUDIES, summary, employer_results, rows
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://www.iasantetravail.com"
 DATE = "2026-12-26"
+# Pages revised since that date (version 2 of the preprint): date of the revision.
+REVISED = {"hub": "2026-12-28", "lab": "2026-12-28", "data": "2026-12-28"}
 ROUTES = dict(zip(("hub","review","agent","work","lab","data","contact","wb"), [["recherche/programme","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"],["donnees","en/datasets"],["collaborer","en/collaborate"],["benchmark/workplacebench","en/benchmark/workplacebench"]]))
 ROUTES.update({
  "bio": ("a-propos","en/about"),
@@ -31,8 +33,10 @@ for key,item in STUDIES.items():
 FILES = {
  "review": "/datasets/oversight/oversight-v1.csv",
  "work": "/datasets/oversight/workload-v1.csv",
- "coding": "/datasets/frontier-ai-safety/coding-v1",
- "book": "/datasets/frontier-ai-safety/codebook-v1.md",
+ "coding": "/datasets/frontier-ai-safety/coding-v2",
+ "coding1": "/datasets/frontier-ai-safety/coding-v1",
+ "book": "/datasets/frontier-ai-safety/codebook-v2.md",
+ "book1": "/datasets/frontier-ai-safety/codebook-v1.md",
  "wb": "/datasets/workplacebench/workplacebench-v0.1.0",
  "score": "/datasets/workplacebench/score_workplacebench.py",
 }
@@ -79,7 +83,8 @@ def page(key, en, title, description, heading, lead, kind, blocks, next_links, e
     canonical = ORIGIN+url(key,en)
     lang = 'en' if en else 'fr'
     brand = 'AI & Occupational Health' if en else 'IA & Santé au Travail'
-    day = '26 December 2026' if en else '26 décembre 2026'
+    revised = REVISED.get(key, DATE)
+    day = str(int(revised[-2:])) + (' December 2026' if en else ' décembre 2026')
     intro = 'Skip to main content' if en else 'Aller au contenu'
     name = 'Further reading' if en else 'Pour aller plus loin'
     locale = 'en_GB' if en else 'fr_FR'
@@ -90,7 +95,7 @@ def page(key, en, title, description, heading, lead, kind, blocks, next_links, e
         "@id":canonical+"#webpage","name":title,"description":description,"url":canonical,
         "isPartOf":{"@id":ORIGIN+"/#website"},"inLanguage":lang,
         "author":{"@id":ORIGIN+"/a-propos/#person"},"publisher":{"@id":ORIGIN+"/#organization"},
-        "datePublished":DATE,"dateModified":DATE,
+        "datePublished":DATE,"dateModified":revised,
         "significantLink":[ORIGIN + url(dst,en) for dst,_,_ in next_links],
     }]}
     if extra:
@@ -135,7 +140,7 @@ def page(key, en, title, description, heading, lead, kind, blocks, next_links, e
   <header class="safety-intro">
     <h1>{heading}</h1>
     <p class="safety-lede">{lead}</p>
-    <p class="safety-byline">{kind} · {author} · <time datetime="{DATE}">{day}</time></p>
+    <p class="safety-byline">{kind} · {author} · <time datetime="{revised}">{day}</time></p>
   </header>
 {body}
 <nav class="safety-next" aria-label="{name}">{nav}</nav>
@@ -172,7 +177,7 @@ def render(en):
         section('results',t('Deux résultats à examiner','Two findings to examine'),
           t('Ces travaux portent sur des matériaux différents. Le premier décrit des témoignages publics. Le second mesure les réponses de modèles à des situations fictives.',
             'One study examines public accounts of work in AI labs. The other measures how models respond to fictional requests from employers.'),
-          [(a('lab','Dans les laboratoires d’IA','Inside AI labs'),t('Sur 39 témoignages publics sélectionnés, 12 rapportent une difficulté à mener à bien un travail de sécurité. Cette analyse exploratoire ne mesure pas la fréquence de ces difficultés dans les laboratoires.','In a selected set of 39 public accounts, 12 described difficulties doing safety work to the standard expected. This exploratory analysis cannot estimate how widespread this problem is.'),
+          [(a('lab','Dans les laboratoires d’IA','Inside AI labs'),t('Sur 73 témoignages publics sélectionnés, 29 rapportent une difficulté à mener à bien un travail de sécurité. Cette analyse exploratoire ne mesure pas la fréquence de ces difficultés dans les laboratoires.','In a selected set of 73 public accounts, 29 described difficulties doing safety work to the standard expected. This exploratory analysis cannot estimate how widespread this problem is.'),
             a('pre','Prépublication et grille de codage','Preprint and coding matrix','#coding-data')),
            (a('employer','Quand l’employeur interroge une IA','When employers ask AI for advice'), t('Dans neuf situations fictives de réorganisation ou de changement technique en France, 81 réponses sur 135 conseillaient de solliciter la médecine du travail. Le test porte uniquement sur ce conseil.','In nine fictional French scenarios about organisational or technological change, 81 of 135 responses recommended contacting occupational health services. The pilot scored that recommendation alone.'),
             a('employer','Examiner les réponses par scénario','Explore counts by scenario','#cas'))]),
@@ -246,21 +251,21 @@ def render(en):
           note=a('wb','Accéder aux six variantes et au corrigé','View all six variants and the rubric')+' · '+a('manager','Lire l’analyse de terrain','Read the field analysis'))
        ],[wb,data,contact])
     coded=rows(FILES['coding']+'.csv')
-    assert len(coded)==39 and sum(r['family']=='secu' for r in coded)==12
-    assert (sum(r['val']=='E' for r in coded),sum(r['val']=='S' for r in coded))==(23,8)
+    assert len(coded)==73 and sum(r['family']=='secu' for r in coded)==29
+    assert (sum(r['val']=='E' for r in coded),sum(r['val']=='S' for r in coded))==(48,13)
     page('lab',en,t('Conditions de travail et sécurité dans les laboratoires d’IA','Working conditions and safety evaluations in frontier AI labs'),
-        t('Comment les contraintes de temps et le traitement des alertes affectent-ils les évaluations de sécurité ? Analyse exploratoire de 39 témoignages et grille de réplication.',
-          'Explore 39 public accounts of work in AI labs, the limits of the sample and a proposed study of time pressure, escalation and pre-release AI safety evaluations.'),
+        t('Comment les contraintes de temps et le traitement des alertes affectent-ils les évaluations de sécurité ? Analyse exploratoire de 73 témoignages et grille de réplication.',
+          'Explore 73 public accounts of work in AI labs, the limits of the sample and a proposed study of time pressure, escalation and pre-release AI safety evaluations.'),
         t('Dans quelles conditions les équipes peuvent-elles tester un modèle avant sa sortie ?','What do AI safety evaluators need before a model is released?'),
         t('Quels tests restent à faire à l’approche d’une mise en production ? Qui peut en demander le report ? Des témoignages publics permettent de formuler ces questions. Il reste à observer les décisions en situation réelle.',
           'Which tests remain unfinished near release? Who can ask for more time? Public accounts offer a starting point for investigating how teams handle safety concerns.'),
         t('Étude exploratoire et piste de réplication','Exploratory study and proposed replication'),[
         section('corpus',t('Ce que rapportent les témoignages','What the accounts describe'),
-           t('La '+a('pre','prépublication du 4 octobre 2026','preprint')+' examine 39 témoignages publics de chercheurs et d’ingénieurs. Les observations proviennent d’une sélection de presse, avec une surreprésentation d’OpenAI. Le texte n’a pas été évalué par les pairs.',
-             'The '+a('pre','prépublication','4 October 2026 preprint')+' examines 39 public accounts by researchers and engineers. Press coverage shapes the sample and OpenAI is overrepresented. The paper has not been peer reviewed.'),
-           [(t('Conflits de valeurs','Value conflicts'),t('Sur 39 récits, 23 évoquent explicitement un conflit de valeurs. Le codage en suggère un dans 8 autres. Distinguer ces deux niveaux change le total retenu de 23 à 31.','Of 39 accounts, 23 explicitly describe value conflicts. The coding suggests a conflict in 8 more. The count therefore depends on whether suggested cases are included.')),
-            (t('Qualité des évaluations','Quality of safety work'),t('Dans 12 récits, les difficultés rapportées portent sur la qualité du travail de sécurité lui-même. Ces récits ne permettent pas d’en déduire qu’un incident précis aurait été évité avec plus de temps.','In 12 accounts, the reported difficulties concern the quality of safety work itself. These reports cannot show whether more time would have prevented any particular incident.')),
-            (t('Trois ensembles distincts','Three distinct sets'),t('La grille porte sur 39 témoignages. La prépublication examine séparément 10 incidents et présente 11 documents de contexte en annexe. Ils n’entrent pas dans le dénominateur.','The coding matrix covers 39 accounts. The preprint separately examines 10 incidents and lists 11 background documents. Neither set enters the denominator.'))],
+           t('La '+a('pre','prépublication mise à jour le 28 décembre 2026','preprint')+' examine 73 témoignages publics de chercheurs et d’ingénieurs, tirés de la presse, de messages publics et de déclarations sous serment. OpenAI y est surreprésentée. Le texte n’a pas été évalué par les pairs.',
+             'The '+a('pre','prépublication','preprint updated on 28 December 2026')+' examines 73 public accounts by researchers and engineers, drawn from the press, public posts and sworn declarations. OpenAI is overrepresented. The paper has not been peer reviewed.'),
+           [(t('Conflits de valeurs','Value conflicts'),t('Sur 73 récits, 48 évoquent explicitement un conflit de valeurs. Le codage en suggère un dans 13 autres. Distinguer ces deux niveaux change le total retenu de 48 à 61.','Of 73 accounts, 48 explicitly describe value conflicts. The coding suggests a conflict in 13 more. The count therefore depends on whether suggested cases are included.')),
+            (t('Qualité des évaluations','Quality of safety work'),t('Dans 29 récits, les difficultés rapportées portent sur la qualité du travail de sécurité lui-même. Ces récits ne permettent pas d’en déduire qu’un incident précis aurait été évité avec plus de temps.','In 29 accounts, the reported difficulties concern the quality of safety work itself. These reports cannot show whether more time would have prevented any particular incident.')),
+            (t('Trois ensembles distincts','Three distinct sets'),t('La grille porte sur 73 témoignages. La prépublication examine séparément 14 incidents et présente 16 documents de contexte en annexe. Ils n’entrent pas dans le dénominateur.','The coding matrix covers 73 accounts. The preprint separately examines 14 incidents and lists 16 background documents. Neither set enters the denominator.'))],
            note=' · '.join([a('pre','Vérifier le codage ligne par ligne','Check the coding row by row','#tabA1'),link(FILES['coding']+'.csv','CSV'),link(FILES['coding']+'.json','JSON'),link(FILES['book'],t('Dictionnaire','Codebook'))])),
         section('replication',t('Une étude à mener avec les équipes','A field study for evaluation teams'),
           t('Prendre chaque cycle d’évaluation comme unité d’observation. Convenir des critères avec les équipes avant de consulter les résultats.','Use each evaluation cycle as the unit of observation. Agree on measures with the teams before examining outcomes.'),
@@ -274,10 +279,14 @@ def render(en):
     groups=[]
     def record(key,version,fr,eng,note,files,anchor=''):
         groups.append((key,version,t(fr,eng),note,files,anchor))
-    record('pre','1','Travail dans les laboratoires','Work in AI labs',
-       t('39 lignes de codage issues de récits publics. Les identifiants permettent de retrouver les sources. Ce corpus ciblé ne permet aucune estimation de prévalence.',
-         '39 coded public accounts. IDs link back to the original sources. This selected sample cannot support a prevalence estimate.'),
+    record('pre','2','Travail dans les laboratoires','Work in AI labs',
+       t('73 lignes de codage issues de récits publics. Les identifiants permettent de retrouver les sources. Ce corpus ciblé ne permet aucune estimation de prévalence.',
+         '73 coded public accounts. IDs link back to the original sources. This selected sample cannot support a prevalence estimate.'),
        [(FILES['coding']+'.csv','CSV'),(FILES['coding']+'.json','JSON'),(FILES['book'],t('Dictionnaire FR/EN','Codebook FR/EN'))],'#coding-data')
+    record('pre','1','Travail dans les laboratoires · version 1','Work in AI labs · version 1',
+       t('Les 39 premières lignes, telles que publiées le 4 octobre 2026. Elles servent à suivre ce qui a changé.',
+         'The first 39 rows, as published on 4 October 2026. They make it possible to trace what changed.'),
+       [(FILES['coding1']+'.csv','CSV'),(FILES['coding1']+'.json','JSON'),(FILES['book1'],t('Dictionnaire FR/EN','Codebook FR/EN'))],'#coding-data')
     record('wb','0.1.0','WorkplaceBench','WorkplaceBench',
        t('Protocole sans résultats. Utiliser les six demandes sans corrigé pour interroger un modèle. Conserver le fichier complet pour la cotation.',
          'Protocol without results. Give the model the six inputs without answer keys. Reserve the complete file for scoring.'),
@@ -305,15 +314,15 @@ def render(en):
             b=(ROOT / path[1:]).read_bytes()
             entries.append(dict(name=label,url=ORIGIN+path,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b)))
         manifest.append(dict(id=key+'-'+version,version=version,name=name,study=ORIGIN+study,files=entries))
-        dataset_id = ORIGIN+url(key,False)+('#coding-data' if key=='pre' else '#dataset' if key!='law' else '#dataset-'+version)
+        dataset_id = ORIGIN+url(key,False)+(('#coding-data' if version=='2' else '#coding-data-v1') if key=='pre' else '#dataset' if key!='law' else '#dataset-'+version)
         if key!='wb':
             datasets.append({'@type':'Dataset','@id':dataset_id,'url':ORIGIN+study,'name':name,'version':version,'description':description,
                 'distribution':[{'@type':'DataDownload','contentUrl':ORIGIN+f,'encodingFormat':'text/csv' if f.endswith('.csv') else 'application/json'} for f,n in files if f.endswith(('.csv','.json'))]})
     root=ROOT/'datasets'
     preview={'@type':'DataCatalog','@id':ORIGIN+url('data',en)+'#catalog','name':t('Données de recherche','Research datasets'),'dataset':datasets}
     page('data',en,t('Données de recherche sur l’IA et la santé au travail','Research datasets for occupational health and AI safety'),
-      t('Télécharger les résultats de BenchMedTrav, la matrice des 39 témoignages, les deux campagnes juridiques et les scénarios de WorkplaceBench avec leur corrigé.',
-        'Download BenchMedTrav data, the coding for 39 accounts of work at AI labs, both occupational health law studies and the WorkplaceBench scenarios and rubric.'),
+      t('Télécharger les résultats de BenchMedTrav, la matrice des 73 témoignages, les deux campagnes juridiques et les scénarios de WorkplaceBench avec leur corrigé.',
+        'Download BenchMedTrav data, the coding for 73 accounts of work at AI labs, both occupational health law studies and the WorkplaceBench scenarios and rubric.'),
       t('Données et protocoles de recherche','Research datasets and protocols'),
       t('Chaque lien mène à l’étude et à ses limites. Les résultats agrégés servent à vérifier les chiffres publiés. Seuls les scénarios fournis avec leurs consignes et leurs critères permettent de rejouer un test.',
         'Each study describes its methods and limits. Aggregate data let you check reported numbers. To run a test yourself, use the scenarios supplied with their instructions and scoring criteria.'),
@@ -346,4 +355,4 @@ def render(en):
 
 if __name__ == '__main__':
     catalog = {lang:render(lang=='en') for lang in ('fr','en')}
-    (ROOT/'datasets/catalog.json').write_text(json.dumps({'updated':DATE,'studies':catalog},ensure_ascii=False,indent=2)+'\n')
+    (ROOT/'datasets/catalog.json').write_text(json.dumps({'updated':max([DATE,*REVISED.values()]),'studies':catalog},ensure_ascii=False,indent=2)+'\n')

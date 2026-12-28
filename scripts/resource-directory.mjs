@@ -38,9 +38,9 @@ const supplements = `## Données publiques / Public data
 ## Protocoles et fichiers de recherche / Research downloads
 
 - [Research files and study pages (JSON)](https://www.iasantetravail.com/datasets/catalog.json)
-- [Coding matrix, 39 public accounts (CSV)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.csv)
-- [Coding matrix (JSON)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v1.json)
-- [Codebook and limitations (FR/EN)](https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v1.md)
+- [Coding matrix, 73 public accounts, version 2 (CSV)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v2.csv)
+- [Coding matrix (JSON)](https://www.iasantetravail.com/datasets/frontier-ai-safety/coding-v2.json)
+- [Codebook and limitations (FR/EN)](https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v2.md)
 - [WorkplaceBench v0.1.0, paired scenarios and rubrics (JSON)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0.json)
 - [WorkplaceBench test inputs (English, JSONL)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-en.jsonl)
 - [WorkplaceBench test inputs (French, JSONL)](https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-fr.jsonl)
