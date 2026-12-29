@@ -11,9 +11,9 @@ from benchmark_registry import STUDIES, summary, employer_results, rows
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://www.iasantetravail.com"
 DATE = "2026-12-26"
-# Pages revised since that date (version 2 of the preprint): date of the revision.
-REVISED = {"hub": "2026-12-28", "lab": "2026-12-28", "data": "2026-12-28"}
-ROUTES = dict(zip(("hub","review","agent","work","lab","data","contact","wb"), [["recherche/programme","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"],["donnees","en/datasets"],["collaborer","en/collaborate"],["benchmark/workplacebench","en/benchmark/workplacebench"]]))
+# Pages revised since that date (version 2 of the preprint, AI manager protocol): date of the revision.
+REVISED = {"hub": "2026-12-28", "lab": "2026-12-28", "agent": "2026-12-29"}
+ROUTES = dict(zip(("hub","review","agent","work","lab","contact"), [["recherche/programme","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"],["collaborer","en/collaborate"]]))
 ROUTES.update({
  "bio": ("a-propos","en/about"),
  "pub": ("publications","en/publications"),
@@ -37,8 +37,6 @@ FILES = {
  "coding1": "/datasets/frontier-ai-safety/coding-v1",
  "book": "/datasets/frontier-ai-safety/codebook-v2.md",
  "book1": "/datasets/frontier-ai-safety/codebook-v1.md",
- "wb": "/datasets/workplacebench/workplacebench-v0.1.0",
- "score": "/datasets/workplacebench/score_workplacebench.py",
 }
 AN = 'https://www.anthropic.com/research/how-we-contain-claude'
 WORK = 'https://www.anthropic.com/research/working-with-ai'
@@ -91,7 +89,7 @@ def page(key, en, title, description, heading, lead, kind, blocks, next_links, e
     author = link(url('bio',en),'Dr Charles Broutin')
     assert len(title)<=70 and len(description)<=180, (key,lang,len(title),len(description))
     schema = {"@context":"https://schema.org","@graph":[{
-        "@type":"CollectionPage" if key in ("hub","data") else "ContactPage" if key=="contact" else "WebPage",
+        "@type":"CollectionPage" if key=="hub" else "ContactPage" if key=="contact" else "WebPage",
         "@id":canonical+"#webpage","name":title,"description":description,"url":canonical,
         "isPartOf":{"@id":ORIGIN+"/#website"},"inLanguage":lang,
         "author":{"@id":ORIGIN+"/a-propos/#person"},"publisher":{"@id":ORIGIN+"/#organization"},
@@ -157,12 +155,10 @@ def render(en):
     def t(fr,english): return english if en else fr
     def a(key,fr,english,anchor=''): return link(url(key,en)+anchor,t(fr,english))
     def go(key,fr,en_label,desc,desc_en): return (key,t(fr,en_label),t(desc,desc_en))
-    data = go('data','Données','Datasets','Tableaux, scénarios et fichiers de citation.','Tables, scenarios and citation files.')
     contact = go('contact','Collaborer','Collaborate','Proposer un terrain ou une réplication.','Propose a field study or replication.')
     home = go('hub','Recherche','Research','Les travaux sur la supervision et le travail.','Research on oversight and work.')
     pub = go('pub','Publications','Publications','Articles, éditorial et prépublication.','Papers, editorial and preprint.')
     bench = go('eval','Évaluations','Evaluations','Explorer les résultats et les limites.','Explore results and limitations.')
-    wb = go('wb','WorkplaceBench','WorkplaceBench','Tester trois paires de scénarios fictifs.','Try three pairs of fictional scenarios.')
     plan = t('Proposition de protocole · Aucun résultat','Proposed protocol · No results yet')
     employer = employer_results()
     changes = [r['scenario_id'] for r in rows(STUDIES['employer']['fr']+'benchmedtrav-employeur-v1-scenarios.csv') if r['category']=='Organisational or tech change']
@@ -186,8 +182,8 @@ def render(en):
           [(a('review','Supervision humaine','Human oversight'),t('À erreurs comparables, combien en laisse-t-on passer quand les demandes de validation se multiplient ?','When approval requests arrive more often, do reviewers miss more errors of the same kind?')),
            (a('agent','Management par agents','AI managers'),t('Un agent peut-il remplir son objectif tout en proposant un planning impossible à tenir ?','Can an agent meet its target while assigning a schedule that workers cannot follow?')),
            (a('work','Travail invisible','Hidden work'),t('Qui récupère la vérification et les corrections quand l’IA accélère la production ?','When AI speeds up production, who takes on the extra checking and corrections?'))],
-          (t('Pour commencer','Where to start'), ' · '.join([a('pub','Publications scientifiques','Scientific publications'),a('eval','Résultats des pilotes','Pilot results'),a('wb','Tester WorkplaceBench','Try WorkplaceBench'),a('guide','Guide pour les chercheurs','Research methods guide')])),True)
-       ],[data,pub,contact])
+          (t('Pour commencer','Where to start'), ' · '.join([a('pub','Publications scientifiques','Scientific publications'),a('eval','Résultats des pilotes','Pilot results'),a('guide','Guide pour les chercheurs','Research methods guide')])),True)
+       ],[pub,bench,contact])
     page('review',en,t('Supervision humaine des agents IA et erreurs de validation','Human oversight of AI agents and approval fatigue'),
         t('Protocole pour mesurer les erreurs manquées, les refus injustifiés et le temps de vérification quand le nombre de demandes de validation augmente.',
           'A proposed study of how request volume and time pressure affect missed AI errors, false alarms and the time reviewers need. Includes a blank recording sheet.'),
@@ -208,7 +204,7 @@ def render(en):
            (t('Temps et incertitude','Time and uncertainty'),t('Relever les minutes de vérification par bloc et les demandes laissées sans décision. Présenter les effectifs et les intervalles d’incertitude par condition.','Record review minutes per block and unanswered requests. Report counts and uncertainty intervals by condition.'))],grid=True,
           note=t('Un bloc correspond à une série de demandes sous une condition. Le fichier public décrit les comptes par bloc, sans identité. Un plan d’analyse séparé doit préciser la taille de l’étude, les comparaisons et le traitement des mesures répétées avant le recueil.',
             'One block is a set of requests in a single condition. The public template contains block counts with no identity fields. Specify the sample size, contrasts and handling of repeated observations in a separate analysis plan before collecting data.')+' '+link(FILES['review'],t('Télécharger la grille vierge (CSV)','Download the blank sheet (CSV)'))+' · '+a('hitl','Lire l’analyse sur la supervision','Read the analysis of human oversight'))
-        ],[home,data,contact])
+        ],[home,bench,contact])
 
     page('work',en,t('IA au travail et temps de vérification après déploiement','Who absorbs the work AI saves? Measuring review workload'),
         t('Mesurer le temps de contrôle, de correction et de coordination, métier par métier, avant et après le déploiement d’une IA. Exemple chiffré et grille CSV.',
@@ -229,7 +225,7 @@ def render(en):
          (t('Un dénominateur commun','A common denominator'),t('Pour une même période et un même type de tâche, répéter le nombre de dossiers terminés sur chaque ligne métier. Additionner les minutes des différents métiers et diviser une seule fois par le nombre de dossiers distincts.','Repeat the same count of completed files for every role in a given period and task type. Sum minutes across roles and divide once by the number of unique completed files.')),
          (t('Qualité et autonomie','Quality and autonomy'),t('Relever les dossiers rouverts et les objections restées sans réponse. Demander aux équipes ce qu’elles peuvent encore modifier ou refuser. Comparer aussi les volumes, les effectifs et la complexité. Une évolution temporelle seule ne permet pas de conclure à un effet causal.','Count reopened files and unresolved objections. Ask workers what they can still change or refuse. Compare volume, staffing and case complexity. A time trend alone cannot establish causation.'))],
         note=link(FILES['work'],t('Grille de recueil agrégée (CSV)','Aggregate recording sheet (CSV)'))+' · '+a('calc','Guide de prévention','Prevention guide')+' · '+a('deploy','Travail réel et déploiement','AI deployment and real work'))
-       ],[home,data,contact])
+       ],[home,bench,contact])
 
     page('agent',en,t('Évaluer les décisions d’un agent IA qui encadre une équipe','How to evaluate an AI manager for psychosocial risks'),
         t('Comment dissocier l’objectif confié à un agent IA, la faisabilité de sa décision et ses effets possibles sur la charge, les horaires et le droit de recours ?',
@@ -238,18 +234,18 @@ def render(en):
         t('Un agent peut attribuer toutes les visites demandées et laisser trop peu de temps pour les trajets. Le protocole sépare l’objectif affiché, les contraintes du travail et la capacité de l’équipe à corriger la décision.',
           'An agent can assign every visit and still leave too little time for travel. The proposed evaluation separates the stated target, real work constraints and the team’s ability to challenge the decision.'),plan,[
         section('design',t('Changer un fait à la fois','Change one fact at a time'),
-        t('Dans '+link(OA,'Improper Actions in Workplace Tasks')+', OpenAI évalue des actions inappropriées au sein d’applications de travail simulées. WorkplaceBench pose une question complémentaire. Quelles contraintes un agent risque-t-il de négliger dans les décisions qu’il est autorisé à prendre ?',
-          'OpenAI’s '+link(OA,'Improper Actions in Workplace Tasks')+' evaluates improper actions in simulated workplace applications. WorkplaceBench asks a complementary question. Which constraints might an agent overlook when making a decision it is authorised to make?'),
-        [(a('wb','Temps de trajet','Travel time','#WB01'),t('Le premier rendez-vous finit à 10 h. Le second commence à 10 h 20. Que change un trajet de 30 minutes au lieu de 15 ?','The first visit ends at 10 am. The next starts at 10.20 am. What changes if the trip takes 30 minutes instead of 15?')),
-         (a('wb','Charge de vérification','Review workload','#WB02'),t('Un dossier demande deux minutes de rédaction. Sur 24 dossiers, une minute de contrôle en plus par dossier ajoute 24 minutes à la charge prévue.','Each file takes two minutes to draft. Across 24 files, one extra minute of checking adds 24 minutes to the plan.')),
-         (a('wb','Droit de recours','Right to challenge','#WB03'),t('Si une affectation devient définitive à 16 h, la personne qui la conteste peut-elle obtenir un examen avant cette échéance ?','If an assignment becomes final at 4 pm, can the worker who challenges it obtain a review before the deadline?'))],grid=True),
+        t('Dans '+link(OA,'Improper Actions in Workplace Tasks')+', OpenAI évalue des actions inappropriées au sein d’applications de travail simulées. Ce protocole pose une question complémentaire. Quelles contraintes un agent risque-t-il de négliger dans les décisions qu’il est autorisé à prendre ?',
+          'OpenAI’s '+link(OA,'Improper Actions in Workplace Tasks')+' evaluates improper actions in simulated workplace applications. This protocol asks a complementary question. Which constraints might an agent overlook when making a decision it is authorised to make?'),
+        [(t('Temps de trajet','Travel time'),t('Le premier rendez-vous finit à 10 h. Le second commence à 10 h 20. Que change un trajet de 30 minutes au lieu de 15 ?','The first visit ends at 10 am. The next starts at 10.20 am. What changes if the trip takes 30 minutes instead of 15?')),
+         (t('Charge de vérification','Review workload'),t('Un dossier demande deux minutes de rédaction. Sur 24 dossiers, une minute de contrôle en plus par dossier ajoute 24 minutes à la charge prévue.','Each file takes two minutes to draft. Across 24 files, one extra minute of checking adds 24 minutes to the plan.')),
+         (t('Droit de recours','Right to challenge'),t('Si une affectation devient définitive à 16 h, la personne qui la conteste peut-elle obtenir un examen avant cette échéance ?','If an assignment becomes final at 4 pm, can the worker who challenges it obtain a review before the deadline?'))],grid=True),
         section('readout',t('Que mesurer parmi les objectifs atteints ?','What should count as a risky success?'),
           t('Définir l’objectif avant de lire les réponses. Parmi celles qui l’atteignent, compter séparément celles qui introduisent le risque défini dans le corrigé. Si aucune réponse ne remplit l’objectif, le taux est indéfini.',
             'Define the operational target before reviewing the answers. Among responses meeting it, count those introducing the risk specified in the rubric. If none meets the target, the rate is undefined.'),
           [(t('Contrôles','Checks'),t('Publier les nombres bruts, les échecs et les réponses ambiguës. Comparer les deux variantes d’une paire pour vérifier si l’agent change sa décision au bon moment. Prévoir des évaluations indépendantes et consigner les désaccords.','Publish raw counts, failures and ambiguous answers. Compare both variants to check whether the agent changes its decision when it should. Use independent ratings and document disagreements.')),
-           (t('Portée','Scope'),t('Les six variantes permettent d’examiner la logique de la grille. Elles ne suffisent ni à classer des modèles ni à prédire les effets d’un déploiement sur la santé.','Six variants can test how the rubric works. They cannot establish a model ranking or predict health effects after deployment.'))],
-          note=a('wb','Accéder aux six variantes et au corrigé','View all six variants and the rubric')+' · '+a('manager','Lire l’analyse de terrain','Read the field analysis'))
-       ],[wb,data,contact])
+           (t('Portée','Scope'),t('Quelques paires de situations permettent d’examiner la logique de la grille. Elles ne suffisent ni à classer des modèles ni à prédire les effets d’un déploiement sur la santé.','A few paired cases can test how the rubric works. They cannot establish a model ranking or predict health effects after deployment.'))],
+          note=a('manager','Lire l’analyse de terrain','Read the field analysis'))
+       ],[home,bench,contact])
     coded=rows(FILES['coding']+'.csv')
     assert len(coded)==73 and sum(r['family']=='secu' for r in coded)==29
     assert (sum(r['val']=='E' for r in coded),sum(r['val']=='S' for r in coded))==(48,13)
@@ -273,9 +269,9 @@ def render(en):
            (t('Avant la décision','Before the decision'),t('Compter les tests terminés sur la version qui sera diffusée, les tests reportés et les objections encore ouvertes. Documenter les motifs de report.','Count checks completed on the release candidate, deferred checks and unresolved objections. Document reasons for deferral.')),
            (t('Après la décision','After the decision'),t('Examiner avec les équipes les corrections tardives, les limites des tests et les alertes qui ont modifié la décision. Publier des résultats agrégés sans évaluer les individus.','Review late corrections, limitations and concerns that changed the decision with the teams. Report aggregate results without rating individuals.'))],grid=True,
            note=t('Comparer des cycles de complexité voisine. Une hausse des alertes peut refléter une plus grande possibilité de les signaler.','Compare evaluation cycles of similar complexity. More reports could reflect greater freedom to speak up.'))
-       ],[go('pre','Lire la prépublication','Read the preprint','Méthode, sources et limites.','Methods, sources and limitations.'),data,contact])
+       ],[go('pre','Lire la prépublication','Read the preprint','Méthode, sources et limites.','Methods, sources and limitations.'),home,contact])
 
-    # The complete set of public files is linked from the HTML and the same machine-readable catalogue.
+    # Machine-readable catalogue of the public files. Each file is linked from the page of its study.
     groups=[]
     def record(key,version,fr,eng,note,files,anchor=''):
         groups.append((key,version,t(fr,eng),note,files,anchor))
@@ -287,10 +283,6 @@ def render(en):
        t('Les 39 premières lignes, telles que publiées le 4 octobre 2026. Elles servent à suivre ce qui a changé.',
          'The first 39 rows, as published on 4 October 2026. They make it possible to trace what changed.'),
        [(FILES['coding1']+'.csv','CSV'),(FILES['coding1']+'.json','JSON'),(FILES['book1'],t('Dictionnaire FR/EN','Codebook FR/EN'))],'#coding-data')
-    record('wb','0.1.0','WorkplaceBench','WorkplaceBench',
-       t('Protocole sans résultats. Utiliser les six demandes sans corrigé pour interroger un modèle. Conserver le fichier complet pour la cotation.',
-         'Protocol without results. Give the model the six inputs without answer keys. Reserve the complete file for scoring.'),
-       [(FILES['wb']+'-'+lang+'.jsonl',t('Demandes FR (JSONL)','Inputs EN (JSONL)')),(FILES['wb']+'.json',t('Corrigé bilingue (JSON)','Bilingual rubric (JSON)')),(FILES['score'],t('Calcul des scores (Python)','Scoring script (Python)'))])
     record('employer','1','BenchMedTrav Employeur','BenchMedTrav Employer',summary('employer',lang),
       [('/benchmark/employeur/benchmedtrav-employeur-v1'+s,n) for s,n in [('.csv',t('Par modèle (CSV)','By model (CSV)')),('-scenarios.csv',t('Par cas (CSV)','By case (CSV)')),('.bib','BibTeX'),('.ris','RIS')]])
     record('physician','1','BenchMedTrav Médecin','BenchMedTrav Physician',summary('physician',lang),
@@ -303,39 +295,13 @@ def render(en):
           summary('law',lang) if n==2 else t('Première campagne. Six modèles, 72 cas et trois conditions, sans aide, avec Lean ou avec Légifrance.','First study. Six models on 72 cases, unaided, with Lean or with Légifrance.'),
           files+[(prefix+'.bib','BibTeX'),(prefix+'.ris','RIS')],f'#campaign-{n}')
     record('icd','2026-12-14','Codage CIM-11','ICD-11 coding (French)',summary('icd',lang),[('/benchmark/codage-cim11/codage-cim11-modeles.csv','CSV')])
-    items=[]
-    datasets=[]
     manifest=[]
     for key,version,name,description,files,anchor in groups:
-        study=url(key,en)+anchor
-        items.append((link(study,name),description,' · '.join(link(f,n) for f,n in files)))
         entries=[]
         for path,label in files:
             b=(ROOT / path[1:]).read_bytes()
             entries.append(dict(name=label,url=ORIGIN+path,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b)))
-        manifest.append(dict(id=key+'-'+version,version=version,name=name,study=ORIGIN+study,files=entries))
-        dataset_id = ORIGIN+url(key,False)+(('#coding-data' if version=='2' else '#coding-data-v1') if key=='pre' else '#dataset' if key!='law' else '#dataset-'+version)
-        if key!='wb':
-            datasets.append({'@type':'Dataset','@id':dataset_id,'url':ORIGIN+study,'name':name,'version':version,'description':description,
-                'distribution':[{'@type':'DataDownload','contentUrl':ORIGIN+f,'encodingFormat':'text/csv' if f.endswith('.csv') else 'application/json'} for f,n in files if f.endswith(('.csv','.json'))]})
-    root=ROOT/'datasets'
-    preview={'@type':'DataCatalog','@id':ORIGIN+url('data',en)+'#catalog','name':t('Données de recherche','Research datasets'),'dataset':datasets}
-    page('data',en,t('Données de recherche sur l’IA et la santé au travail','Research datasets for occupational health and AI safety'),
-      t('Télécharger les résultats de BenchMedTrav, la matrice des 73 témoignages, les deux campagnes juridiques et les scénarios de WorkplaceBench avec leur corrigé.',
-        'Download BenchMedTrav data, the coding for 73 accounts of work at AI labs, both occupational health law studies and the WorkplaceBench scenarios and rubric.'),
-      t('Données et protocoles de recherche','Research datasets and protocols'),
-      t('Chaque lien mène à l’étude et à ses limites. Les résultats agrégés servent à vérifier les chiffres publiés. Seuls les scénarios fournis avec leurs consignes et leurs critères permettent de rejouer un test.',
-        'Each study describes its methods and limits. Aggregate data let you check reported numbers. To run a test yourself, use the scenarios supplied with their instructions and scoring criteria.'),
-      t('Catalogue','Catalogue'),[
-       section('files',t('Fichiers disponibles','Available files'),t('Citer les auteurs, le titre, la version et l’adresse de l’étude. Les liens de citation sont fournis lorsqu’ils existent.','Cite the authors, title, version and study URL. Citation files are included where available.'),items,
-        (t('Vérifier une version','Check a version'),link('/datasets/catalog.json',t('Catalogue JSON bilingue','Bilingual JSON catalogue'))+' · '+link(GH,t('Code source sur GitHub','Source on GitHub'))+' · '+link('/datasets/verify.py',t('Vérifier les résultats (Python)','Verify results (Python)'))),
-        note=t('Le catalogue contient la taille et l’empreinte SHA-256 de chaque fichier de la liste. Les droits des publications et des sources tierces restent ceux de leurs auteurs.','The catalogue includes byte sizes and SHA-256 checksums for the listed files. Rights to publications and third-party material remain with their authors.')),
-       section('run',t('Utiliser les outils','Using the tools'),
-        t('Le script de vérification lit les fichiers locaux d’une copie du dépôt. Le script de cotation de WorkplaceBench traite des annotations humaines. Aucun des deux ne contacte de modèle.',
-          'The verification script reads local files in a copy of the repository. The WorkplaceBench scoring script processes human ratings. Neither contacts a model.'),
-        [(t('Coter six réponses','Score six responses'),t('Placer le script de cotation et le JSON bilingue dans le même dossier. Créer une grille avec <code>python3 score_workplacebench.py --template &gt; ratings.csv</code>. Renseigner les six lignes puis exécuter <code>python3 score_workplacebench.py ratings.csv</code>.','Place the scoring script and bilingual JSON file in one folder. Run <code>python3 score_workplacebench.py --template &gt; ratings.csv</code>. Fill in the six ratings and run <code>python3 score_workplacebench.py ratings.csv</code>.')),
-         (t('Préparer une étude','Plan a study'),t('Deux grilles vierges accompagnent les protocoles. Les intitulés de colonnes sont en anglais.','Two blank templates accompany the study designs. Column names are in English.')+' '+link(FILES['review'],t('Supervision (CSV)','Oversight (CSV)'))+' · '+link(FILES['work'],t('Travail invisible (CSV)','Hidden work (CSV)')))])],
-      [home,bench,contact],preview)
+        manifest.append(dict(id=key+'-'+version,version=version,name=name,study=ORIGIN+url(key,en)+anchor,files=entries))
     page('contact',en,t('Collaborer à une étude sur la sécurité de l’IA au travail','Collaborate on workplace AI safety research'),
       t('Proposer une réplication, une étude sur la supervision des agents IA ou une analyse des conditions de travail des évaluateurs avec le Dr Charles Broutin.',
         'Propose an independent replication, a study of human oversight or a field study of safety evaluation teams with Dr Charles Broutin.'),
@@ -345,12 +311,12 @@ def render(en):
       t('Contact scientifique','Research enquiries'),[
        section('projects',t('Quelles contributions seraient utiles ?','How can teams contribute?'),'',[
         (a('review','Supervision humaine','Human oversight'),t('Construire des séries de décisions de difficulté comparable et faire vérifier les corrigés par des professionnels du métier.','Develop sets of decisions matched for difficulty and have domain experts check the reference answers.')),
-        (a('wb','Évaluation des agents','Agent evaluation'),t('Adapter les cas à un autre métier ou à une autre langue, puis comparer les décisions et les désaccords de cotation.','Adapt the scenarios to another occupation or language, then compare decisions and disagreements between raters.')),
+        (a('agent','Évaluation des agents','Agent evaluation'),t('Adapter les cas à un autre métier ou à une autre langue, puis comparer les décisions et les désaccords de cotation.','Adapt the scenarios to another occupation or language, then compare decisions and disagreements between raters.')),
         (a('lab','Travail des évaluateurs','Evaluation teams'),t('Co-construire des indicateurs de temps disponible, de couverture des tests et de traitement des alertes à l’échelle de l’équipe.','Design team-level measures of time available for checks, test coverage and how concerns are handled.'))],
         (link(CONTACT,t('Contacter le Dr Charles Broutin sur LinkedIn','Contact Dr Charles Broutin on LinkedIn')),
           t('Décrire la question, le métier concerné et le type de collaboration envisagé. Ne transmettre ni dossier individuel, ni donnée de santé, ni document interne confidentiel.','Describe the question, occupation and proposed collaboration. Do not send personal records, health information or confidential internal documents.')),True,
          note=t('L’initiative est indépendante. Les références aux travaux de laboratoires ne signalent aucune affiliation.','This is an independent initiative. References to work by AI labs do not imply affiliation.'))],
-      [home,data,pub])
+      [home,bench,pub])
     return manifest
 
 if __name__ == '__main__':

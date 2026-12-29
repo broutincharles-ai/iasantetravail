@@ -105,7 +105,7 @@ def build_card(route):
  labels = {'lecture':'Lectures','reading':'Reading','research':'Research','recherche':'Recherche',
            'benchmark':'Benchmarks', 'publications':'Publications','observatoire':'Observatoire','observatory':'Observatory',
            'recommandations':'Prévention','recommendations':'Prevention','comprendre':'Comprendre','understand':'Understand',
-           'outils':'Outils','tools':'Tools','datasets':'Datasets','donnees':'Données'}
+           'outils':'Outils','tools':'Tools'}
  label = labels.get(category,'AI & work' if en else 'IA et travail')
  subtitle = 'Occupational health and AI safety' if en else 'Santé au travail et sécurité de l’IA'
  if route in ['benchmark/medecin-du-travail/index.html','en/benchmark/occupational-physician/index.html']:
@@ -120,8 +120,6 @@ def build_card(route):
  if route in ['benchmark/droit-lean/index.html','en/benchmark/law-lean/index.html']:
   title = 'Do legal texts improve AI decisions in occupational health?' if en else 'Les textes de loi améliorent-ils les réponses des modèles ?'
   subtitle = ('Second study · {models} models · {cases} cases · 4 conditions' if en else 'Deuxième campagne · {models} modèles · {cases} cas · 4 conditions').format(**STUDIES['law'])
- if 'workplacebench/' in route:
-  subtitle = 'Exploratory protocol · 3 pairs of fictional scenarios' if en else 'Protocole exploratoire · 3 paires de scénarios fictifs'
  if 'occupational-health-ai-safety-issue/' in route or 'sante-au-travail-enjeu-securite-ia/' in route:
   title = 'Occupational Health Is an AI Safety Issue'
   label = 'JOEM · Editorial' if en else 'JOEM · Éditorial'

@@ -4,7 +4,7 @@
   // One source of truth for the site shell (header, menus, footer).
   // Node uses it to write the static markup into every page (scripts/render-static-navigation.mjs);
   // the browser only re-renders a page whose static markup is older than this version.
-  const NAVIGATION_VERSION = "9.6";
+  const NAVIGATION_VERSION = "9.7";
 
   // French page -> English equivalent. Used by the language switch and the footer link.
   const PAIRS = {
@@ -13,9 +13,7 @@
     "/recherche/management-agentique/": "/en/research/agentic-management/",
     "/recherche/travail-invisible/": "/en/research/hidden-work/",
     "/recherche/conditions-travail-laboratoires-ia/": "/en/research/ai-lab-working-conditions/",
-    "/donnees/": "/en/datasets/",
     "/collaborer/": "/en/collaborate/",
-    "/benchmark/workplacebench/": "/en/benchmark/workplacebench/",
     "/": "/en/",
     "/benchmark/": "/en/benchmark/",
     "/benchmark/medecin-du-travail/": "/en/benchmark/occupational-physician/",
@@ -107,7 +105,7 @@
             ["Suivre et ajuster", "/parcours/prevenir/#suivre"], ["Espace santé au travail", "/parcours/ia-sante-travail/"], ["Tous les outils", "/outils/"]
           ] },
           { id: "systemFooterSite", title: "Le site", links: [
-            ["Benchmark", "/benchmark/"], ["Publications", "/publications/"], ["Données", "/donnees/"], ["Collaborer", "/collaborer/"], ["Observatoire", "/observatoire/"], ["Lectures", "/lecture/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
+            ["Benchmark", "/benchmark/"], ["Publications", "/publications/"], ["Collaborer", "/collaborer/"], ["Observatoire", "/observatoire/"], ["Lectures", "/lecture/"], ["À propos", "/a-propos/"], ["Interventions", "/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -151,7 +149,7 @@
             ["Monitor and adjust", "/en/pathways/prevent/#suivre"], ["Occupational health space", "/en/pathways/ai-in-occupational-health/"], ["Prevention fact sheets", "/en/tools/prevention-fact-sheets/"]
           ] },
           { id: "systemFooterSite", title: "The site", links: [
-            ["Benchmark", "/en/benchmark/"], ["Publications", "/en/publications/"], ["Datasets", "/en/datasets/"], ["Collaborate", "/en/collaborate/"], ["Observatory", "/en/observatory/"], ["Reading", "/en/reading/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
+            ["Benchmark", "/en/benchmark/"], ["Publications", "/en/publications/"], ["Collaborate", "/en/collaborate/"], ["Observatory", "/en/observatory/"], ["Reading", "/en/reading/"], ["About", "/en/about/"], ["Talks", "/en/actions/"],
             ["Newsletter", "https://substack.com/@charlesbroutin", true], ["LinkedIn", "https://www.linkedin.com/in/charles-broutin-a03932201", true]
           ] }
         ],
@@ -183,7 +181,7 @@
       [/^\/(?:parcours\/risques-collectifs|en\/pathways\/collective-risks|en\/risks(?:-prevention)?|risques-prevention)\//, "risks"],
       [/^\/(?:parcours\/prevenir|en\/pathways\/prevent|en\/recommendations|recommandations|en\/evaluate|evaluer|en\/legal-governance|droit-gouvernance|(?:en\/)?cse)\//, "prevent"],
       [/^\/(?:parcours\/ia-sante-travail|en\/pathways\/ai-in-occupational-health|en\/uses-and-field\/occupational-health-example|ia-en-spst|outils|en\/tools)\//, "prevent"],
-      [/^\/(?:(?:en\/)?publications|recherche|donnees|collaborer|en\/(?:research|datasets|collaborate))\//, "publications"],
+      [/^\/(?:(?:en\/)?publications|recherche|collaborer|en\/(?:research|collaborate))\//, "publications"],
       [/^\/(?:observatoire|en\/observatory)\//, "observatory"],
       [/^\/(?:en\/reading|lecture)\//, "reading"],
       [/^\/(?:en\/)?actions\//, "actions"],

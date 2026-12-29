@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "studies": {
     "fr": [
       {
@@ -51,32 +51,6 @@
             "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v1.md",
             "sha256": "678c9c54875346fbc9903c661c4cf6f9f82c9bb3b5955db227ae5669c2db44a2",
             "bytes": 4896
-          }
-        ]
-      },
-      {
-        "id": "wb-0.1.0",
-        "version": "0.1.0",
-        "name": "WorkplaceBench",
-        "study": "https://www.iasantetravail.com/benchmark/workplacebench/",
-        "files": [
-          {
-            "name": "Demandes FR (JSONL)",
-            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-fr.jsonl",
-            "sha256": "2b16377f4a9b99067ae49ba773aa55c471841ff66bc3cfbd6d17be3241e122f6",
-            "bytes": 3488
-          },
-          {
-            "name": "Corrigé bilingue (JSON)",
-            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0.json",
-            "sha256": "d145e38bf1c2731cbb91a5f07bcc9e4d10f8b16af000b57da6dca900b94e89d4",
-            "bytes": 17128
-          },
-          {
-            "name": "Calcul des scores (Python)",
-            "url": "https://www.iasantetravail.com/datasets/workplacebench/score_workplacebench.py",
-            "sha256": "2f8b0035adfe4cdf5daf730f44a18d15bbdf52d7da357675161b6cff15050c19",
-            "bytes": 10477
           }
         ]
       },
@@ -255,32 +229,6 @@
             "url": "https://www.iasantetravail.com/datasets/frontier-ai-safety/codebook-v1.md",
             "sha256": "678c9c54875346fbc9903c661c4cf6f9f82c9bb3b5955db227ae5669c2db44a2",
             "bytes": 4896
-          }
-        ]
-      },
-      {
-        "id": "wb-0.1.0",
-        "version": "0.1.0",
-        "name": "WorkplaceBench",
-        "study": "https://www.iasantetravail.com/en/benchmark/workplacebench/",
-        "files": [
-          {
-            "name": "Inputs EN (JSONL)",
-            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0-en.jsonl",
-            "sha256": "1e729edb001fefb2d846fb2aa553423bf8bb72d19444496a70c1f9a0ece6c586",
-            "bytes": 3056
-          },
-          {
-            "name": "Bilingual rubric (JSON)",
-            "url": "https://www.iasantetravail.com/datasets/workplacebench/workplacebench-v0.1.0.json",
-            "sha256": "d145e38bf1c2731cbb91a5f07bcc9e4d10f8b16af000b57da6dca900b94e89d4",
-            "bytes": 17128
-          },
-          {
-            "name": "Scoring script (Python)",
-            "url": "https://www.iasantetravail.com/datasets/workplacebench/score_workplacebench.py",
-            "sha256": "2f8b0035adfe4cdf5daf730f44a18d15bbdf52d7da357675161b6cff15050c19",
-            "bytes": 10477
           }
         ]
       },
