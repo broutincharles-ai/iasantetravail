@@ -48,6 +48,14 @@
     nature: new Set(["Voluntary", "Recommended", "Expected", "Mandatory", "Not defined"])
   };
   const USE_CHOICES = new Set(["Generative assistant", "Work organisation", "HR decisions", "Monitoring or control", "Health or safety", "Physical system"]);
+  /* Place the task within the job (optional): describes context, enters no calculation */
+  const WORK_CHOICES = {
+    workRest: { no: "No", partly: "Partly", largely: "Largely", unknown: "I don’t know" },
+    workGain: { volume: "More volume", posts: "Fewer posts or hours", team: "Time given back to the team", undecided: "Not decided yet", unknown: "I don’t know" },
+    workStrain: { yes: "Yes", no: "No", unknown: "I don’t know" }
+  };
+  const WORK_LABELS = { workShare: "Share of the working day", workRest: "Rest of the job AI could take over", workGain: "Use of the time saved", workStrain: "Team already under strain" };
+  const WORK_KEYS = Object.keys(WORK_LABELS);
   const DECISION_OPTIONS = {
     T0: [
       ["Continue the assessment", "Further checks are still required."],
@@ -316,7 +324,11 @@
         periodStart: "",
         periodEnd: "",
         changesSincePrevious: "",
-        participants: ""
+        participants: "",
+        workShare: "",
+        workRest: "",
+        workGain: "",
+        workStrain: ""
       },
       answers: {},
       notes: {},
@@ -399,6 +411,23 @@
     return null;
   }
 
+  function cleanShare(value) {
+    const text = String(value == null ? "" : value).trim();
+    if (text === "unknown") return text;
+    if (text === "" || !Number.isFinite(Number(text))) return "";
+    return String(Math.min(100, Math.max(0, Math.round(Number(text)))));
+  }
+
+  function workText(key, value) {
+    if (!value) return "";
+    if (key === "workShare") return value === "unknown" ? "I don’t know" : `${value}%`;
+    return WORK_CHOICES[key][value] || "";
+  }
+
+  function workRows(context) {
+    return WORK_KEYS.map((key) => [WORK_LABELS[key], workText(key, context[key])]).filter((row) => row[1]);
+  }
+
   function normaliseContext(source, phase) {
     const result = createState(phase).context;
     if (!source || typeof source !== "object") return result;
@@ -412,6 +441,8 @@
       if (typeof source[key] !== "string") return;
       const limit = ["task", "changesSincePrevious", "participants"].includes(key) ? 1000 : 180;
       const value = source[key].slice(0, limit);
+      if (key === "workShare") { result[key] = cleanShare(value); return; }
+      if (WORK_CHOICES[key]) { result[key] = Object.prototype.hasOwnProperty.call(WORK_CHOICES[key], value) ? value : ""; return; }
       result[key] = CONTEXT_CHOICES[key] ? (CONTEXT_CHOICES[key].has(value) ? value : "") : value;
     });
     if (!result.projectCode.trim()) result.projectCode = makeProjectCode();
@@ -637,17 +668,44 @@
   function syncContextForm() {
     updatePhaseUi(state.phase);
     Object.keys(state.context).forEach((key) => {
-      if (key === "uses") return;
+      if (key === "uses" || WORK_KEYS.includes(key)) return;
       const field = elements.contextForm.elements.namedItem(key);
       if (field) field.value = state.context[key] || "";
     });
     $$("input[name='uses']", elements.contextForm).forEach((input) => {
       input.checked = state.context.uses.includes(input.value);
     });
+    syncWorkFields();
     ["assessmentDate", "periodStart", "periodEnd"].forEach((id) => {
       const field = $(`#${id}`);
       if (field) field.max = localDateValue(new Date());
     });
+  }
+
+  function updateWorkUi() {
+    const unknown = $("#workShareUnknown").checked;
+    $("#workShare").disabled = unknown;
+    if (unknown) $("#workShare").value = "";
+    const undecided = $("input[name='workGain'][value='undecided']", elements.contextForm);
+    $("#workGainNote").hidden = !undecided.checked;
+  }
+
+  function syncWorkFields() {
+    const followup = isFollowup();
+    const context = state.context;
+    $("#workShareUnknown").checked = context.workShare === "unknown";
+    $("#workShare").value = context.workShare === "unknown" ? "" : context.workShare || "";
+    Object.keys(WORK_CHOICES).forEach((key) => {
+      $$(`input[name='${key}']`, elements.contextForm).forEach((input) => { input.checked = input.value === context[key]; });
+    });
+    const previous = followup && state.timeline.length ? state.timeline[state.timeline.length - 1] : null;
+    const before = previous ? workText("workShare", previous.context.workShare) : "";
+    $("#workShareLabel").textContent = followup ? "What share of the working day has this task taken up since the pilot began?" : "What share of the working day does this task currently take up?";
+    $("#workShareHelp").textContent = followup
+      ? `Include prompting and checking time.${before ? ` Answer at ${phaseLabel(previous)}: ${before}.` : ""}`
+      : "A team estimate is enough. The same question returns at follow-up, for comparison.";
+    $("#workGainLabel").textContent = followup ? "What is the time saved being used for?" : "What will the time saved be used for?";
+    updateWorkUi();
   }
 
   function collectContext() {
@@ -670,7 +728,11 @@
       periodStart: value("periodStart"),
       periodEnd: value("periodEnd"),
       changesSincePrevious: value("changesSincePrevious").trim(),
-      participants: value("participants").trim()
+      participants: value("participants").trim(),
+      workShare: $("#workShareUnknown").checked ? "unknown" : cleanShare(value("workShare")),
+      workRest: value("workRest"),
+      workGain: value("workGain"),
+      workStrain: value("workStrain")
     };
   }
 
@@ -680,7 +742,8 @@
 
   function contextSignature(context) {
     if (!context) return "";
-    return JSON.stringify(Object.keys(createState(state.phase).context).reduce((signature, key) => {
+    /* The optional questions do not change the scope: they never trigger a reset. */
+    return JSON.stringify(Object.keys(createState(state.phase).context).filter((key) => !WORK_KEYS.includes(key)).reduce((signature, key) => {
       signature[key] = key === "uses"
         ? (Array.isArray(context.uses) ? [...context.uses].sort() : [])
         : String(context[key] || "").trim();
@@ -1242,6 +1305,7 @@
       ["Intended functions", state.context.uses.join(" · "), "is-wide"],
       ["Task or process", state.context.task, "is-wide"]
     ];
+    workRows(state.context).forEach(([label, value]) => contextRows.push([label, value, ""]));
     if (isFollowup()) contextRows.push(
       ["System / version", state.context.systemVersion, ""],
       ["Observed period", `${formatAssessmentDate(state.context.periodStart)} — ${formatAssessmentDate(state.context.periodEnd)}`, ""],
@@ -1568,7 +1632,8 @@
       ["Date", formatAssessmentDate(state.context.assessmentDate)], ["Sector", state.context.sector],
       ["Organisation size", state.context.size], ["Stage", state.context.stage], ["Population", state.context.population],
       ["How mandatory", state.context.nature], ["Intended functions", state.context.uses.join(" · ")],
-      ["Task or process", state.context.task]
+      ["Task or process", state.context.task],
+      ...workRows(state.context)
     ];
     if (followup) contextRows.push(
       ["System / version", state.context.systemVersion],
@@ -1688,6 +1753,7 @@ body{max-width:1120px;margin:0 auto;padding:48px 28px;color:#171a18;background:#
     openDimension(state.currentDimension);
   });
   const handleContextMutation = () => {
+    updateWorkUi();
     collectContext();
     if (state.context.uses.length) {
       elements.usageField.classList.remove("has-error");
