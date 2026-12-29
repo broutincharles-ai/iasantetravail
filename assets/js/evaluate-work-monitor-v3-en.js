@@ -904,6 +904,8 @@
       section.classList.toggle("is-active", active);
       section.setAttribute("aria-hidden", String(!active));
     });
+    document.body.classList.toggle("is-reporting", view === "results");
+    fitTextareas();
     elements.dimensionRail.hidden = view !== "questions";
     updateStageNavigation(view);
     updateWorkspaceStatus(view);
@@ -914,9 +916,10 @@
         const activeView = elements.views.find((section) => section.dataset.view === view);
         const focusTarget = activeView && $("h3[tabindex='-1']", activeView);
         if (focusTarget) focusTarget.focus({ preventScroll: true });
-        const workspaceTop = app.getBoundingClientRect().top;
+        const workspace = $(".assessment-workspace", app);
+        const workspaceTop = workspace.getBoundingClientRect().top;
         if (workspaceTop < 0 || workspaceTop > window.innerHeight * 0.55) {
-          app.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          workspace.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         }
       });
     }
@@ -927,7 +930,7 @@
     const percent = Math.round((answered / ALL_QUESTIONS.length) * 100);
     elements.railAnswered.textContent = `${answered} / ${ALL_QUESTIONS.length}`;
     elements.progressText.textContent = `${answered} answer${answered === 1 ? "" : "s"} out of ${ALL_QUESTIONS.length}`;
-    elements.progressPercent.textContent = `${percent} %`;
+    elements.progressPercent.textContent = `${percent}%`;
     elements.progressFill.style.width = `${percent}%`;
     elements.progressBar.setAttribute("aria-valuenow", String(answered));
     renderDimensionRail();
@@ -938,7 +941,7 @@
       const values = dimension.questions.map((question) => state.answers[question.id]);
       const complete = values.every((value) => ANSWER_VALUES.includes(value));
       const gap = values.some((value) => value === "NE");
-      return `<li class="${index === state.currentDimension ? "is-current " : ""}${complete ? "is-complete " : ""}${gap ? "has-gap" : ""}"><button type="button" data-dimension="${index}" ${index === state.currentDimension ? 'aria-current="step" ' : ""}aria-label="Dimension ${index + 1} : ${escapeHtml(dimension.label)}${complete ? ", complete" : ", to complete"}"><span>${String(index + 1).padStart(2, "0")}</span><span>${escapeHtml(dimension.short)}</span><i aria-hidden="true"></i></button></li>`;
+      return `<li class="${index === state.currentDimension ? "is-current " : ""}${complete ? "is-complete " : ""}${gap ? "has-gap" : ""}"><button type="button" data-dimension="${index}" ${index === state.currentDimension ? 'aria-current="step" ' : ""}><span>${String(index + 1).padStart(2, "0")}</span><span>${escapeHtml(dimension.short)}<span class="eval-sr-only">${complete ? ", complete" : ", to complete"}</span></span><i aria-hidden="true"></i></button></li>`;
     }).join("");
   }
 
@@ -1249,7 +1252,7 @@
     if (score.value === null) {
       return `<span class="timeline-axis-score is-unavailable" title="${escapeHtml(score.statusLabel)}">Uncalculated<small>${escapeHtml(score.statusLabel)}</small></span>`;
     }
-    const sources = score.items.map((item) => `${item.question.id} : ${item.raw}`).join(" · ");
+    const sources = score.items.map((item) => `${item.question.id}: ${item.raw}`).join(" · ");
     return `<span class="timeline-axis-score" title="${escapeHtml(`Mean of ${sources}`)}"><b>${formatAxisScore(score.value)}</b><small>/ 4</small></span>`;
   }
 
@@ -1273,8 +1276,9 @@
       const methodNote = previous.phase === "T0"
         ? "T0 describes assumptions and this follow-up describes observed facts: they are read side by side, never causally."
         : "Both assessments use the same observed-facts grid: differences remain descriptive and must be related to changes in context.";
-      const rows = DIMENSIONS.map((dimension, index) => `<tr><th scope="row"><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(dimension.short)}</th><td>${timelineAxisScore(dimension, previous)}</td><td>${timelineAxisScore(dimension, state)}</td></tr>`).join("");
-      comparison = `<p class="timeline-method">${escapeHtml(methodNote)}</p><div class="timeline-comparison-wrap"><table class="timeline-comparison"><thead><tr><th>Dimension</th><th>${escapeHtml(phaseLabel(previous))} · ${escapeHtml(formatAssessmentDate(previous.context.assessmentDate))}</th><th>${escapeHtml(phaseLabel(state))} · ${escapeHtml(formatAssessmentDate(state.context.assessmentDate))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      const columns = [previous, state].map((target) => escapeHtml(`${phaseLabel(target)} · ${formatAssessmentDate(target.context.assessmentDate)}`));
+      const rows = DIMENSIONS.map((dimension, index) => `<tr><th scope="row"><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(dimension.short)}</th><td data-label="${columns[0]}">${timelineAxisScore(dimension, previous)}</td><td data-label="${columns[1]}">${timelineAxisScore(dimension, state)}</td></tr>`).join("");
+      comparison = `<p class="timeline-method">${escapeHtml(methodNote)}</p><div class="timeline-comparison-wrap"><table class="timeline-comparison"><thead><tr><th scope="col">Dimension</th><th scope="col">${columns[0]}</th><th scope="col">${columns[1]}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
     elements.longitudinalTimeline.innerHTML = `<div class="timeline-cards">${cards}</div>${comparison}`;
   }
@@ -1338,7 +1342,6 @@
     if (elements.createNextFollowup) {
       const nextSequence = state.phase === "T0" ? 1 : Math.max(2, Number(state.sequence || 1) + 1);
       elements.createNextFollowup.firstChild.textContent = `Create follow-up T${nextSequence} `;
-      elements.createNextFollowup.setAttribute("aria-label", `Create follow-up assessment T${nextSequence} from this assessment`);
     }
     elements.decisionRationale.value = state.decision.rationale || "";
     elements.actionPlanAlert.hidden = !state.actionPlanNeedsReview;
@@ -1350,6 +1353,7 @@
 
   function renderActionPlan() {
     elements.actionPlanBody.innerHTML = state.actionPlan.map((row, index) => `<tr data-action-id="${escapeHtml(row.id)}"><td class="action-cell-measure" data-label="Measure"><textarea data-action-index="${index}" data-action-field="measure" aria-label="Measure to take, action ${index + 1}" maxlength="1000">${escapeHtml(row.measure)}</textarea></td><td class="action-cell-owner" data-label="Owner"><input data-action-index="${index}" data-action-field="owner" aria-label="Owner, action ${index + 1}" maxlength="200" value="${escapeHtml(row.owner)}"><span class="print-field-value">${escapeHtml(row.owner || "To assign")}</span></td><td class="action-cell-date" data-label="Due date"><input data-action-index="${index}" data-action-field="due" aria-label="Due date, action ${index + 1}" type="date" value="${escapeHtml(row.due)}"><span class="print-field-value">${escapeHtml(row.due ? formatAssessmentDate(row.due) : "To set")}</span></td><td class="action-cell-status" data-label="Status"><select data-action-index="${index}" data-action-field="status" aria-label="Status, action ${index + 1}">${Array.from(ACTION_STATUSES).map((status) => `<option ${row.status === status ? "selected" : ""}>${escapeHtml(status)}</option>`).join("")}</select><span class="print-field-value">${escapeHtml(row.status || "Not started")}</span></td><td data-label="Evidence / review"><textarea data-action-index="${index}" data-action-field="evidence" aria-label="Evidence or review criterion, action ${index + 1}" maxlength="1000">${escapeHtml(row.evidence)}</textarea></td><td class="action-cell-remove" data-label="Action"><button type="button" data-remove-action="${index}" aria-label="Remove action ${index + 1}">Remove</button></td></tr>`).join("");
+    fitTextareas();
   }
 
   function updateAnswer(event) {
@@ -1642,7 +1646,7 @@
       ["Changes since the previous assessment", state.context.changesSincePrevious || "No change provided"]
     );
     const responseRows = ALL_QUESTIONS.map((question) => `<tr><td>${escapeHtml(question.id)}</td><td>${escapeHtml(question.dimension.label)}</td><td>${escapeHtml(questionText(question, state))}</td><td>${escapeHtml(state.answers[question.id])} · ${escapeHtml(labels[state.answers[question.id]])}</td></tr>`).join("");
-    const noteRows = DIMENSIONS.filter((dimension) => state.notes[dimension.id]).map((dimension) => `<li><strong>${escapeHtml(dimension.label)} :</strong> ${escapeHtml(state.notes[dimension.id])}</li>`).join("") || "<li>No note added.</li>";
+    const noteRows = DIMENSIONS.filter((dimension) => state.notes[dimension.id]).map((dimension) => `<li><strong>${escapeHtml(dimension.label)}:</strong> ${escapeHtml(state.notes[dimension.id])}</li>`).join("") || "<li>No note added.</li>";
     const actionRows = state.actionPlan.length
       ? state.actionPlan.map((row) => `<tr><td>${escapeHtml(row.measure || "To specify")}</td><td>${escapeHtml(row.owner || "To assign")}</td><td>${escapeHtml(row.due ? formatAssessmentDate(row.due) : "To set")}</td><td>${escapeHtml(row.status || "Not started")}</td><td>${escapeHtml(row.evidence || "To specify")}</td></tr>`).join("")
       : '<tr><td colspan="5">No action recorded.</td></tr>';
@@ -1663,21 +1667,41 @@
       : "Answers describe assumptions before the pilot. Each axis score is the mean of its two numeric answers.";
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(reportTitle)} · ${escapeHtml(state.reference)}</title><style>
 body{max-width:1120px;margin:0 auto;padding:48px 28px;color:#171a18;background:#f7f2e9;font:15px/1.55 Arial,sans-serif}h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:46px;line-height:1.05}h2{margin-top:40px;padding-top:18px;border-top:2px solid #963723;font-size:27px}.meta{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #b9b4aa}.meta div{padding:13px;border-right:1px solid #ccc;border-bottom:1px solid #ccc}.meta span{display:block;color:#676b65;font-size:10px;text-transform:uppercase}.meta strong{display:block;margin-top:6px}.orientation,.notice{margin:26px 0;padding:19px;background:#eee6da}.orientation{border-left:4px solid #963723}.radar-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);gap:30px;align-items:center}.radar{display:block;width:100%;max-width:620px;height:auto}.radar-ring,.radar-spoke{fill:none;stroke:#c9c2b7;stroke-width:1}.radar-ring-4{stroke:#8c8b84}.radar-axis-number,.radar-scale-label{fill:#63665f;font:12px monospace}.radar-axis-score-shape{fill:rgba(150,55,35,.14);stroke:#963723;stroke-width:2.5}.radar-axis-score-line{fill:none;stroke:#963723;stroke-width:3}.radar-axis-score-point{fill:#fffdf8;stroke:#963723;stroke-width:2.5}.radar-status circle{fill:#f7f2e9;stroke:#963723}.radar-status text{fill:#171a18;font:bold 12px monospace}.radar-empty{fill:#676b65;font:13px Arial}.legend{margin:12px 0 18px;padding:10px 0 10px 36px;position:relative;color:#676b65}.legend:before{content:"";position:absolute;left:0;top:20px;width:25px;border-top:3px solid #963723}.axis-key{display:grid;grid-template-columns:1fr;gap:7px;padding:0;list-style:none;font-size:11px}.axis-key li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding-bottom:6px;border-bottom:1px solid #d4cec4}.axis-key b{color:#963723;font-family:monospace}.axis-key strong{font-size:10px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px;border:1px solid #bbb;text-align:left;vertical-align:top}th{background:#eee6da}footer{margin-top:46px;padding-top:17px;border-top:1px solid #aaa;color:#676b65;font-size:11px}@media(max-width:720px){body{padding:24px 16px}h1{font-size:34px}.meta,.radar-layout{grid-template-columns:1fr}table{display:block;overflow:auto}}@media print{body{background:#fff;padding:0}.radar-layout,h2,table{break-inside:avoid}}
-    </style></head><body><p>AI &amp; Occupational Health · ${escapeHtml(phaseLongLabel(state))}</p><h1>${escapeHtml(reportTitle)}</h1><p>Generated on ${escapeHtml(generated)}. ${escapeHtml(methodCopy)} The nine scores remain separate; NE, NA and missing answers are never converted to numbers.</p><div class="orientation"><strong>${escapeHtml(orientation.title)}</strong><p>${escapeHtml(orientation.text)}</p></div><div class="meta">${contextRows.map(([label, value]) => `<div><span>${escapeHtml(label)}</span><strong>${escapeHtml(value || "Not provided")}</strong></div>`).join("")}</div><h2>Summary scores for the nine axes</h2><div class="radar-layout"><svg class="radar" viewBox="0 0 680 620" role="img" aria-label="Radar chart of the nine axis scores out of four">${buildRadarSvgContent(state)}</svg><div><p><strong>${escapeHtml(radarCoverageText(model))}</strong></p><div class="legend">Axis summary score</div><p>Farther from the centre indicates a more marked axis. Each point is the mean of the axis’s two numeric answers; it is neither a diagnosis nor a decision.</p><ol class="axis-key">${radarAxisKey}</ol></div></div><h2>Decision documented by the group</h2><p><strong>Direction:</strong> ${escapeHtml(state.decision.status || "Not provided")}</p><p><strong>Reasons and reservations:</strong> ${escapeHtml(state.decision.rationale || "Not provided")}</p><h2>Action plan</h2>${actionWarning}<table><thead><tr><th>Measure</th><th>Owner</th><th>Due date</th><th>Status</th><th>Evidence or review criterion</th></tr></thead><tbody>${actionRows}</tbody></table>${followup || state.timeline.length ? `<h2>Project timeline</h2><table><thead><tr><th>Assessment</th><th>Date</th><th>Answers</th><th>Calculated axes</th><th>Uncalculated axes</th><th>Highest score</th><th>Actions</th><th>Assessment status</th></tr></thead><tbody>${historyRows}</tbody></table><p class="notice">${state.timeline.length && state.timeline[state.timeline.length - 1].phase === "T0" ? "T0 describes assumptions and T1 observed facts: this side-by-side presentation does not demonstrate a causal effect." : "Changes remain descriptive and must be interpreted using changes in context and real work."}</p>` : ""}<h2>Details of all 18 answers</h2><table><thead><tr><th>Code</th><th>Dimension</th><th>Statement</th><th>Answer</th></tr></thead><tbody>${responseRows}</tbody></table><h2>Observations by dimension</h2><ul>${noteRows}</ul><div class="notice"><strong>Limitations.</strong> This exploratory grid is neither a diagnosis, proof of compliance nor a complete regulatory risk assessment. It must be completed collectively and compared with observation of real work.</div><footer>Version ${VERSION} · Nine axis scores · no total score · no imputation.</footer></body></html>`;
+    </style></head><body><p>AI &amp; Occupational Health · ${escapeHtml(phaseLongLabel(state))}</p><h1>${escapeHtml(reportTitle)}</h1><p>Generated on ${escapeHtml(generated)}. ${escapeHtml(methodCopy)} The nine scores remain separate; NE, NA and missing answers are never converted to numbers.</p><div class="orientation"><strong>${escapeHtml(orientation.title)}</strong><p>${escapeHtml(orientation.text)}</p></div><div class="meta">${contextRows.map(([label, value]) => `<div><span>${escapeHtml(label)}</span><strong>${escapeHtml(value || "Not provided")}</strong></div>`).join("")}</div><h2>Summary scores for the nine axes</h2><div class="radar-layout"><svg class="radar" viewBox="0 0 680 620" role="img" aria-label="Radar chart of the nine axis scores out of four">${buildRadarSvgContent(state)}</svg><div><p><strong>${escapeHtml(radarCoverageText(model))}</strong></p><div class="legend">Axis summary score</div><p>Farther from the centre indicates a more marked axis. Each point is the mean of the axis’s two numeric answers; it is neither a diagnosis nor a decision.</p><ol class="axis-key">${radarAxisKey}</ol></div></div><h2>Decision documented by the group</h2><p><strong>Direction:</strong> ${escapeHtml(state.decision.status || "Not provided")}</p><p style="white-space:pre-line"><strong>Reasons and reservations:</strong> ${escapeHtml(state.decision.rationale || "Not provided")}</p><h2>Action plan</h2>${actionWarning}<table><thead><tr><th>Measure</th><th>Owner</th><th>Due date</th><th>Status</th><th>Evidence or review criterion</th></tr></thead><tbody>${actionRows}</tbody></table>${followup || state.timeline.length ? `<h2>Project timeline</h2><table><thead><tr><th>Assessment</th><th>Date</th><th>Answers</th><th>Calculated axes</th><th>Uncalculated axes</th><th>Highest score</th><th>Actions</th><th>Assessment status</th></tr></thead><tbody>${historyRows}</tbody></table><p class="notice">${state.timeline.length && state.timeline[state.timeline.length - 1].phase === "T0" ? "T0 describes assumptions and T1 observed facts: this side-by-side presentation does not demonstrate a causal effect." : "Changes remain descriptive and must be interpreted using changes in context and real work."}</p>` : ""}<h2>Details of all 18 answers</h2><table><thead><tr><th>Code</th><th>Dimension</th><th>Statement</th><th>Answer</th></tr></thead><tbody>${responseRows}</tbody></table><h2>Observations by dimension</h2><ul>${noteRows}</ul><div class="notice"><strong>Limitations.</strong> This exploratory grid is neither a diagnosis, proof of compliance nor a complete regulatory risk assessment. It must be completed collectively and compared with observation of real work.</div><footer>Version ${VERSION} · Nine axis scores · no total score · no imputation.</footer></body></html>`;
   }
 
-  function preparePrintFields() {
-    $$('textarea', elements.views.find((section) => section.dataset.view === 'results')).forEach((field) => {
-      if (!field.hasAttribute("data-screen-height")) field.dataset.screenHeight = field.style.height || "";
-      field.style.height = `${Math.max(field.scrollHeight + 4, 44)}px`;
+  /* Show the whole text of each action: fields grow with their content */
+  function fitTextareas(list) {
+    (list || $$("textarea", app)).forEach((field) => {
+      if (!field.offsetParent) return;
+      field.style.height = "auto";
+      field.style.height = `${field.scrollHeight + 2}px`;
     });
+  }
+
+  /* Printing step 4: fields become plain text and the 18 answers open */
+  function preparePrintFields() {
+    restorePrintFields();
+    if (state.view !== "results") return;
+    const view = elements.views.find((section) => section.dataset.view === "results");
+    const empty = { measure: "To specify", evidence: "To specify" };
+    $$("textarea", view).forEach((field) => {
+      const text = document.createElement("div");
+      text.className = "print-field-value is-temporary";
+      text.textContent = field.value.trim() || empty[field.dataset.actionField] || "Not provided";
+      field.before(text);
+    });
+    const answers = $(".full-response-details", view);
+    answers.dataset.wasOpen = String(answers.open);
+    answers.open = true;
   }
 
   function restorePrintFields() {
-    $$('textarea[data-screen-height]', elements.views.find((section) => section.dataset.view === 'results')).forEach((field) => {
-      field.style.height = field.dataset.screenHeight;
-      delete field.dataset.screenHeight;
-    });
+    $$(".print-field-value.is-temporary", app).forEach((text) => text.remove());
+    const answers = $(".full-response-details", app);
+    if (!answers.dataset.wasOpen) return;
+    answers.open = answers.dataset.wasOpen === "true";
+    delete answers.dataset.wasOpen;
   }
 
   function handleImport(file, mode) {
@@ -1846,13 +1870,18 @@ body{max-width:1120px;margin:0 auto;padding:48px 28px;color:#171a18;background:#
   };
   elements.downloadJson.addEventListener("click", exportJsonDraft);
   elements.exportDraft.addEventListener("click", exportJsonDraft);
-  elements.printResults.addEventListener("click", () => {
-    preparePrintFields();
-    window.print();
-  });
+  elements.printResults.addEventListener("click", () => window.print());
   if (elements.createNextFollowup) elements.createNextFollowup.addEventListener("click", () => {
     pendingFollowupState = normaliseImportedState(state);
     openResetDialog("followup");
+  });
+  app.addEventListener("input", (event) => {
+    if (event.target.tagName === "TEXTAREA") fitTextareas([event.target]);
+  });
+  let fitTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(fitTimer);
+    fitTimer = window.setTimeout(() => fitTextareas(), 150);
   });
   window.addEventListener("beforeprint", preparePrintFields);
   window.addEventListener("afterprint", restorePrintFields);
