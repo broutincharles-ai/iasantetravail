@@ -34,9 +34,10 @@
   <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
   <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
   <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.3">
-  <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.1"></noscript>
-  <script defer src="/assets/js/unified-navigation.js?v=9.5"></script>
-  <script defer src="/assets/js/ux-improvements.js?v=1.4"></script>
+  <link rel="stylesheet" href="/assets/css/page-side.css?v=1.0">
+  <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.2"></noscript>
+  <script defer src="/assets/js/unified-navigation.js?v=9.6"></script>
+  <script defer src="/assets/js/ux-improvements.js?v=1.5"></script>
   <script defer src="/assets/js/consent.js?v=1.1"></script>
   <script src="/assets/js/language-routing.js?v=2.2"></script>
   <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/page-ee3460a0d607e250.png?v=389b5893">
@@ -49,7 +50,7 @@
 </head>
 <body class="page-headings benchmark-page cim11-page">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <header class="site-system-header" id="site-header" data-navigation-version="9.5">
+  <header class="site-system-header" id="site-header" data-navigation-version="9.6">
     <nav class="system-nav" aria-label="Navigation principale">
       <a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil">
         <span class="system-brand-mark" aria-hidden="true"></span>
@@ -67,13 +68,14 @@
           <a class="system-mobile-link is-primary" href="/securite-ia/">Sécurité de l’IA</a><a class="system-mobile-link is-primary" href="/parcours/risques-collectifs/">Risques collectifs</a><a class="system-mobile-link is-primary" href="/parcours/prevenir/">Prévenir</a><a class="system-mobile-link is-secondary has-divider" href="/benchmark/" aria-current="true">Benchmark</a><a class="system-mobile-link is-secondary" href="/publications/">Recherche</a><a class="system-mobile-link is-secondary" href="/observatoire/">Observatoire</a><a class="system-mobile-link is-secondary" href="/lecture/">Lectures</a><details class="system-mobile-group is-secondary"><summary>À propos<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/a-propos/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Médecin du travail, auteur du site</span></a></li><li><a href="/actions/"><span class="system-nav-title">Interventions</span><span class="system-nav-desc">Séminaires, journées et colloques</span></a></li></ul></div></details>
         </div>
       </div>
-    </nav><nav class="page-nav" aria-label="Sommaire de la page"><div class="page-nav-inner"><span class="page-nav-label">Sur cette page</span><div class="page-nav-links"><a href="#methode">Méthode</a><a href="#composition">Composition des scores</a><a href="#budget">Tokens</a><a href="#prix">Prix</a><a href="#methodes">Les trois méthodes</a><a href="#comparaison">La recherche face aux autres</a><a href="#detail">Par modèle</a><a href="#tableau">Tableau des valeurs</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
-  <main id="contenu">
+    </nav><nav class="page-nav" data-side aria-label="Sommaire de la page"><div class="page-nav-inner"><span class="page-nav-label">Sur cette page</span><div class="page-nav-links"><a href="#methode">Méthode</a><a href="#composition">Composition des scores</a><a href="#budget">Tokens</a><a href="#prix">Prix</a><a href="#methodes">Les trois méthodes</a><a href="#comparaison">La recherche face aux autres</a><a href="#detail">Par modèle</a><a href="#tableau">Tableau des valeurs</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
+  <main id="contenu" data-page-side>
     <header class="bench-masthead" id="presentation">
       <p class="bench-edition"><a href="/benchmark/">Benchmark</a> · Étude pilote</p>
       <h1>Quel est le meilleur moyen d’aider les modèles à trouver le bon code CIM-11&nbsp;?</h1>
       <p class="bench-authors">Dr Charles Broutin</p>
     </header>
+  <!-- page-side:start --><div class="page-side" id="page-side"><nav class="page-side-nav" aria-label="Sommaire de la page"><details open><summary>Sur cette page</summary><ol><li><a href="#methode">Méthode</a></li><li><a href="#composition">Composition des scores</a></li><li><a href="#budget">Tokens</a></li><li><a href="#prix">Prix</a></li><li><a href="#methodes">Les trois méthodes</a></li><li><a href="#comparaison">La recherche face aux autres</a></li><li><a href="#detail">Par modèle</a></li><li><a href="#tableau">Tableau des valeurs</a></li></ol></details></nav></div><!-- page-side:end -->
     <div class="bench-editorial">
       <div class="bench-opening">
         <p>Trois modèles d’IA ont cherché le code CIM-11 de 150 diagnostics, présentés chacun seul puis dans une note clinique, dans trois conditions&nbsp;: de mémoire, en choisissant entre deux rubriques proposées, ou en consultant eux-mêmes la classification. De mémoire, ils rendent le code exact dans 31,2&nbsp;% des cas. Entre deux rubriques, 99,6&nbsp;%. En consultant la classification, 96,8&nbsp;%.</p>
@@ -157,7 +159,7 @@
 </section>
 </section>
 </main>
-  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.5">
+  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.6">
     <div class="system-footer-grid">
       <div class="system-footer-intro"><a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong></span></a><p>Des repères indépendants, sourcés et datés pour comprendre comment l’IA transforme le travail réel et la santé.</p></div>
       <nav class="system-footer-group" aria-labelledby="systemFooterUnderstand"><h2 id="systemFooterUnderstand">Les parcours</h2><ul><li><a href="/securite-ia/">Sécurité de l’IA</a></li><li><a href="/parcours/risques-collectifs/">Risques collectifs</a></li><li><a href="/parcours/prevenir/">Prévenir</a></li><li><a href="/recommandations/chercheur/">Espace chercheurs</a></li><li><a href="/observatoire/etudes/">Études et situations de travail</a></li></ul></nav>

@@ -4,7 +4,7 @@
   // One source of truth for the site shell (header, menus, footer).
   // Node uses it to write the static markup into every page (scripts/render-static-navigation.mjs);
   // the browser only re-renders a page whose static markup is older than this version.
-  const NAVIGATION_VERSION = "9.5";
+  const NAVIGATION_VERSION = "9.6";
 
   // French page -> English equivalent. Used by the language switch and the footer link.
   const PAIRS = {
@@ -465,11 +465,15 @@
   const pageNavLabel = pageNav?.querySelector(".page-nav-label");
   const pageNavLinks = [...(pageNav?.querySelectorAll('.page-nav-links a[href^="#"]') || [])];
   const pageProgress = pageNav?.querySelector(".page-progress i");
+  // Wide screens show the same links as a vertical list beside the text (page-side.css).
+  const sideNav = document.querySelector("#page-side .page-side-nav");
+  const sideList = sideNav?.querySelector("ol");
+  const sideLinks = [...(sideList?.querySelectorAll('a[href^="#"]') || [])];
 
   if (pageNav && pageNavLabel) {
     const linksId = pageNav.querySelector(".page-nav-links")?.id || "pageNavLinks";
     pageNav.querySelector(".page-nav-links")?.setAttribute("id", linksId);
-    const tocMedia = window.matchMedia("(max-width: 760px)");
+    const tocMedia = window.matchMedia(pageNav.hasAttribute("data-side") ? "(max-width: 1279.98px)" : "(max-width: 760px)");
     const updateTocControl = () => {
       if (tocMedia.matches) { pageNavLabel.setAttribute("role", "button"); pageNavLabel.tabIndex = 0; pageNavLabel.setAttribute("aria-expanded", String(pageNav.classList.contains("is-open"))); }
       else { pageNavLabel.removeAttribute("role"); pageNavLabel.removeAttribute("tabindex"); pageNavLabel.removeAttribute("aria-expanded"); pageNav.classList.remove("is-open"); }
@@ -530,6 +534,30 @@
       pageNavLinksBox.scrollLeft = next;
     }, { passive: false });
   }
+  // The marker on the vertical list slides along its track to the current link.
+  const placeSideMarker = () => {
+    const link = sideList?.querySelector('a[aria-current="location"]');
+    if (!link || !link.getClientRects().length) return;
+    const list = sideList.getBoundingClientRect(), box = link.getBoundingClientRect();
+    sideList.style.setProperty("--side-marker-top", `${Math.round(box.top - list.top)}px`);
+    sideList.style.setProperty("--side-marker-height", `${Math.round(box.height)}px`);
+    // A long list on a short window scrolls on its own: keep the current link in view.
+    const view = sideNav.getBoundingClientRect();
+    if (box.top < view.top + 40 || box.bottom > view.bottom - 40) sideNav.scrollTop += box.top - view.top - view.height / 2;
+  };
+  const setSideSection = id => {
+    // Above the first section, the list starts on its first entry.
+    const current = sideLinks.find(link => link.getAttribute("href") === `#${id}`) || sideLinks[0];
+    sideLinks.forEach(link => {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    placeSideMarker();
+  };
+  if (sideList) {
+    setSideSection("");
+    new ResizeObserver(placeSideMarker).observe(sideList);
+  }
   const FADE = 56; // width of the faded edges (unified-navigation.css)
   let activeSectionId = null;
   const setActiveSection = id => {
@@ -540,6 +568,7 @@
       if (link.getAttribute("href") === `#${id}`) { link.setAttribute("aria-current", "location"); activeLink = link; }
       else link.removeAttribute("aria-current");
     });
+    if (sideList) setSideSection(id);
     if (pageNavCurrent) pageNavCurrent.textContent = activeLink ? activeLink.textContent.trim() : "";
     if (activeLink && pageNavLinksBox && pageNavLinksBox.scrollWidth > pageNavLinksBox.clientWidth) {
       const box = pageNavLinksBox.getBoundingClientRect();

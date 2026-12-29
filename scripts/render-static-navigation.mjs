@@ -33,13 +33,24 @@ const ASSETS = {
   readabilityCss: "/assets/css/readability.css?v=1.0",
   editorialCss: "/assets/css/editorial-consistency.css?v=1.1",
   shellCss: "/assets/css/unified-navigation.css?v=9.0",
-  nojsCss: "/assets/css/navigation-nojs.css?v=2.1",
+  nojsCss: "/assets/css/navigation-nojs.css?v=2.2",
+  sideCss: "/assets/css/page-side.css?v=1.0",
   appShellCss: "/assets/css/preconisations-shell.css?v=1.2",
   navJs: `/assets/js/unified-navigation.js?v=${NAVIGATION_VERSION}`,
-  uxJs: "/assets/js/ux-improvements.js?v=1.4",
+  uxJs: "/assets/js/ux-improvements.js?v=1.5",
   consentJs: "/assets/js/consent.js?v=1.1",
   languageJs: "/assets/js/language-routing.js?v=2.2"
 };
+
+// Pages that keep the horizontal contents bar on wide screens: the assessment tool needs the full width,
+// and the short index pages (two to five entries) would only repeat their own list.
+const HORIZONTAL_CONTENTS = new Set([
+  "evaluer/index.html", "en/evaluate/index.html",
+  "risques-prevention/index.html", "en/risks/index.html",
+  "publications/index.html", "en/publications/index.html"
+]);
+// The page banner: the vertical contents list starts right after it.
+const BANNER_CLASSES = ["artwork-free-hero", "collection-hero", "bench-masthead", "economic-hero", "demo-article-hero", "article-masthead"];
 
 const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const assetTag = (name, file) => new RegExp(`[ \\t]*<(?:link|script)\\b[^>]*(?:href|src)=["'][^"']*/${escapeRegExp(file)}(?:\\?[^"']*)?["'][^>]*>(?:</script>)?[ \\t]*\\n?`, "gi");
@@ -59,7 +70,47 @@ function interiorStyles(html, file) {
   return sheets.map(name => `<link rel="stylesheet" media="screen" href="/assets/css/${name}.css?v=1.3">`);
 }
 
-function normaliseHead(html, { app, file }) {
+// End of the element whose opening tag starts at `start` (same-name tags can be nested).
+function elementEnd(html, start) {
+  const name = html.slice(start).match(/^<([a-z0-9]+)/i)[1];
+  const tags = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
+  tags.lastIndex = start;
+  let depth = 0;
+  for (let tag = tags.exec(html); tag; tag = tags.exec(html)) {
+    depth += tag[1] ? -1 : 1;
+    if (!depth) return tags.lastIndex;
+  }
+  throw new Error(`Unclosed <${name}>`);
+}
+
+// Wide screens: the page contents as a vertical list beside the text (assets/css/page-side.css).
+// It repeats the links of the header bar, which narrower screens keep as a menu.
+function renderSideContents(html, file, pageNav, english) {
+  html = html
+    .replace(/\s*<!-- page-side:start -->[\s\S]*?<!-- page-side:end -->/g, "")
+    .replace(/(<(?:main|article)\b[^>]*?) data-page-side(?=[ >])/g, "$1");
+  if (!pageNav || HORIZONTAL_CONTENTS.has(file)) return { html, side: false };
+  const links = [...pageNav.matchAll(/<a\b[^>]*href="(#[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  const mainStart = html.search(/<main\b/i);
+  const banner = html.slice(mainStart).match(new RegExp(`<(?:section|header)\\b[^>]*class="[^"]*\\b(?:${BANNER_CLASSES.join("|")})\\b[^"]*"[^>]*>`));
+  if (!banner) throw new Error(`${file}: no page banner to place the contents after`);
+  const bannerStart = mainStart + banner.index;
+  let position = elementEnd(html, bannerStart);
+  const source = html.slice(position).match(/^\s*(?=<aside\b[^>]*class="[^"]*\barticle-source-banner\b)/);
+  if (source) position = elementEnd(html, position + source[0].length);
+  // The long guides open on their own detailed contents: the list starts after it.
+  const guideContents = html.slice(position).match(/^\s*<!-- chapter-toc:start -->[\s\S]*?<!-- chapter-toc:end -->/);
+  if (guideContents) position += guideContents[0].length;
+  const label = english ? "On this page" : "Sur cette page";
+  const block = `
+  <!-- page-side:start --><div class="page-side" id="page-side"><nav class="page-side-nav" aria-label="${english ? "Page contents" : "Sommaire de la page"}"><details open><summary>${label}</summary><ol>${links.map(([, href, text]) => `<li><a href="${href}">${text.trim()}</a></li>`).join("")}</ol></details></nav></div><!-- page-side:end -->`;
+  html = html.slice(0, position) + block + html.slice(position);
+  // The direct parent of the banner holds the two columns.
+  const parent = Math.max(html.lastIndexOf("<main", bannerStart), html.lastIndexOf("<article", bannerStart));
+  return { html: html.slice(0, parent) + html.slice(parent).replace(/^<(main|article)\b([^>]*)>/, "<$1$2 data-page-side>"), side: true };
+}
+
+function normaliseHead(html, { app, file, side }) {
   let head = html.slice(0, html.search(/<\/head>/i));
   const rest = html.slice(head.length);
 
@@ -74,7 +125,7 @@ function normaliseHead(html, { app, file }) {
   for (const file of [
     "assets/css/fonts.css", "assets/css/ux-improvements.css", "assets/css/readability.css", "assets/css/editorial-consistency.css",
     "assets/css/interior.css", ...Object.keys(INTERIOR_FAMILIES).map(key => `assets/css/interior-${key}.css`),
-    "assets/css/unified-navigation.css", "assets/css/navigation-nojs.css", "assets/css/preconisations-shell.css",
+    "assets/css/unified-navigation.css", "assets/css/page-side.css", "assets/css/navigation-nojs.css", "assets/css/preconisations-shell.css",
     "assets/js/unified-navigation.js", "assets/js/ux-improvements.js", "assets/js/consent.js",
     "assets/js/language-routing.js", "assets/js/site-shell.js"
   ]) head = head.replace(assetTag(file, file), "");
@@ -95,6 +146,7 @@ function normaliseHead(html, { app, file }) {
     ...(app ? [`<link rel="stylesheet" href="${ASSETS.appShellCss}">`] : []),
     `<link rel="stylesheet" href="${ASSETS.editorialCss}">`,
     ...interiorStyles(html, file),
+    ...(side ? [`<link rel="stylesheet" href="${ASSETS.sideCss}">`] : []),
     `<noscript><link rel="stylesheet" href="${ASSETS.nojsCss}"></noscript>`,
     `<script defer src="${ASSETS.navJs}"></script>`,
     `<script defer src="${ASSETS.uxJs}"></script>`,
@@ -114,7 +166,10 @@ function renderShell(html, file) {
   const english = file.startsWith("en/");
   const route = "/" + file.replace(/index\.html$/, "");
   const app = file === APP_FILE;
-  html = normaliseHead(html, { app, file });
+  const headerPattern = /<header\b[^>]*class="[^"]*\b(?:site-header|site-system-header)\b[^"]*"[^>]*>[\s\S]*?<\/header>|<nav\b[^>]*class="[^"]*\bnav glass\b[^"]*"[^>]*>[\s\S]*?<\/nav>/;
+  let pageNav = app ? "" : html.match(headerPattern)?.[0].match(/<nav\b[^>]*class="page-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
+  const contents = renderSideContents(html, file, pageNav, english);
+  html = normaliseHead(contents.html, { app, file, side: contents.side });
   if (LEGAL_FILES.has(file)) {
     html = html.replace(/<body\b([^>]*)\bclass="([^"]*)"/i, (match, before, classes) => {
       const list = classes.split(/\s+/).filter(Boolean);
@@ -141,9 +196,8 @@ function renderShell(html, file) {
     return html;
   }
 
-  const headerPattern = /<header\b[^>]*class="[^"]*\b(?:site-header|site-system-header)\b[^"]*"[^>]*>[\s\S]*?<\/header>|<nav\b[^>]*class="[^"]*\bnav glass\b[^"]*"[^>]*>[\s\S]*?<\/nav>/;
   const headerMatch = html.match(headerPattern);
-  const pageNav = headerMatch?.[0].match(/<nav\b[^>]*class="page-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
+  pageNav = pageNav.replace(/^<nav class="page-nav"(?: data-side)?/, `<nav class="page-nav"${contents.side ? " data-side" : ""}`);
   const { headerMarkup, footerMarkup, headerOpen, footerOpen } = renderNavigationShell(route, english, pageNav);
   const header = `${headerOpen}${headerMarkup}</header>`;
   // Replacements are functions so that "$" in labels or links is never read as a pattern.

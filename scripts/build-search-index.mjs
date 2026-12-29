@@ -69,7 +69,7 @@ for (const file of await htmlFiles()) {
   const title = match(html, /<title[^>]*>([\s\S]*?)<\/title>/i).replace(/\s+[—|]\s+(?:IA & Santé au Travail|AI & Occupational Health).*$/i, "");
   const description = metaContent(html, "description");
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || html;
-  const keywords = text(main).slice(0, 2600);
+  const keywords = text(main.replace(/<!-- page-side:start -->[\s\S]*?<!-- page-side:end -->/, " ")).slice(0, 2600);
   if (title) records.push({ language, title, description, keywords, url });
 }
 

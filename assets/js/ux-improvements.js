@@ -104,7 +104,7 @@
     for (let element = target.parentElement; element; element = element.parentElement) if (element.tagName === 'DETAILS') element.open = true;
     const nav = header.querySelector('.page-nav');
     nav?.classList.remove('is-open');
-    if (matchMedia('(max-width: 760px)').matches) nav?.querySelector('.page-nav-label')?.setAttribute('aria-expanded', 'false');
+    nav?.querySelector('.page-nav-label[role="button"]')?.setAttribute('aria-expanded', 'false');
     if (location.hash !== url.hash) history.pushState(history.state, '', url.hash);
     requestAnimationFrame(() => {
       updateAnchorOffset();

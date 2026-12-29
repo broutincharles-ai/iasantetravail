@@ -115,6 +115,14 @@ for (const file of htmlFiles) {
     }
   }
 
+  // The vertical contents list repeats the header bar, link for link.
+  const contentsLinks = pattern => [...(markup.match(pattern)?.[0] || "").matchAll(/href=["'](#[^"']+)["']/gi)].map(match => match[1]).join(" ");
+  const sideLinks = contentsLinks(/<!-- page-side:start -->[\s\S]*?<!-- page-side:end -->/);
+  const hasSideBar = /<nav\b[^>]*class=["']page-nav["'][^>]*\bdata-side\b/i.test(markup);
+  if (hasSideBar !== Boolean(sideLinks) || (sideLinks && sideLinks !== contentsLinks(/<nav\b[^>]*class=["']page-nav["'][^>]*>[\s\S]*?<\/nav>/i))) {
+    errors.push(`${relative}: vertical page contents differ from the header bar (run render-static-navigation.mjs)`);
+  }
+
   const hasNoindex = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
   const shouldIndex = INDEXABLE_FILES.has(relative);
   if (shouldIndex && hasNoindex) errors.push(`${relative}: allowlisted page must be indexable`);
