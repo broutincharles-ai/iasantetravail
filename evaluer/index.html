@@ -3687,6 +3687,18 @@ function renderSheet(bn) {
     <p class="duerp-note">Les axes 07 à 09, propres à l’IA, sont rattachés à la famille la plus proche par une proposition du site. <a href="#document-unique">Correspondance des axes</a></p>
   </section>`;
 }
+/* Éléments communs à l’écran et au fichier téléchargé */
+function contextItems() {
+  const c = S.context;
+  const items = [["Passage", phaseName(), ""], ["Stade", c.stage, ""], ["Fonctions prévues", c.uses.join(" · "), ""], ["Degré d’obligation", c.nature || "Non précisé", ""], ["Tâche ou processus", c.task, "is-wide"], ["Unité de travail", c.unit || "Non précisée", ""], ["Population", c.population || "Non précisée", ""], ["Secteur", c.sector || "Non précisé", ""]];
+  workItems(c).forEach(([l, v]) => items.push([l, v, ""]));
+  if (isFollow() && c.changes) items.push(["Évolutions depuis le passage précédent", c.changes, "is-wide"]);
+  if (isFollow() && c.system) items.push(["Système / version", c.system, "is-wide"]);
+  return items;
+}
+function hotHeadline(n) { return n ? `${n} axe${n > 1 ? "s" : ""} sur 9 comporte${n > 1 ? "nt" : ""} au moins une réponse à 3 ou 4.` : "Aucune réponse à 3 ou 4 sur les neuf axes."; }
+function compareNote() { return S.previous.phase === "T0" ? "T0 décrit des hypothèses et ce suivi décrit des faits observés : la lecture est côte à côte, jamais causale." : "Les deux passages utilisent la même grille de faits observés : les écarts restent descriptifs et doivent être reliés aux changements de contexte."; }
+const RESULT_NOTE = "Ce repère aide à hiérarchiser la discussion avec les personnes concernées, sans produire de diagnostic ni de décision automatique.";
 function renderResults() {
   syncActions();
   if (!S.priorities) S.priorities = {};
@@ -3700,16 +3712,13 @@ function renderResults() {
   const inPlan = new Set(S.actions.filter((r) => !r.carried).map((r) => r.tag));
   const gaps = ALLQ.filter((q) => S.answers[q.code] === "NE" || S.answers[q.code] === "NA");
   let blk = 0; const bn = () => pad(++blk);
-  const ctxItems = [["Passage", phaseName(), ""], ["Stade", c.stage, ""], ["Fonctions prévues", c.uses.join(" · "), ""], ["Degré d’obligation", c.nature || "Non précisé", ""], ["Tâche ou processus", c.task, "is-wide"], ["Unité de travail", c.unit || "Non précisée", ""], ["Population", c.population || "Non précisée", ""], ["Secteur", c.sector || "Non précisé", ""]];
-  workItems(c).forEach(([l, v]) => ctxItems.push([l, v, ""]));
-  if (isFollow() && c.changes) ctxItems.push(["Évolutions depuis le passage précédent", c.changes, "is-wide"]);
-  if (isFollow() && c.system) ctxItems.push(["Système / version", c.system, "is-wide"]);
+  const ctxItems = contextItems();
   view.innerHTML = `<div class="result-heading"><div><p class="view-index">Étape 3 sur 3 · Agir</p><h3 id="resTitle" tabindex="-1">${S.phase === "T0" ? "Priorités de discussion avant le pilote." : "Ce que montre ce suivi."}</h3><p>Ce profil décrit les réponses saisies. Il ne mesure pas un niveau de risque et ne vaut pas autorisation de déployer.</p></div>
   <div class="result-reference"><span>Référence locale</span><strong>${esc((c.ref || "—") + "-" + phaseShort())}</strong><small>${esc(fmtDate(c.date))}</small></div></div>
-  <div class="result-orientation" role="status"><strong>${hot.length ? `${hot.length} axe${hot.length > 1 ? "s" : ""} sur 9 comporte${hot.length > 1 ? "nt" : ""} au moins une réponse à 3 ou 4.` : "Aucune réponse à 3 ou 4 sur les neuf axes."}</strong>
+  <div class="result-orientation" role="status"><strong>${hotHeadline(hot.length)}</strong>
     ${hot.length ? `<div class="orientation-tags">${hot.map((a) => `<span class="response-chip is-high">${esc(a.d.short)} · ${a.max}</span>`).join("")}</div>` : ""}
     <div class="orientation-facts"><span><b>${fours}</b>réponse${fours > 1 ? "s" : ""} à 4</span><span><b>${ne}</b>information${ne > 1 ? "s" : ""} manquante${ne > 1 ? "s" : ""}</span><span><b>${noGuard}</b>axe${noGuard > 1 ? "s" : ""} sans garde-fou prévu</span></div>
-    <p>Ce repère aide à hiérarchiser la discussion avec les personnes concernées, sans produire de diagnostic ni de décision automatique.</p></div>
+    <p>${RESULT_NOTE}</p></div>
   
   <div class="result-context">${ctxItems.map(([l, v, cl]) => `<div class="context-result-item ${cl}"><span>${esc(l)}</span><strong>${esc(v || "Non renseigné")}</strong></div>`).join("")}</div>
 
@@ -3721,7 +3730,7 @@ function renderResults() {
   ${S.previous ? `<section class="result-block"><div class="result-block-head"><div><span>${bn()}</span><h4>${esc(S.previous.phase)} → ${esc(phaseShort())}</h4></div><p>Réponse la plus élevée de chaque axe. Passage précédent en creux, passage actuel en plein.</p></div>
     <div class="axis-profile is-compare">${compareRows()}</div>
     <div class="profile-legend"><span><i class="lg-ring"></i>${esc(S.previous.phase)}</span><span><i class="lg-fill"></i>${esc(phaseShort())}, de 0 à 2</span><span><i class="lg-pt is-high"></i>${esc(phaseShort())}, à 3 ou 4</span></div>
-    <p class="timeline-method">${S.previous.phase === "T0" ? "T0 décrit des hypothèses et ce suivi décrit des faits observés : la lecture est côte à côte, jamais causale." : "Les deux passages utilisent la même grille de faits observés : les écarts restent descriptifs et doivent être reliés aux changements de contexte."}</p>
+    <p class="timeline-method">${compareNote()}</p>
   </section>` : ""}
 
   <section class="result-block"><div class="result-block-head"><div><span>${bn()}</span><h4>Points d’attention</h4></div><p>Chaque réponse à 3 ou 4 reçoit une mesure rattachée à la question précise, modifiable dans le plan d’action.</p></div>
@@ -3750,8 +3759,7 @@ function renderResults() {
     <p class="export-remind"><strong>Exportez le compte rendu avant de fermer cet onglet.</strong> C’est aussi ce fichier qui servira au prochain passage.</p>
     <div class="export-grid">
       <div class="export-card"><span>Un seul fichier</span><strong>Compte rendu HTML</strong><p>Lisible par tous, il contient aussi les données du passage. Pour le suivi, on dépose ce même fichier : il n’y a plus de JSON séparé.</p>
-        <div class="export-actions"><button class="eval-button eval-button-primary is-small" type="button" id="copyHtml">Copier le fichier HTML</button><button class="eval-button is-small" type="button" id="copyText">Copier le résumé texte</button><span class="copy-status" id="copyStatus" aria-live="polite"></span></div>
-        <p>Sur le site, le premier bouton télécharge le fichier. Le cadre de cette démo bloque les téléchargements, d’où la copie.</p>
+        <div class="export-actions"><button class="eval-button eval-button-primary is-small" type="button" id="dlReport">Télécharger le compte rendu</button><button class="eval-button is-small" type="button" id="copyText">Copier le résumé texte</button><span class="copy-status" id="copyStatus" aria-live="polite"></span></div>
         <details class="full-response-details"><summary>Voir le début du fichier exporté</summary><pre class="export-preview" id="exportPreview"></pre></details>
       </div>
       <div class="export-card"><span>Continuité du suivi</span><strong>Passage suivant</strong><p>Le contexte, la référence et les actions ouvertes sont repris ; les réponses repartent vierges.</p>
@@ -3785,9 +3793,50 @@ function summaryText() {
   lines.push("", "Profil descriptif issu d’une grille exploratoire. Ni diagnostic, ni autorisation de déployer. La cotation des risques dans le document unique relève de l’employeur.");
   return lines.join("\n");
 }
+/* Compte rendu téléchargé : un document autonome, qui porte aussi les données du passage */
+const REPORT_CSS = `
+body{max-width:1120px;margin:0 auto;padding:48px 28px;color:#171a18;background:#f7f2e9;font:15px/1.55 Arial,sans-serif}
+h1,h2{font-family:Georgia,serif;font-weight:500}h1{margin:0 0 10px;font-size:42px;line-height:1.08}h2{margin:42px 0 14px;padding-top:18px;border-top:2px solid #963723;font-size:27px}
+.box{margin:26px 0;padding:18px 20px;background:#eee6da}.box strong{font:500 21px/1.3 Georgia,serif}.box p{margin:7px 0 0}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #b9b4aa;border-left:1px solid #b9b4aa}.meta div{padding:12px 13px;border-right:1px solid #b9b4aa;border-bottom:1px solid #b9b4aa}.meta .is-wide{grid-column:1/-1}.meta span{display:block;color:#5b615b;font-size:12px}.meta strong{display:block;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 10px;border:1px solid #b9b4aa;text-align:left;vertical-align:top}thead th{background:#eee6da;white-space:nowrap}.nw{white-space:nowrap}td.high{color:#732719;font-weight:700}td small{display:block;margin-top:4px;color:#5b615b}td ul{margin:6px 0 0;padding-left:17px}td ul:first-child{margin-top:0}
+.text{white-space:pre-line}footer{margin-top:44px;padding-top:16px;border-top:1px solid #b9b4aa;color:#5b615b;font-size:13px}a{color:#732719}
+@media(max-width:720px){body{padding:26px 16px}h1{font-size:32px}.meta{grid-template-columns:1fr 1fr}.scroll{overflow-x:auto}.scroll table{min-width:680px}}
+@media print{body{max-width:none;padding:0;background:#fff}thead th{white-space:normal}h2{break-after:avoid}tr,.meta div,.box{break-inside:avoid}}
+`;
+function reportFileName() { return `compte-rendu-${String(S.context.ref || "projet").replace(/[^A-Za-z0-9-]+/g, "-")}-${phaseShort()}.html`; }
 function buildReport() {
   const data = JSON.stringify(payload(), null, 1).replace(/</g, "\\u003c");
-  return `<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>Compte rendu ${esc(S.context.ref)} ${esc(phaseShort())}</title>\n<!-- Données du passage : ce fichier se réimporte tel quel dans l’outil -->\n<script type="application/json" id="iast-data">\n${data}\n<\/script>\n</head>\n<body>\n<main>${esc(summaryText()).replace(/\n/g, "<br>")}</main>\n</body>\n</html>`;
+  const c = S.context, prev = S.previous, sheet = sheetRows();
+  const hot = DIMS.filter((d, i) => axis(i).hot).length;
+  const list = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const table = (heads, rows) => `<div class="scroll"><table>\n<thead><tr>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>\n<tbody>${rows}</tbody>\n</table></div>`;
+  const before = (raw) => num(raw) != null ? raw + " · " + (prev.phase === "T0" ? T0_LABELS : T1_LABELS)[+raw] : raw || "—";
+  const answers = DIMS.map((d) => d.q.map((x, j) => {
+    const q = QBY[x.code], raw = S.answers[x.code], span = ` rowspan="${d.q.length}"`;
+    return `<tr>${j ? "" : `<th scope="rowgroup"${span}>${esc(d.label)}</th>`}<td>Q${q.n}. ${esc(qText(q))}</td>${prev ? `<td>${esc(before((prev.answers || {})[x.code]))}</td>` : ""}<td${num(raw) >= 3 ? ` class="high"` : ""}>${esc(ansLabel(raw))}</td>${j ? "" : `<td${span}>${esc(guardSheet(d.id))}</td>`}</tr>`;
+  }).join("")).join("");
+  const actions = (S.actions || []).map((r) => `<tr><td><strong>${esc(r.src)}${r.carried ? " · repris" : ""}</strong><br>${esc((r.measure || "").trim() || "Mesure à préciser")}</td><td>${esc((r.owner || "").trim() || "À désigner")}</td><td class="nw">${r.due ? esc(fmtDate(r.due)) : "À fixer"}</td><td class="nw">${esc(r.status || "À lancer")}</td><td>${esc((r.evidence || "").trim() || "À préciser")}</td></tr>`).join("") || `<tr><td colspan="5">Aucune action enregistrée.</td></tr>`;
+  const duerp = sheet.rows.map((r) => `<tr><td><strong>${r.n} · ${esc(r.label)}</strong><small>${esc(r.family)}${r.proposed ? " · rattachement proposé" : ""}</small></td><td>${esc(r.answers)}${r.high.length ? list(r.high) : ""}</td><td>${esc(r.guard)}</td><td>${esc(r.priority || "À fixer")}</td><td>${r.shown.length ? list(r.shown) : "Aucune action rattachée"}</td></tr>`).join("") + (sheet.otherShown.length ? `<tr><td colspan="4"><strong>Autres actions du plan</strong></td><td>${list(sheet.otherShown)}</td></tr>` : "");
+  return `<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>Compte rendu ${esc(c.ref)} ${esc(phaseShort())}</title>\n<!-- Données du passage : ce fichier se réimporte tel quel dans l’outil -->\n<script type="application/json" id="iast-data">\n${data}\n<\/script>\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>${REPORT_CSS}</style>\n</head>\n<body>
+<p>IA &amp; Santé au Travail</p>
+<h1>Évaluation d’un usage d’IA</h1>
+<p>Référence ${esc((c.ref || "—") + "-" + phaseShort())}, ${esc(fmtDate(c.date))}</p>
+<div class="box"><strong>${hotHeadline(hot)}</strong><p>${RESULT_NOTE}</p></div>
+<div class="meta">${contextItems().map(([l, v, cl]) => `<div${cl ? ` class="${cl}"` : ""}><span>${esc(l)}</span><strong>${esc(v || "Non renseigné")}</strong></div>`).join("")}</div>
+<h2>Les 18 réponses</h2>
+${table(["Axe", "Question", ...(prev ? [prev.phase] : []), prev ? phaseShort() : "Réponse", "Garde-fou"], answers)}
+${prev ? `<p>${compareNote()}</p>` : ""}
+<h2>Décision du groupe</h2>
+<p><strong>${esc(S.decision || "Non renseignée")}</strong></p>
+<p class="text">${esc(S.rationale.trim() || "Motifs et réserves non renseignés.")}</p>
+<h2>Plan d’action</h2>
+${table(["Mesure à prendre", "Responsable", "Échéance", "Statut", "Preuve ou critère de réexamen"], actions)}
+<h2>Fiche pour le document unique</h2>
+<p>Unité de travail : <strong>${esc(c.unit || "à préciser")}</strong></p>
+${table(["Axe et famille RPS-DU", "Constat issu de la grille", "Mesures existantes", "Priorité retenue", "Actions prévues"], duerp)}
+<footer>Profil descriptif issu d’une grille exploratoire. Ni diagnostic, ni autorisation de déployer. La cotation des risques dans le document unique relève de l’employeur.<br>Grille en ligne : <a href="https://www.iasantetravail.com/evaluer/">iasantetravail.com/evaluer</a></footer>
+</body>\n</html>`;
 }
 function refreshSheet() {
   const el = $("#duerpSheet"); if (!el) return;
@@ -3861,7 +3910,7 @@ document.addEventListener("click", (e) => {
   if (t.dataset.unplan) { const tag = t.dataset.unplan; S.actions = S.actions.filter((r) => r.carried || r.tag !== tag); S.dismissed.push(tag); render(); return; }
   if (t.dataset.rm != null) { const r = S.actions[+t.dataset.rm]; if (r && r.tag && !r.carried) S.dismissed.push(r.tag); S.actions.splice(+t.dataset.rm, 1); render(); return; }
   if (t.id === "addAction") { S.actions.push({ id: uid(), tag: "libre-" + uid(), src: "Ajout libre", measure: "", owner: "", due: "", status: "À lancer", auto: false, carried: false }); render(); const ta = document.querySelectorAll(".action-table-wrap textarea[data-f=measure]"); if (ta.length) ta[ta.length - 1].focus(); return; }
-  if (t.id === "copyHtml") { copy(buildReport(), "Fichier HTML"); return; }
+  if (t.id === "dlReport") { const s = $("#copyStatus"); try { download(buildReport(), reportFileName(), "text/html;charset=utf-8"); if (s) s.textContent = "Compte rendu téléchargé."; } catch (err) { copy(buildReport(), "Fichier HTML"); } return; }
   if (t.id === "copyText") { copy(summaryText(), "Résumé"); return; }
   if (t.id === "dlSheet") { const s = $("#sheetStatus"); try { download(sheetCsv(), sheetFileName(), "text/csv;charset=utf-8"); if (s) s.textContent = "Fiche téléchargée."; } catch (err) { copy(sheetTsv(), "Tableau", "#sheetStatus"); } return; }
   if (t.id === "copySheet") { copy(sheetTsv(), "Tableau", "#sheetStatus"); return; }
