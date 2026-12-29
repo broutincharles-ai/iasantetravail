@@ -96,6 +96,9 @@
   align-items: center;
 }
 .eval-hero-copy { max-width: 800px; }
+.evaluer-work-monitor-v3 .eval-hero-copy > .eval-kicker { max-width: none; }
+.evaluer-work-monitor-v3 .page-axes-note { margin-top: 22px; }
+.assessment-app legend { text-wrap: balance; }
 .eval-hero h1 {
   max-width: 820px;
   margin: 26px 0 27px;
