@@ -27,3 +27,9 @@
   #site-header .system-nav-dropdown,
   #site-header .system-nav-dropdown.is-wide { top: 100%; right: var(--sh-gutter); left: var(--sh-gutter); width: auto; }
 }
+
+/* Pages with a vertical contents list: its menu version cannot open without scripting. */
+@media (max-width: 1279.98px) {
+  #site-header .page-nav[data-side] .page-nav-label::after { content: none; }
+  #site-header .page-nav[data-side] .page-nav-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+}

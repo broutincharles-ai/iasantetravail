@@ -3523,9 +3523,10 @@ body.ux-search-active { overflow: hidden; }
   <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
   <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.3">
   <link rel="stylesheet" media="screen" href="/assets/css/interior-guides.css?v=1.3">
-  <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.1"></noscript>
-  <script defer src="/assets/js/unified-navigation.js?v=9.5"></script>
-  <script defer src="/assets/js/ux-improvements.js?v=1.4"></script>
+  <link rel="stylesheet" href="/assets/css/page-side.css?v=1.0">
+  <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.2"></noscript>
+  <script defer src="/assets/js/unified-navigation.js?v=9.6"></script>
+  <script defer src="/assets/js/ux-improvements.js?v=1.5"></script>
   <script defer src="/assets/js/consent.js?v=1.1"></script>
   <script src="/assets/js/language-routing.js?v=2.2"></script>
   <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/page-df19721b54f7d1f6.png?v=38f9d39b">
@@ -3539,7 +3540,7 @@ body.ux-search-active { overflow: hidden; }
 <body class="page-headings page-shell-v2 hero-editorial understand-editorial-v3">
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
 
-  <header class="site-system-header" id="site-header" data-navigation-version="9.5">
+  <header class="site-system-header" id="site-header" data-navigation-version="9.6">
     <nav class="system-nav" aria-label="Navigation principale">
       <a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil">
         <span class="system-brand-mark" aria-hidden="true"></span>
@@ -3557,7 +3558,7 @@ body.ux-search-active { overflow: hidden; }
           <a class="system-mobile-link is-primary" href="/securite-ia/">Sécurité de l’IA</a><a class="system-mobile-link is-primary" href="/parcours/risques-collectifs/">Risques collectifs</a><a class="system-mobile-link is-primary" href="/parcours/prevenir/" aria-current="true">Prévenir</a><a class="system-mobile-link is-secondary has-divider" href="/benchmark/">Benchmark</a><a class="system-mobile-link is-secondary" href="/publications/">Recherche</a><a class="system-mobile-link is-secondary" href="/observatoire/">Observatoire</a><a class="system-mobile-link is-secondary" href="/lecture/">Lectures</a><details class="system-mobile-group is-secondary"><summary>À propos<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/a-propos/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Médecin du travail, auteur du site</span></a></li><li><a href="/actions/"><span class="system-nav-title">Interventions</span><span class="system-nav-desc">Séminaires, journées et colloques</span></a></li></ul></div></details>
         </div>
       </div>
-    </nav><nav class="page-nav" aria-label="Sommaire de la page">
+    </nav><nav class="page-nav" data-side aria-label="Sommaire de la page">
       <div class="page-nav-inner">
         <span class="page-nav-label">Sur cette page</span>
         <div class="page-nav-links">
@@ -3578,7 +3579,7 @@ body.ux-search-active { overflow: hidden; }
       </div>
     </nav></header>
 
-  <main id="contenu">
+  <main id="contenu" data-page-side>
     <section class="artwork-free-hero hero" id="comprendre">
       <div class="hero-copy">
         <p class="kicker line">Guide de référence</p>
@@ -3630,6 +3631,7 @@ body.ux-search-active { overflow: hidden; }
       <p class="chapter-toc-more"><a href="#ressources">Pour aller plus loin</a>&nbsp;: sources, outils et lectures complémentaires.</p>
     </nav>
     <!-- chapter-toc:end -->
+  <!-- page-side:start --><div class="page-side" id="page-side"><nav class="page-side-nav" aria-label="Sommaire de la page"><details open><summary>Sur cette page</summary><ol><li><a href="#systemes">Les formes d’IA</a></li><li><a href="#llm">Fonctionnement d’un LLM</a></li><li><a href="#entrainement">Entraînement</a></li><li><a href="#systeme">Du modèle au système</a></li><li><a href="#capacites">Capacités et limites</a></li><li><a href="#benchmarks">Benchmarks</a></li><li><a href="#trajectoire">Trajectoire</a></li><li><a href="#risques-systemes">Risques</a></li><li><a href="#agi">AGI</a></li><li><a href="#travail">Travail réel</a></li><li><a href="#questions">Avant l’usage</a></li><li><a href="#ressources">Ressources</a></li></ol></details></nav></div><!-- page-side:end -->
 
     <section class="section families" id="systemes">
       <div class="section-head">
@@ -4016,7 +4018,7 @@ body.ux-search-active { overflow: hidden; }
     </section>
   </main>
 
-  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.5">
+  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.6">
     <div class="system-footer-grid">
       <div class="system-footer-intro"><a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong></span></a><p>Des repères indépendants, sourcés et datés pour comprendre comment l’IA transforme le travail réel et la santé.</p></div>
       <nav class="system-footer-group" aria-labelledby="systemFooterUnderstand"><h2 id="systemFooterUnderstand">Les parcours</h2><ul><li><a href="/securite-ia/">Sécurité de l’IA</a></li><li><a href="/parcours/risques-collectifs/">Risques collectifs</a></li><li><a href="/parcours/prevenir/">Prévenir</a></li><li><a href="/recommandations/chercheur/">Espace chercheurs</a></li><li><a href="/observatoire/etudes/">Études et situations de travail</a></li></ul></nav>

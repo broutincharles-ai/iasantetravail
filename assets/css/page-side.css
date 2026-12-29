@@ -1,0 +1,148 @@
+/* Page contents as a vertical list beside the text ("Sur cette page").
+   From 1280 px wide, it replaces the horizontal bar of the header on long pages; narrower screens
+   get the same links as a menu under the header. The markup is written by
+   scripts/render-static-navigation.mjs from the links of the header bar.
+   Loaded after every other stylesheet. */
+
+.page-side { display: none; }
+
+/* The list sits between the banner and the first section: still no rule under the banner. */
+[data-page-side] > .hero + .page-side + * { border-top: 0 !important; }
+[data-page-side] > .cse-hero + .page-side + .cse-section { background-image: none !important; }
+
+/* The pull quote of the readings used to cover the last line of the section above. */
+[data-page-side] > .demo-retain { margin-top: 0; }
+
+/* ---------- Up to 1279 px: a menu in the header (same as the phone menu) ---------- */
+@media (min-width: 761px) and (max-width: 1279.98px) {
+  #site-header .page-nav[data-side] .page-nav-inner { display: block; min-height: 0; }
+  #site-header .page-nav[data-side] .page-nav-label { display: flex; align-items: center; min-height: 42px; cursor: pointer; }
+  #site-header .page-nav[data-side] .page-nav-label::after { content: "+"; flex: 0 0 auto; margin-left: auto; font: 500 18px/1 var(--sh-sans); }
+  #site-header .page-nav[data-side].is-open .page-nav-label::after { content: "−"; }
+  #site-header .page-nav[data-side] .page-nav-current:not(:empty) { display: block; min-width: 0; margin: 0 12px 0 8px; overflow: hidden; color: var(--sh-ink); font-weight: 500; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; }
+  #site-header .page-nav[data-side] .page-nav-current:not(:empty)::before { margin-right: 8px; color: var(--sh-muted); content: "·"; }
+  #site-header .page-nav[data-side].is-open .page-nav-current { display: none; }
+  #site-header .page-nav[data-side] .page-nav-links { display: none; padding-bottom: 12px; white-space: normal; -webkit-mask-image: none; mask-image: none; }
+  #site-header .page-nav[data-side].is-open .page-nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; max-height: calc(100vh - 180px); overflow-y: auto; }
+  #site-header .page-nav[data-side] .page-nav-links a { min-height: 44px; border-top: 1px solid var(--sh-line); font-size: 15px; line-height: 1.35; }
+  #site-header .page-nav[data-side] .page-progress { display: none; }
+}
+
+@media (min-width: 1280px) {
+  #site-header .page-nav[data-side] { display: none; }
+}
+
+/* ---------- From 1280 px: two columns under the page banner ---------- */
+@media screen and (min-width: 1280px) {
+  /* Same outer edges as the header: the list starts under the logo. */
+  [data-page-side] {
+    --side-list: 204px;
+    --side-gap: 52px;
+    --side-start: 52px;
+    display: grid !important;
+    grid-template-columns:
+      [page-start] minmax(48px, 1fr)
+      [list-start] var(--side-list)
+      [list-end] var(--side-gap)
+      [text-start] minmax(0, calc(1240px - var(--side-list) - var(--side-gap)))
+      [text-end] minmax(48px, 1fr)
+      [page-end];
+    overflow: clip !important; /* "hidden" would stop the list from following the page */
+  }
+  [data-page-side] > * { grid-column: page-start / page-end; min-width: 0; }
+  [data-page-side] > .page-side ~ * {
+    grid-column: text-start / text-end;
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  /* The first block starts level with the list, without a rule under the banner. */
+  [data-page-side] > .page-side + * { border-top: 0 !important; }
+  [data-page-side] > .page-side + :not(.bench-editorial, .economic-progression) { padding-top: var(--side-start) !important; }
+  [data-page-side] > .page-side + .economic-progression { margin-top: var(--side-start) !important; border-top: 1px solid var(--line, rgba(23, 26, 24, 0.17)) !important; }
+  /* Sections stop just under the header, which is one row shorter here. */
+  [data-page-side] [id] { scroll-margin-top: var(--ux-anchor-offset, 93px) !important; }
+  /* Tinted blocks keep an inner margin. */
+  [data-page-side] > .page-side ~ :is(.cse-summary, .deploy-cta, .newsletter, .demo-retain) { padding-inline: 36px !important; }
+  /* Rules between sections and inner wrappers: full width of the text column. */
+  [data-page-side] > .cse-section { background-size: 100% 1px !important; }
+  [data-page-side] > :is(.resource-section, .page-faq)::before { right: 0 !important; left: 0 !important; }
+  [data-page-side] > * > .page-answers-inner { width: 100% !important; }
+  [data-page-side] .evidence-browser { width: 100% !important; margin-left: 0 !important; transform: none !important; }
+  [data-page-side] :is(.bench-opening, .bench-prose) { margin-inline: 0 !important; }
+  /* Wide tables and figures: fit the column rather than scroll sideways. */
+  [data-page-side] .axis-fig-scroll svg { min-width: 0 !important; }
+  [data-page-side] .axis-tab { padding-inline: 13px !important; }
+  [data-page-side] .use-table table { min-width: 0 !important; }
+  [data-page-side] #tableau { min-width: 0 !important; }
+  [data-page-side] .carte-cadre { --label-width: 190px !important; }
+  [data-page-side] .carte-cadre table { min-width: 0 !important; }
+
+  [data-page-side] > .page-side {
+    display: block;
+    grid-column: list-start / list-end;
+    grid-row: auto / span 99;
+    padding-block: var(--side-start) 48px;
+  }
+
+  /* The list itself: reset first, so that the styles of each page family leave it alone. */
+  #page-side :where(*),
+  #page-side :where(*)::before,
+  #page-side :where(*)::after { all: unset; box-sizing: border-box; }
+  #page-side {
+    --side-ink: #171a18;
+    --side-muted: #5b615b;
+    --side-track: rgba(23, 26, 24, 0.16);
+    font: 500 14.5px/1.35 "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+  }
+  #page-side .page-side-nav {
+    display: block;
+    position: sticky;
+    top: calc(var(--ux-anchor-offset, 93px) + 14px);
+    max-height: calc(100vh - var(--ux-anchor-offset, 93px) - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--side-track) transparent;
+  }
+  #page-side details { display: block; }
+  #page-side summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+    padding-right: 4px;
+    color: var(--side-ink);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+  }
+  #page-side summary::-webkit-details-marker { display: none; }
+  #page-side summary::after { content: "+"; color: var(--side-ink); font-size: 18px; font-weight: 400; line-height: 1; }
+  #page-side details[open] > summary::after { content: "−"; }
+  #page-side ol { display: block; position: relative; margin-top: 12px; padding-left: 17px; }
+  /* Track, then the marker placed by unified-navigation.js next to the current link. */
+  #page-side ol::before,
+  #page-side ol::after { position: absolute; left: 0; width: 5px; border-radius: 3px; content: ""; }
+  #page-side ol::before { top: 0; bottom: 0; background: var(--side-track); }
+  #page-side ol::after {
+    top: 0;
+    height: var(--side-marker-height, 0);
+    background: var(--side-ink);
+    transform: translateY(var(--side-marker-top, 0));
+    transition: transform 0.22s ease, height 0.22s ease;
+  }
+  #page-side li { display: block; }
+  #page-side li + li { margin-top: 9px; }
+  #page-side a { display: block; padding: 4px 0; color: var(--side-muted); text-wrap: pretty; cursor: pointer; }
+  #page-side a:hover,
+  #page-side a[aria-current="location"] { color: var(--side-ink); }
+  #page-side :focus-visible { outline: 2px solid #87301f; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { #page-side ol::after { transition: none; } }
+}
