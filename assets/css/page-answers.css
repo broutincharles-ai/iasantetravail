@@ -494,7 +494,7 @@
   .page-axes-table th,
   .page-axes-table td { display: block; width: 100%; }
   .page-axes-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .page-axes-table caption { display: block; width: 100%; }
+  .page-axes-table caption { display: block; width: 100%; padding-top: 14px; }
   .page-axes-table tbody th { width: 100%; padding: 18px 0 6px; border-bottom: 0; }
   .page-axes-table td { padding: 0 0 12px; border-bottom: 0; }
   .page-axes-table td:last-child { padding-bottom: 20px; border-bottom: 1px solid var(--pa-line); }
