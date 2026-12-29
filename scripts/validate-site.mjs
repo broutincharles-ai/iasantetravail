@@ -229,7 +229,7 @@ for (const file of htmlFiles) {
   const staticHeader = html.match(/<header\b[^>]*class=["'][^"']*\bsite-system-header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || "";
   const hasStaticFooter = /<footer\b[^>]*class=["'][^"']*\bsite-system-footer\b/i.test(html);
   const isPreconisationsApp = relative === "outils/preconisations/index.html";
-  const citationLinks = relative.startsWith("en/") ? ["/en/publications/", "/en/datasets/", "/en/collaborate/"] : ["/publications/", "/donnees/", "/collaborer/"];
+  const citationLinks = relative.startsWith("en/") ? ["/en/publications/", "/en/collaborate/"] : ["/publications/", "/collaborer/"];
   const footer = html.match(/<footer\b[^>]*class="site-system-footer"[^>]*>[\s\S]*?<\/footer>/i)?.[0] || "";
   for (const link of citationLinks) if (!footer.includes('href="' + link + '"')) errors.push(relative + ": missing footer link " + link);
   if (!staticHeader || !hasStaticFooter) errors.push(`${relative}: indexable pages require static navigation and footer`);

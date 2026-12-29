@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/assets/css/fonts.css?v=1.0">
   <title>Benchmarks : l’IA à l’épreuve de la santé au travail</title>
-  <meta name="description" content="Quatre études pilotes en santé au travail, dont BenchMedTrav, et un protocole pour étudier les décisions de management des agents d’IA avec WorkplaceBench.">
+  <meta name="description" content="Quatre études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#1f3730">
   <link rel="canonical" href="https://www.iasantetravail.com/benchmark/">
@@ -18,23 +18,23 @@
   <meta property="og:site_name" content="IA &amp; Santé au Travail">
   <meta property="og:url" content="https://www.iasantetravail.com/benchmark/">
   <meta property="og:title" content="Benchmarks : l’IA à l’épreuve de la santé au travail">
-  <meta property="og:description" content="Quatre études pilotes en santé au travail, dont BenchMedTrav, et un protocole pour étudier les décisions de management des agents d’IA avec WorkplaceBench.">
+  <meta property="og:description" content="Quatre études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Benchmarks : l’IA à l’épreuve de la santé au travail">
-  <meta name="twitter:description" content="Quatre études pilotes en santé au travail, dont BenchMedTrav, et un protocole pour étudier les décisions de management des agents d’IA avec WorkplaceBench.">
+  <meta name="twitter:description" content="Quatre études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle.">
   <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
   <link rel="stylesheet" href="/assets/css/page-headings.css?v=1.3">
   <link rel="stylesheet" href="/assets/css/ai-safety-overview.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/observatoire.css?v=1.9">
   <link rel="stylesheet" href="/benchmark/accueil.css?v=4">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://www.iasantetravail.com/benchmark/#webpage","url":"https://www.iasantetravail.com/benchmark/","name":"Benchmarks : l’IA à l’épreuve de la santé au travail","inLanguage":"fr-FR","datePublished":"2026-11-28","dateModified":"2026-12-26","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"hasPart":[{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/medecin-du-travail/#webpage","url":"https://www.iasantetravail.com/benchmark/medecin-du-travail/","name":"BenchMedTrav","description":"Sur 10 dossiers fictifs de médecine du travail, 24 modèles dans 25 configurations répondent à 40 QCM et 10 questions ouvertes. Étude de Maxime Duquesnoy et du Dr Charles Broutin.","inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/employeur/#webpage","url":"https://www.iasantetravail.com/benchmark/employeur/","name":"BenchMedTrav Employeur","description":"Sur 750 réponses de 5 modèles à 50 demandes fictives d’employeurs, 664 conseillent de consulter la médecine du travail.","inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/droit-lean/#webpage","url":"https://www.iasantetravail.com/benchmark/droit-lean/","name":"Droit et santé au travail","description":"La deuxième campagne compare 5 modèles sur 72 cas. Ils répondent seuls, avec les textes de loi, ou avec ces textes complétés par Lean ou par un accès à Légifrance.","inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/codage-cim11/#webpage","url":"https://www.iasantetravail.com/benchmark/codage-cim11/","name":"Codage CIM-11","description":"Pour 150 diagnostics, 3 modèles proposent un code CIM-11 de mémoire, choisissent entre deux rubriques ou consultent eux-mêmes la classification.","inLanguage":"fr"},{"@type":"WebPage","url":"https://www.iasantetravail.com/benchmark/workplacebench/","name":"WorkplaceBench · Proposition de protocole","inLanguage":"fr"}],"description":"Quatre études pilotes en santé au travail, dont BenchMedTrav, et un protocole pour étudier les décisions de management des agents d’IA avec WorkplaceBench."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://www.iasantetravail.com/benchmark/#webpage","url":"https://www.iasantetravail.com/benchmark/","name":"Benchmarks : l’IA à l’épreuve de la santé au travail","inLanguage":"fr-FR","datePublished":"2026-11-28","dateModified":"2026-12-26","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"hasPart":[{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/medecin-du-travail/#webpage","url":"https://www.iasantetravail.com/benchmark/medecin-du-travail/","name":"BenchMedTrav","description":"Sur 10 dossiers fictifs de médecine du travail, 24 modèles dans 25 configurations répondent à 40 QCM et 10 questions ouvertes. Étude de Maxime Duquesnoy et du Dr Charles Broutin.","inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/employeur/#webpage","url":"https://www.iasantetravail.com/benchmark/employeur/","name":"BenchMedTrav Employeur","description":"Sur 750 réponses de 5 modèles à 50 demandes fictives d’employeurs, 664 conseillent de consulter la médecine du travail.","inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/droit-lean/#webpage","url":"https://www.iasantetravail.com/benchmark/droit-lean/","name":"Droit et santé au travail","description":"La deuxième campagne compare 5 modèles sur 72 cas. Ils répondent seuls, avec les textes de loi, ou avec ces textes complétés par Lean ou par un accès à Légifrance.","inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/codage-cim11/#webpage","url":"https://www.iasantetravail.com/benchmark/codage-cim11/","name":"Codage CIM-11","description":"Pour 150 diagnostics, 3 modèles proposent un code CIM-11 de mémoire, choisissent entre deux rubriques ou consultent eux-mêmes la classification.","inLanguage":"fr"}],"description":"Quatre études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle."}</script>
   <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
   <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
   <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
   <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.3">
   <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.2"></noscript>
-  <script defer src="/assets/js/unified-navigation.js?v=9.6"></script>
+  <script defer src="/assets/js/unified-navigation.js?v=9.7"></script>
   <script defer src="/assets/js/ux-improvements.js?v=1.5"></script>
   <script defer src="/assets/js/consent.js?v=1.1"></script>
   <script src="/assets/js/language-routing.js?v=2.2"></script>
@@ -48,7 +48,7 @@
 </head>
 <body class="page-headings safety-overview observatory-page benchmark-hub">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <header class="site-system-header" id="site-header" data-navigation-version="9.6">
+  <header class="site-system-header" id="site-header" data-navigation-version="9.7">
     <nav class="system-nav" aria-label="Navigation principale">
       <a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil">
         <span class="system-brand-mark" aria-hidden="true"></span>
@@ -94,17 +94,15 @@
         <p class="obs-door-text">Pour 150 diagnostics, 3 modèles proposent un code CIM-11 de mémoire, choisissent entre deux rubriques ou consultent eux-mêmes la classification.</p>
       </div>
     </div>
-    <p class="bench-hub-note"><a href="/benchmark/workplacebench/"><strong>WorkplaceBench · Proposition de protocole</strong></a> · Un agent peut-il tenir un objectif tout en dégradant les conditions de travail ? Ces scénarios illustrent comment tester cette hypothèse. Aucun résultat de modèle n’est publié à ce stade.</p>
-    <p class="bench-hub-note"><a href="/donnees/">Consulter les jeux de données</a></p>
     <p class="bench-hub-note">Pour savoir ce que mesure un benchmark et comment lire un score, voyez la fiche <a href="/comprendre/benchmarks-ia/">Qu’est-ce qu’un benchmark&nbsp;?</a></p>
   </section>
 </main>
-  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.6">
+  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.7">
     <div class="system-footer-grid">
       <div class="system-footer-intro"><a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong></span></a><p>Des repères indépendants, sourcés et datés pour comprendre comment l’IA transforme le travail réel et la santé.</p></div>
       <nav class="system-footer-group" aria-labelledby="systemFooterUnderstand"><h2 id="systemFooterUnderstand">Les parcours</h2><ul><li><a href="/securite-ia/">Sécurité de l’IA</a></li><li><a href="/parcours/risques-collectifs/">Risques collectifs</a></li><li><a href="/parcours/prevenir/">Prévenir</a></li><li><a href="/recommandations/chercheur/">Espace chercheurs</a></li><li><a href="/observatoire/etudes/">Études et situations de travail</a></li></ul></nav>
       <nav class="system-footer-group" aria-labelledby="systemFooterTools"><h2 id="systemFooterTools">Pour agir</h2><ul><li><a href="/parcours/comprendre/">Comprendre l’IA</a></li><li><a href="/evaluer/#outil">Évaluer un projet</a></li><li><a href="/parcours/prevenir/#agir">Agir et gouverner</a></li><li><a href="/parcours/prevenir/#suivre">Suivre et ajuster</a></li><li><a href="/parcours/ia-sante-travail/">Espace santé au travail</a></li><li><a href="/outils/">Tous les outils</a></li></ul></nav>
-      <nav class="system-footer-group" aria-labelledby="systemFooterSite"><h2 id="systemFooterSite">Le site</h2><ul><li><a href="/benchmark/" aria-current="page">Benchmark</a></li><li><a href="/publications/">Publications</a></li><li><a href="/donnees/">Données</a></li><li><a href="/collaborer/">Collaborer</a></li><li><a href="/observatoire/">Observatoire</a></li><li><a href="/lecture/">Lectures</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/actions/">Interventions</a></li><li><a href="https://substack.com/@charlesbroutin" target="_blank" rel="noopener noreferrer" aria-label="Newsletter (ouvre dans un nouvel onglet)">Newsletter <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (ouvre dans un nouvel onglet)">LinkedIn <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterSite"><h2 id="systemFooterSite">Le site</h2><ul><li><a href="/benchmark/" aria-current="page">Benchmark</a></li><li><a href="/publications/">Publications</a></li><li><a href="/collaborer/">Collaborer</a></li><li><a href="/observatoire/">Observatoire</a></li><li><a href="/lecture/">Lectures</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/actions/">Interventions</a></li><li><a href="https://substack.com/@charlesbroutin" target="_blank" rel="noopener noreferrer" aria-label="Newsletter (ouvre dans un nouvel onglet)">Newsletter <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (ouvre dans un nouvel onglet)">LinkedIn <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>
     </div>
     <div class="system-footer-bottom">
       <span>© 2026 IA &amp; Santé au Travail — Initiative indépendante de recherche en sécurité de l’IA.</span>

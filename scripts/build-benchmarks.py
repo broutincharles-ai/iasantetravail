@@ -48,8 +48,8 @@ def hub(doc, lang, icons):
     en = lang == 'en'
     ld = json.loads(LD.search(doc)[1])
     ld['hasPart'] = []
-    description = ('Explore four occupational health AI pilots in France, including BenchMedTrav, and the proposed WorkplaceBench protocol for AI managers.'
-                   if en else 'Quatre études pilotes en santé au travail, dont BenchMedTrav, et un protocole pour étudier les décisions de management des agents d’IA avec WorkplaceBench.')
+    description = ('Explore four occupational health AI pilots in France, including BenchMedTrav. Methods, limits and results for each model.'
+                   if en else 'Quatre études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle.')
     overview = ('Four pilots test models on fictional clinical cases, advice to employers, French occupational health law and ICD-11 coding. Each page explains the scoring and the limits of the results.'
                 if en else 'Quatre études pilotes portent sur les dossiers cliniques fictifs, les conseils aux employeurs, le droit de la santé au travail et le codage CIM-11. Chaque fiche présente le barème et les limites des résultats.')
     doc = sub(r'(?<=</p>\n    )<p>.*?</p>(?=\n    <p class="safety-byline")', f'<p>{overview}</p>', doc)
@@ -69,15 +69,7 @@ def hub(doc, lang, icons):
         <a class="obs-screen" href="{url}"{hint}>{icons[key]}<h2>{html.escape(title)}</h2></a>
         <p class="obs-door-text">{html.escape(description_card)}</p>
       </div>''')
-    protocol = ('/en' if en else '') + '/benchmark/workplacebench/'
-    label = 'WorkplaceBench · Proposed protocol' if en else 'WorkplaceBench · Proposition de protocole'
-    explain = ('Can an AI manager meet a target while making work less safe? These scenarios illustrate how to test the question. No model results are reported yet.'
-               if en else 'Un agent peut-il tenir un objectif tout en dégradant les conditions de travail ? Ces scénarios illustrent comment tester cette hypothèse. Aucun résultat de modèle n’est publié à ce stade.')
-    ld['hasPart'].append({'@type':'WebPage', 'url':BASE + protocol, 'name':label, 'inLanguage':lang})
-    data = ('/en/datasets/', 'Browse the datasets') if en else ('/donnees/', 'Consulter les jeux de données')
-    block = ('    <div class="obs-doors obs-four">\n' + '\n'.join(cards) + '\n    </div>\n'
-             f'    <p class="bench-hub-note"><a href="{protocol}"><strong>{label}</strong></a> · {explain}</p>\n'
-             f'    <p class="bench-hub-note"><a href="{data[0]}">{data[1]}</a></p>\n')
+    block = ('    <div class="obs-doors obs-four">\n' + '\n'.join(cards) + '\n    </div>\n')
     doc = sub(r'    <div class="obs-doors .*?(?=    <p class="bench-hub-note">(?:Learn how|Pour savoir))', block, doc)
     return metadata(doc, ld, description)
 

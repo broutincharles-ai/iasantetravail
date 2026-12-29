@@ -50,7 +50,5 @@
   "/recherche/management-agentique/": "/en/research/agentic-management/",
   "/recherche/travail-invisible/": "/en/research/hidden-work/",
   "/recherche/conditions-travail-laboratoires-ia/": "/en/research/ai-lab-working-conditions/",
-  "/donnees/": "/en/datasets/",
-  "/collaborer/": "/en/collaborate/",
-  "/benchmark/workplacebench/": "/en/benchmark/workplacebench/"
+  "/collaborer/": "/en/collaborate/"
 }

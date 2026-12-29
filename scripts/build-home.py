@@ -73,7 +73,7 @@ FR = {
     "news_label": "Actualités",
     "news": [
         ("BenchMedTrav", "Étude pilote Employeur : 750 réponses de 5 modèles analysées", "/benchmark/employeur/"),
-        ("Protocole", "WorkplaceBench, trois paires de situations de management à tester", "/benchmark/workplacebench/"),
+        ("Évaluation", "Droit de la santé au travail en Lean : deuxième campagne publiée", "/benchmark/droit-lean/"),
         ("Observatoire", "Usages de l’IA au travail comparés par pays", "/observatoire/metriques-macroeconomiques/"),
         ("Prévention", "IA et prévention des risques professionnels, trois cas et un calculateur", "/recommandations/preventeur/"),
         ("Enquête", "Remontées du terrain : questionnaire ouvert à tous", "/observatoire/remontees-du-terrain/#questionnaire"),
@@ -150,7 +150,7 @@ EN = {
     "news_label": "News",
     "news": [
         ("BenchMedTrav", "Employer pilot: 750 responses from 5 models analysed", "/en/benchmark/employer/"),
-        ("Protocol", "WorkplaceBench, three pairs of management scenarios to test", "/en/benchmark/workplacebench/"),
+        ("Evaluation", "Occupational health law: second study published", "/en/benchmark/law-lean/"),
         ("Observatory", "AI use at work compared by country", "/en/observatory/macroeconomic-metrics/"),
         ("Tool", "Free 18-question workplace risk assessment", "/en/evaluate/#outil"),
         ("Evidence", "Studies and work situations, filtered by risk", "/en/observatory/evidence/"),
