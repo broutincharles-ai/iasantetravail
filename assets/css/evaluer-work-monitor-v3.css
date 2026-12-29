@@ -469,6 +469,7 @@
 .work-context { display: grid; gap: 26px; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--eval-brick); }
 .work-context h4 { margin: 0 0 6px; font-family: Newsreader, Georgia, serif; font-size: 26px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
 .work-context-head p { margin: 0; }
+.work-context .usage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .work-context .usage-grid.is-two { grid-template-columns: 1fr 1fr; }
 .work-share { display: flex; align-items: center; gap: 10px; }
 .field .work-share input { width: 110px; }
@@ -966,6 +967,7 @@
   .followup-context-grid .field-full { grid-column: auto; }
   .followup-period > div { grid-template-columns: auto minmax(0, 1fr); }
   .usage-grid,
+  .work-context .usage-grid,
   .work-context .usage-grid.is-two { grid-template-columns: 1fr; }
   .usage-grid label { min-height: 74px; }
   .question-heading h3 { font-size: 36px; }
