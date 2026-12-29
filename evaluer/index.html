@@ -2822,6 +2822,12 @@ a[href="#"] { pointer-events: none; }
 .export-remind { margin-top: 17px; padding: 13px 15px; border-left: 4px solid var(--eval-brick); background: #f3e2dc; font-size: 13px; line-height: 1.5; }
 .export-remind strong { color: var(--eval-brick-dark); }
 .file-drop { padding: 18px; display: block; border: 1px dashed var(--eval-line-strong); background: var(--eval-panel); color: var(--eval-muted); font-size: 12px; text-align: center; cursor: pointer; }
+.file-drop { position: relative; }
+.file-drop:focus-within { outline: 3px solid var(--eval-focus); outline-offset: 2px; }
+#importMsg { display: block; margin-top: 8px; color: #8b251b; }
+#importMsg:empty { display: none; }
+#resume { margin: 0 0 28px; }
+#resumeDone:focus { outline: 0; }
 .file-drop.is-over { border-color: var(--eval-brick); background: var(--eval-soft); color: var(--eval-ink); }
 .export-preview { margin: 0; max-height: 220px; overflow: auto; padding: 12px; border-top: 1px solid var(--eval-line); background: var(--eval-panel); color: var(--eval-muted); font: 10px/1.55 var(--mono); white-space: pre-wrap; word-break: break-all; }
 .full-response-item.is-button { width: 100%; border-right: 0; border-bottom: 0; border-left: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
@@ -3381,6 +3387,7 @@ let evalMsg = "";
 const $ = (s) => document.querySelector(s);
 const app = $("#app"), rail = $("#rail"), status = $("#status"), view = $("#view");
 const isFollow = () => S.phase !== "T0";
+const prevPass = () => isFollow() ? S.previous : null;
 const labels = () => isFollow() ? T1_LABELS : T0_LABELS;
 const qText = (q) => isFollow() ? q.t1 : q.t0;
 const phaseShort = () => S.phase === "T0" ? "T0" : S.phase === "T1" ? "T1" : "T" + (S.seq || 2);
@@ -3453,6 +3460,16 @@ function renderWork() {
   </div>`;
 }
 function opts(list, sel, ph) { return `<option value="">${ph}</option>` + list.map((v) => `<option ${v === sel ? "selected" : ""}>${esc(v)}</option>`).join(""); }
+/* Dépôt du compte rendu précédent : à l’étape 1 pour un suivi, à l’étape 3 pour le passage suivant */
+function dropZone(label) { return `<label class="file-drop" id="drop" for="fileIn"><input class="tool-sr-only" type="file" id="fileIn" accept=".html,.htm,.json">${label}</label><span class="copy-status" id="importMsg" aria-live="polite"></span>`; }
+function renderResume() {
+  if (!isFollow()) return "";
+  const p = S.previous;
+  return `<div class="followup-import" id="resume"><div>${p
+    ? `<strong id="resumeDone" tabindex="-1">Passage ${esc(p.phase)}${p.date ? " du " + esc(fmtDate(p.date)) : ""} repris.</strong><p>Relisez les champs ci-dessous et notez ce qui a changé. Les actions encore ouvertes reviendront dans le plan d’action.</p>`
+    : `<strong>Vous avez le compte rendu du passage précédent ?</strong><p>Déposez-le : l’outil reprend le contexte, la référence et les actions ouvertes. Sans fichier, remplissez simplement les champs.</p>`}</div>
+    <div>${dropZone(p ? "Choisir un autre fichier" : "Choisir le fichier ou le déposer ici")}</div></div>`;
+}
 function renderContext() {
   const c = S.context;
   const err = (k, msg) => errors[k] ? `<span class="field-error">${msg}</span>` : "";
@@ -3460,6 +3477,7 @@ function renderContext() {
   <fieldset class="campaign-selector is-compact"><legend>Quel temps du projet documentez-vous ?</legend><div class="campaign-options">
     ${[["T0", "T0", "Avant le pilote", "Identifier les conditions à instruire avant de tester."], ["T1", "T1", "Suivi du pilote", "Relire les faits observés après 4 à 8 semaines."], ["TN", "T2+", "Suivi périodique", "Observer l’usage installé et ses évolutions."]].map(([v, idx, t, s]) => `<label for="phase${v}"><input id="phase${v}" name="phase" type="radio" value="${v}" ${S.phase === v ? "checked" : ""}><span class="campaign-option-index">${idx}</span><span><strong>${t}</strong><small>${s}</small></span></label>`).join("")}
   </div></fieldset>
+  ${renderResume()}
   <div class="context-grid">
     <div class="field field-full ${errors.task ? "has-error" : ""}"><label for="task">Tâche ou processus concerné <span class="req">Obligatoire</span></label><textarea id="task" rows="3" maxlength="600" placeholder="Ex. préparer un compte rendu, classer des demandes, proposer un planning…">${esc(c.task)}</textarea><small>Ce que fera le système, et ce qui restera sous responsabilité humaine.</small>${err("task", "Décrivez la tâche en une phrase.")}</div>
     <fieldset class="field field-full usage-field ${errors.uses ? "has-error" : ""}"><legend>À quoi servira l’IA ? <span class="req">Obligatoire</span> <span>Plusieurs choix possibles</span></legend><div class="usage-grid">
@@ -3480,7 +3498,7 @@ function renderContext() {
     <div class="field"><label for="population">Population directement concernée</label><select id="population">${opts(POPS, c.population, "Non précisée")}</select></div>
     <div class="field"><label for="nature">Degré d’obligation de l’usage</label><select id="nature">${opts(NATURES, c.nature, "Non précisé")}</select></div>
   </div></details>
-  <div class="sticky-actions"><span class="sticky-note">${S.previous ? `Suivi du passage ${esc(S.previous.phase)} du ${esc(fmtDate(S.previous.date))} : contexte et actions ouvertes repris.` : "Environ dix minutes pour les 18 questions."}</span><button class="eval-button eval-button-primary" type="button" id="toEval">Commencer les 18 questions <span aria-hidden="true">→</span></button></div>`;
+  <div class="sticky-actions"><span class="sticky-note">Environ dix minutes pour les 18 questions.</span><button class="eval-button eval-button-primary" type="button" id="toEval">Commencer les 18 questions <span aria-hidden="true">→</span></button></div>`;
 }
 function collectContext() {
   const c = S.context;
@@ -3577,7 +3595,7 @@ function suggestions() {
 }
 function syncActions() {
   if (!S.dismissed) S.dismissed = [];
-  if (!S.actions) S.actions = (S.carried || []).filter((r) => r.status !== "Réalisée").map((r) => Object.assign({}, r));
+  if (!S.actions) S.actions = ((isFollow() && S.carried) || []).filter((r) => r.status !== "Réalisée").map((r) => Object.assign({}, r));
   const sugg = suggestions(); const tags = new Set(sugg.map((x) => x.tag));
   S.actions = S.actions.filter((r) => !r.auto || tags.has(r.tag) || r.owner || r.due || r.status !== "À lancer");
   const present = new Set(S.actions.filter((r) => !r.carried).map((r) => r.tag));
@@ -3727,7 +3745,7 @@ function renderResults() {
     <div class="profile-legend"><span><i class="lg-pt"></i>Réponse de 0 à 2</span><span><i class="lg-pt is-high"></i>Réponse à 3 ou 4</span><span><i class="lg-hatch"></i>Axe partiel : une réponse NE ou NA, l’autre reste affichée</span></div>
   </section>
 
-  ${S.previous ? `<section class="result-block"><div class="result-block-head"><div><span>${bn()}</span><h4>${esc(S.previous.phase)} → ${esc(phaseShort())}</h4></div><p>Réponse la plus élevée de chaque axe. Passage précédent en creux, passage actuel en plein.</p></div>
+  ${prevPass() ? `<section class="result-block"><div class="result-block-head"><div><span>${bn()}</span><h4>${esc(S.previous.phase)} → ${esc(phaseShort())}</h4></div><p>Réponse la plus élevée de chaque axe. Passage précédent en creux, passage actuel en plein.</p></div>
     <div class="axis-profile is-compare">${compareRows()}</div>
     <div class="profile-legend"><span><i class="lg-ring"></i>${esc(S.previous.phase)}</span><span><i class="lg-fill"></i>${esc(phaseShort())}, de 0 à 2</span><span><i class="lg-pt is-high"></i>${esc(phaseShort())}, à 3 ou 4</span></div>
     <p class="timeline-method">${compareNote()}</p>
@@ -3764,8 +3782,7 @@ function renderResults() {
       </div>
       <div class="export-card"><span>Continuité du suivi</span><strong>Passage suivant</strong><p>Le contexte, la référence et les actions ouvertes sont repris ; les réponses repartent vierges.</p>
         <div class="export-actions"><button class="eval-button is-small" type="button" id="newFollow">Créer le suivi ${S.phase === "T0" ? "T1" : "T" + ((S.seq || 1) + 1)}</button>${S.example && S.phase === "T0" ? `<button class="eval-button eval-button-primary is-small" type="button" id="simFollow">Voir un suivi T1 simulé</button>` : ""}</div>
-        <label class="file-drop" id="drop" for="fileIn">Ou déposez ici le compte rendu d’un passage précédent (.html)<input type="file" id="fileIn" accept=".html,.htm,.json" hidden></label>
-        <span class="copy-status" id="importMsg" aria-live="polite"></span>
+        ${dropZone("Ou déposez ici le compte rendu d’un passage précédent (.html)")}
       </div>
     </div>
   </section>
@@ -3777,7 +3794,7 @@ function renderResults() {
 /* Export et import */
 function payload() {
   return { schema: "iast-passage", version: "3.1-demo", phase: S.phase, seq: S.seq, date: S.context.date, context: S.context, answers: S.answers, guards: S.guards, guardNotes: S.guardNotes, priorities: S.priorities || {}, decision: S.decision, rationale: S.rationale, actions: S.actions,
-    previous: S.previous ? { phase: S.previous.phase, date: S.previous.date, answers: S.previous.answers, guards: S.previous.guards, work: S.previous.work } : null,
+    previous: prevPass() ? { phase: S.previous.phase, date: S.previous.date, answers: S.previous.answers, guards: S.previous.guards, work: S.previous.work } : null,
     codes: Object.fromEntries(ALLQ.map((q) => ["Q" + q.n, q.code])) };
 }
 function summaryText() {
@@ -3802,12 +3819,12 @@ h1,h2{font-family:Georgia,serif;font-weight:500}h1{margin:0 0 10px;font-size:42p
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 10px;border:1px solid #b9b4aa;text-align:left;vertical-align:top}thead th{background:#eee6da;white-space:nowrap}.nw{white-space:nowrap}td.high{color:#732719;font-weight:700}td small{display:block;margin-top:4px;color:#5b615b}td ul{margin:6px 0 0;padding-left:17px}td ul:first-child{margin-top:0}
 .text{white-space:pre-line}footer{margin-top:44px;padding-top:16px;border-top:1px solid #b9b4aa;color:#5b615b;font-size:13px}a{color:#732719}
 @media(max-width:720px){body{padding:26px 16px}h1{font-size:32px}.meta{grid-template-columns:1fr 1fr}.scroll{overflow-x:auto}.scroll table{min-width:680px}}
-@media print{body{max-width:none;padding:0;background:#fff}thead th{white-space:normal}h2{break-after:avoid}tr,.meta div,.box{break-inside:avoid}}
+@media print{body{max-width:none;padding:0 2px;background:#fff}thead th{white-space:normal}h2{break-after:avoid}tr,.meta div,.box{break-inside:avoid}}
 `;
 function reportFileName() { return `compte-rendu-${String(S.context.ref || "projet").replace(/[^A-Za-z0-9-]+/g, "-")}-${phaseShort()}.html`; }
 function buildReport() {
   const data = JSON.stringify(payload(), null, 1).replace(/</g, "\\u003c");
-  const c = S.context, prev = S.previous, sheet = sheetRows();
+  const c = S.context, prev = prevPass(), sheet = sheetRows();
   const hot = DIMS.filter((d, i) => axis(i).hot).length;
   const list = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const table = (heads, rows) => `<div class="scroll"><table>\n<thead><tr>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>\n<tbody>${rows}</tbody>\n</table></div>`;
@@ -3871,7 +3888,11 @@ function handleFile(file) {
     let data = null; const txt = String(reader.result || "");
     try { const m = txt.match(/<script[^>]*id="iast-data"[^>]*>([\s\S]*?)<\/script>/i); data = JSON.parse(m ? m[1] : txt); } catch (e) { data = null; }
     if (!data || data.schema !== "iast-passage" || !data.answers) { if (msg) msg.textContent = "Ce fichier ne contient pas de données de passage. Déposez un compte rendu exporté par l’outil."; return; }
-    startFollow(data, false); render(); scrollTool();
+    const typed = S.view === "context" ? (collectContext(), S.context) : {};
+    startFollow(data, false);
+    ["system", "periodStart", "periodEnd", "changes", ...WORK_KEYS].forEach((k) => { if (typed[k]) S.context[k] = typed[k]; });
+    errors = {}; render(); scrollTool();
+    const done = $("#resumeDone"); if (done) done.focus({ preventScroll: true });
   };
   reader.onerror = () => { if (msg) msg.textContent = "Lecture du fichier impossible."; };
   reader.readAsText(file);
@@ -3920,7 +3941,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("change", (e) => {
   const t = e.target;
   if (!app.contains(t)) return;
-  if (t.name === "phase") { collectContext(); S.phase = t.value; S.seq = S.phase === "T0" ? 0 : S.phase === "T1" ? 1 : Math.max(2, S.seq || 2); S.decision = ""; render(); return; }
+  if (t.name === "phase") { collectContext(); S.phase = t.value; S.seq = S.phase === "T0" ? 0 : S.phase === "T1" ? 1 : Math.max(2, S.seq || 2); S.decision = ""; render(); const p = $("#phase" + S.phase); if (p) p.focus({ preventScroll: true }); return; }
   if (t.name && t.name.indexOf("a-") === 0) {
     S.answers[t.name.slice(2)] = t.value;
     const card = t.closest(".question-card"); if (card) card.classList.remove("is-missing");
@@ -3934,7 +3955,7 @@ document.addEventListener("change", (e) => {
   if (t.name === "decision") { S.decision = t.value; return; }
   if (t.dataset && t.dataset.prio) { if (!S.priorities) S.priorities = {}; if (t.value) S.priorities[t.dataset.prio] = t.value; else delete S.priorities[t.dataset.prio]; const p = $("#exportPreview"); if (p) p.textContent = buildReport().slice(0, 1500) + "\n…"; return; }
   if (t.dataset && t.dataset.f) { S.actions[+t.dataset.i][t.dataset.f] = t.value; refreshSheet(); return; }
-  if (t.id === "fileIn" && t.files && t.files[0]) handleFile(t.files[0]);
+  if (t.id === "fileIn" && t.files && t.files[0]) { handleFile(t.files[0]); t.value = ""; }
 });
 document.addEventListener("input", (e) => {
   const t = e.target;
@@ -3942,9 +3963,10 @@ document.addEventListener("input", (e) => {
   if (t.dataset && t.dataset.f && S.actions) { S.actions[+t.dataset.i][t.dataset.f] = t.value; return; }
   if (t.id === "guardNote") S.guardNotes[DIMS[S.dim].id] = t.value;
 });
-document.addEventListener("dragover", (e) => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.add("is-over"); } });
+const hasFile = (e) => !!e.dataTransfer && [...e.dataTransfer.types].includes("Files");
+document.addEventListener("dragover", (e) => { if (hasFile(e)) e.preventDefault(); const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.add("is-over"); } });
 document.addEventListener("dragleave", (e) => { const d = e.target.closest && e.target.closest("#drop"); if (d) d.classList.remove("is-over"); });
-document.addEventListener("drop", (e) => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.remove("is-over"); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f); } });
+document.addEventListener("drop", (e) => { if (hasFile(e)) e.preventDefault(); const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.remove("is-over"); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f); } });
 
 /* Impression de l’étape 3 : les champs deviennent du texte, les 18 réponses s’ouvrent */
 function preparePrint() {
