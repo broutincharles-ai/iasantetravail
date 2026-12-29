@@ -2465,7 +2465,7 @@ main section[id], main [id] { scroll-margin-top: 118px; }
   .evaluer-work-monitor-v3 .tool-section-head,
   .evaluer-work-monitor-v3 .assessment-rail,
   .evaluer-work-monitor-v3 .workspace-status,
-  .evaluer-work-monitor-v3 .assessment-view:not(#resultsView),
+  .evaluer-work-monitor-v3:not(.is-reporting) .assessment-view,
   .evaluer-work-monitor-v3 .result-actions,
   .evaluer-work-monitor-v3 .add-action,
   .evaluer-work-monitor-v3 .decision-section,
@@ -2477,14 +2477,10 @@ main section[id], main [id] { scroll-margin-top: 118px; }
   .evaluer-work-monitor-v3 .eval-tool-section,
   .evaluer-work-monitor-v3 .assessment-app,
   .evaluer-work-monitor-v3 .assessment-workspace,
-  .evaluer-work-monitor-v3 #resultsView { padding: 0 !important; border: 0 !important; background: #fff !important; box-shadow: none !important; }
-  .evaluer-work-monitor-v3 #resultsView { display: block !important; }
+  .evaluer-work-monitor-v3 #view { padding: 0 !important; border: 0 !important; background: #fff !important; box-shadow: none !important; }
   .evaluer-work-monitor-v3 .action-table-wrap { overflow: visible; }
   .evaluer-work-monitor-v3 .action-table-wrap table { min-width: 0; }
-  .evaluer-work-monitor-v3 .action-cell-owner input,
-  .evaluer-work-monitor-v3 .action-cell-date input { display: none; }
-  .evaluer-work-monitor-v3 .action-cell-status select { display: none; }
-  .evaluer-work-monitor-v3 .print-field-value { display: block; white-space: normal; overflow-wrap: anywhere; }
+  .evaluer-work-monitor-v3 .print-field-value { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
   .evaluer-work-monitor-v3 .action-cell-remove { display: none; }
   .evaluer-work-monitor-v3 .full-response-details > div { display: block !important; }
   .evaluer-work-monitor-v3 .radar-accessible-details > div { display: block !important; }
@@ -2929,6 +2925,83 @@ html body.page-headings .eval-hero.is-compact h1 { text-align: left !important; 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 [hidden] { display: none !important; }
+
+/* Impression à l’étape 3 : le compte rendu seul */
+@media print {
+  .evaluer-work-monitor-v3.is-reporting > :not(main),
+  .evaluer-work-monitor-v3.is-reporting main > :not(#outil),
+  .evaluer-work-monitor-v3.is-reporting .example-banner,
+  .evaluer-work-monitor-v3.is-reporting .result-heading .view-index,
+  .evaluer-work-monitor-v3.is-reporting .action-register .result-block-head p,
+  .evaluer-work-monitor-v3.is-reporting .action-register th:last-child,
+  .evaluer-work-monitor-v3.is-reporting .action-register .action-cell-remove,
+  .evaluer-work-monitor-v3.is-reporting .duerp-note a,
+  .evaluer-work-monitor-v3.is-reporting .export-register,
+  .evaluer-work-monitor-v3.is-reporting .screen-only,
+  .evaluer-work-monitor-v3.is-reporting .full-response-details summary::after,
+  .evaluer-work-monitor-v3.is-reporting #view button:not(.full-response-item),
+  .evaluer-work-monitor-v3.is-reporting .print-field-value + input,
+  .evaluer-work-monitor-v3.is-reporting .print-field-value + textarea,
+  .evaluer-work-monitor-v3.is-reporting .print-field-value + select { display: none !important; }
+  .evaluer-work-monitor-v3.is-reporting .assessment-app { display: block !important; min-height: 0; }
+  .evaluer-work-monitor-v3.is-reporting #view { padding: 0 2px !important; }
+
+  .evaluer-work-monitor-v3.is-reporting .result-block,
+  .evaluer-work-monitor-v3.is-reporting .action-register { break-inside: auto; }
+  .evaluer-work-monitor-v3.is-reporting .result-block-head,
+  .evaluer-work-monitor-v3.is-reporting .duerp-unit,
+  .evaluer-work-monitor-v3.is-reporting .full-response-details summary { break-after: avoid; }
+  .evaluer-work-monitor-v3.is-reporting :is(.result-block-head, .axis-profile, .profile-legend, .attention-card, .signal-item, .context-result-item, .full-response-item, .action-table-wrap tr) { break-inside: avoid; }
+  .evaluer-work-monitor-v3.is-reporting .profile-legend { break-before: avoid; }
+
+  .evaluer-work-monitor-v3.is-reporting .result-heading { grid-template-columns: minmax(0, 1fr) 190px; }
+  .evaluer-work-monitor-v3.is-reporting .result-heading h3 { margin-top: 0; font-size: 34px; }
+  .evaluer-work-monitor-v3.is-reporting .result-block-head { display: block; min-height: 0; padding-bottom: 9px; }
+  .evaluer-work-monitor-v3.is-reporting .result-block-head h4 { font-size: 23px; }
+  .evaluer-work-monitor-v3.is-reporting .result-block-head > p { max-width: none; margin-top: 5px; text-align: left; }
+  .evaluer-work-monitor-v3.is-reporting .result-context { grid-template-columns: repeat(4, 1fr); }
+  .evaluer-work-monitor-v3.is-reporting .context-result-item { min-height: 0; padding: 10px 12px; }
+  .evaluer-work-monitor-v3.is-reporting .context-result-item.is-wide { grid-column: 1 / -1; }
+
+  .evaluer-work-monitor-v3.is-reporting .profile-row { grid-template-columns: 200px minmax(0, 1fr) 124px; gap: 16px; padding: 6px 12px; }
+  .evaluer-work-monitor-v3.is-reporting .profile-row .profile-track { grid-column: auto; grid-row: auto; }
+  .evaluer-work-monitor-v3.is-reporting .profile-row.is-head :is(.profile-label, .profile-guard) { display: block; }
+
+  .evaluer-work-monitor-v3.is-reporting .attention-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; border: 0; }
+  .evaluer-work-monitor-v3.is-reporting .attention-card { padding: 12px; gap: 10px; border: 1px solid var(--eval-line-strong); }
+  .evaluer-work-monitor-v3.is-reporting .attention-card > p { font-size: 15px; }
+
+  .evaluer-work-monitor-v3.is-reporting :is(.decision-register, .action-register) { margin-top: 34px; padding: 0; border: 0; background: none; }
+  .evaluer-work-monitor-v3.is-reporting .decision-options label { min-height: 0; }
+
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap { margin-top: 12px; border: 0; }
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap table { display: table; table-layout: fixed; width: 100%; min-width: 0; }
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap thead { display: table-header-group; }
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap tbody { display: table-row-group; }
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap tr { display: table-row; border: 0; }
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap :is(th, td) { display: table-cell; min-width: 0; padding: 7px 8px; border: 1px solid var(--eval-line-strong); font-size: 11px; line-height: 1.4; }
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap th { font-size: 8.5px; }
+  .evaluer-work-monitor-v3.is-reporting .action-table-wrap td::before { content: none; }
+  .evaluer-work-monitor-v3.is-reporting .action-register th { width: 14%; }
+  .evaluer-work-monitor-v3.is-reporting .action-register th:nth-child(1) { width: 34%; }
+  .evaluer-work-monitor-v3.is-reporting .action-register th:nth-child(5) { width: 24%; }
+  .evaluer-work-monitor-v3.is-reporting .action-source { padding: 0 0 4px; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-unit { margin-top: 12px; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-note { margin-top: 9px; font-size: 11px; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-table-wrap th:nth-child(1) { width: 19%; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-table-wrap th:nth-child(2) { width: 33%; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-table-wrap th:nth-child(3) { width: 11%; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-table-wrap th:nth-child(4) { width: 12%; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-table-wrap td small { font-size: 10.5px; }
+  .evaluer-work-monitor-v3.is-reporting .duerp-table-wrap ul { padding-left: 14px; gap: 4px; }
+
+  .evaluer-work-monitor-v3.is-reporting .full-response-details { border-top: 0; }
+  .evaluer-work-monitor-v3.is-reporting .full-response-item { padding: 7px 0; }
+  .evaluer-work-monitor-v3.is-reporting .full-response-item p { font-size: 11px; line-height: 1.4; }
+
+  .evaluer-work-monitor-v3.is-reporting :is(.profile-track, .profile-track *, .response-chip, .guard-chip, .profile-legend i) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .evaluer-work-monitor-v3.is-reporting .decision-options label:has(input:checked) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 </style>
   <link rel="stylesheet" href="/assets/css/assessment-sample.css?v=1.0">
   <link rel="stylesheet" href="/assets/css/page-answers.css?v=1.0">
@@ -3689,7 +3762,7 @@ function renderResults() {
     </div>
   </section>
 
-  <details class="full-response-details"><summary>Les 18 réponses : cliquer sur une ligne pour la modifier</summary>${ALLQ.map((q) => { const r = S.answers[q.code]; return `<button type="button" class="full-response-item is-button" data-edit="${q.di}"><span>Q${q.n}</span><p>${esc(qText(q))}</p><strong class="${num(r) >= 3 ? "is-high" : ""}">${esc(ansLabel(r))}</strong></button>`; }).join("")}</details>`;
+  <details class="full-response-details" id="allAnswers"><summary><span>Les 18 réponses<span class="screen-only"> : cliquer sur une ligne pour la modifier</span></span></summary>${ALLQ.map((q) => { const r = S.answers[q.code]; return `<button type="button" class="full-response-item is-button" data-edit="${q.di}"><span>Q${q.n}</span><p>${esc(qText(q))}</p><strong class="${num(r) >= 3 ? "is-high" : ""}">${esc(ansLabel(r))}</strong></button>`; }).join("")}</details>`;
   $("#exportPreview").textContent = buildReport().slice(0, 1500) + "\n…";
 }
 
@@ -3763,6 +3836,7 @@ function render() {
   else renderResults();
   app.classList.toggle("is-meeting", S.meeting && S.view === "eval");
   document.body.classList.toggle("is-evaluating", S.view === "eval");
+  document.body.classList.toggle("is-reporting", S.view === "results");
 }
 
 /* Événements */
@@ -3822,6 +3896,24 @@ document.addEventListener("input", (e) => {
 document.addEventListener("dragover", (e) => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.add("is-over"); } });
 document.addEventListener("dragleave", (e) => { const d = e.target.closest && e.target.closest("#drop"); if (d) d.classList.remove("is-over"); });
 document.addEventListener("drop", (e) => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.remove("is-over"); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f); } });
+
+/* Impression de l’étape 3 : les champs deviennent du texte, les 18 réponses s’ouvrent */
+function preparePrint() {
+  restorePrint();
+  if (S.view !== "results") return;
+  const empty = { measure: "Mesure à préciser", owner: "À désigner", due: "À fixer", evidence: "À préciser" };
+  const show = (el, text) => { const d = document.createElement("div"); d.className = "print-field-value"; d.textContent = text; el.before(d); };
+  view.querySelectorAll("[data-f]").forEach((el) => { const k = el.dataset.f, v = el.value.trim(); show(el, v ? (k === "due" ? fmtDate(v) : v) : empty[k] || ""); });
+  view.querySelectorAll("[data-prio]").forEach((el) => show(el, el.selectedOptions[0].textContent));
+  show($("#rationale"), S.rationale.trim() || "Non renseignés.");
+  const all = $("#allAnswers"); all.dataset.wasOpen = all.open ? "oui" : "non"; all.open = true;
+}
+function restorePrint() {
+  view.querySelectorAll(".print-field-value").forEach((el) => el.remove());
+  const all = $("#allAnswers"); if (all && all.dataset.wasOpen) { all.open = all.dataset.wasOpen === "oui"; delete all.dataset.wasOpen; }
+}
+window.addEventListener("beforeprint", preparePrint);
+window.addEventListener("afterprint", restorePrint);
 
 render();
 })();
