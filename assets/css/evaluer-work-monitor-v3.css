@@ -465,6 +465,17 @@
 .usage-grid small { display: block; }
 .usage-grid strong { font-size: 12px; }
 .usage-grid small { margin-top: 5px; color: var(--eval-muted); font-size: 10px; line-height: 1.35; }
+/* Place the task within the job: four optional questions, no score */
+.work-context { display: grid; gap: 26px; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--eval-brick); }
+.work-context h4 { margin: 0 0 6px; font-family: Newsreader, Georgia, serif; font-size: 26px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
+.work-context-head p { margin: 0; }
+.work-context .usage-grid.is-two { grid-template-columns: 1fr 1fr; }
+.work-share { display: flex; align-items: center; gap: 10px; }
+.field .work-share input { width: 110px; }
+.field .work-share input:disabled { background: var(--eval-paper-deep); }
+.field label.work-unknown { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 4px 0 0; font-weight: 500; cursor: pointer; }
+.field .work-unknown input { width: 17px; height: 17px; min-height: 0; margin: 0; flex: 0 0 17px; }
+.work-note { margin: 6px 0 0; color: var(--eval-brick); }
 .followup-context {
   margin: 3px 0 0;
   padding: 22px;
@@ -954,7 +965,8 @@
   .followup-context-grid { grid-template-columns: 1fr; }
   .followup-context-grid .field-full { grid-column: auto; }
   .followup-period > div { grid-template-columns: auto minmax(0, 1fr); }
-  .usage-grid { grid-template-columns: 1fr; }
+  .usage-grid,
+  .work-context .usage-grid.is-two { grid-template-columns: 1fr; }
   .usage-grid label { min-height: 74px; }
   .question-heading h3 { font-size: 36px; }
   .question-card { padding: 19px 15px; }
