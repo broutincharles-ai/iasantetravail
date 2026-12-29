@@ -590,4 +590,4 @@
 /* New static pages expose the skip link only when reached by keyboard. */
 body:is(.ai-safety-home,.ai-safety-pathway,.ai-safety-publications) > .skip-link{position:fixed;top:8px;left:16px;z-index:10000;padding:10px 16px;background:#faf7f0;color:#171a18;transform:translateY(-200%);text-underline-offset:3px}
 body:is(.ai-safety-home,.ai-safety-pathway,.ai-safety-publications) > .skip-link:focus{transform:translateY(0);outline:3px solid #87301f;outline-offset:2px}
-@media print{body:is(.ai-safety-home,.ai-safety-pathway,.ai-safety-publications) > .skip-link{display:none}}
+@media print{.skip-link{display:none!important}}

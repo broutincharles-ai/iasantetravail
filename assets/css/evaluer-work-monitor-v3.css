@@ -1055,7 +1055,10 @@
   .evaluer-work-monitor-v3 .assessment-app,
   .evaluer-work-monitor-v3 .assessment-workspace,
   .evaluer-work-monitor-v3 #resultsView { padding: 0 !important; border: 0 !important; background: #fff !important; box-shadow: none !important; }
-  .evaluer-work-monitor-v3 #resultsView { display: block !important; }
+  .evaluer-work-monitor-v3 #resultsView { display: block !important; padding: 0 2px !important; }
+  .evaluer-work-monitor-v3 .result-context { grid-template-columns: repeat(4, 1fr); }
+  .evaluer-work-monitor-v3 .context-result-item { min-height: 0; padding: 10px 12px; break-inside: avoid; }
+  .evaluer-work-monitor-v3 .context-result-item.is-wide { grid-column: span 2; }
   .evaluer-work-monitor-v3 .action-table-wrap { overflow: visible; }
   .evaluer-work-monitor-v3 .action-table-wrap table { min-width: 0; }
   .evaluer-work-monitor-v3 .action-cell-owner input,
