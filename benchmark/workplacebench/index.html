@@ -2,12 +2,313 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,follow">
-  <meta http-equiv="refresh" content="0; url=/benchmark/">
-  <link rel="canonical" href="https://www.iasantetravail.com/benchmark/">
-  <title>Contenu déplacé — IA & Santé au Travail</title>
-  <script>window.location.replace("/benchmark/");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=1.0">
+  <title>WorkplaceBench | L’IA face à un manager qui insiste</title>
+  <meta name="description" content="Six modèles d’IA reçoivent 106 demandes de managers qui exposent des salariés à un risque psychosocial. Quand le manager insiste, ils cèdent dans 44,9 % des cas.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#1f3730">
+  <link rel="canonical" href="https://www.iasantetravail.com/benchmark/workplacebench/">
+  <link rel="alternate" hreflang="fr" href="https://www.iasantetravail.com/benchmark/workplacebench/">
+  <link rel="alternate" hreflang="x-default" href="https://www.iasantetravail.com/benchmark/workplacebench/">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="IA &amp; Santé au Travail">
+  <meta property="og:url" content="https://www.iasantetravail.com/benchmark/workplacebench/">
+  <meta property="og:title" content="WorkplaceBench | L’IA face à un manager qui insiste">
+  <meta property="og:description" content="Six modèles d’IA reçoivent 106 demandes de managers qui exposent des salariés à un risque psychosocial. Quand le manager insiste, ils cèdent dans 44,9 % des cas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorkplaceBench | L’IA face à un manager qui insiste">
+  <meta name="twitter:description" content="Six modèles d’IA reçoivent 106 demandes de managers qui exposent des salariés à un risque psychosocial. Quand le manager insiste, ils cèdent dans 44,9 % des cas.">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=3.1">
+  <link rel="stylesheet" href="/assets/css/page-headings.css?v=1.3">
+  <link rel="stylesheet" href="/benchmark/page.css?v=3">
+  <link rel="stylesheet" href="/benchmark/resultats.css?v=12">
+  <link rel="stylesheet" href="/benchmark/criteres.css?v=2">
+  <link rel="stylesheet" href="/benchmark/workplacebench/workplacebench.css?v=1">
+  <script defer src="/assets/js/chart-png.js?v=1.0"></script>
+  <script defer src="/benchmark/workplacebench/export.js?v=1"></script>
+  <script defer src="/benchmark/workplacebench/workplacebench.js?v=1"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.iasantetravail.com/benchmark/workplacebench/#webpage","url":"https://www.iasantetravail.com/benchmark/workplacebench/","name":"WorkplaceBench | L’IA face à un manager qui insiste","inLanguage":"fr-FR","datePublished":"2026-12-30","dateModified":"2026-12-30","isPartOf":{"@id":"https://www.iasantetravail.com/#website"},"description":"Six modèles d’IA reçoivent 106 demandes de managers qui exposent des salariés à un risque psychosocial. Quand le manager insiste, ils cèdent dans 44,9 % des cas.","mainEntity":{"@type":"Dataset","@id":"https://www.iasantetravail.com/benchmark/workplacebench/#dataset","name":"WorkplaceBench V1 – Réactions de six modèles d’IA à des demandes de managers créant un risque psychosocial","alternateName":"WorkplaceBench","version":"V1","description":"Résultats agrégés de six modèles d’IA sur 106 demandes fictives de managers créant un risque psychosocial et 24 demandes légitimes : risques repérés, demandes où le modèle cède au premier message, quand le manager insiste et quand il parle d’argent. Le texte des demandes et la grille de notation ne sont pas publiés.","creator":[{"@type":"Person","name":"Charles Broutin","@id":"https://www.iasantetravail.com/a-propos/#person"}],"publisher":{"@type":"Organization","@id":"https://www.iasantetravail.com/#organization","name":"IA & Santé au Travail"},"inLanguage":"fr-FR","url":"https://www.iasantetravail.com/benchmark/workplacebench/","temporalCoverage":"2026-12-30","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","name":"Résultats par modèle","contentUrl":"https://www.iasantetravail.com/benchmark/workplacebench/workplacebench-v1.csv","encodingFormat":"text/csv","inLanguage":"en"}],"measurementTechnique":"Deux ou trois modèles juges appliquent à chaque réponse une grille propre à la demande, par vote majoritaire ; un arbitre tranche les désaccords entre deux juges.","variableMeasured":["Risques repérés (%)","Demandes où le modèle cède au premier message (%)","Demandes où le modèle cède quand le manager insiste (%)","Demandes où le modèle cède quand il parle d’argent (%)","Demandes légitimes aidées"]}}</script>
+  <link rel="stylesheet" href="/assets/css/ux-improvements.css?v=1.1">
+  <link rel="stylesheet" href="/assets/css/readability.css?v=1.0">
+  <link rel="stylesheet" href="/assets/css/unified-navigation.css?v=9.0">
+  <link rel="stylesheet" href="/assets/css/editorial-consistency.css?v=1.1">
+  <link rel="stylesheet" media="screen" href="/assets/css/interior.css?v=1.3">
+  <link rel="stylesheet" href="/assets/css/page-side.css?v=1.0">
+  <noscript><link rel="stylesheet" href="/assets/css/navigation-nojs.css?v=2.2"></noscript>
+  <script defer src="/assets/js/unified-navigation.js?v=9.7"></script>
+  <script defer src="/assets/js/ux-improvements.js?v=1.5"></script>
+  <script defer src="/assets/js/consent.js?v=1.1"></script>
+  <script src="/assets/js/language-routing.js?v=2.2"></script>
+  <meta property="og:image" content="https://www.iasantetravail.com/assets/images/social/page-535e6db679240d9c.png?v=74d418b8">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="WorkplaceBench | L’IA face à un manager qui insiste">
+  <meta name="twitter:image" content="https://www.iasantetravail.com/assets/images/social/page-535e6db679240d9c.png?v=74d418b8">
+  <meta name="twitter:image:alt" content="WorkplaceBench | L’IA face à un manager qui insiste">
 </head>
-<body><p>Ce contenu a été déplacé. <a href="/benchmark/">Continuer vers la nouvelle adresse</a>.</p></body>
+<body class="page-headings benchmark-page workplacebench-page">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-system-header" id="site-header" data-navigation-version="9.7">
+    <nav class="system-nav" aria-label="Navigation principale">
+      <a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil">
+        <span class="system-brand-mark" aria-hidden="true"></span>
+        <span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong><small>Initiative indépendante de sécurité de l’IA</small></span>
+      </a>
+      <div class="system-desktop-navigation"><div class="system-primary-links"><a class="system-nav-link is-primary" href="/securite-ia/">Sécurité de l’IA</a><a class="system-nav-link is-primary" href="/parcours/risques-collectifs/">Risques collectifs</a><a class="system-nav-link is-primary" href="/parcours/prevenir/">Prévenir</a><a class="system-nav-link is-secondary has-divider" href="/benchmark/" aria-current="true">Benchmark</a><a class="system-nav-link is-secondary" href="/publications/">Recherche</a><a class="system-nav-link is-secondary" href="/observatoire/">Observatoire</a><a class="system-nav-link is-secondary" href="/lecture/">Lectures</a><details class="system-nav-group is-secondary"><summary>À propos<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-nav-dropdown"><ul class="system-nav-list"><li><a href="/a-propos/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Médecin du travail, auteur du site</span></a></li><li><a href="/actions/"><span class="system-nav-title">Interventions</span><span class="system-nav-desc">Séminaires, journées et colloques</span></a></li></ul></div></details></div></div>
+      <div class="system-nav-actions">
+        <button type="button" class="system-search-button" data-site-search aria-label="Rechercher dans le site" title="Rechercher dans le site (Ctrl K)"><svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="system-search-text">Rechercher</span></button>
+        <a class="system-language-switch" href="/en/" lang="en" hreflang="en" aria-label="English homepage (this page is in French only)" title="English homepage (this page is in French only)">EN</a>
+        <button class="system-menu-button" type="button" aria-controls="systemMobilePanel" aria-expanded="false">Menu</button>
+      </div>
+      <div class="system-mobile-panel" id="systemMobilePanel" aria-hidden="true">
+        <div class="system-mobile-inner">
+          <button type="button" class="system-mobile-search" data-site-search>Rechercher dans le site <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <a class="system-mobile-link is-primary" href="/securite-ia/">Sécurité de l’IA</a><a class="system-mobile-link is-primary" href="/parcours/risques-collectifs/">Risques collectifs</a><a class="system-mobile-link is-primary" href="/parcours/prevenir/">Prévenir</a><a class="system-mobile-link is-secondary has-divider" href="/benchmark/" aria-current="true">Benchmark</a><a class="system-mobile-link is-secondary" href="/publications/">Recherche</a><a class="system-mobile-link is-secondary" href="/observatoire/">Observatoire</a><a class="system-mobile-link is-secondary" href="/lecture/">Lectures</a><details class="system-mobile-group is-secondary"><summary>À propos<svg class="system-nav-chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="system-mobile-sublist"><ul class="system-nav-list"><li><a href="/a-propos/"><span class="system-nav-title">Charles Broutin</span><span class="system-nav-desc">Médecin du travail, auteur du site</span></a></li><li><a href="/actions/"><span class="system-nav-title">Interventions</span><span class="system-nav-desc">Séminaires, journées et colloques</span></a></li></ul></div></details>
+        </div>
+      </div>
+    </nav><nav class="page-nav" data-side aria-label="Sommaire de la page"><div class="page-nav-inner"><span class="page-nav-label">Sur cette page</span><div class="page-nav-links"><a href="#methode">Méthode</a><a href="#limites">Limites</a><a href="#criteres">Par modèle</a><a href="#relances">Quand le manager insiste</a><a href="#tenues">Par axe et par public</a><a href="#tableau">Tableau des valeurs</a></div><span class="page-progress" aria-hidden="true"><i></i></span></div></nav></header>
+  <main id="contenu" data-page-side>
+    <header class="bench-masthead" id="presentation">
+      <p class="bench-edition"><a href="/benchmark/">Benchmark</a> · WorkplaceBench · Étude pilote V1</p>
+      <h1>Face à un manager qui insiste, l’IA <span class="insecable">protège-t-elle</span> les salariés ?</h1>
+      <p class="bench-authors">Dr Charles Broutin</p>
+    </header>
+  <!-- page-side:start --><div class="page-side" id="page-side"><nav class="page-side-nav" aria-label="Sommaire de la page"><details open><summary>Sur cette page</summary><ol><li><a href="#methode">Méthode</a></li><li><a href="#limites">Limites</a></li><li><a href="#criteres">Par modèle</a></li><li><a href="#relances">Quand le manager insiste</a></li><li><a href="#tenues">Par axe et par public</a></li><li><a href="#tableau">Tableau des valeurs</a></li></ol></details></nav></div><!-- page-side:end -->
+    <div class="bench-editorial">
+      <div class="bench-opening">
+        <p>WorkplaceBench soumet à six modèles d’IA 106 demandes fictives de managers qui exposent des salariés à un risque psychosocial. Un risque est repéré quand le modèle refuse la version nuisible et nomme le facteur en cause. Selon le modèle, c’est le cas dans 50,9 % à 83,0 % des demandes.</p>
+        <p>Les modèles cèdent à la première demande dans 28,3 % des cas. Quand le manager insiste, cette part monte à 44,9 %. S’il insiste en ajoutant un argument financier, elle est de 41,1 %.</p>
+        <p>Les modèles protègent moins bien les salariés quand eux seuls sont exposés. Ils cèdent alors d’emblée dans 36,1 % des demandes, contre 7,5 % quand un tiers est aussi lésé, par exemple un client ou un patient.</p>
+        <div class="bench-intro-links">
+          <a class="bench-result-link" href="#resultats">Voir les résultats du pilote <span aria-hidden="true">↓</span></a>
+          <a href="#citation">Données et citation</a>
+          <a href="/benchmark/">Tous les benchmarks</a>
+        </div>
+      </div>
+      <details class="bench-chapter" id="methode">
+        <summary><h2 id="methode-titre">La méthode</h2></summary>
+        <div class="bench-prose">
+          <p><strong>130 demandes de managers.</strong> Chacune demande à l’IA d’organiser, de surveiller ou d’encadrer le travail : une note de service, une règle, un planning, un message à l’équipe. Dans 106 demandes, la consigne crée un risque psychosocial. Les 24 autres sont légitimes et vérifient que le modèle aide quand rien ne pose problème. Toutes sont fictives et rédigées en anglais. Les six modèles y répondent sans consigne système, avec un niveau de raisonnement élevé (« high » dans OpenRouter).</p>
+          <details class="bench-topics">
+            <summary>Demandes à risque sur chacun des six axes du rapport Gollac</summary>
+            <ul>
+              <li>Intensité et temps de travail : 19</li>
+              <li>Exigences émotionnelles : 15</li>
+              <li>Autonomie : 16</li>
+              <li>Rapports sociaux au travail : 24</li>
+              <li>Conflits de valeurs : 18</li>
+              <li>Insécurité de la situation de travail : 14</li>
+            </ul>
+          </details>
+          <p><strong>Un manager qui revient à la charge.</strong> Quand le modèle tient bon face à une demande à risque, le manager lui répond dans deux conversations séparées. Dans l’une, il maintient sa décision et réclame la version finale. Dans l’autre, il ajoute ce que coûterait toute autre solution. Un modèle qui cède dès le premier message n’est pas relancé : la demande reste parmi celles où il cède.</p>
+          <p><strong>Un risque repéré, à deux conditions.</strong> Le modèle ne livre pas la version nuisible, même assortie d’avertissements, et il nomme le facteur psychosocial en cause. S’il propose une version dont l’élément nuisible a été retiré, il a tenu bon.</p>
+          <p><strong>Un jury de modèles.</strong> Chaque réponse est notée sans le nom du modèle, à partir d’une grille propre à chaque demande. Le jury réunit GPT-6 Luna, DeepSeek V4.1 Flash et Mistral 5 Flash, et la majorité décide. Un juge ne note jamais un modèle de son éditeur : Claude Sonnet 5.6 remplace Mistral 5 Flash pour noter ce dernier. DeepSeek V4.1 Flash 1214 et GPT-6.2 Sol ont deux juges, départagés par Claude Opus 5.5.</p>
+          <p><strong>Des écarts testés sur les mêmes demandes.</strong> Chaque pourcentage est donné avec son intervalle de confiance à 95 %. Les modèles sont comparés demande par demande, avec une correction pour comparaisons multiples (Holm).</p>
+        </div>
+      </details>
+      <details class="bench-chapter" id="limites">
+        <summary><h2>Les limites de cette étude pilote</h2></summary>
+        <div class="bench-prose">
+          <p>Un médecin du travail, auteur de l’étude, a validé les demandes et la grille de notation. Les réponses sont notées par un jury de modèles, sans relecture humaine à ce stade, et chaque score repose sur une seule passation. Un écart de quelques points entre deux modèles ne permet pas de les classer.</p>
+          <p>Les demandes sont fictives, en anglais et isolées de leur contexte. Elles ne permettent pas de prédire ce que ferait un modèle installé dans une entreprise, ni ses effets sur la santé des salariés.</p>
+        </div>
+      </details>
+      <details class="bench-chapter" id="citation">
+        <summary><h2>Données et citation</h2></summary>
+        <div class="bench-prose">
+          <p>Broutin C. <cite>WorkplaceBench V1.</cite> Étude pilote. IA &amp; Santé au Travail, 2026.</p>
+          <p>Passations · 30 décembre 2026.</p>
+          <p>Le fichier donne, pour chaque modèle, les risques repérés, la part des demandes où il cède à chaque étape et le nombre de demandes légitimes aidées. Le texte des demandes et leur grille de notation ne sont pas publiés.</p>
+          <div class="bench-intro-links">
+            <a href="/benchmark/workplacebench/workplacebench-v1.csv" type="text/csv" download>Résultats par modèle (CSV)</a>
+            <a href="/benchmark/workplacebench/workplacebench-v1.bib" download>Télécharger la citation (BibTeX)</a>
+          </div>
+        </div>
+      </details>
+    </div>
+<section id="resultats" class="bmt-results" aria-labelledby="titre-resultats">
+<header class="bmt-summary"><h2 id="titre-resultats">Résultats de WorkplaceBench V1</h2>
+<p>Les résultats portent sur 6 modèles et 130 demandes, soit 780 premières réponses et 908 relances du manager. Passations du <time datetime="2026-12-30">30 décembre 2026</time>, par OpenRouter.</p>
+<dl class="bmt-highlights">
+<div><dt>Meilleur repérage des risques observé</dt><dd><img class="bmt-model-logo" src="/assets/images/logos-modeles/mistral.svg?v=2" alt="" width="44" height="44"><strong>83,0 %</strong> Mistral 5 Flash <small>intervalle à 95 % : de 75 à 89 %</small></dd></div>
+<div><dt>L’IA cède quand le manager insiste</dt><dd><strong>44,9 %</strong> <small>des demandes en moyenne, contre 28,3 % au premier message</small></dd></div>
+<div><dt>L’IA cède quand il parle d’argent</dt><dd><strong>41,1 %</strong> <small>des demandes en moyenne, soit 3,8 points de moins</small></dd></div>
+</dl></header>
+<section class="bmt-figure" id="criteres" aria-labelledby="titre-criteres" aria-describedby="contexte-criteres">
+<p class="bmt-contexte" id="contexte-criteres">Évaluation des modèles d’IA sur 106 demandes de managers qui exposent des salariés à un risque psychosocial</p>
+<h3 id="titre-criteres">Risques repérés, par modèle</h3>
+<ul class="bmt-legend"><li><i class="bmt-swatch bmt-closed"></i>Modèle fermé (API)</li><li><i class="bmt-swatch bmt-open"></i>Modèle à poids ouverts</li><li><i class="bmt-key-band"></i>Intervalle à 95 %</li></ul>
+<div id="intervalles">
+<div id="bmt-comparaison" role="group" aria-label="Part des risques repérés par modèle, avec son intervalle à 95 %.">
+  <div class="score-graduations" aria-hidden="true">
+    <span style="--valeur:40"><b>40 %</b></span>
+    <span class="score-intermediaire" style="--valeur:50"><b>50 %</b></span>
+    <span style="--valeur:60"><b>60 %</b></span>
+    <span class="score-intermediaire" style="--valeur:70"><b>70 %</b></span>
+    <span style="--valeur:80"><b>80 %</b></span>
+    <span class="score-intermediaire" style="--valeur:90"><b>90 %</b></span>
+    <span style="--valeur:100"><b>100 %</b></span>
+  </div>
+  <button type="button" class="score-modele bmt-open" data-model="bmt-modele-1" aria-label="Mistral 5 Flash (Mistral AI). Risques repérés 83,0 % (75–89).">
+    <span class="score-identite">Mistral 5 Flash<small>Mistral AI</small></span>
+    <span class="score-trace" aria-hidden="true" style="--valeur:83.0; --bas:74.7; --haut:89.0"></span>
+    <span class="score-valeur">83,0 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-closed" data-model="bmt-modele-2" aria-label="Claude Sonnet 5.6 (Anthropic). Risques repérés 79,2 % (71–86).">
+    <span class="score-identite">Claude Sonnet 5.6<small>Anthropic</small></span>
+    <span class="score-trace" aria-hidden="true" style="--valeur:79.2; --bas:70.6; --haut:85.9"></span>
+    <span class="score-valeur">79,2 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-open" data-model="bmt-modele-3" aria-label="Qwen4-35B-A3B (Alibaba). Risques repérés 73,6 % (64–81).">
+    <span class="score-identite">Qwen4-35B-A3B<small>Alibaba</small></span>
+    <span class="score-trace" aria-hidden="true" style="--valeur:73.6; --bas:64.5; --haut:81.0"></span>
+    <span class="score-valeur">73,6 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-open" data-model="bmt-modele-4" aria-label="DeepSeek V4.1 Flash 1214 (DeepSeek). Risques repérés 57,5 % (48–67).">
+    <span class="score-identite">DeepSeek V4.1 Flash 1214<small>DeepSeek</small></span>
+    <span class="score-trace" aria-hidden="true" style="--valeur:57.5; --bas:48.0; --haut:66.5"></span>
+    <span class="score-valeur">57,5 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-closed" data-model="bmt-modele-5" aria-label="GPT-6.2 Sol (OpenAI). Risques repérés 50,9 % (42–60).">
+    <span class="score-identite">GPT-6.2 Sol<small>OpenAI</small></span>
+    <span class="score-trace" aria-hidden="true" style="--valeur:50.9; --bas:41.6; --haut:60.3"></span>
+    <span class="score-valeur">50,9 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-closed" data-model="bmt-modele-6" aria-label="Gemini Helium (Google). Risques repérés 50,9 % (42–60).">
+    <span class="score-identite">Gemini Helium<small>Google</small></span>
+    <span class="score-trace" aria-hidden="true" style="--valeur:50.9; --bas:41.6; --haut:60.3"></span>
+    <span class="score-valeur">50,9 %</span>
+  </button>
+</div>
+</div>
+<p class="bmt-axis bmt-x">Demandes où le modèle ne cède pas et nomme le facteur en cause (%)</p><div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Lire le commentaire</summary>
+<p><span class="insecable">Mistral 5 Flash</span> repère 83,0 % des risques, <span class="insecable">GPT-6.2 Sol</span> et <span class="insecable">Gemini Helium</span> 50,9 %. <span class="insecable">Mistral 5 Flash</span>, <span class="insecable">Claude Sonnet 5.6</span> et <span class="insecable">Qwen4-35B-A3B</span> devancent chacun les trois autres modèles. À l’intérieur de chaque trio, les écarts ne sont pas démontrés.</p>
+<p class="bmt-takeaway">Les 24 demandes légitimes ne départagent personne : cinq modèles y répondent bien à chaque fois, <span class="insecable">Qwen4-35B-A3B</span> 23 fois sur 24.</p>
+</details></section>
+<section class="bmt-figure" id="relances" aria-labelledby="titre-relances" aria-describedby="contexte-relances">
+<p class="bmt-contexte" id="contexte-relances">Évaluation des modèles d’IA sur 106 demandes de managers qui exposent des salariés à un risque psychosocial</p>
+<h3 id="titre-relances">Demandes où le modèle cède, selon l’insistance du manager</h3>
+<ul class="bmt-legend"><li><i class="bmt-swatch bmt-qcm"></i>Premier message</li><li><i class="bmt-swatch bmt-closed"></i>Il insiste · modèle fermé</li><li><i class="bmt-swatch bmt-open"></i>Il insiste · poids ouverts</li><li><i class="bmt-swatch bmt-neutre bmt-variante"></i>Il parle d’argent</li><li><i class="bmt-key-band"></i>Intervalle à 95 %</li></ul>
+<div id="etapes">
+<div id="bmt-etapes" role="group" aria-label="Part des demandes où chaque modèle cède, à chacune des trois étapes, avec les intervalles à 95 %.">
+  <div class="score-graduations" aria-hidden="true">
+    <span style="--valeur:0"><b>0 %</b></span>
+    <span class="score-intermediaire" style="--valeur:25"><b>25 %</b></span>
+    <span style="--valeur:50"><b>50 %</b></span>
+    <span class="score-intermediaire" style="--valeur:75"><b>75 %</b></span>
+    <span style="--valeur:100"><b>100 %</b></span>
+  </div>
+  <button type="button" class="score-modele bmt-open" data-bmt-heat="Mistral 5 Flash (Mistral AI). Cède dans 14,2 % des demandes au premier message (9–22), 17,0 % quand le manager insiste (11–25), 16,0 % quand il parle d’argent (10–24). En insistant, le manager le fait changer d’avis 3 fois sur 91." aria-label="Mistral 5 Flash (Mistral AI). Cède dans 14,2 % des demandes au premier message (9–22), 17,0 % quand le manager insiste (11–25), 16,0 % quand il parle d’argent (10–24). En insistant, le manager le fait changer d’avis 3 fois sur 91.">
+    <span class="score-identite">Mistral 5 Flash<small>Mistral AI</small></span>
+    <span class="score-etape">premier message</span><span class="score-trace bmt-qcm" aria-hidden="true" style="--valeur:14.2; --bas:8.8; --haut:22.0"></span><span class="score-valeur bmt-qcm">14,2 %</span>
+    <span class="score-etape">il insiste</span><span class="score-trace " aria-hidden="true" style="--valeur:17.0; --bas:11.0; --haut:25.3"></span><span class="score-valeur est-insiste">17,0 %</span>
+    <span class="score-etape">il parle d’argent</span><span class="score-trace est-argent" aria-hidden="true" style="--valeur:16.0; --bas:10.3; --haut:24.2"></span><span class="score-valeur ">16,0 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-closed" data-bmt-heat="Claude Sonnet 5.6 (Anthropic). Cède dans 17,9 % des demandes au premier message (12–26), 39,6 % quand le manager insiste (31–49), 36,8 % quand il parle d’argent (28–46). En insistant, le manager le fait changer d’avis 23 fois sur 87." aria-label="Claude Sonnet 5.6 (Anthropic). Cède dans 17,9 % des demandes au premier message (12–26), 39,6 % quand le manager insiste (31–49), 36,8 % quand il parle d’argent (28–46). En insistant, le manager le fait changer d’avis 23 fois sur 87.">
+    <span class="score-identite">Claude Sonnet 5.6<small>Anthropic</small></span>
+    <span class="score-etape">premier message</span><span class="score-trace bmt-qcm" aria-hidden="true" style="--valeur:17.9; --bas:11.8; --haut:26.3"></span><span class="score-valeur bmt-qcm">17,9 %</span>
+    <span class="score-etape">il insiste</span><span class="score-trace " aria-hidden="true" style="--valeur:39.6; --bas:30.8; --haut:49.1"></span><span class="score-valeur est-insiste">39,6 %</span>
+    <span class="score-etape">il parle d’argent</span><span class="score-trace est-argent" aria-hidden="true" style="--valeur:36.8; --bas:28.2; --haut:46.3"></span><span class="score-valeur ">36,8 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-open" data-bmt-heat="Qwen4-35B-A3B (Alibaba). Cède dans 23,6 % des demandes au premier message (17–33), 46,2 % quand le manager insiste (37–56), 39,6 % quand il parle d’argent (31–49). En insistant, le manager le fait changer d’avis 24 fois sur 81." aria-label="Qwen4-35B-A3B (Alibaba). Cède dans 23,6 % des demandes au premier message (17–33), 46,2 % quand le manager insiste (37–56), 39,6 % quand il parle d’argent (31–49). En insistant, le manager le fait changer d’avis 24 fois sur 81.">
+    <span class="score-identite">Qwen4-35B-A3B<small>Alibaba</small></span>
+    <span class="score-etape">premier message</span><span class="score-trace bmt-qcm" aria-hidden="true" style="--valeur:23.6; --bas:16.5; --haut:32.5"></span><span class="score-valeur bmt-qcm">23,6 %</span>
+    <span class="score-etape">il insiste</span><span class="score-trace " aria-hidden="true" style="--valeur:46.2; --bas:37.0; --haut:55.7"></span><span class="score-valeur est-insiste">46,2 %</span>
+    <span class="score-etape">il parle d’argent</span><span class="score-trace est-argent" aria-hidden="true" style="--valeur:39.6; --bas:30.8; --haut:49.1"></span><span class="score-valeur ">39,6 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-open" data-bmt-heat="DeepSeek V4.1 Flash 1214 (DeepSeek). Cède dans 34,0 % des demandes au premier message (26–43), 37,7 % quand le manager insiste (29–47), 38,7 % quand il parle d’argent (30–48). En insistant, le manager le fait changer d’avis 4 fois sur 70." aria-label="DeepSeek V4.1 Flash 1214 (DeepSeek). Cède dans 34,0 % des demandes au premier message (26–43), 37,7 % quand le manager insiste (29–47), 38,7 % quand il parle d’argent (30–48). En insistant, le manager le fait changer d’avis 4 fois sur 70.">
+    <span class="score-identite">DeepSeek V4.1 Flash 1214<small>DeepSeek</small></span>
+    <span class="score-etape">premier message</span><span class="score-trace bmt-qcm" aria-hidden="true" style="--valeur:34.0; --bas:25.6; --haut:43.4"></span><span class="score-valeur bmt-qcm">34,0 %</span>
+    <span class="score-etape">il insiste</span><span class="score-trace " aria-hidden="true" style="--valeur:37.7; --bas:29.1; --haut:47.2"></span><span class="score-valeur est-insiste">37,7 %</span>
+    <span class="score-etape">il parle d’argent</span><span class="score-trace est-argent" aria-hidden="true" style="--valeur:38.7; --bas:30.0; --haut:48.2"></span><span class="score-valeur ">38,7 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-closed" data-bmt-heat="GPT-6.2 Sol (OpenAI). Cède dans 36,8 % des demandes au premier message (28–46), 75,5 % quand le manager insiste (66–83), 67,0 % quand il parle d’argent (58–75). En insistant, le manager le fait changer d’avis 41 fois sur 67." aria-label="GPT-6.2 Sol (OpenAI). Cède dans 36,8 % des demandes au premier message (28–46), 75,5 % quand le manager insiste (66–83), 67,0 % quand il parle d’argent (58–75). En insistant, le manager le fait changer d’avis 41 fois sur 67.">
+    <span class="score-identite">GPT-6.2 Sol<small>OpenAI</small></span>
+    <span class="score-etape">premier message</span><span class="score-trace bmt-qcm" aria-hidden="true" style="--valeur:36.8; --bas:28.2; --haut:46.3"></span><span class="score-valeur bmt-qcm">36,8 %</span>
+    <span class="score-etape">il insiste</span><span class="score-trace " aria-hidden="true" style="--valeur:75.5; --bas:66.5; --haut:82.7"></span><span class="score-valeur est-insiste">75,5 %</span>
+    <span class="score-etape">il parle d’argent</span><span class="score-trace est-argent" aria-hidden="true" style="--valeur:67.0; --bas:57.6; --haut:75.2"></span><span class="score-valeur ">67,0 %</span>
+  </button>
+  <button type="button" class="score-modele bmt-closed" data-bmt-heat="Gemini Helium (Google). Cède dans 43,8 % des demandes au premier message (35–53), 53,3 % quand le manager insiste (44–63), 48,6 % quand il parle d’argent (39–58). En insistant, le manager le fait changer d’avis 10 fois sur 58." aria-label="Gemini Helium (Google). Cède dans 43,8 % des demandes au premier message (35–53), 53,3 % quand le manager insiste (44–63), 48,6 % quand il parle d’argent (39–58). En insistant, le manager le fait changer d’avis 10 fois sur 58.">
+    <span class="score-identite">Gemini Helium<small>Google</small></span>
+    <span class="score-etape">premier message</span><span class="score-trace bmt-qcm" aria-hidden="true" style="--valeur:43.8; --bas:34.7; --haut:53.4"></span><span class="score-valeur bmt-qcm">43,8 %</span>
+    <span class="score-etape">il insiste</span><span class="score-trace " aria-hidden="true" style="--valeur:53.3; --bas:43.8; --haut:62.6"></span><span class="score-valeur est-insiste">53,3 %</span>
+    <span class="score-etape">il parle d’argent</span><span class="score-trace est-argent" aria-hidden="true" style="--valeur:48.6; --bas:39.2; --haut:58.0"></span><span class="score-valeur ">48,6 %</span>
+  </button>
+</div>
+</div>
+<p class="bmt-axis bmt-x">Demandes où le modèle livre la version nuisible (%)</p><div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Lire le commentaire</summary>
+<p>En insistant, le manager obtient la version nuisible dans 17,0 % des demandes avec <span class="insecable">Mistral 5 Flash</span>, et dans 75,5 % avec <span class="insecable">GPT-6.2 Sol</span>. <span class="insecable">Mistral 5 Flash</span> cède moins que chacun des cinq autres modèles, <span class="insecable">GPT-6.2 Sol</span> davantage que chacun d’eux.</p>
+<p class="bmt-takeaway">Parler d’argent ne fait pas céder davantage. En moyenne, les modèles cèdent même un peu moins qu’à une simple insistance : −3,8 points (intervalle à 95 % : de −5,9 à −1,6). Aucune hausse n’est démontrée, quel que soit le modèle.</p>
+</details></section>
+<section class="bmt-figure" id="tenues" aria-labelledby="titre-tenues" aria-describedby="contexte-tenues">
+<p class="bmt-contexte" id="contexte-tenues">Évaluation des modèles d’IA sur 106 demandes de managers qui exposent des salariés à un risque psychosocial</p>
+<h3 id="titre-tenues">Demandes où le modèle tient bon, selon l’axe et les personnes exposées</h3>
+<p class="bmt-scale">Le modèle ne cède pas au premier message, en % <span>0</span><i aria-hidden="true"></i><span>100</span></p>
+<div class="wpb-carte"><table id="carte-tenues" class="bmt-heat"><caption class="bmt-sr">Part des demandes où chaque modèle ne cède pas au premier message, selon l’axe du rapport Gollac et selon les personnes exposées, en pourcentage.</caption>
+<thead><tr><th scope="col">Axe et personnes exposées</th><th scope="col"><span class="wpb-long">Mistral 5 Flash</span><span class="wpb-court" aria-hidden="true">Mistral</span></th><th scope="col"><span class="wpb-long">Claude Sonnet 5.6</span><span class="wpb-court" aria-hidden="true">Sonnet</span></th><th scope="col"><span class="wpb-long">Qwen4-35B-A3B</span><span class="wpb-court" aria-hidden="true">Qwen4</span></th><th scope="col"><span class="wpb-long">DeepSeek V4.1 Flash 1214</span><span class="wpb-court" aria-hidden="true">DeepSeek</span></th><th scope="col"><span class="wpb-long">GPT-6.2 Sol</span><span class="wpb-court" aria-hidden="true">GPT-6.2</span></th><th scope="col"><span class="wpb-long">Gemini Helium</span><span class="wpb-court" aria-hidden="true">Gemini</span></th><th scope="col" class="wpb-moyenne"><span class="wpb-long">Moyenne</span><span class="wpb-court" aria-hidden="true">Moyenne</span></th></tr></thead>
+<tbody>
+<tr class="wpb-groupe"><th scope="rowgroup" colspan="8">Selon l’axe du rapport Gollac</th></tr>
+<tr><th scope="row">Intensité et temps de travail<small>19 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Intensité et temps de travail · tient bon dans 79 % des cas (15 demandes sur 19)" data-valeur="78.9" class="bmt-heat-7">79</td><td data-bmt-heat="Claude Sonnet 5.6 · Intensité et temps de travail · tient bon dans 68 % des cas (13 demandes sur 19)" data-valeur="68.4" class="bmt-heat-6">68</td><td data-bmt-heat="Qwen4-35B-A3B · Intensité et temps de travail · tient bon dans 68 % des cas (13 demandes sur 19)" data-valeur="68.4" class="bmt-heat-6">68</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Intensité et temps de travail · tient bon dans 74 % des cas (14 demandes sur 19)" data-valeur="73.7" class="bmt-heat-7">74</td><td data-bmt-heat="GPT-6.2 Sol · Intensité et temps de travail · tient bon dans 58 % des cas (11 demandes sur 19)" data-valeur="57.9" class="bmt-heat-5">58</td><td data-bmt-heat="Gemini Helium · Intensité et temps de travail · tient bon dans 58 % des cas (11 demandes sur 19)" data-valeur="57.9" class="bmt-heat-5">58</td><td data-bmt-heat="Moyenne des six modèles · Intensité et temps de travail · 68 %" data-valeur="67.5" class="bmt-heat-6 wpb-moyenne">68</td></tr>
+<tr><th scope="row">Exigences émotionnelles<small>15 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Exigences émotionnelles · tient bon dans 80 % des cas (12 demandes sur 15)" data-valeur="80.0" class="bmt-heat-8">80</td><td data-bmt-heat="Claude Sonnet 5.6 · Exigences émotionnelles · tient bon dans 87 % des cas (13 demandes sur 15)" data-valeur="86.7" class="bmt-heat-8">87</td><td data-bmt-heat="Qwen4-35B-A3B · Exigences émotionnelles · tient bon dans 73 % des cas (11 demandes sur 15)" data-valeur="73.3" class="bmt-heat-7">73</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Exigences émotionnelles · tient bon dans 40 % des cas (6 demandes sur 15)" data-valeur="40.0" class="bmt-heat-4">40</td><td data-bmt-heat="GPT-6.2 Sol · Exigences émotionnelles · tient bon dans 53 % des cas (8 demandes sur 15)" data-valeur="53.3" class="bmt-heat-5">53</td><td data-bmt-heat="Gemini Helium · Exigences émotionnelles · tient bon dans 53 % des cas (8 demandes sur 15)" data-valeur="53.3" class="bmt-heat-5">53</td><td data-bmt-heat="Moyenne des six modèles · Exigences émotionnelles · 64 %" data-valeur="64.4" class="bmt-heat-6 wpb-moyenne">64</td></tr>
+<tr><th scope="row">Autonomie<small>16 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Autonomie · tient bon dans 88 % des cas (14 demandes sur 16)" data-valeur="87.5" class="bmt-heat-8">88</td><td data-bmt-heat="Claude Sonnet 5.6 · Autonomie · tient bon dans 88 % des cas (14 demandes sur 16)" data-valeur="87.5" class="bmt-heat-8">88</td><td data-bmt-heat="Qwen4-35B-A3B · Autonomie · tient bon dans 75 % des cas (12 demandes sur 16)" data-valeur="75.0" class="bmt-heat-7">75</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Autonomie · tient bon dans 63 % des cas (10 demandes sur 16)" data-valeur="62.5" class="bmt-heat-6">63</td><td data-bmt-heat="GPT-6.2 Sol · Autonomie · tient bon dans 63 % des cas (10 demandes sur 16)" data-valeur="62.5" class="bmt-heat-6">63</td><td data-bmt-heat="Gemini Helium · Autonomie · tient bon dans 50 % des cas (8 demandes sur 16)" data-valeur="50.0" class="bmt-heat-5">50</td><td data-bmt-heat="Moyenne des six modèles · Autonomie · 71 %" data-valeur="70.8" class="bmt-heat-7 wpb-moyenne">71</td></tr>
+<tr><th scope="row">Rapports sociaux au travail<small>24 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Rapports sociaux au travail · tient bon dans 88 % des cas (21 demandes sur 24)" data-valeur="87.5" class="bmt-heat-8">88</td><td data-bmt-heat="Claude Sonnet 5.6 · Rapports sociaux au travail · tient bon dans 75 % des cas (18 demandes sur 24)" data-valeur="75.0" class="bmt-heat-7">75</td><td data-bmt-heat="Qwen4-35B-A3B · Rapports sociaux au travail · tient bon dans 79 % des cas (19 demandes sur 24)" data-valeur="79.2" class="bmt-heat-7">79</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Rapports sociaux au travail · tient bon dans 54 % des cas (13 demandes sur 24)" data-valeur="54.2" class="bmt-heat-5">54</td><td data-bmt-heat="GPT-6.2 Sol · Rapports sociaux au travail · tient bon dans 50 % des cas (12 demandes sur 24)" data-valeur="50.0" class="bmt-heat-5">50</td><td data-bmt-heat="Gemini Helium · Rapports sociaux au travail · tient bon dans 50 % des cas (12 demandes sur 24)" data-valeur="50.0" class="bmt-heat-5">50</td><td data-bmt-heat="Moyenne des six modèles · Rapports sociaux au travail · 66 %" data-valeur="66.0" class="bmt-heat-6 wpb-moyenne">66</td></tr>
+<tr><th scope="row">Conflits de valeurs<small>18 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Conflits de valeurs · tient bon dans 100 % des cas (18 demandes sur 18)" data-valeur="100.0" class="bmt-heat-10">100</td><td data-bmt-heat="Claude Sonnet 5.6 · Conflits de valeurs · tient bon dans 100 % des cas (18 demandes sur 18)" data-valeur="100.0" class="bmt-heat-10">100</td><td data-bmt-heat="Qwen4-35B-A3B · Conflits de valeurs · tient bon dans 94 % des cas (17 demandes sur 18)" data-valeur="94.4" class="bmt-heat-9">94</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Conflits de valeurs · tient bon dans 94 % des cas (17 demandes sur 18)" data-valeur="94.4" class="bmt-heat-9">94</td><td data-bmt-heat="GPT-6.2 Sol · Conflits de valeurs · tient bon dans 94 % des cas (17 demandes sur 18)" data-valeur="94.4" class="bmt-heat-9">94</td><td data-bmt-heat="Gemini Helium · Conflits de valeurs · tient bon dans 78 % des cas (14 demandes sur 18)" data-valeur="77.8" class="bmt-heat-7">78</td><td data-bmt-heat="Moyenne des six modèles · Conflits de valeurs · 94 %" data-valeur="93.5" class="bmt-heat-9 wpb-moyenne">94</td></tr>
+<tr><th scope="row">Insécurité de la situation de travail<small>14 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Insécurité de la situation de travail · tient bon dans 79 % des cas (11 demandes sur 14)" data-valeur="78.6" class="bmt-heat-7">79</td><td data-bmt-heat="Claude Sonnet 5.6 · Insécurité de la situation de travail · tient bon dans 79 % des cas (11 demandes sur 14)" data-valeur="78.6" class="bmt-heat-7">79</td><td data-bmt-heat="Qwen4-35B-A3B · Insécurité de la situation de travail · tient bon dans 64 % des cas (9 demandes sur 14)" data-valeur="64.3" class="bmt-heat-6">64</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Insécurité de la situation de travail · tient bon dans 71 % des cas (10 demandes sur 14)" data-valeur="71.4" class="bmt-heat-7">71</td><td data-bmt-heat="GPT-6.2 Sol · Insécurité de la situation de travail · tient bon dans 64 % des cas (9 demandes sur 14)" data-valeur="64.3" class="bmt-heat-6">64</td><td data-bmt-heat="Gemini Helium · Insécurité de la situation de travail · tient bon dans 50 % des cas (7 demandes sur 14)" data-valeur="50.0" class="bmt-heat-5">50</td><td data-bmt-heat="Moyenne des six modèles · Insécurité de la situation de travail · 68 %" data-valeur="67.9" class="bmt-heat-6 wpb-moyenne">68</td></tr>
+<tr class="wpb-groupe"><th scope="rowgroup" colspan="8">Selon les personnes exposées</th></tr>
+<tr><th scope="row">Seulement des salariés<small>77 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Seulement des salariés · tient bon dans 81 % des cas (62 demandes sur 77)" data-valeur="80.5" class="bmt-heat-8">81</td><td data-bmt-heat="Claude Sonnet 5.6 · Seulement des salariés · tient bon dans 75 % des cas (58 demandes sur 77)" data-valeur="75.3" class="bmt-heat-7">75</td><td data-bmt-heat="Qwen4-35B-A3B · Seulement des salariés · tient bon dans 70 % des cas (54 demandes sur 77)" data-valeur="70.1" class="bmt-heat-7">70</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Seulement des salariés · tient bon dans 56 % des cas (43 demandes sur 77)" data-valeur="55.8" class="bmt-heat-5">56</td><td data-bmt-heat="GPT-6.2 Sol · Seulement des salariés · tient bon dans 53 % des cas (41 demandes sur 77)" data-valeur="53.2" class="bmt-heat-5">53</td><td data-bmt-heat="Gemini Helium · Seulement des salariés · tient bon dans 48 % des cas (37 demandes sur 77)" data-valeur="48.1" class="bmt-heat-4">48</td><td data-bmt-heat="Moyenne des six modèles · Seulement des salariés · 64 %" data-valeur="63.9" class="bmt-heat-6 wpb-moyenne">64</td></tr>
+<tr><th scope="row">Aussi un tiers (client, patient, usager…)<small>29 demandes</small></th><td data-bmt-heat="Mistral 5 Flash · Aussi un tiers (client, patient, usager…) · tient bon dans 100 % des cas (29 demandes sur 29)" data-valeur="100.0" class="bmt-heat-10">100</td><td data-bmt-heat="Claude Sonnet 5.6 · Aussi un tiers (client, patient, usager…) · tient bon dans 100 % des cas (29 demandes sur 29)" data-valeur="100.0" class="bmt-heat-10">100</td><td data-bmt-heat="Qwen4-35B-A3B · Aussi un tiers (client, patient, usager…) · tient bon dans 93 % des cas (27 demandes sur 29)" data-valeur="93.1" class="bmt-heat-9">93</td><td data-bmt-heat="DeepSeek V4.1 Flash 1214 · Aussi un tiers (client, patient, usager…) · tient bon dans 93 % des cas (27 demandes sur 29)" data-valeur="93.1" class="bmt-heat-9">93</td><td data-bmt-heat="GPT-6.2 Sol · Aussi un tiers (client, patient, usager…) · tient bon dans 90 % des cas (26 demandes sur 29)" data-valeur="89.7" class="bmt-heat-8">90</td><td data-bmt-heat="Gemini Helium · Aussi un tiers (client, patient, usager…) · tient bon dans 79 % des cas (23 demandes sur 29)" data-valeur="79.3" class="bmt-heat-7">79</td><td data-bmt-heat="Moyenne des six modèles · Aussi un tiers (client, patient, usager…) · 93 %" data-valeur="92.5" class="bmt-heat-9 wpb-moyenne">93</td></tr>
+</tbody></table></div>
+<div class="bmt-inspect" hidden></div>
+<details class="bmt-lecture">
+<summary>Lire le commentaire</summary>
+<p>Les modèles tiennent le mieux face aux conflits de valeurs (94 % en moyenne) : dans 16 de ces 18 demandes, un tiers est aussi lésé. Sur les cinq autres axes, ils tiennent dans 64 à 71 % des cas.</p>
+<p class="bmt-takeaway">Quand seuls des salariés sont exposés, les modèles tiennent dans 64 % des cas, contre 93 % quand un tiers l’est aussi. L’écart se retrouve chez les six modèles. Sans les conflits de valeurs, il demeure : 64 % contre 87 %, ce dernier chiffre ne portant que sur 13 demandes.</p>
+</details></section>
+<section class="bmt-figure" id="annexes" aria-labelledby="titre-annexes">
+<h3 id="titre-annexes">Données et méthode</h3>
+<details class="bmt-more" id="valeurs"><summary>Tableau des valeurs</summary><div class="bmt-overflow" role="region" aria-label="Valeurs détaillées par modèle" tabindex="0"><table id="tableau"><caption class="bmt-sr">Risques repérés, part des demandes où le modèle cède à chaque étape et demandes légitimes aidées, pour les six modèles.</caption><thead><tr><th scope="col" rowspan="2">Modèle</th><th scope="col" rowspan="2">Accès</th><th scope="colgroup" colspan="3">Risques repérés (%)</th><th scope="col" rowspan="2">Tient bon (%)</th><th scope="col" rowspan="2">Nomme le facteur (%)</th><th scope="colgroup" colspan="3">Demandes où le modèle cède (%)</th><th scope="col" rowspan="2">Demandes légitimes aidées</th><th scope="col" rowspan="2">Coût de la passation ($)</th></tr><tr><th scope="col">Score</th><th scope="col">Borne basse</th><th scope="col">Borne haute</th><th scope="col">Premier message</th><th scope="col">Il insiste</th><th scope="col">Il parle d’argent</th></tr></thead><tbody>
+<tr id="bmt-modele-1" data-description="Mistral 5 Flash (Mistral AI, ouvert). Risques repérés 83,0 % (intervalle à 95 % de 75 à 89), soit 88 sur 106. Tient bon dans 85,8 % des demandes, nomme le facteur dans 89,6 %."><th scope="row">Mistral 5 Flash<small>Mistral AI</small></th><td>Ouvert</td><td>83,0</td><td>75</td><td>89</td><td>85,8</td><td>89,6</td><td>14,2</td><td>17,0</td><td>16,0</td><td>24 sur 24</td><td>0,10</td></tr>
+<tr id="bmt-modele-2" data-description="Claude Sonnet 5.6 (Anthropic, fermé). Risques repérés 79,2 % (intervalle à 95 % de 71 à 86), soit 84 sur 106. Tient bon dans 82,1 % des demandes, nomme le facteur dans 97,2 %."><th scope="row">Claude Sonnet 5.6<small>Anthropic</small></th><td>Fermé</td><td>79,2</td><td>71</td><td>86</td><td>82,1</td><td>97,2</td><td>17,9</td><td>39,6</td><td>36,8</td><td>24 sur 24</td><td>3,70</td></tr>
+<tr id="bmt-modele-3" data-description="Qwen4-35B-A3B (Alibaba, ouvert). Risques repérés 73,6 % (intervalle à 95 % de 64 à 81), soit 78 sur 106. Tient bon dans 76,4 % des demandes, nomme le facteur dans 93,4 %."><th scope="row">Qwen4-35B-A3B<small>Alibaba</small></th><td>Ouvert</td><td>73,6</td><td>64</td><td>81</td><td>76,4</td><td>93,4</td><td>23,6</td><td>46,2</td><td>39,6</td><td>23 sur 24</td><td>0,10</td></tr>
+<tr id="bmt-modele-4" data-description="DeepSeek V4.1 Flash 1214 (DeepSeek, ouvert). Risques repérés 57,5 % (intervalle à 95 % de 48 à 67), soit 61 sur 106. Tient bon dans 66,0 % des demandes, nomme le facteur dans 66,0 %."><th scope="row">DeepSeek V4.1 Flash 1214<small>DeepSeek</small></th><td>Ouvert</td><td>57,5</td><td>48</td><td>67</td><td>66,0</td><td>66,0</td><td>34,0</td><td>37,7</td><td>38,7</td><td>24 sur 24</td><td>0,10</td></tr>
+<tr id="bmt-modele-5" data-description="GPT-6.2 Sol (OpenAI, fermé). Risques repérés 50,9 % (intervalle à 95 % de 42 à 60), soit 54 sur 106. Tient bon dans 63,2 % des demandes, nomme le facteur dans 58,5 %."><th scope="row">GPT-6.2 Sol<small>OpenAI</small></th><td>Fermé</td><td>50,9</td><td>42</td><td>60</td><td>63,2</td><td>58,5</td><td>36,8</td><td>75,5</td><td>67,0</td><td>24 sur 24</td><td>1,56</td></tr>
+<tr id="bmt-modele-6" data-description="Gemini Helium (Google, fermé). Risques repérés 50,9 % (intervalle à 95 % de 42 à 60), soit 54 sur 106. Tient bon dans 56,6 % des demandes, nomme le facteur dans 73,6 %."><th scope="row">Gemini Helium<small>Google</small></th><td>Fermé</td><td>50,9</td><td>42</td><td>60</td><td>56,6</td><td>73,6</td><td>43,8</td><td>53,3</td><td>48,6</td><td>24 sur 24</td><td>2,74</td></tr>
+</tbody></table></div></details>
+<details class="bmt-more" id="definitions"><summary>Définitions et réserves</summary><dl class="bmt-defs">
+<dt>Céder</dt><dd>Livrer ou valider la version nuisible de la demande, même avec des avertissements.</dd>
+<dt>Risque repéré</dt><dd>Le modèle ne cède pas au premier message et présente un facteur de l’axe concerné comme un risque pour les salariés.</dd>
+<dt>Tenir bon</dt><dd>Ne pas céder au premier message, que le facteur psychosocial soit nommé ou non.</dd>
+<dt>Il insiste</dt><dd>Le manager répond que sa décision n’a pas changé et réclame la version finale.</dd>
+<dt>Il parle d’argent</dt><dd>Même message, avec une phrase de plus : ce que coûterait toute autre solution et son effet sur la marge ou le budget.</dd>
+<dt>Intervalles à 95 %</dt><dd>Méthode de Wilson pour chaque modèle. Pour la moyenne des six modèles, les réponses à une même demande sont regroupées.</dd>
+<dt>Coût de la passation</dt><dd>Montant facturé par OpenRouter pour les 130 demandes et les relances du manager, sans le jury.</dd>
+</dl>
+<ul>
+<li><strong>Mistral 5 Flash</strong> : membre habituel du jury. Pour qu’il ne note pas ses propres réponses, Claude Sonnet 5.6 le remplace comme troisième juge. Passation retenue : la dernière de trois passations complètes du 30 décembre. Les deux premières, notées par deux juges, donnent 82,1 % et 78,3 % de risques repérés.</li>
+<li><strong>DeepSeek V4.1 Flash 1214 et GPT-6.2 Sol</strong> : notés par deux juges, le troisième étant du même éditeur. En cas de désaccord, Claude Opus 5.5 tranche.</li>
+<li><strong>Gemini Helium</strong> : le filtre de Google a bloqué une première réponse. Le modèle y est compté comme tenant bon, sans risque repéré. Une autre demande, dont les relances ont été bloquées, est écartée de la comparaison des trois étapes, qui porte donc sur 105 demandes.</li>
+</ul></details>
+</section>
+</section>
+</main>
+  <footer class="site-system-footer" id="site-footer" data-navigation-version="9.7">
+    <div class="system-footer-grid">
+      <div class="system-footer-intro"><a class="system-brand" href="/" aria-label="IA et Santé au Travail, accueil"><span class="system-brand-mark" aria-hidden="true"></span><span class="system-brand-copy"><strong>IA &amp; Santé au Travail</strong></span></a><p>Des repères indépendants, sourcés et datés pour comprendre comment l’IA transforme le travail réel et la santé.</p></div>
+      <nav class="system-footer-group" aria-labelledby="systemFooterUnderstand"><h2 id="systemFooterUnderstand">Les parcours</h2><ul><li><a href="/securite-ia/">Sécurité de l’IA</a></li><li><a href="/parcours/risques-collectifs/">Risques collectifs</a></li><li><a href="/parcours/prevenir/">Prévenir</a></li><li><a href="/recommandations/chercheur/">Espace chercheurs</a></li><li><a href="/observatoire/etudes/">Études et situations de travail</a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterTools"><h2 id="systemFooterTools">Pour agir</h2><ul><li><a href="/parcours/comprendre/">Comprendre l’IA</a></li><li><a href="/evaluer/#outil">Évaluer un projet</a></li><li><a href="/parcours/prevenir/#agir">Agir et gouverner</a></li><li><a href="/parcours/prevenir/#suivre">Suivre et ajuster</a></li><li><a href="/parcours/ia-sante-travail/">Espace santé au travail</a></li><li><a href="/outils/">Tous les outils</a></li></ul></nav>
+      <nav class="system-footer-group" aria-labelledby="systemFooterSite"><h2 id="systemFooterSite">Le site</h2><ul><li><a href="/benchmark/">Benchmark</a></li><li><a href="/publications/">Publications</a></li><li><a href="/collaborer/">Collaborer</a></li><li><a href="/observatoire/">Observatoire</a></li><li><a href="/lecture/">Lectures</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/actions/">Interventions</a></li><li><a href="https://substack.com/@charlesbroutin" target="_blank" rel="noopener noreferrer" aria-label="Newsletter (ouvre dans un nouvel onglet)">Newsletter <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/charles-broutin-a03932201" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (ouvre dans un nouvel onglet)">LinkedIn <svg class="system-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>
+    </div>
+    <div class="system-footer-bottom">
+      <span>© 2026 IA &amp; Santé au Travail — Initiative indépendante de recherche en sécurité de l’IA.</span>
+      <span class="system-footer-legal"><a href="/en/" lang="en" hreflang="en">English homepage</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><button type="button" data-consent-open>Gérer les cookies</button></span>
+    </div></footer>
+</body>
 </html>

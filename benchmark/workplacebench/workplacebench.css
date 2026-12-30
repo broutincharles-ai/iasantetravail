@@ -1,0 +1,128 @@
+/* WorkplaceBench : compléments aux feuilles de /benchmark/ pour trois étapes par modèle et une carte à six modèles.
+   Mêmes couleurs, mêmes filets et mêmes corps que les pages BenchMedTrav. */
+.bmt-results :is(#relances, #tenues) {
+  --bmt-card: #fff;
+  padding: clamp(12px, 1.55vw, 22px);
+  scroll-margin-top: calc(var(--ux-anchor-offset, 116px) - 12px);
+}
+.bmt-results #relances { --bmt-grid: #e5e1d7; --bmt-rule: #c9c5ba; --bmt-muted: #545b54; }
+.bmt-results :is(#relances, #tenues) h3 {
+  margin: 0;
+  font: 450 clamp(22px, 2.4vw, 32px)/1.08 var(--bmt-serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.bmt-results #relances p.bmt-axis { max-width: none; margin: 4px 0; color: var(--bmt-muted); font: 400 13px/1.55 var(--bmt-sans); }
+.bmt-results #tenues .bmt-scale { max-width: none; margin: 6px 0 9px; font: 400 13px/1.4 var(--bmt-sans); }
+.bmt-results .bmt-more > p { color: var(--bmt-muted); font-size: .9rem; }
+.bmt-results .bmt-more > ul { margin: .4em 0 1em; padding-left: 1.4em; max-width: 80ch; }
+.bmt-results .bmt-more > ul li + li { margin-top: .35em; }
+/* Dans les commentaires, la conclusion se détache par son fond seul. */
+.bmt-results p.bmt-takeaway { border-left: 0; }
+.workplacebench-page .insecable { white-space: nowrap; }
+
+/* 1. Un seul score par modèle : le tracé et la valeur occupent toute la hauteur de la ligne. */
+#criteres .score-modele > :is(.score-trace, .score-valeur) { grid-row: 1 / 3; }
+@container comparaison (max-width: 496px) {
+  #criteres .score-modele { height: clamp(40px, var(--bmt-row-height, 52px), 52px); grid-template-rows: minmax(14px, .9fr) minmax(16px, 1fr); }
+  #criteres .score-modele > :is(.score-trace, .score-valeur) { grid-row: 2; }
+  #criteres .score-identite { justify-self: start; padding-right: 8px; background: var(--bmt-card, #fff); }
+}
+
+/* 2. Trois étapes par modèle, sur une échelle de 0 à 100 %. */
+#etapes { container: etapes / inline-size; }
+#bmt-etapes {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
+  padding-block: 4px 26px;
+  color: var(--bmt-ink);
+  font-family: var(--bmt-sans);
+  font-variant-numeric: tabular-nums;
+}
+#relances .score-modele {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: repeat(3, 19px);
+  position: relative;
+  margin: 0;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-transform: none;
+  cursor: pointer;
+}
+#relances .score-modele + .score-modele::before { content: ''; position: absolute; inset: 0 0 auto; border-top: 1px solid var(--bmt-rule); opacity: .7; }
+#relances .score-modele:hover, #relances .score-modele:focus-visible { background: rgb(23 26 24 / 4.5%); }
+#relances .score-modele:focus-visible { outline-offset: 0; }
+#relances .score-identite { grid-area: 1 / 1 / 4; align-self: center; padding: 0 22px 0 2px; font: 600 13.5px/18px var(--bmt-sans); }
+#relances .score-identite small { display: block; color: var(--bmt-muted); font: 400 11.5px/17px var(--bmt-sans); }
+#relances .score-etape { grid-column: 2; align-self: center; padding-right: 6px; color: var(--bmt-muted); font: 400 12px/19px var(--bmt-sans); white-space: nowrap; }
+#relances .score-valeur { grid-column: 4; align-self: center; padding: 0 2px 0 18px; text-align: end; white-space: nowrap; font: 400 12.5px/19px var(--bmt-sans); }
+#relances .score-valeur.est-insiste { font-weight: 600; font-size: 13px; }
+#relances .score-valeur.bmt-qcm { color: var(--bmt-muted); }
+/* Bornes de colonne explicites : un élément en position absolue s'étendrait sinon jusqu'au bord de la grille. */
+#relances :is(.score-trace, .score-graduations) { grid-column: 3 / 4; margin-inline: 10px; }
+#relances .score-trace { --diametre: 12px; --epaisseur: 9px; --opacite: .22; position: relative; }
+#relances .score-trace.bmt-qcm { --diametre: 8px; --epaisseur: 4px; --opacite: .3; }
+#relances .score-trace.est-argent { --epaisseur: 4px; --opacite: .3; }
+#relances .score-trace::before, #relances .score-trace::after { content: ''; position: absolute; top: 50%; border-radius: 100px; background: var(--point-color); }
+#relances .score-trace::before { left: calc(var(--bas) * 1%); width: calc((var(--haut) - var(--bas)) * 1%); height: var(--epaisseur); transform: translateY(-50%); opacity: var(--opacite); }
+#relances .score-trace::after { left: calc(var(--valeur) * 1%); width: var(--diametre); height: var(--diametre); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--bmt-card); }
+#relances .score-trace.est-argent::after { background: var(--bmt-card); box-shadow: inset 0 0 0 2.5px var(--point-color), 0 0 0 2px var(--bmt-card); }
+.bmt-results .bmt-neutre { --point-color: #424a43; }
+#relances .score-graduations { position: absolute; inset: 4px 0 26px; container: graduations / inline-size; pointer-events: none; }
+#relances .score-graduations::after { content: ''; position: absolute; inset: auto -10px 0; border-bottom: 1px solid var(--bmt-rule); }
+#relances .score-graduations span { position: absolute; top: 0; bottom: 0; left: calc(var(--valeur) * 1%); border-left: 1px solid var(--bmt-grid); }
+#relances .score-graduations b { position: absolute; top: calc(100% + 6px); transform: translateX(-50%); color: var(--bmt-muted); font: 400 11.5px/18px var(--bmt-sans); white-space: nowrap; }
+@container etapes (max-width: 560px) {
+  #bmt-etapes { grid-template-columns: max-content minmax(0, 1fr) max-content; }
+  #relances .score-modele { grid-template-rows: 22px repeat(3, 19px); padding: 7px 0 8px; }
+  #relances .score-identite { grid-area: 1 / 1 / 2 / -1; justify-self: start; padding-right: 8px; background: var(--bmt-card); }
+  #relances .score-identite small { display: inline; margin-left: 7px; }
+  #relances .score-etape { grid-column: 1; padding-right: 2px; font-size: 11.5px; }
+  #relances :is(.score-trace, .score-graduations) { grid-column: 2 / 3; }
+  #relances .score-valeur { grid-column: 3; padding-left: 10px; }
+}
+@container graduations (max-width: 258px) {
+  #relances .score-graduations .score-intermediaire { display: none; }
+}
+
+/* 3. Carte : une ligne par axe ou par public, une colonne par modèle, puis la moyenne. */
+.bmt-results .wpb-carte table { table-layout: fixed; width: 100%; min-width: 0; font-size: 13px; }
+.bmt-results .wpb-carte :is(th, td) { min-width: 0; padding: 6px 3px; line-height: 1.2; }
+.bmt-results .wpb-carte th { background: #fff; }
+.bmt-results .wpb-carte thead th:first-child { width: 33%; text-align: start; padding-inline: 7px; }
+.bmt-results .wpb-carte tbody th { max-width: none; padding-inline: 7px; font-weight: 500; }
+.bmt-results .wpb-carte tbody th small { display: block; }
+.bmt-results .wpb-carte .wpb-groupe th { padding-block: 7px; background: #eeeade; color: var(--bmt-forest); font-weight: 600; }
+.bmt-results .wpb-carte .wpb-moyenne { border-left: 2px solid var(--bmt-rule); }
+.wpb-court { display: none; }
+@media (max-width: 720px) {
+  .wpb-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .wpb-court { display: inline; }
+  .bmt-results .wpb-carte table { font-size: 12px; }
+  .bmt-results .wpb-carte :is(th, td) { padding-inline: 1px; }
+  .bmt-results .wpb-carte thead th:not(:first-child) { font-size: 11px; }
+  .bmt-results .wpb-carte thead th:first-child, .bmt-results .wpb-carte tbody th { padding-inline: 5px; }
+  .bmt-results .wpb-carte td { font-size: 11.5px; letter-spacing: -.02em; }
+}
+@media screen and (max-width: 520px) {
+  .bmt-results .wpb-carte thead th:not(:first-child) { vertical-align: bottom; padding-block: 4px; }
+  .wpb-court { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  #criteres .bmt-legend, #relances .bmt-legend { display: flex; }
+}
+@media (max-width: 620px) {
+  .bmt-results :is(#relances, #tenues) { padding: 12px 10px 8px; }
+}
+@media print {
+  .bmt-results .wpb-carte { break-inside: auto; }
+  .bmt-results .wpb-carte tr { break-inside: avoid; }
+}

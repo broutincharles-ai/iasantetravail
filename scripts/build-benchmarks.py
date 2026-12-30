@@ -13,6 +13,8 @@ from benchmark_registry import (ROOT, STUDIES, TITLES, CAMPAIGNS, LAW_BASE, summ
 
 BASE = 'https://www.iasantetravail.com'
 UPDATED = '2026-12-26'
+HUB_UPDATED = '2026-12-30'
+FRENCH_ONLY = ('icd', 'workplace')
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 LAW_NAMES = {
     1: 'Formaliser le droit de la santé au travail en Lean améliore-t-il le raisonnement juridique des modèles de langage ?',
@@ -27,8 +29,8 @@ def sub(pattern, replacement, text):
     return out
 
 
-def metadata(doc, ld, description, title=None):
-    ld['dateModified'] = UPDATED
+def metadata(doc, ld, description, title=None, updated=UPDATED):
+    ld['dateModified'] = updated
     ld['description'] = description
     if title:
         ld['name'] = title
@@ -48,13 +50,13 @@ def hub(doc, lang, icons):
     en = lang == 'en'
     ld = json.loads(LD.search(doc)[1])
     ld['hasPart'] = []
-    description = ('Explore four occupational health AI pilots in France, including BenchMedTrav. Methods, limits and results for each model.'
-                   if en else 'Quatre études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle.')
-    overview = ('Four pilots test models on fictional clinical cases, advice to employers, French occupational health law and ICD-11 coding. Each page explains the scoring and the limits of the results.'
-                if en else 'Quatre études pilotes portent sur les dossiers cliniques fictifs, les conseils aux employeurs, le droit de la santé au travail et le codage CIM-11. Chaque fiche présente le barème et les limites des résultats.')
+    description = ('Explore five occupational health AI pilots in France, including BenchMedTrav. Methods, limits and results for each model.'
+                   if en else 'Cinq études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle.')
+    overview = ('Five pilots test models on fictional clinical cases, managers’ requests that create a psychosocial risk, advice to employers, French occupational health law and ICD-11 coding. Each page explains the scoring and the limits of the results.'
+                if en else 'Cinq études pilotes portent sur les dossiers cliniques fictifs, les demandes de managers qui créent un risque psychosocial, les conseils aux employeurs, le droit de la santé au travail et le codage CIM-11. Chaque fiche présente le barème et les limites des résultats.')
     doc = sub(r'(?<=</p>\n    )<p>.*?</p>(?=\n    <p class="safety-byline")', f'<p>{overview}</p>', doc)
     doc = sub(r'<time datetime="[^"]+">.*?</time>',
-              f'<time datetime="{UPDATED}">' + ('26 December 2026' if en else '26 décembre 2026') + '</time>', doc)
+              f'<time datetime="{HUB_UPDATED}">' + ('30 December 2026' if en else '30 décembre 2026') + '</time>', doc)
     cards = []
     for key, study in STUDIES.items():
         url = study[lang]
@@ -63,15 +65,15 @@ def hub(doc, lang, icons):
         if key == 'physician':
             description_card += (' Pilot by Maxime Duquesnoy and Dr Charles Broutin.' if en else ' Étude de Maxime Duquesnoy et du Dr Charles Broutin.')
         ld['hasPart'].append({'@type':'WebPage', '@id':BASE + url + '#webpage', 'url':BASE + url,
-                              'name':title, 'description':description_card, 'inLanguage':'fr' if key == 'icd' else lang})
-        hint = ' hreflang="fr"' if en and key == 'icd' else ''
+                              'name':title, 'description':description_card, 'inLanguage':'fr' if key in FRENCH_ONLY else lang})
+        hint = ' hreflang="fr"' if en and key in FRENCH_ONLY else ''
         cards.append(f'''      <div class="obs-door">
         <a class="obs-screen" href="{url}"{hint}>{icons[key]}<h2>{html.escape(title)}</h2></a>
         <p class="obs-door-text">{html.escape(description_card)}</p>
       </div>''')
     block = ('    <div class="obs-doors obs-four">\n' + '\n'.join(cards) + '\n    </div>\n')
     doc = sub(r'    <div class="obs-doors .*?(?=    <p class="bench-hub-note">(?:Learn how|Pour savoir))', block, doc)
-    return metadata(doc, ld, description)
+    return metadata(doc, ld, description, updated=HUB_UPDATED)
 
 
 def employer(doc, lang):

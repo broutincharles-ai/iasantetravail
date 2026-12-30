@@ -50,10 +50,9 @@ const redirects = {
   // December 2026: the initiative page is withdrawn; its address leads to the About page.
   "initiative/index.html": "/a-propos/",
   "en/initiative/index.html": "/en/about/",
-  // December 2026: the datasets page and the WorkplaceBench protocol are withdrawn (each study links its own files).
+  // December 2026: the datasets page and the English WorkplaceBench protocol are withdrawn (each study links its own files).
   "donnees/index.html": "/publications/",
   "en/datasets/index.html": "/en/publications/",
-  "benchmark/workplacebench/index.html": "/benchmark/",
   "en/benchmark/workplacebench/index.html": "/en/benchmark/",
   // October 2026: one assessment tool instead of two (same 18 questions).
   "evaluer/impact/index.html": "/evaluer/",

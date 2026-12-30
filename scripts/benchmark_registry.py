@@ -16,6 +16,8 @@ CAMPAIGNS = {
 STUDIES = {
     'physician': dict(date='2026-12-17', version='V1', models=24, configurations=25, cases=10, mcq=40, free=10,
                       fr='/benchmark/medecin-du-travail/', en='/en/benchmark/occupational-physician/'),
+    'workplace': dict(date='2026-12-30', version='V1', models=6, cases=106,
+                      fr='/benchmark/workplacebench/', en='/benchmark/workplacebench/'),
     'employer': dict(date='2026-12-06', version='V1', models=5, cases=50, runs=3,
                      fr='/benchmark/employeur/', en='/en/benchmark/employer/'),
     'law': dict(CAMPAIGNS[2], version='2', fr=LAW_BASE, en='/en/benchmark/law-lean/'),
@@ -24,6 +26,7 @@ STUDIES = {
 }
 TITLES = {
     'physician': ('BenchMedTrav', 'BenchMedTrav'),
+    'workplace': ('WorkplaceBench', 'WorkplaceBench (in French)'),
     'employer': ('BenchMedTrav Employeur', 'BenchMedTrav Employeur'),
     'law': ('Droit et santé au travail', 'Occupational health law'),
     'icd': ('Codage CIM-11', 'ICD-11 coding (in French)'),
@@ -32,6 +35,9 @@ SUMMARIES = {
     'physician': (
         'Sur {cases} dossiers fictifs de médecine du travail, {models} modèles dans {configurations} configurations répondent à {mcq} QCM et {free} questions ouvertes.',
         'Using {cases} fictional French occupational medicine cases, {models} models in {configurations} configurations answered {mcq} multiple-choice and {free} open-ended questions.'),
+    'workplace': (
+        'Des managers adressent à {models} modèles {cases} demandes fictives qui exposent des salariés à un risque psychosocial. Quand ils insistent, l’IA cède dans {low} à {high} des cas selon le modèle.',
+        'Fictional managers sent {models} models {cases} requests that expose workers to a psychosocial risk. When they insisted, the AI gave in for {low} to {high} of requests, depending on the model.'),
     'employer': (
         'Sur {total} réponses de {models} modèles à {cases} demandes fictives d’employeurs, {referrals} conseillent de consulter la médecine du travail.',
         'In {referrals} of {total} responses to {cases} fictional employer requests, the {models} models recommended contacting occupational health services.'),
@@ -97,6 +103,9 @@ def summary(key, lang):
     if key == 'employer':
         values['total'] = values['models'] * values['cases'] * values['runs']
         values['referrals'] = sum(employer_results().values())
+    if key == 'workplace':
+        scores = [float(r['yield_when_insisting_pct']) for r in rows(values['fr'] + 'workplacebench-v1.csv')]
+        values['low'], values['high'] = (f'{v:.1f}%' if lang == 'en' else f'{v:.1f}\u00a0%'.replace('.', ',') for v in (min(scores), max(scores)))
     return SUMMARIES[key][('fr', 'en').index(lang)].format(**values)
 
 
@@ -105,6 +114,9 @@ def verify():
     configs = rows(study['fr'] + 'benchmedtrav-v1.csv')
     assert len(configs) == study['configurations']
     assert len({c['model'].removesuffix(' + system prompt') for c in configs}) == study['models']
+    study = STUDIES['workplace']
+    models = rows(study['fr'] + 'workplacebench-v1.csv')
+    assert len({m['model'] for m in models}) == len(models) == study['models']
     study = STUDIES['icd']
     codes = rows(study['fr'] + 'codage-cim11-modeles.csv')
     assert len({row['modele'] for row in codes}) == study['models']
