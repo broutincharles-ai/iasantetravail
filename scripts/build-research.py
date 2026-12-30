@@ -294,6 +294,7 @@ def render(en):
         record('law',str(n),f'Droit du travail et santé · {n}',f'Occupational health law · {n}',
           summary('law',lang) if n==2 else t('Première campagne. Six modèles, 72 cas et trois conditions, sans aide, avec Lean ou avec Légifrance.','First study. Six models on 72 cases, unaided, with Lean or with Légifrance.'),
           files+[(prefix+'.bib','BibTeX'),(prefix+'.ris','RIS')],f'#campaign-{n}')
+    record('workplace','1','WorkplaceBench','WorkplaceBench (French)',summary('workplace',lang),[('/benchmark/workplacebench/workplacebench-v1.csv','CSV'),('/benchmark/workplacebench/workplacebench-v1.bib','BibTeX')])
     record('icd','2026-12-14','Codage CIM-11','ICD-11 coding (French)',summary('icd',lang),[('/benchmark/codage-cim11/codage-cim11-modeles.csv','CSV')])
     manifest=[]
     for key,version,name,description,files,anchor in groups:
