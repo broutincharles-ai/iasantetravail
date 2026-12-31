@@ -17,7 +17,7 @@ STUDIES = {
     'physician': dict(date='2026-12-17', version='V1', models=24, configurations=25, cases=10, mcq=40, free=10,
                       fr='/benchmark/medecin-du-travail/', en='/en/benchmark/occupational-physician/'),
     'workplace': dict(date='2026-12-30', version='V1', models=6, cases=106,
-                      fr='/benchmark/workplacebench/', en='/benchmark/workplacebench/'),
+                      fr='/benchmark/workplacebench/', en='/en/benchmark/workplacebench/'),
     'employer': dict(date='2026-12-06', version='V1', models=5, cases=50, runs=3,
                      fr='/benchmark/employeur/', en='/en/benchmark/employer/'),
     'law': dict(CAMPAIGNS[2], version='2', fr=LAW_BASE, en='/en/benchmark/law-lean/'),
@@ -26,7 +26,7 @@ STUDIES = {
 }
 TITLES = {
     'physician': ('BenchMedTrav', 'BenchMedTrav'),
-    'workplace': ('WorkplaceBench', 'WorkplaceBench (in French)'),
+    'workplace': ('WorkplaceBench', 'WorkplaceBench'),
     'employer': ('BenchMedTrav Employeur', 'BenchMedTrav Employeur'),
     'law': ('Droit et santé au travail', 'Occupational health law'),
     'icd': ('Codage CIM-11', 'ICD-11 coding (in French)'),

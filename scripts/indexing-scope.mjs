@@ -6,8 +6,9 @@ export const INDEXABLE_PAIRS = [
   { fr: "recherche/travail-invisible/index.html", en: "en/research/hidden-work/index.html", lastmod: "2026-12-26" },
   { fr: "recherche/conditions-travail-laboratoires-ia/index.html", en: "en/research/ai-lab-working-conditions/index.html", lastmod: "2026-12-28" },
   { fr: "collaborer/index.html", en: "en/collaborate/index.html", lastmod: "2026-12-26" },
-  { fr: "benchmark/index.html", en: "en/benchmark/index.html", lastmod: "2026-12-30" },
+  { fr: "benchmark/index.html", en: "en/benchmark/index.html", lastmod: "2026-12-31" },
   { fr: "benchmark/medecin-du-travail/index.html", en: "en/benchmark/occupational-physician/index.html", lastmod: "2026-12-17" },
+  { fr: "benchmark/workplacebench/index.html", en: "en/benchmark/workplacebench/index.html", lastmod: "2026-12-31" },
   { fr: "benchmark/employeur/index.html", en: "en/benchmark/employer/index.html", lastmod: "2026-12-26" },
   { fr: "benchmark/droit-lean/index.html", en: "en/benchmark/law-lean/index.html", lastmod: "2026-12-26" },
   { fr: "observatoire/etudes/index.html", en: "en/observatory/evidence/index.html", lastmod: "2026-12-23" },
@@ -67,7 +68,6 @@ export const INDEXABLE_SINGLETONS = [
   { file: "outils/claude-skills/index.html", lang: "fr", lastmod: "2026-11-27" },
   { file: "outils/preconisations/index.html", lang: "fr", lastmod: "2026-11-27" },
   { file: "observatoire/remontees-du-terrain/index.html", lang: "fr", lastmod: "2026-11-27" },
-  { file: "benchmark/workplacebench/index.html", lang: "fr", lastmod: "2026-12-30" },
   { file: "benchmark/codage-cim11/index.html", lang: "fr", lastmod: "2026-12-14" },
   { file: "ia-en-spst/strategie/index.html", lang: "fr", lastmod: "2026-12-15" },
   { file: "ia-en-spst/formation/index.html", lang: "fr", lastmod: "2026-12-15" }
