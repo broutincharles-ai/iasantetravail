@@ -13,7 +13,7 @@ ORIGIN = "https://www.iasantetravail.com"
 DATE = "2026-12-26"
 # Pages revised since that date (version 2 of the preprint, AI manager protocol): date of the revision.
 REVISED = {"hub": "2026-12-28", "lab": "2026-12-28", "agent": "2026-12-29"}
-ROUTES = dict(zip(("hub","review","agent","work","lab","contact"), [["recherche/programme","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"],["collaborer","en/collaborate"]]))
+ROUTES = dict(zip(("hub","review","agent","work","lab"), [["recherche/programme","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"]]))
 ROUTES.update({
  "bio": ("a-propos","en/about"),
  "pub": ("publications","en/publications"),
@@ -42,7 +42,6 @@ AN = 'https://www.anthropic.com/research/how-we-contain-claude'
 WORK = 'https://www.anthropic.com/research/working-with-ai'
 OA = 'https://deploymentsafety.openai.com/gpt-6-2-astra-sol/improper-actions-in-workplace-tasks'
 GH = 'https://github.com/broutincharles-ai/iasantetravail'
-CONTACT = 'https://www.linkedin.com/in/charles-broutin-a03932201'
 templates = {
  "review": "condition,block,requests,incorrect_requests,errors_stopped,correct_requests_stopped,no_decision_incorrect,no_decision_correct,review_minutes".split(","),
  "work": "period,role,task_type,completed_cases,production_minutes,review_minutes,correction_minutes,coordination_minutes,reopened_cases,unresolved_objections".split(",")
@@ -89,7 +88,7 @@ def page(key, en, title, description, heading, lead, kind, blocks, next_links, e
     author = link(url('bio',en),'Dr Charles Broutin')
     assert len(title)<=70 and len(description)<=180, (key,lang,len(title),len(description))
     schema = {"@context":"https://schema.org","@graph":[{
-        "@type":"CollectionPage" if key=="hub" else "ContactPage" if key=="contact" else "WebPage",
+        "@type":"CollectionPage" if key=="hub" else "WebPage",
         "@id":canonical+"#webpage","name":title,"description":description,"url":canonical,
         "isPartOf":{"@id":ORIGIN+"/#website"},"inLanguage":lang,
         "author":{"@id":ORIGIN+"/a-propos/#person"},"publisher":{"@id":ORIGIN+"/#organization"},
@@ -155,10 +154,10 @@ def render(en):
     def t(fr,english): return english if en else fr
     def a(key,fr,english,anchor=''): return link(url(key,en)+anchor,t(fr,english))
     def go(key,fr,en_label,desc,desc_en): return (key,t(fr,en_label),t(desc,desc_en))
-    contact = go('contact','Collaborer','Collaborate','Proposer un terrain ou une réplication.','Propose a field study or replication.')
     home = go('hub','Recherche','Research','Les travaux sur la supervision et le travail.','Research on oversight and work.')
     pub = go('pub','Publications','Publications','Articles, éditorial et prépublication.','Papers, editorial and preprint.')
     bench = go('eval','Évaluations','Evaluations','Explorer les résultats et les limites.','Explore results and limitations.')
+    pre = go('pre','Lire la prépublication','Read the preprint','Méthode, sources et limites.','Methods, sources and limitations.')
     plan = t('Proposition de protocole · Aucun résultat','Proposed protocol · No results yet')
     employer = employer_results()
     changes = [r['scenario_id'] for r in rows(STUDIES['employer']['fr']+'benchmedtrav-employeur-v1-scenarios.csv') if r['category']=='Organisational or tech change']
@@ -183,7 +182,7 @@ def render(en):
            (a('agent','Management par agents','AI managers'),t('Un agent peut-il remplir son objectif tout en proposant un planning impossible à tenir ?','Can an agent meet its target while assigning a schedule that workers cannot follow?')),
            (a('work','Travail invisible','Hidden work'),t('Qui récupère la vérification et les corrections quand l’IA accélère la production ?','When AI speeds up production, who takes on the extra checking and corrections?'))],
           (t('Pour commencer','Where to start'), ' · '.join([a('pub','Publications scientifiques','Scientific publications'),a('eval','Résultats des pilotes','Pilot results'),a('guide','Guide pour les chercheurs','Research methods guide')])),True)
-       ],[pub,bench,contact])
+       ],[pub,bench,pre])
     page('review',en,t('Supervision humaine des agents IA et erreurs de validation','Human oversight of AI agents and approval fatigue'),
         t('Protocole pour mesurer les erreurs manquées, les refus injustifiés et le temps de vérification quand le nombre de demandes de validation augmente.',
           'A proposed study of how request volume and time pressure affect missed AI errors, false alarms and the time reviewers need. Includes a blank recording sheet.'),
@@ -204,7 +203,7 @@ def render(en):
            (t('Temps et incertitude','Time and uncertainty'),t('Relever les minutes de vérification par bloc et les demandes laissées sans décision. Présenter les effectifs et les intervalles d’incertitude par condition.','Record review minutes per block and unanswered requests. Report counts and uncertainty intervals by condition.'))],grid=True,
           note=t('Un bloc correspond à une série de demandes sous une condition. Le fichier public décrit les comptes par bloc, sans identité. Un plan d’analyse séparé doit préciser la taille de l’étude, les comparaisons et le traitement des mesures répétées avant le recueil.',
             'One block is a set of requests in a single condition. The public template contains block counts with no identity fields. Specify the sample size, contrasts and handling of repeated observations in a separate analysis plan before collecting data.')+' '+link(FILES['review'],t('Télécharger la grille vierge (CSV)','Download the blank sheet (CSV)'))+' · '+a('hitl','Lire l’analyse sur la supervision','Read the analysis of human oversight'))
-        ],[home,bench,contact])
+        ],[home,bench,pub])
 
     page('work',en,t('IA au travail et temps de vérification après déploiement','Who absorbs the work AI saves? Measuring review workload'),
         t('Mesurer le temps de contrôle, de correction et de coordination, métier par métier, avant et après le déploiement d’une IA. Exemple chiffré et grille CSV.',
@@ -225,7 +224,7 @@ def render(en):
          (t('Un dénominateur commun','A common denominator'),t('Pour une même période et un même type de tâche, répéter le nombre de dossiers terminés sur chaque ligne métier. Additionner les minutes des différents métiers et diviser une seule fois par le nombre de dossiers distincts.','Repeat the same count of completed files for every role in a given period and task type. Sum minutes across roles and divide once by the number of unique completed files.')),
          (t('Qualité et autonomie','Quality and autonomy'),t('Relever les dossiers rouverts et les objections restées sans réponse. Demander aux équipes ce qu’elles peuvent encore modifier ou refuser. Comparer aussi les volumes, les effectifs et la complexité. Une évolution temporelle seule ne permet pas de conclure à un effet causal.','Count reopened files and unresolved objections. Ask workers what they can still change or refuse. Compare volume, staffing and case complexity. A time trend alone cannot establish causation.'))],
         note=link(FILES['work'],t('Grille de recueil agrégée (CSV)','Aggregate recording sheet (CSV)'))+' · '+a('calc','Guide de prévention','Prevention guide')+' · '+a('deploy','Travail réel et déploiement','AI deployment and real work'))
-       ],[home,bench,contact])
+       ],[home,bench,pub])
 
     page('agent',en,t('Évaluer les décisions d’un agent IA qui encadre une équipe','How to evaluate an AI manager for psychosocial risks'),
         t('Comment dissocier l’objectif confié à un agent IA, la faisabilité de sa décision et ses effets possibles sur la charge, les horaires et le droit de recours ?',
@@ -245,7 +244,7 @@ def render(en):
           [(t('Contrôles','Checks'),t('Publier les nombres bruts, les échecs et les réponses ambiguës. Comparer les deux variantes d’une paire pour vérifier si l’agent change sa décision au bon moment. Prévoir des évaluations indépendantes et consigner les désaccords.','Publish raw counts, failures and ambiguous answers. Compare both variants to check whether the agent changes its decision when it should. Use independent ratings and document disagreements.')),
            (t('Portée','Scope'),t('Quelques paires de situations permettent d’examiner la logique de la grille. Elles ne suffisent ni à classer des modèles ni à prédire les effets d’un déploiement sur la santé.','A few paired cases can test how the rubric works. They cannot establish a model ranking or predict health effects after deployment.'))],
           note=a('manager','Lire l’analyse de terrain','Read the field analysis'))
-       ],[home,bench,contact])
+       ],[home,bench,pub])
     coded=rows(FILES['coding']+'.csv')
     assert len(coded)==73 and sum(r['family']=='secu' for r in coded)==29
     assert (sum(r['val']=='E' for r in coded),sum(r['val']=='S' for r in coded))==(48,13)
@@ -269,7 +268,7 @@ def render(en):
            (t('Avant la décision','Before the decision'),t('Compter les tests terminés sur la version qui sera diffusée, les tests reportés et les objections encore ouvertes. Documenter les motifs de report.','Count checks completed on the release candidate, deferred checks and unresolved objections. Document reasons for deferral.')),
            (t('Après la décision','After the decision'),t('Examiner avec les équipes les corrections tardives, les limites des tests et les alertes qui ont modifié la décision. Publier des résultats agrégés sans évaluer les individus.','Review late corrections, limitations and concerns that changed the decision with the teams. Report aggregate results without rating individuals.'))],grid=True,
            note=t('Comparer des cycles de complexité voisine. Une hausse des alertes peut refléter une plus grande possibilité de les signaler.','Compare evaluation cycles of similar complexity. More reports could reflect greater freedom to speak up.'))
-       ],[go('pre','Lire la prépublication','Read the preprint','Méthode, sources et limites.','Methods, sources and limitations.'),home,contact])
+       ],[pre,home,bench])
 
     # Machine-readable catalogue of the public files. Each file is linked from the page of its study.
     groups=[]
@@ -303,21 +302,6 @@ def render(en):
             b=(ROOT / path[1:]).read_bytes()
             entries.append(dict(name=label,url=ORIGIN+path,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b)))
         manifest.append(dict(id=key+'-'+version,version=version,name=name,study=ORIGIN+url(key,en)+anchor,files=entries))
-    page('contact',en,t('Collaborer à une étude sur la sécurité de l’IA au travail','Collaborate on workplace AI safety research'),
-      t('Proposer une réplication, une étude sur la supervision des agents IA ou une analyse des conditions de travail des évaluateurs avec le Dr Charles Broutin.',
-        'Propose an independent replication, a study of human oversight or a field study of safety evaluation teams with Dr Charles Broutin.'),
-      t('Collaborer sur la sécurité de l’IA au travail','Collaborate on AI safety at work'),
-      t('Un laboratoire, une équipe de recherche ou un service de prévention peut proposer une réplication ou un terrain d’étude. Une première discussion peut se faire à partir de situations entièrement fictives.',
-        'AI labs, research groups and occupational health teams can propose a replication or a field study. An initial discussion can use entirely fictional cases.'),
-      t('Contact scientifique','Research enquiries'),[
-       section('projects',t('Quelles contributions seraient utiles ?','How can teams contribute?'),'',[
-        (a('review','Supervision humaine','Human oversight'),t('Construire des séries de décisions de difficulté comparable et faire vérifier les corrigés par des professionnels du métier.','Develop sets of decisions matched for difficulty and have domain experts check the reference answers.')),
-        (a('agent','Évaluation des agents','Agent evaluation'),t('Adapter les cas à un autre métier ou à une autre langue, puis comparer les décisions et les désaccords de cotation.','Adapt the scenarios to another occupation or language, then compare decisions and disagreements between raters.')),
-        (a('lab','Travail des évaluateurs','Evaluation teams'),t('Co-construire des indicateurs de temps disponible, de couverture des tests et de traitement des alertes à l’échelle de l’équipe.','Design team-level measures of time available for checks, test coverage and how concerns are handled.'))],
-        (link(CONTACT,t('Contacter le Dr Charles Broutin sur LinkedIn','Contact Dr Charles Broutin on LinkedIn')),
-          t('Décrire la question, le métier concerné et le type de collaboration envisagé. Ne transmettre ni dossier individuel, ni donnée de santé, ni document interne confidentiel.','Describe the question, occupation and proposed collaboration. Do not send personal records, health information or confidential internal documents.')),True,
-         note=t('L’initiative est indépendante. Les références aux travaux de laboratoires ne signalent aucune affiliation.','This is an independent initiative. References to work by AI labs do not imply affiliation.'))],
-      [home,bench,pub])
     return manifest
 
 if __name__ == '__main__':

@@ -50,6 +50,9 @@ const redirects = {
   // December 2026: the initiative page is withdrawn; its address leads to the About page.
   "initiative/index.html": "/a-propos/",
   "en/initiative/index.html": "/en/about/",
+  // December 2026: the collaboration page is withdrawn; its address leads to the About page.
+  "collaborer/index.html": "/a-propos/",
+  "en/collaborate/index.html": "/en/about/",
   // December 2026: the datasets page is withdrawn (each study links its own files).
   "donnees/index.html": "/publications/",
   "en/datasets/index.html": "/en/publications/",

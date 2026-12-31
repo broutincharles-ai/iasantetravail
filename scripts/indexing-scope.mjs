@@ -5,7 +5,6 @@ export const INDEXABLE_PAIRS = [
   { fr: "recherche/management-agentique/index.html", en: "en/research/agentic-management/index.html", lastmod: "2026-12-29" },
   { fr: "recherche/travail-invisible/index.html", en: "en/research/hidden-work/index.html", lastmod: "2026-12-26" },
   { fr: "recherche/conditions-travail-laboratoires-ia/index.html", en: "en/research/ai-lab-working-conditions/index.html", lastmod: "2026-12-28" },
-  { fr: "collaborer/index.html", en: "en/collaborate/index.html", lastmod: "2026-12-26" },
   { fr: "benchmark/index.html", en: "en/benchmark/index.html", lastmod: "2026-12-31" },
   { fr: "benchmark/medecin-du-travail/index.html", en: "en/benchmark/occupational-physician/index.html", lastmod: "2026-12-17" },
   { fr: "benchmark/workplacebench/index.html", en: "en/benchmark/workplacebench/index.html", lastmod: "2026-12-31" },
