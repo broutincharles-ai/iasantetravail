@@ -365,8 +365,8 @@
       {
         "id": "workplace-1",
         "version": "1",
-        "name": "WorkplaceBench (French)",
-        "study": "https://www.iasantetravail.com/benchmark/workplacebench/",
+        "name": "WorkplaceBench",
+        "study": "https://www.iasantetravail.com/en/benchmark/workplacebench/",
         "files": [
           {
             "name": "CSV",

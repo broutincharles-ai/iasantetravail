@@ -13,8 +13,8 @@ from benchmark_registry import (ROOT, STUDIES, TITLES, CAMPAIGNS, LAW_BASE, summ
 
 BASE = 'https://www.iasantetravail.com'
 UPDATED = '2026-12-26'
-HUB_UPDATED = '2026-12-30'
-FRENCH_ONLY = ('icd', 'workplace')
+HUB_UPDATED = '2026-12-31'
+FRENCH_ONLY = ('icd',)
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 LAW_NAMES = {
     1: 'Formaliser le droit de la santé au travail en Lean améliore-t-il le raisonnement juridique des modèles de langage ?',
@@ -56,7 +56,7 @@ def hub(doc, lang, icons):
                 if en else 'Cinq études pilotes portent sur les dossiers cliniques fictifs, les demandes de managers qui créent un risque psychosocial, les conseils aux employeurs, le droit de la santé au travail et le codage CIM-11. Chaque fiche présente le barème et les limites des résultats.')
     doc = sub(r'(?<=</p>\n    )<p>.*?</p>(?=\n    <p class="safety-byline")', f'<p>{overview}</p>', doc)
     doc = sub(r'<time datetime="[^"]+">.*?</time>',
-              f'<time datetime="{HUB_UPDATED}">' + ('30 December 2026' if en else '30 décembre 2026') + '</time>', doc)
+              f'<time datetime="{HUB_UPDATED}">' + ('31 December 2026' if en else '31 décembre 2026') + '</time>', doc)
     cards = []
     for key, study in STUDIES.items():
         url = study[lang]
