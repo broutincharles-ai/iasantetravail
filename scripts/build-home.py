@@ -19,14 +19,14 @@ MODIFIED = "2026-12-26"
 
 def evaluations(lang):
     titles = {
-        "fr": [("BenchMedTrav", "Comment les modèles raisonnent-ils sur un dossier de médecine du travail ?"),
+        "fr": [("OccupationalHealthBench", "Comment les modèles raisonnent-ils sur un dossier de médecine du travail ?"),
                ("Codage", "Codage CIM-11 des pathologies par les modèles de langage"),
                ("Droit", "Que changent les textes de loi, Lean ou Légifrance ?"),
-               ("BenchMedTrav", "Quand l’IA conseille-t-elle de consulter la médecine du travail ?")],
-        "en": [("BenchMedTrav", "Can AI reason through a case in French occupational medicine?"),
+               ("OccupationalHealthBench", "Quand l’IA conseille-t-elle de consulter la médecine du travail ?")],
+        "en": [("OccupationalHealthBench", "Can AI reason through a case in French occupational medicine?"),
                ("Coding", "ICD-11 coding of diseases by language models"),
                ("Law", "How do legal texts, Lean and Légifrance affect accuracy?"),
-               ("BenchMedTrav", "When does AI advise contacting occupational health services?")],
+               ("OccupationalHealthBench", "When does AI advise contacting occupational health services?")],
     }
     result = []
     for key, (kind, title) in zip(("physician", "icd", "law", "employer"), titles[lang]):
@@ -39,7 +39,7 @@ def evaluations(lang):
         other = "fr" if lang == "en" and not study[lang].startswith("/en/") else None
         body = summary(key, lang)
         if key == 'employer':
-            rates = [float(row["referral_pct"]) for row in rows(study["fr"] + "benchmedtrav-employeur-v1.csv")]
+            rates = [float(row["referral_pct"]) for row in rows(study["fr"] + "occupationalhealthbench-employer-v1.csv")]
             if lang == "en":
                 body += f" Rates ranged from {min(rates):.1f}% to {max(rates):.1f}% across models."
             else:
@@ -72,7 +72,7 @@ FR = {
     },
     "news_label": "Actualités",
     "news": [
-        ("BenchMedTrav", "Étude pilote Employeur : 750 réponses de 5 modèles analysées", "/benchmark/employeur/"),
+        ("OccupationalHealthBench", "Étude pilote Employeur : 750 réponses de 5 modèles analysées", "/benchmark/employeur/"),
         ("Évaluation", "Droit de la santé au travail en Lean : deuxième campagne publiée", "/benchmark/droit-lean/"),
         ("Observatoire", "Usages de l’IA au travail comparés par pays", "/observatoire/metriques-macroeconomiques/"),
         ("Prévention", "IA et prévention des risques professionnels, trois cas et un calculateur", "/recommandations/preventeur/"),
@@ -149,7 +149,7 @@ EN = {
     },
     "news_label": "News",
     "news": [
-        ("BenchMedTrav", "Employer pilot: 750 responses from 5 models analysed", "/en/benchmark/employer/"),
+        ("OccupationalHealthBench", "Employer pilot: 750 responses from 5 models analysed", "/en/benchmark/employer/"),
         ("Evaluation", "Occupational health law: second study published", "/en/benchmark/law-lean/"),
         ("Observatory", "AI use at work compared by country", "/en/observatory/macroeconomic-metrics/"),
         ("Tool", "Free 18-question workplace risk assessment", "/en/evaluate/#outil"),
@@ -393,7 +393,7 @@ def build(d):
     # Page assets: the new stylesheet replaces the former chart's stylesheet and scripts.
     html = re.sub(r'[ \t]*<script defer src="/assets/js/(?:chart-png|research-home)\.js[^"]*"></script>\n?', "", html)
     html = re.sub(r'<link rel="stylesheet" href="/assets/css/(?:research-home|home-v5)\.css[^"]*">',
-                  '<link rel="stylesheet" href="/assets/css/home-v5.css?v=1.1">', html)
+                  '<link rel="stylesheet" href="/assets/css/home-v5.css?v=1.2">', html)
     html = re.sub(r'<body class="[^"]*"', '<body class="ai-safety-home research-home home-v5"', html, count=1)
     main = main_html(d)
     if d["lang"] == "fr":

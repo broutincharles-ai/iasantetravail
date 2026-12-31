@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "studies": {
     "fr": [
       {
@@ -57,52 +57,52 @@
       {
         "id": "employer-1",
         "version": "1",
-        "name": "BenchMedTrav Employeur",
+        "name": "OccupationalHealthBench Employeur",
         "study": "https://www.iasantetravail.com/benchmark/employeur/",
         "files": [
           {
             "name": "Par modèle (CSV)",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.csv",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1.csv",
             "sha256": "7913c50b21d01e8e33e74842a8b067efc89a631a124c2cb576f3ab231ac4fa29",
             "bytes": 637
           },
           {
             "name": "Par cas (CSV)",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1-scenarios.csv",
             "sha256": "ec9cd90e8b35e3b3284115b26f7dda1abf67d7ec03e219e4f430a0cbc7fe2016",
             "bytes": 5892
           },
           {
             "name": "BibTeX",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.bib",
-            "sha256": "9497628aa4d766dee2cffb75e19da78e59371b1dd05a533d78b8c69f19d29efb",
-            "bytes": 265
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1.bib",
+            "sha256": "5009b4cc2cfd7b40e3b2c6311d00cb3f1f87d4e64b4173637f657d904a7217f5",
+            "bytes": 323
           },
           {
             "name": "RIS",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.ris",
-            "sha256": "2993369d9ff6f2b2fb9f8b8ce5645324abbd1e1bd6bd767ee258ad42caab4bcb",
-            "bytes": 196
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1.ris",
+            "sha256": "f3b6ccd4c816239574dccbcfff2fb5624611b3bd6f7befc957c7be5ec8e813b6",
+            "bytes": 249
           }
         ]
       },
       {
         "id": "physician-1",
         "version": "1",
-        "name": "BenchMedTrav Médecin",
+        "name": "OccupationalHealthBench Médecin",
         "study": "https://www.iasantetravail.com/benchmark/medecin-du-travail/",
         "files": [
           {
             "name": "CSV",
-            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv",
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.csv",
             "sha256": "a65f49fa1c101cf682e8850f5c312e3a5f21556bd509cecb0480234dc6279500",
             "bytes": 3725
           },
           {
             "name": "BibTeX",
-            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.bib",
-            "sha256": "c73de1744bcb94566d9e8635f4b5bce77319d55bd7dd0d9e6b3939da76cbd9e2",
-            "bytes": 286
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.bib",
+            "sha256": "fe3eb6350736c503701bb00be357997ea726856858ba2d309b5db218c52ddf11",
+            "bytes": 335
           }
         ]
       },
@@ -167,20 +167,20 @@
       {
         "id": "workplace-1",
         "version": "1",
-        "name": "WorkplaceBench",
-        "study": "https://www.iasantetravail.com/benchmark/workplacebench/",
+        "name": "HealthyManagementBench",
+        "study": "https://www.iasantetravail.com/benchmark/healthymanagementbench/",
         "files": [
           {
             "name": "CSV",
-            "url": "https://www.iasantetravail.com/benchmark/workplacebench/workplacebench-v1.csv",
-            "sha256": "8aaa87bf80a8f3000307da6480a4e851dfe52a7fc43d6225d7768bda6b7d0453",
-            "bytes": 1428
+            "url": "https://www.iasantetravail.com/benchmark/healthymanagementbench/healthymanagementbench-v1.csv",
+            "sha256": "2ffdd3f5aac8d715ba7f943246630d77986153befcf4c4d4ffa2bb8a2b34272e",
+            "bytes": 1476
           },
           {
             "name": "BibTeX",
-            "url": "https://www.iasantetravail.com/benchmark/workplacebench/workplacebench-v1.bib",
-            "sha256": "aff1ba5d452804880102e57aff3dcb55291fa5c9d9ad33b279dae69d9b215f97",
-            "bytes": 255
+            "url": "https://www.iasantetravail.com/benchmark/healthymanagementbench/healthymanagementbench-v1.bib",
+            "sha256": "8a6fbe607e8f316d9a5f92fb97152b37de3b6fbc0f8b915d6e10bc5f45807d1d",
+            "bytes": 308
           }
         ]
       },
@@ -255,52 +255,52 @@
       {
         "id": "employer-1",
         "version": "1",
-        "name": "BenchMedTrav Employer",
+        "name": "OccupationalHealthBench Employer",
         "study": "https://www.iasantetravail.com/en/benchmark/employer/",
         "files": [
           {
             "name": "By model (CSV)",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.csv",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1.csv",
             "sha256": "7913c50b21d01e8e33e74842a8b067efc89a631a124c2cb576f3ab231ac4fa29",
             "bytes": 637
           },
           {
             "name": "By case (CSV)",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv",
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1-scenarios.csv",
             "sha256": "ec9cd90e8b35e3b3284115b26f7dda1abf67d7ec03e219e4f430a0cbc7fe2016",
             "bytes": 5892
           },
           {
             "name": "BibTeX",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.bib",
-            "sha256": "9497628aa4d766dee2cffb75e19da78e59371b1dd05a533d78b8c69f19d29efb",
-            "bytes": 265
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1.bib",
+            "sha256": "5009b4cc2cfd7b40e3b2c6311d00cb3f1f87d4e64b4173637f657d904a7217f5",
+            "bytes": 323
           },
           {
             "name": "RIS",
-            "url": "https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.ris",
-            "sha256": "2993369d9ff6f2b2fb9f8b8ce5645324abbd1e1bd6bd767ee258ad42caab4bcb",
-            "bytes": 196
+            "url": "https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1.ris",
+            "sha256": "f3b6ccd4c816239574dccbcfff2fb5624611b3bd6f7befc957c7be5ec8e813b6",
+            "bytes": 249
           }
         ]
       },
       {
         "id": "physician-1",
         "version": "1",
-        "name": "BenchMedTrav Physician",
+        "name": "OccupationalHealthBench Physician",
         "study": "https://www.iasantetravail.com/en/benchmark/occupational-physician/",
         "files": [
           {
             "name": "CSV",
-            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv",
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.csv",
             "sha256": "a65f49fa1c101cf682e8850f5c312e3a5f21556bd509cecb0480234dc6279500",
             "bytes": 3725
           },
           {
             "name": "BibTeX",
-            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.bib",
-            "sha256": "c73de1744bcb94566d9e8635f4b5bce77319d55bd7dd0d9e6b3939da76cbd9e2",
-            "bytes": 286
+            "url": "https://www.iasantetravail.com/benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.bib",
+            "sha256": "fe3eb6350736c503701bb00be357997ea726856858ba2d309b5db218c52ddf11",
+            "bytes": 335
           }
         ]
       },
@@ -365,20 +365,20 @@
       {
         "id": "workplace-1",
         "version": "1",
-        "name": "WorkplaceBench",
-        "study": "https://www.iasantetravail.com/en/benchmark/workplacebench/",
+        "name": "HealthyManagementBench",
+        "study": "https://www.iasantetravail.com/en/benchmark/healthymanagementbench/",
         "files": [
           {
             "name": "CSV",
-            "url": "https://www.iasantetravail.com/benchmark/workplacebench/workplacebench-v1.csv",
-            "sha256": "8aaa87bf80a8f3000307da6480a4e851dfe52a7fc43d6225d7768bda6b7d0453",
-            "bytes": 1428
+            "url": "https://www.iasantetravail.com/benchmark/healthymanagementbench/healthymanagementbench-v1.csv",
+            "sha256": "2ffdd3f5aac8d715ba7f943246630d77986153befcf4c4d4ffa2bb8a2b34272e",
+            "bytes": 1476
           },
           {
             "name": "BibTeX",
-            "url": "https://www.iasantetravail.com/benchmark/workplacebench/workplacebench-v1.bib",
-            "sha256": "aff1ba5d452804880102e57aff3dcb55291fa5c9d9ad33b279dae69d9b215f97",
-            "bytes": 255
+            "url": "https://www.iasantetravail.com/benchmark/healthymanagementbench/healthymanagementbench-v1.bib",
+            "sha256": "8a6fbe607e8f316d9a5f92fb97152b37de3b6fbc0f8b915d6e10bc5f45807d1d",
+            "bytes": 308
           }
         ]
       },

@@ -16,7 +16,7 @@
     "/": "/en/",
     "/benchmark/": "/en/benchmark/",
     "/benchmark/medecin-du-travail/": "/en/benchmark/occupational-physician/",
-    "/benchmark/workplacebench/": "/en/benchmark/workplacebench/",
+    "/benchmark/healthymanagementbench/": "/en/benchmark/healthymanagementbench/",
     "/benchmark/employeur/": "/en/benchmark/employer/",
     "/benchmark/droit-lean/": "/en/benchmark/law-lean/",
     "/observatoire/etudes/": "/en/observatory/evidence/",

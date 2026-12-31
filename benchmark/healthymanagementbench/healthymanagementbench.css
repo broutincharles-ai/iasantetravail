@@ -1,5 +1,5 @@
-/* WorkplaceBench : compléments aux feuilles de /benchmark/ pour trois étapes par modèle et une carte à six modèles.
-   Mêmes couleurs, mêmes filets et mêmes corps que les pages BenchMedTrav. */
+/* HealthyManagementBench : compléments aux feuilles de /benchmark/ pour trois étapes par modèle et une carte à six modèles.
+   Mêmes couleurs, mêmes filets et mêmes corps que les pages OccupationalHealthBench. */
 .bmt-results :is(#relances, #tenues) {
   --bmt-card: #fff;
   padding: clamp(12px, 1.55vw, 22px);
@@ -19,7 +19,7 @@
 .bmt-results .bmt-more > ul li + li { margin-top: .35em; }
 /* Dans les commentaires, la conclusion se détache par son fond seul. */
 .bmt-results p.bmt-takeaway { border-left: 0; }
-.workplacebench-page .insecable { white-space: nowrap; }
+.healthymanagementbench-page .insecable { white-space: nowrap; }
 
 /* 1. Un seul score par modèle : le tracé et la valeur occupent toute la hauteur de la ligne. */
 #criteres .score-modele > :is(.score-trace, .score-valeur) { grid-row: 1 / 3; }

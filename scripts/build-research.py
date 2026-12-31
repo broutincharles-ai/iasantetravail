@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://www.iasantetravail.com"
 DATE = "2026-12-26"
 # Pages revised since that date (version 2 of the preprint, AI manager protocol): date of the revision.
+# Benchmarks renamed and their files moved on that date.
+CATALOG_REVISED = "2026-12-31"
 REVISED = {"hub": "2026-12-28", "lab": "2026-12-28", "agent": "2026-12-29"}
 ROUTES = dict(zip(("hub","review","agent","work","lab"), [["recherche/programme","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"]]))
 ROUTES.update({
@@ -160,7 +162,7 @@ def render(en):
     pre = go('pre','Lire la prépublication','Read the preprint','Méthode, sources et limites.','Methods, sources and limitations.')
     plan = t('Proposition de protocole · Aucun résultat','Proposed protocol · No results yet')
     employer = employer_results()
-    changes = [r['scenario_id'] for r in rows(STUDIES['employer']['fr']+'benchmedtrav-employeur-v1-scenarios.csv') if r['category']=='Organisational or tech change']
+    changes = [r['scenario_id'] for r in rows(STUDIES['employer']['fr']+'occupationalhealthbench-employer-v1-scenarios.csv') if r['category']=='Organisational or tech change']
     assert len(changes)==9 and sum(employer[k] for k in changes)==81 and employer['E36']==2
     assert len(changes)*STUDIES['employer']['models']*STUDIES['employer']['runs']==135
     page('hub',en,t('Recherche en sécurité de l’IA et santé au travail','AI safety research on human oversight and working conditions'),
@@ -282,10 +284,10 @@ def render(en):
        t('Les 39 premières lignes, telles que publiées le 4 octobre 2026. Elles servent à suivre ce qui a changé.',
          'The first 39 rows, as published on 4 October 2026. They make it possible to trace what changed.'),
        [(FILES['coding1']+'.csv','CSV'),(FILES['coding1']+'.json','JSON'),(FILES['book1'],t('Dictionnaire FR/EN','Codebook FR/EN'))],'#coding-data')
-    record('employer','1','BenchMedTrav Employeur','BenchMedTrav Employer',summary('employer',lang),
-      [('/benchmark/employeur/benchmedtrav-employeur-v1'+s,n) for s,n in [('.csv',t('Par modèle (CSV)','By model (CSV)')),('-scenarios.csv',t('Par cas (CSV)','By case (CSV)')),('.bib','BibTeX'),('.ris','RIS')]])
-    record('physician','1','BenchMedTrav Médecin','BenchMedTrav Physician',summary('physician',lang),
-       [('/benchmark/medecin-du-travail/benchmedtrav-v1.csv','CSV'),('/benchmark/medecin-du-travail/benchmedtrav-v1.bib','BibTeX')])
+    record('employer','1','OccupationalHealthBench Employeur','OccupationalHealthBench Employer',summary('employer',lang),
+      [('/benchmark/employeur/occupationalhealthbench-employer-v1'+s,n) for s,n in [('.csv',t('Par modèle (CSV)','By model (CSV)')),('-scenarios.csv',t('Par cas (CSV)','By case (CSV)')),('.bib','BibTeX'),('.ris','RIS')]])
+    record('physician','1','OccupationalHealthBench Médecin','OccupationalHealthBench Physician',summary('physician',lang),
+       [('/benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.csv','CSV'),('/benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.bib','BibTeX')])
     for n in (2,1):
         prefix='/benchmark/droit-lean/'+('droit-lean-campagne-2' if n==2 else 'droit-lean-pilote')
         files=[(prefix+'-modeles.csv',t('Par modèle (CSV)','By model (CSV)'))]
@@ -293,7 +295,7 @@ def render(en):
         record('law',str(n),f'Droit du travail et santé · {n}',f'Occupational health law · {n}',
           summary('law',lang) if n==2 else t('Première campagne. Six modèles, 72 cas et trois conditions, sans aide, avec Lean ou avec Légifrance.','First study. Six models on 72 cases, unaided, with Lean or with Légifrance.'),
           files+[(prefix+'.bib','BibTeX'),(prefix+'.ris','RIS')],f'#campaign-{n}')
-    record('workplace','1','WorkplaceBench','WorkplaceBench',summary('workplace',lang),[('/benchmark/workplacebench/workplacebench-v1.csv','CSV'),('/benchmark/workplacebench/workplacebench-v1.bib','BibTeX')])
+    record('workplace','1','HealthyManagementBench','HealthyManagementBench',summary('workplace',lang),[('/benchmark/healthymanagementbench/healthymanagementbench-v1.csv','CSV'),('/benchmark/healthymanagementbench/healthymanagementbench-v1.bib','BibTeX')])
     record('icd','2026-12-14','Codage CIM-11','ICD-11 coding (French)',summary('icd',lang),[('/benchmark/codage-cim11/codage-cim11-modeles.csv','CSV')])
     manifest=[]
     for key,version,name,description,files,anchor in groups:
@@ -306,4 +308,4 @@ def render(en):
 
 if __name__ == '__main__':
     catalog = {lang:render(lang=='en') for lang in ('fr','en')}
-    (ROOT/'datasets/catalog.json').write_text(json.dumps({'updated':max([DATE,*REVISED.values()]),'studies':catalog},ensure_ascii=False,indent=2)+'\n')
+    (ROOT/'datasets/catalog.json').write_text(json.dumps({'updated':max([DATE,CATALOG_REVISED,*REVISED.values()]),'studies':catalog},ensure_ascii=False,indent=2)+'\n')

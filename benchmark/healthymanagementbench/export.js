@@ -9,8 +9,8 @@
   const SANS = 'Arial, Helvetica, sans-serif', SERIF = 'Georgia, Times, serif';
   const en = document.documentElement.lang === 'en';
   const t = (fr, anglais) => en ? anglais : fr;
-  const etude = 'WorkplaceBench V1';
-  const url = t('https://www.iasantetravail.com/benchmark/workplacebench/', 'https://www.iasantetravail.com/en/benchmark/workplacebench/');
+  const etude = 'HealthyManagementBench V1';
+  const url = t('https://www.iasantetravail.com/benchmark/healthymanagementbench/', 'https://www.iasantetravail.com/en/benchmark/healthymanagementbench/');
   const periode = racine.querySelector('.bmt-summary time').dateTime;
   const mesureur = document.createElement('canvas').getContext('2d');
   const largeur = (chaine, police) => { mesureur.font = police; return mesureur.measureText(chaine).width; };
@@ -163,7 +163,7 @@
           const graphique = dessiner(figure);
           const svg = new Blob([graphique.svg], { type: 'image/svg+xml;charset=utf-8' });
           const fichier = format === 'csv' ? fichierCsv(graphique.csv, id) : format === 'svg' ? svg : await window.iastChartPng(svg);
-          enregistrer(fichier, `workplacebench-v1-${graphique.nom}-${en ? 'en' : 'fr'}.${format}`);
+          enregistrer(fichier, `healthymanagementbench-v1-${graphique.nom}-${en ? 'en' : 'fr'}.${format}`);
         } catch (erreur) {
           console.warn(erreur);
           etat.textContent = t('Le fichier n’a pas été enregistré.', 'The file was not saved.');

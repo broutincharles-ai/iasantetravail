@@ -1,5 +1,5 @@
 /* Droit & santé au travail : compléments aux feuilles de /benchmark/ pour trois conditions comparées.
-   Mêmes couleurs, mêmes filets et mêmes corps que les pages BenchMedTrav. Les tableaux à barres
+   Mêmes couleurs, mêmes filets et mêmes corps que les pages OccupationalHealthBench. Les tableaux à barres
    nomment chaque condition dans leur en-tête : la couleur ne porte jamais seule l'information. */
 .benchmark-page.droit-lean-page { --page-title-size: clamp(31px, 3.9vw, 54px); }
 .droit-lean-page .bench-masthead h1 { max-width: min(100%, 1120px) !important; }

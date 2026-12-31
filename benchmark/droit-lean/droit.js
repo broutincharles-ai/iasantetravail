@@ -1,5 +1,5 @@
 // Droit & santé au travail : tous les résultats sont dans le HTML. Ce script ajuste la phrase de contexte,
-// affiche le détail au survol comme sur les pages BenchMedTrav, et ajoute à chaque figure ses
+// affiche le détail au survol comme sur les pages OccupationalHealthBench, et ajoute à chaque figure ses
 // téléchargements (PNG, SVG, CSV), dessinés à partir des valeurs de la page.
 (() => {
   const report = document.querySelector('.bmt-results');

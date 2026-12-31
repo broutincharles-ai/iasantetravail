@@ -1,5 +1,5 @@
 // Tous les résultats sont dans le HTML. Ce script ajuste la phrase de contexte et affiche le détail au survol,
-// comme sur la page BenchMedTrav.
+// comme sur la page OccupationalHealthBench.
 (() => {
   const report = document.querySelector('.bmt-results');
   if (!report) return;

@@ -50,8 +50,8 @@ def hub(doc, lang, icons):
     en = lang == 'en'
     ld = json.loads(LD.search(doc)[1])
     ld['hasPart'] = []
-    description = ('Explore five occupational health AI pilots in France, including BenchMedTrav. Methods, limits and results for each model.'
-                   if en else 'Cinq études pilotes en santé au travail, dont BenchMedTrav : méthode, limites et résultats par modèle.')
+    description = ('Explore five occupational health AI pilots in France, including OccupationalHealthBench. Methods, limits and results for each model.'
+                   if en else 'Cinq études pilotes en santé au travail, dont OccupationalHealthBench : méthode, limites et résultats par modèle.')
     overview = ('Five pilots test models on fictional clinical cases, managers’ requests that create a psychosocial risk, advice to employers, French occupational health law and ICD-11 coding. Each page explains the scoring and the limits of the results.'
                 if en else 'Cinq études pilotes portent sur les dossiers cliniques fictifs, les demandes de managers qui créent un risque psychosocial, les conseils aux employeurs, le droit de la santé au travail et le codage CIM-11. Chaque fiche présente le barème et les limites des résultats.')
     doc = sub(r'(?<=</p>\n    )<p>.*?</p>(?=\n    <p class="safety-byline")', f'<p>{overview}</p>', doc)

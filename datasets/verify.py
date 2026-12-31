@@ -32,12 +32,12 @@ def main():
         counts=Counter(r['val'] for r in coding)
         check(counts['E']==explicit and counts['S']==suggested and sum(r['family']=='secu' for r in coding)==safety,f'coding v{version}')
         print(f'Public accounts, version {version}: {n}. Value conflicts: {explicit} explicit, {suggested} suggested. Safety work: {safety}.')
-    scores=rows('benchmark/medecin-du-travail/benchmedtrav-v1.csv')
+    scores=rows('benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.csv')
     models={r['model'].removesuffix(' + system prompt') for r in scores}
     check(len(models)==24 and len(scores)==25,'configurations')
     print('Occupational medicine: 24 models, 25 configurations.')
-    employer=rows('benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv')
-    models=[r['model'] for r in rows('benchmark/employeur/benchmedtrav-employeur-v1.csv')]
+    employer=rows('benchmark/employeur/occupationalhealthbench-employer-v1-scenarios.csv')
+    models=[r['model'] for r in rows('benchmark/employeur/occupationalhealthbench-employer-v1.csv')]
     check(len(models)==5 and len(employer)==50,'employer pilot')
     totals=Counter()
     for r in employer:

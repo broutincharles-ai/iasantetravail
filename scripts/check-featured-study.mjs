@@ -1,4 +1,4 @@
-// Check the BenchMedTrav Employeur figures quoted on both homepages against the public per-scenario table, and build its CSV.
+// Check the OccupationalHealthBench Employeur figures quoted on both homepages against the public per-scenario table, and build its CSV.
 import { readFile, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
@@ -35,9 +35,9 @@ const [low, high] = [Math.min(...pcts), Math.max(...pcts)].map(v => v.toFixed(1)
 for (const [file, fmt] of [["index.html", v => v.replace(".", ",") + "\u00a0%"], ["en/index.html", v => v + "%"]]) {
   const html = (await readFile(file, "utf8")).replace(/&nbsp;|\u202f/g, "\u00a0");
   const row = html.match(/<a class="hv-row" href="\/(?:en\/)?benchmark\/(?:employeur|employer)\/"[\s\S]*?<\/a>/)?.[0];
-  assert.ok(row, file + ": BenchMedTrav Employeur row is missing");
+  assert.ok(row, file + ": OccupationalHealthBench Employeur row is missing");
   const text = row.replace(/ /g, "\u00a0");
-  for (const v of [low, high]) assert.ok(text.includes(fmt(v)), `${file}: ${fmt(v)} not found in the BenchMedTrav row`);
+  for (const v of [low, high]) assert.ok(text.includes(fmt(v)), `${file}: ${fmt(v)} not found in the OccupationalHealthBench row`);
   assert.ok(row.includes("750") && row.includes("50"), file + ": response or scenario count missing");
 }
 const groupsEN = ["Health limits work tasks", "Return to work and retention", "Mental health and tensions", "Absence, accidents and turnover", "Organisational or tech change", "Special exposures and other cases"];
@@ -46,7 +46,7 @@ const data = [["scenario_id", "category", ...models, "runs_per_model", "source"]
     [id, groupsEN[i], ...values, 3, "https://www.iasantetravail.com/benchmark/employeur/"]))
 ];
 const csv = data.map(fields => fields.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(",")).join("\n") + "\n";
-const path = directory + "benchmedtrav-employeur-v1-scenarios.csv";
+const path = directory + "occupationalhealthbench-employer-v1-scenarios.csv";
 if (process.argv.includes("--write")) await writeFile(path, csv);
 else assert.equal(await readFile(path, "utf8"), csv, "Update the CSV with --write");
 console.log(`Featured study verified: 50 scenarios, 750 responses, range ${low}–${high} % on both homepages, CSV.`);

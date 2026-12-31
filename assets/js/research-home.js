@@ -9,8 +9,9 @@
   const content = document.getElementById('panelContent');
   const study = root.querySelector('.toolsline a').getAttribute('href');
   const source = 'https://www.iasantetravail.com/benchmark/employeur/';
-  const files = '/benchmark/employeur/benchmedtrav-employeur-v1';
-  const ref = 'Broutin C. BenchMedTrav Employeur. IA & Santé au Travail. ' +
+  const files = '/benchmark/employeur/occupationalhealthbench-employer-v1';
+  const etude = 'OccupationalHealthBench ' + t('Employeur', 'Employer');
+  const ref = 'Broutin C. ' + etude + '. IA & Santé au Travail. ' +
     t('Étude pilote, version 1. 6 décembre 2026. ', 'Pilot study, version 1. 6 December 2026. ') + source;
   const mode = () => root.querySelector('#tabs [aria-pressed=true]');
   const rows = () => Array.from(root.querySelectorAll('#bars [data-view]:not([hidden]) .bar'), button => ({
@@ -71,7 +72,7 @@
         '</small></span>' + icon + '</a></div>';
     } else return;
     document.getElementById('panelTitle').textContent = title;
-    content.innerHTML = '<div class="type">BenchMedTrav Employeur · V1</div>' + html + '<div role="status"></div>';
+    content.innerHTML = '<div class="type">' + etude + ' · V1</div>' + html + '<div role="status"></div>';
     modal.showModal();
     modal.scrollTop = 0;
   }
@@ -85,7 +86,7 @@
     const bar = (y, width, colour) =>
       '<rect x="456" y="' + y + '" width="' + width + '" height="22" fill="' + colour + '"/>';
     const title = t('Quand l’IA conseille-t-elle la médecine du travail ?', 'When does AI recommend occupational health services?');
-    let body = label(50, 55, 'IA & Santé au Travail    /    BenchMedTrav Employeur V1    /    06.12.2026', 20, rust, true) +
+    let body = label(50, 55, 'IA & Santé au Travail    /    ' + etude + ' V1    /    06.12.2026', 20, rust, true) +
       label(50, 116, title, 39, ink, true) +
       label(50, 163, root.querySelector('figcaption').textContent + '   ·   ' + mode().textContent, 22);
     rows().forEach(({name, n, total, pct, highlight}, i) => {
@@ -97,13 +98,13 @@
     body += '<path d="M50 601H1190" stroke="#babcb6"/>' +
       label(50, 644, root.querySelector('#chartNote span').textContent, 21, ink, true) +
       label(50, 684, t('Étude pilote française. Les scénarios diffèrent entre catégories.', 'French pilot. Scenarios differ across categories.'), 19) +
-      label(50, 724, 'C. Broutin, BenchMedTrav Employeur V1  ·  ' + source, 19, '#555b56');
+      label(50, 724, 'C. Broutin, ' + etude + ' V1  ·  ' + source, 19, '#555b56');
     return '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760"><title>' +
       escape(title) + '</title><rect width="1240" height="760" fill="#faf7f0"/>' + body + '</svg>';
   }
 
   async function exportImage(kind) {
-    const name = 'BenchMedTrav-Employeur-V1-' + document.documentElement.lang + '-' + mode().dataset.mode + '.' + kind;
+    const name = 'OccupationalHealthBench-Employer-V1-' + document.documentElement.lang + '-' + mode().dataset.mode + '.' + kind;
     let blob = new Blob([figure()], {type: 'image/svg+xml;charset=utf-8'});
     if (kind === 'png') blob = await window.iastChartPng(blob);
     const a = document.createElement('a');

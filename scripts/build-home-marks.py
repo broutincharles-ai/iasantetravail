@@ -1,8 +1,8 @@
 # Retired: drew the programme marks of the former homepage. The current homepage (scripts/build-home.py) does not use them.
 """Draws the two programme marks of the homepages (/ and /en/) from the site's own data.
 
-- BenchMedTrav: one tick per response pattern of BenchMedTrav Employeur — 50 scenarios (columns)
-  x 5 models (rows), read from benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv.
+- OccupationalHealthBench: one tick per response pattern of OccupationalHealthBench Employeur — 50 scenarios (columns)
+  x 5 models (rows), read from benchmark/employeur/occupationalhealthbench-employer-v1-scenarios.csv.
   Full ink: the model advised occupational health in 3 runs out of 3; light: 1 or 2; rust: never.
 - Observatoire: the world map of /observatoire/ as a grid of dots (assets/data/observatoire-monde.json),
   each dot shaded by the share of 15-64 year olds who have used generative AI
@@ -20,7 +20,7 @@ INK, RUST = "#1f3730", "#ab482c"
 
 
 def bench_mark():
-    rows = list(csv.DictReader(open(ROOT / "benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(ROOT / "benchmark/employeur/occupationalhealthbench-employer-v1-scenarios.csv", encoding="utf-8")))
     models = [k for k in rows[0] if k not in ("scenario_id", "category", "runs_per_model", "source")]
     pitch, w, h, gap = 3.0, 1.6, 8.0, 4.0
     width, height = len(rows) * pitch - (pitch - w), len(models) * (h + gap) - gap

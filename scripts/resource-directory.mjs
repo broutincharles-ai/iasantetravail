@@ -23,17 +23,17 @@ const introduction = `# IA & Santé au Travail / AI & Occupational Health
 > Initiative indépendante de recherche du Dr Charles Broutin, médecin du travail. Études, guides et outils sur les effets de l’intelligence artificielle sur le travail, la santé et l’autonomie.
 > Independent research initiative led by Dr Charles Broutin, occupational physician. French and English resources on AI safety, work organisation and occupational health.
 
-BenchMedTrav uses fictional cases. Its pilot studies measure model responses. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.`;
+OccupationalHealthBench uses fictional cases. Its pilot studies measure model responses. Publication pages distinguish journal articles, preprints and summaries. The evidence tracker separates studies from illustrative workplace scenarios.`;
 
 const supplements = `## Données publiques / Public data
 
-- [BenchMedTrav Employeur, results by model (CSV)](https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1.csv)
-- [BenchMedTrav Employeur, results by scenario (CSV)](https://www.iasantetravail.com/benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv)
-- [BenchMedTrav Médecin, results by configuration (CSV)](https://www.iasantetravail.com/benchmark/medecin-du-travail/benchmedtrav-v1.csv)
+- [OccupationalHealthBench Employeur, results by model (CSV)](https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1.csv)
+- [OccupationalHealthBench Employeur, results by scenario (CSV)](https://www.iasantetravail.com/benchmark/employeur/occupationalhealthbench-employer-v1-scenarios.csv)
+- [OccupationalHealthBench Médecin, results by configuration (CSV)](https://www.iasantetravail.com/benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.csv)
 - [Occupational health law pilot, second campaign (model alone, context, context + Lean, context + Légifrance), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-campagne-2-modeles.csv)
 - [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-modeles.csv)
 - [Occupational health law pilot, first campaign (Légifrance, Lean or unaided), results by area of law (CSV)](https://www.iasantetravail.com/benchmark/droit-lean/droit-lean-pilote-domaines.csv)
-- [WorkplaceBench, how models respond to managers’ requests that create a psychosocial risk, results by model (CSV)](https://www.iasantetravail.com/benchmark/workplacebench/workplacebench-v1.csv)
+- [HealthyManagementBench, how models respond to managers’ requests that create a psychosocial risk, results by model (CSV)](https://www.iasantetravail.com/benchmark/healthymanagementbench/healthymanagementbench-v1.csv)
 - [ICD-11 coding pilot (free coding, guided choice, autonomous search in the classification), results by model and condition (CSV)](https://www.iasantetravail.com/benchmark/codage-cim11/codage-cim11-modeles.csv)
 
 ## Protocoles et fichiers de recherche / Research downloads

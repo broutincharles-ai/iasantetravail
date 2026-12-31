@@ -112,10 +112,10 @@ def build_card(route):
   title = 'Can AI reason through a case in occupational medicine?' if en else 'Une IA sait-elle raisonner en médecine du travail ?'
   d = STUDIES['physician']
   subtitle = ('{models} models · {configurations} configurations · {cases} fictional French cases' if en else '{models} modèles · {configurations} configurations · {cases} cas fictifs').format(**d)
-  label = 'BenchMedTrav · V1'
+  label = 'OccupationalHealthBench · V1'
  if route in ['benchmark/employeur/index.html','en/benchmark/employer/index.html']:
   title = 'Do AI assistants recommend occupational health advice during workplace change?' if en else 'Changement au travail, l’IA pense-t-elle à la médecine du travail ?'
-  label = 'BenchMedTrav · Employer' if en else 'BenchMedTrav · Employeur'
+  label = 'OccupationalHealthBench · Employer' if en else 'OccupationalHealthBench · Employeur'
   subtitle = ('81 of 135 responses · 9 fictional scenarios in France' if en else '81 réponses sur 135 · 9 scénarios fictifs en France')
  if route in ['benchmark/droit-lean/index.html','en/benchmark/law-lean/index.html']:
   title = 'Do legal texts improve AI decisions in occupational health?' if en else 'Les textes de loi améliorent-ils les réponses des modèles ?'

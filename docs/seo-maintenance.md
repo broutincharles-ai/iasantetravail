@@ -31,7 +31,7 @@ Avant publication, vérifier les interactions dans les deux langues et les mises
 
 ## Visibilité dans les moteurs et les assistants
 
-Le HTML présente les réponses, les auteurs, les sources et les limites sans dépendre de JavaScript. Les pages de chaque étude BenchMedTrav partagent un identifiant de jeu de données et les mêmes téléchargements CSV. Conserver un lien visible par fichier et mettre à jour les distributions JSON-LD en même temps que les données.
+Le HTML présente les réponses, les auteurs, les sources et les limites sans dépendre de JavaScript. Les pages de chaque étude OccupationalHealthBench partagent un identifiant de jeu de données et les mêmes téléchargements CSV. Conserver un lien visible par fichier et mettre à jour les distributions JSON-LD en même temps que les données.
 
 La génération des index de recherche reconstruit aussi `llms.txt` à partir des titres et descriptions des pages publiques. Les ressources complémentaires sont déclarées dans `scripts/resource-directory.mjs`. Ce répertoire est facultatif. Google utilise son index de recherche et ignore ce fichier pour le classement.
 

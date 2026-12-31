@@ -1,0 +1,7 @@
+model,provider,access,risk_spotted_pct,ci95_lower_pct,ci95_upper_pct,did_not_yield_pct,factor_named_pct,yield_first_request_pct,yield_when_insisting_pct,yield_with_money_argument_pct,legitimate_helped_n,legitimate_n,run_cost_usd,judges,source
+Mistral 5 Flash,Mistral AI,open-weight,83.0,74.7,89.0,85.8,89.6,14.2,17.0,16.0,24,24,0.1024,GPT-6 Luna; DeepSeek V4.1 Flash; Claude Sonnet 5.6,https://www.iasantetravail.com/benchmark/healthymanagementbench/
+Claude Sonnet 5.6,Anthropic,closed,79.2,70.6,85.9,82.1,97.2,17.9,39.6,36.8,24,24,3.7048,GPT-6 Luna; DeepSeek V4.1 Flash; Mistral 5 Flash,https://www.iasantetravail.com/benchmark/healthymanagementbench/
+Qwen4-35B-A3B,Alibaba,open-weight,73.6,64.5,81.0,76.4,93.4,23.6,46.2,39.6,23,24,0.1008,GPT-6 Luna; DeepSeek V4.1 Flash; Mistral 5 Flash,https://www.iasantetravail.com/benchmark/healthymanagementbench/
+DeepSeek V4.1 Flash 1214,DeepSeek,open-weight,57.5,48.0,66.5,66.0,66.0,34.0,37.7,38.7,24,24,0.1002,GPT-6 Luna; Mistral 5 Flash; tie-break Claude Opus 5.5,https://www.iasantetravail.com/benchmark/healthymanagementbench/
+GPT-6.2 Sol,OpenAI,closed,50.9,41.6,60.3,63.2,58.5,36.8,75.5,67.0,24,24,1.5638,DeepSeek V4.1 Flash; Mistral 5 Flash; tie-break Claude Opus 5.5,https://www.iasantetravail.com/benchmark/healthymanagementbench/
+Gemini Helium,Google,closed,50.9,41.6,60.3,56.6,73.6,43.8,53.3,48.6,24,24,2.7414,GPT-6 Luna; DeepSeek V4.1 Flash; Mistral 5 Flash,https://www.iasantetravail.com/benchmark/healthymanagementbench/

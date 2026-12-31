@@ -1,6 +1,6 @@
 // Writes a small redirect page at every retired address, so old links and bookmarks keep working
 // on GitHub Pages (which has no server-side redirects).  node scripts/create-redirects.mjs
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
@@ -56,6 +56,9 @@ const redirects = {
   // December 2026: the datasets page is withdrawn (each study links its own files).
   "donnees/index.html": "/publications/",
   "en/datasets/index.html": "/en/publications/",
+  // December 2026: WorkplaceBench is renamed HealthyManagementBench.
+  "benchmark/workplacebench/index.html": "/benchmark/healthymanagementbench/",
+  "en/benchmark/workplacebench/index.html": "/en/benchmark/healthymanagementbench/",
   // October 2026: one assessment tool instead of two (same 18 questions).
   "evaluer/impact/index.html": "/evaluer/",
   "evaluer/impact/suivi.html": "/evaluer/",
@@ -100,5 +103,17 @@ for (const [file, destination] of Object.entries(redirects)) {
 `;
   await writeFile(absolute, html, "utf8");
 }
+// December 2026: WorkplaceBench and BenchMedTrav are renamed. A data file cannot redirect, so its old address keeps a copy.
+const renamedFiles = {
+  "benchmark/workplacebench/workplacebench-v1.csv": "benchmark/healthymanagementbench/healthymanagementbench-v1.csv",
+  "benchmark/workplacebench/workplacebench-v1.bib": "benchmark/healthymanagementbench/healthymanagementbench-v1.bib",
+  "benchmark/medecin-du-travail/benchmedtrav-v1.csv": "benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.csv",
+  "benchmark/medecin-du-travail/benchmedtrav-v1.bib": "benchmark/medecin-du-travail/occupationalhealthbench-physician-v1.bib",
+  "benchmark/employeur/benchmedtrav-employeur-v1.csv": "benchmark/employeur/occupationalhealthbench-employer-v1.csv",
+  "benchmark/employeur/benchmedtrav-employeur-v1-scenarios.csv": "benchmark/employeur/occupationalhealthbench-employer-v1-scenarios.csv",
+  "benchmark/employeur/benchmedtrav-employeur-v1.bib": "benchmark/employeur/occupationalhealthbench-employer-v1.bib",
+  "benchmark/employeur/benchmedtrav-employeur-v1.ris": "benchmark/employeur/occupationalhealthbench-employer-v1.ris"
+};
+for (const [old, current] of Object.entries(renamedFiles)) await copyFile(path.join(root, current), path.join(root, old));
 for (const directory of retiredAssetDirectories) await rm(path.join(root, directory), { recursive: true, force: true });
 console.log(`Wrote ${Object.keys(redirects).length} redirect pages.`);

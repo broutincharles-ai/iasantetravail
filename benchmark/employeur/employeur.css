@@ -1,5 +1,5 @@
-/* BenchMedTrav Employeur : compléments aux feuilles de /benchmark/ pour un taux unique par modèle
-   et des cartes à cinq modèles. Mêmes couleurs, mêmes filets et mêmes corps que la page BenchMedTrav. */
+/* OccupationalHealthBench Employeur : compléments aux feuilles de /benchmark/ pour un taux unique par modèle
+   et des cartes à cinq modèles. Mêmes couleurs, mêmes filets et mêmes corps que la page OccupationalHealthBench. */
 .bmt-results :is(#situations, #formulation, #cas) {
   --bmt-card: #fff;
   padding: clamp(12px, 1.55vw, 22px);

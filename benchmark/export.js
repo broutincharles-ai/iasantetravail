@@ -11,7 +11,7 @@
   const en = document.documentElement.lang === 'en';
   const t = (fr, anglais) => en ? anglais : fr;
   const employeur = !!document.getElementById('carte-cas');
-  const etude = employeur ? 'BenchMedTrav Employeur V1' : 'BenchMedTrav V1';
+  const etude = employeur ? 'OccupationalHealthBench ' + t('Employeur', 'Employer') + ' V1' : 'OccupationalHealthBench V1';
   const url = document.querySelector('link[rel="canonical"]')?.href
     || document.querySelector('meta[property="og:url"]')?.content || location.href.split('#')[0];
   const dates = [...racine.querySelectorAll('.bmt-summary time')].map(el => el.dateTime);

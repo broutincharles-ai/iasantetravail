@@ -58,7 +58,7 @@ a.hv-screen:hover{background:#1a302a}
 
 /* Évaluations */
 .hv-evals{background:var(--linen);border-block:1px solid var(--line)}
-.hv-row{display:grid;grid-template-columns:19% 1fr auto;align-items:start;gap:4%;border-bottom:1px solid var(--line);padding:27px 0}
+.hv-row{display:grid;grid-template-columns:max(19%,11.5rem) 1fr auto;align-items:start;gap:4%;border-bottom:1px solid var(--line);padding:27px 0}
 .hv-row:first-of-type{border-top:1px solid var(--ink)}
 .hv-type{display:block;font-size:.85rem;font-weight:650;color:var(--red)}
 .hv-row .hv-meta{display:block;margin-top:5px;color:#444e48;font-weight:450}

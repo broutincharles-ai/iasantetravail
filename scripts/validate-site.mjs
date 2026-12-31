@@ -454,7 +454,7 @@ if (llms !== resourceDirectory(directoryRecords)) {
 
 // The same measurements are published in both languages. Every CSV must have
 // a visible link, a matching Dataset distribution and a public local file.
-for (const fr of ["benchmark/employeur/index.html", "benchmark/workplacebench/index.html", "benchmark/medecin-du-travail/index.html", "benchmark/droit-lean/index.html"]) {
+for (const fr of ["benchmark/employeur/index.html", "benchmark/healthymanagementbench/index.html", "benchmark/medecin-du-travail/index.html", "benchmark/droit-lean/index.html"]) {
   const sources = [];
   for (const file of [fr, bilingualPages.get(fr)]) {
     const html = await cachedHtml(path.join(root, file));
