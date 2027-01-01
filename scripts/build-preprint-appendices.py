@@ -1,6 +1,8 @@
 """Rebuild the three preprint appendices and the v2 public coding files.
 
 The existing, translated figure payloads in the two articles are the source.
+Since version 2.1, witnesses are identified by number and role only: never add their
+names, or a link whose address contains one, to the payloads.
 Run from anywhere with Python 3.9+. Use --check to detect a stale build.
 """
 import argparse
@@ -24,6 +26,9 @@ CSV, JSON, GUIDE = "coding-v2.csv", "coding-v2.json", "codebook-v2.md"
 CSV_V1, HEALTH_V1 = "coding-v1.csv", 15  # published version 1; health data were never in the public files
 AXES = ("int", "emo", "aut", "rap", "val", "ins")
 FAMILIES = {"secu", "rech", "prod", "comp", "coop", "np"}
+REVISED = "2027-01-01"  # version 2.1 of the article; the coding files are still those of version 2
+# The address of the main source contains the name of a witness: the link is left out and marked with a dagger.
+NO_LINK = {"T08", "T12", "T43", "T45", "T57", "T60", "T70", "T71"}
 MONTHS = {
     "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split(),
     "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
@@ -42,13 +47,16 @@ def read_payload(page):
     if [r["sortDate"] for r in rows] != sorted(r["sortDate"] for r in rows):
         raise ValueError("Rows must be in chronological order")
     for row in rows:
+        if "witness" in row:
+            raise ValueError("Witness names must not be published: " + row["id"])
         if set(row["codes"]) != set(AXES) or not set(row["codes"].values()) <= set(LABELS["en"]):
             raise ValueError("Unexpected dimension code in " + row["id"])
         if (row["q"] not in (None, "E", "S") or row["family"] not in FAMILIES | {None}
                 or bool(row["q"]) != bool(row["family"])):
             raise ValueError("Unexpected quality coding in " + row["id"])
-        url = urlparse(row["link"])
-        if url.scheme != "https" or not url.netloc or not row["justif"]:
+        url = urlparse(row["link"] or "")
+        linked = url.scheme == "https" and bool(url.netloc)
+        if linked == (row["id"] in NO_LINK) or not row["justif"]:
             raise ValueError("Missing or invalid source or coding note in " + row["id"])
     if (Counter(r["codes"]["val"] for r in rows) != {"E": 48, "S": 13, None: 12}
             or sum(r["q"] is not None for r in rows) != 46
@@ -83,6 +91,16 @@ def cell(code, lang, quality=False):
             f'{"R" if code == "R" else ""}</span><span class="sr">{label}</span></td>')
 
 
+def detail(row):
+    """What the role adds to the short description and the organisation already shown."""
+    role, short = row["role"], row["short"]
+    extra = re.fullmatch(re.escape(short) + r"(?:, (.+)| \(([^()]+)\))?", role)
+    text = (extra[1] or extra[2]) if extra else role
+    if not text or text.casefold() == row["orgDetail"].casefold():
+        return None
+    return text if text[1].isupper() else text[0].upper() + text[1:]  # xAI keeps its small x
+
+
 def record(row, lang):
     fr = lang == "fr"
     key = row["id"]
@@ -92,12 +110,13 @@ def record(row, lang):
     dot = f'<span class="hdot" aria-hidden="true"></span><span class="sr">{label}</span>'
     cells = "".join(cell(row["codes"][a], lang) for a in AXES) + cell(row["q"], lang, True)
     added = ("ajouté dans la version 2" if fr else "added in version 2") if row["added"] == 2 else None
-    meta = " · ".join(filter(None, (row["role"], row["orgDetail"], row["situation"], date, added)))
+    meta = " · ".join(filter(None, (detail(row), row["orgDetail"], row["situation"], date, added)))
     coding = "Codage" if fr else "Coding"
     quality = "Qualité" if fr else "Quality"
     notes = "Remarques" if fr else "Notes"
     publication = row["media"] or row["sourceType"] or "Source"
-    source = f'<a href="{escape(row["link"])}" rel="noopener noreferrer" target="_blank">{escape(publication)}</a>'
+    source = (f'<a href="{escape(row["link"])}" rel="noopener noreferrer" target="_blank">{escape(publication)}</a>'
+              if row["link"] else escape(publication) + "†")
     link = ("Lien vers la fiche " if fr else "Link to record ") + key
     fields = f'<dt>{coding}</dt><dd>{escape(row["justif"])}</dd>'
     if row["qNature"]:
@@ -180,7 +199,7 @@ def schema(page, lang):
     graph = data["@graph"]
     article = next(node for node in graph if node["@type"] == "ScholarlyArticle")
     web = next(node for node in graph if node["@type"] == "WebPage")
-    web["dateModified"] = "2026-12-28"
+    web["dateModified"] = REVISED
     dataset_id = ORIGIN + URLS["fr"] + "#coding-data"
     dataset = {
         "@type": "Dataset", "@id": dataset_id, "version": "2",
