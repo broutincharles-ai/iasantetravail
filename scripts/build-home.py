@@ -115,7 +115,7 @@ FR = {
     "pubs_h": "Publications",
     "pubs": [
         ("JOEM", "Occupational Health Is an AI Safety Issue", "Éditorial avec Pouran D. Faghri · 10 novembre 2026", "/publications/sante-au-travail-enjeu-securite-ia/", "en"),
-        ("Prépublication", "La santé au travail des équipes qui évaluent les modèles d’IA frontières", "Version 2, 28 décembre 2026 · Sans évaluation par les pairs", "/publications/sante-travail-securite-modeles-frontieres/", None),
+        ("Prépublication", "La santé au travail des équipes qui évaluent les modèles d’IA frontières", "Version 2.1, 1er janvier 2027 · Sans évaluation par les pairs", "/publications/sante-travail-securite-modeles-frontieres/", None),
         ("INRS", "L’IA peut-elle améliorer la formulation des préconisations médicales ?", "Étude expérimentale · Juin 2026", "/publications/ia-preconisations-medicales/", None),
         ("Revue", "LLM et risques psychosociaux au travail", "Archives des maladies professionnelles et de l’environnement · 2025", "/publications/llm-risques-psychosociaux/", None),
     ],
@@ -193,7 +193,7 @@ EN = {
     "pubs_h": "Publications",
     "pubs": [
         ("JOEM", "Occupational Health Is an AI Safety Issue", "Editorial with Pouran D. Faghri · 10 November 2026", "/en/publications/occupational-health-ai-safety-issue/", None),
-        ("Preprint", "Working conditions and the safety of frontier AI models", "Version 2, 28 December 2026 · Not peer reviewed", "/en/publications/occupational-health-frontier-ai-safety/", None),
+        ("Preprint", "Working conditions and the safety of frontier AI models", "Version 2.1, 1 January 2027 · Not peer reviewed", "/en/publications/occupational-health-frontier-ai-safety/", None),
         ("INRS", "Can AI improve the wording of occupational health recommendations?", "Experimental study · June 2026", "/en/publications/ai-medical-recommendations/", None),
         ("Review", "LLMs and psychosocial risks at work", "Archives des maladies professionnelles et de l’environnement · 2025", "/en/publications/llm-psychosocial-risks/", None),
     ],

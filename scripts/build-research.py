@@ -11,10 +11,14 @@ from benchmark_registry import STUDIES, summary, employer_results, rows
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://www.iasantetravail.com"
 DATE = "2026-12-26"
-# Pages revised since that date (version 2 of the preprint, AI manager protocol): date of the revision.
+# Pages revised since that date (versions 2 and 2.1 of the preprint, AI manager protocol): date of the revision.
 # Benchmarks renamed and their files moved on that date.
 CATALOG_REVISED = "2026-12-31"
-REVISED = {"hub": "2026-12-28", "lab": "2026-12-28", "agent": "2026-12-29"}
+REVISED = {"hub": "2026-12-28", "lab": "2027-01-01", "agent": "2026-12-29"}
+MONTHS = {
+ "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+ "en": "January February March April May June July August September October November December".split(),
+}
 ROUTES = dict(zip(("hub","review","agent","work","lab"), [["recherche/programme","en/research/programme"],["recherche/supervision-humaine","en/research/human-oversight"],["recherche/management-agentique","en/research/agentic-management"],["recherche/travail-invisible","en/research/hidden-work"],["recherche/conditions-travail-laboratoires-ia","en/research/ai-lab-working-conditions"]]))
 ROUTES.update({
  "bio": ("a-propos","en/about"),
@@ -83,7 +87,8 @@ def page(key, en, title, description, heading, lead, kind, blocks, next_links, e
     lang = 'en' if en else 'fr'
     brand = 'AI & Occupational Health' if en else 'IA & Santé au Travail'
     revised = REVISED.get(key, DATE)
-    day = str(int(revised[-2:])) + (' December 2026' if en else ' décembre 2026')
+    year, month, number = map(int, revised.split('-'))
+    day = f"{'1er' if number == 1 and not en else number} {MONTHS['en' if en else 'fr'][month-1]} {year}"
     intro = 'Skip to main content' if en else 'Aller au contenu'
     name = 'Further reading' if en else 'Pour aller plus loin'
     locale = 'en_GB' if en else 'fr_FR'
@@ -258,8 +263,8 @@ def render(en):
           'Which tests remain unfinished near release? Who can ask for more time? Public accounts offer a starting point for investigating how teams handle safety concerns.'),
         t('Étude exploratoire et piste de réplication','Exploratory study and proposed replication'),[
         section('corpus',t('Ce que rapportent les témoignages','What the accounts describe'),
-           t('La '+a('pre','prépublication mise à jour le 28 décembre 2026','preprint')+' examine 73 témoignages publics de chercheurs et d’ingénieurs, tirés de la presse, de messages publics et de déclarations sous serment. OpenAI y est surreprésentée. Le texte n’a pas été évalué par les pairs.',
-             'The '+a('pre','prépublication','preprint updated on 28 December 2026')+' examines 73 public accounts by researchers and engineers, drawn from the press, public posts and sworn declarations. OpenAI is overrepresented. The paper has not been peer reviewed.'),
+           t('La '+a('pre','prépublication mise à jour le 1er janvier 2027','preprint')+' examine 73 témoignages publics de chercheurs et d’ingénieurs, tirés de la presse, de messages publics et de déclarations sous serment. OpenAI y est surreprésentée. Le texte n’a pas été évalué par les pairs.',
+             'The '+a('pre','prépublication','preprint updated on 1 January 2027')+' examines 73 public accounts by researchers and engineers, drawn from the press, public posts and sworn declarations. OpenAI is overrepresented. The paper has not been peer reviewed.'),
            [(t('Conflits de valeurs','Value conflicts'),t('Sur 73 récits, 48 évoquent explicitement un conflit de valeurs. Le codage en suggère un dans 13 autres. Distinguer ces deux niveaux change le total retenu de 48 à 61.','Of 73 accounts, 48 explicitly describe value conflicts. The coding suggests a conflict in 13 more. The count therefore depends on whether suggested cases are included.')),
             (t('Qualité des évaluations','Quality of safety work'),t('Dans 29 récits, les difficultés rapportées portent sur la qualité du travail de sécurité lui-même. Ces récits ne permettent pas d’en déduire qu’un incident précis aurait été évité avec plus de temps.','In 29 accounts, the reported difficulties concern the quality of safety work itself. These reports cannot show whether more time would have prevented any particular incident.')),
             (t('Trois ensembles distincts','Three distinct sets'),t('La grille porte sur 73 témoignages. La prépublication examine séparément 14 incidents et présente 16 documents de contexte en annexe. Ils n’entrent pas dans le dénominateur.','The coding matrix covers 73 accounts. The preprint separately examines 14 incidents and lists 16 background documents. Neither set enters the denominator.'))],
